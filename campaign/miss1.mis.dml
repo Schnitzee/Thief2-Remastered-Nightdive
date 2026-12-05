@@ -41,3 +41,11 @@ ObjProp 182 "Scripts"
 {
     "Script 0" "T2RIJenDoor"
 }
+
+// The north basement torch sends TurnOff to a Once, Invert, NoOn relay.
+// The conversation and lesson still use the original ControlDevice links.
++ObjProp 316 "Scripts"
+{
+    "Script 0" "T2RIExtinguishRelay"
+    "Don't Inherit" TRUE
+}

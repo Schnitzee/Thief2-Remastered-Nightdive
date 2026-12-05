@@ -13,7 +13,8 @@ if (!(Test-Path -LiteralPath $payloadRoot -PathType Container)) {
     throw "Payload directory missing: $payloadRoot"
 }
 
-$files = @(Get-ChildItem -LiteralPath $payloadRoot -Recurse -File -Force | Sort-Object FullName)
+$files = @(Get-ChildItem -LiteralPath $payloadRoot -Recurse -File -Force |
+    Sort-Object { $_.Extension -eq '.dml' }, FullName)
 if (!$files.Count) { throw "Payload is empty: $payloadRoot" }
 
 $lock = Enter-DeploymentLock

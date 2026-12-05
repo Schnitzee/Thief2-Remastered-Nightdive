@@ -10,7 +10,9 @@
 | Signal objective | Verified on the remaster's objectives page in a new Normal run. |
 | Basso's response and route | Verified in a Normal run. The trace and saves show Basso advancing through the original inbound markers to Jenivere's door. |
 | Jenivere's door, conversation, and escort | Door-picking handlers, the original conversation, and the start of the outbound escort verified in the remaster trace. |
-| Extraction and mission completion | Player and Basso room transitions observed. Completion with both actors and all mission objectives remains unverified. |
+| Extraction and mission completion | Verified on Normal by a cleared-route playtest. The remaster recorded three objectives complete, zero kills, and the unlock of Shipping… and Receiving. |
+| Garrett's remaster script | `NDPlayer.OnBeginScript` verified on Garrett in the completed Normal run. |
+| Basement torch conversation | A scoped relay port is deployed. The original torch starts lit in a fresh run. Player-fired water arrow verification is pending. |
 | Training, fail cases, and difficulty variants | Pending gameplay verification. |
 
 ## Original campaign order
@@ -19,8 +21,8 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 
 | Mission | Database | Status |
 | --- | --- | --- |
-| Running Interference | `miss1.mis` | Birdcall, inbound rescue, and escort start verified. Cleared-route extraction pending. |
-| Shipping… and Receiving | `miss2.mis` | Static inventory complete. Check tutorial cues, route printer, and transform locks. |
+| Running Interference | `miss1.mis` | Completed on Normal. Hard and Expert verification pending. |
+| Shipping… and Receiving | `miss2.mis` | Unlocked after the Normal playtest. The `TransformLock` port is deployed for the gearbox and shipping label. Runtime checks and tutorial cues are pending. |
 | Framed | `miss4.mis` | Static inventory complete. Check special goals, deposit detection, and lockpick training. |
 | Ambush! | `miss5.mis` | Static inventory complete. Check carried loot and the door sequence. |
 | Eavesdropping | `miss6.mis` | Static inventory complete. Check the eavesdrop and key-copy sequence. |

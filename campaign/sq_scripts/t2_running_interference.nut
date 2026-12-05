@@ -243,6 +243,19 @@ class T2RIGatehouseDoor extends SqRootScript
     }
 }
 
+class T2RIExtinguishRelay extends SqRootScript
+{
+    function OnTurnOff()
+    {
+        if (Locked.IsLocked(self))
+            return;
+
+        Link.BroadcastOnAllLinks(self, "TurnOn", "ControlDevice");
+        Property.SetSimple(self, "Locked", true);
+        T2RITrace("torch relay started its linked events");
+    }
+}
+
 class T2RIJenDoor extends SqRootScript
 {
     function OnDoorOpen()

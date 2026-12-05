@@ -6,6 +6,8 @@ FINGERPRINT
     NAME -2847 "SignalWhistle"
 }
 
+#script "squirrel"
+
 // Leave room for thiefee's NDPlayer on Garrett's direct Scripts property.
 // Keep the original fourth slot available through the donor hierarchy.
 CreateArch "MetaProperty" "T2CompatLegacyPlayer"

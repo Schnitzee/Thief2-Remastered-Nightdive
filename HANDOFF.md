@@ -2,9 +2,9 @@
 
 ## Current state
 
-Running Interference uses a campaign-local Squirrel port for the whistle and Basso rescue scripts. Remaster playtests confirmed the original whistle schema, the signal objective, Basso's inbound route, picking Jenivere's door, their conversation, and the start of the escort. The scout-free Normal run failed after both characters started out. A cleared-route extraction and campaign transition are still open.
+Running Interference is complete on Normal in the remaster. The cleared-route playtest recorded all three objectives, zero kills, and five knockouts. The remaster unlocked Shipping… and Receiving as the next mission. The trace captured the whistle range, the original route, the door picking and conversation, and all three actors reaching extraction.
 
-The campaign database and original modules are still the imported files. The deployed payload is `miss1.mis.dml`, `sq_scripts/t2_running_interference.nut`, and `gamesys.dml`. The gamesys DML frees a slot on Garrett for `NDPlayer` and moves the prior slot to a donor. The temporary diagnostic script and aliased OSM were rolled back.
+The deployed payload includes the Running Interference mission DML and scripts, a shared object script file, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`. The torch diagnostic probe was removed after the isolated stimulus run.
 
 ## Deploy and roll back
 
@@ -17,7 +17,7 @@ From the workspace in PowerShell 7, with the remaster closed:
 
 Each deployment snapshots the previous and incoming versions of changed files under `backups/<id>/` before applying the payload. Roll back successive deployments in reverse order. Deployment and rollback stop on unexpected file changes.
 
-The current deployment receipts, from newest to oldest, are `20261205-131251-27fad8a8`, `20261205-130350-baae1a0d`, and `20261205-125737-d09ace22`.
+The current deployment receipts, from newest to oldest, are `20261205-133500-36a0bade`, `20261205-131251-27fad8a8`, `20261205-130350-baae1a0d`, and `20261205-125737-d09ace22`.
 
 ## Reproduce the playtest
 
@@ -37,6 +37,7 @@ node tools/dark-db.mjs .local/playtest/remaster/saves/Thief2/quick.sav --quest B
 
 ## Remaining work
 
-- Finish the full rescue and difficulty checks in Running Interference. Validate tutorial cues, guard interactions, save and restore, and the transition to Shipping… and Receiving.
-- Verify the Garrett script-slot adjustment and the scope of the base achievement patch.
-- Use the campaign audit to find the next missing or different scripts in each original mission. See [COMPATIBILITY.md](COMPATIBILITY.md).
+- Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.
+- Verify the basement torch conversation with a player-fired water arrow on a fresh mission.
+- Check the scope of the base achievement patch. The Garrett script-slot adjustment was verified in the completed Normal run.
+- Restore and verify Shipping… and Receiving next. Continue in campaign order using the script inventory in [COMPATIBILITY.md](COMPATIBILITY.md).
