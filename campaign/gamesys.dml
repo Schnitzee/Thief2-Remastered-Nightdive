@@ -1,0 +1,24 @@
+DML1
+
+FINGERPRINT
+{
+    NAME -2099 "Garrett"
+    NAME -2847 "SignalWhistle"
+}
+
+// Leave room for thiefee's NDPlayer on Garrett's direct Scripts property.
+// Keep the original fourth slot available through the donor hierarchy.
+CreateArch "MetaProperty" "T2CompatLegacyPlayer"
+{
+    +ObjProp "Scripts"
+    {
+        "Script 0" "PlayerCheatScript"
+    }
+}
+
++MetaProp "Garrett" "T2CompatLegacyPlayer"
+
+ObjProp "Garrett" "Scripts"
+{
+    "Script 3" ""
+}
