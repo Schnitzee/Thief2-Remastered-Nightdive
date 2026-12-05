@@ -35,7 +35,9 @@ A temporary `miss1.mis.dml` requested the remaster's `squirrel` module and alias
 
 The completed run exposed a missing guard conversation after dousing the basement torch. The original object graph is torch 58 to relay 316, then the `TorchConv` conversation 534 and the tutorial lesson marker 113. Relay 316 inherits the legacy `TrapRelay` and has `TrapFlags` value `0x07` for Once, Invert, and NoOn. Thief I's relay forwards the input polarity. The Thief II relay is expected to send TurnOn once in response to the torch's TurnOff. The compatibility patch replaces only relay 316's receiver and uses both original outgoing links. [Original Dark Engine script reference](https://thiefmissions.com/telliamed/scripts.html#TrapRelay)
 
-The diagnostic run applied a `WaterStim` to torch 58 shortly after startup. The playtester saw the torch extinguished on arrival. The probe and its opt-in flag were removed from the deployed campaign and workspace launcher profile. Player-fired verification requires a fresh mission.
+The diagnostic run applied a `WaterStim` to torch 58 shortly after startup. The playtester saw the torch extinguished on arrival. The probe and its opt-in flag were removed from the deployed campaign and workspace launcher profile. The player then started fresh, doused the lit torch with a water arrow, and confirmed hearing the original guard conversation.
+
+The trace recorded torch 58 sending `TurnOff` to relay 316 and the relay sending `TurnOn` to both original recipients. Later `TurnOff` signals produced no additional relay output. The fresh player-fired test recorded a new activation of the patched relay.
 
 ## Shared lock behavior
 

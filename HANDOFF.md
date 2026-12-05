@@ -2,7 +2,7 @@
 
 ## Current state
 
-Running Interference is complete on Normal in the remaster. The cleared-route playtest recorded all three objectives, zero kills, and five knockouts. The remaster unlocked Shipping… and Receiving as the next mission. The trace captured the whistle range, the original route, the door picking and conversation, and all three actors reaching extraction.
+Running Interference is complete on Normal in the remaster. The cleared-route playtest recorded all three objectives, zero kills, and five knockouts. The remaster unlocked Shipping… and Receiving as the next mission. The trace captured the whistle range, the original route, the door picking and conversation, and all three actors reaching extraction. The player also verified the restored basement guard conversation in a fresh run.
 
 The deployed payload includes the Running Interference mission DML and scripts, a shared object script file, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`. The torch diagnostic probe was removed after the isolated stimulus run.
 
@@ -35,9 +35,23 @@ To inspect a workspace quicksave without changing it:
 node tools/dark-db.mjs .local/playtest/remaster/saves/Thief2/quick.sav --quest Basso Jenivere Player
 ```
 
+## Converting the remaining campaign scripts
+
+Run the inventory from the workspace.
+
+```powershell
+$game = 'F:\Steam\steamapps\common\Thief The Dark Project Remastered'
+New-Item -ItemType Directory -Path .local/validation -Force | Out-Null
+node tools/audit-campaign.mjs (Join-Path $game 'fms\Thief2') $game |
+    Set-Content -LiteralPath .local/validation/campaign-audit.txt
+```
+
+The audit follows the original mission order and reaches script properties through object donors. It lists exact native module filenames and same-name Squirrel ports. A name match is a lead for the runtime check. The torch relay is an example of a native name match with different behavior.
+
+Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Check original script documentation and the installed mission data for message names, timing, and the relevant engine services. Implement a shared class when its behavior applies across missions. Use a fingerprinted mission DML slot replacement when behavior belongs to a particular object or when a named native class conflicts. Verify the original interactions and all objectives in a fresh mission, then record the result in [COMPATIBILITY.md](COMPATIBILITY.md).
+
 ## Remaining work
 
 - Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.
-- Verify the basement torch conversation with a player-fired water arrow on a fresh mission.
 - Check the scope of the base achievement patch. The Garrett script-slot adjustment was verified in the completed Normal run.
 - Restore and verify Shipping… and Receiving next. Continue in campaign order using the script inventory in [COMPATIBILITY.md](COMPATIBILITY.md).

@@ -12,7 +12,7 @@
 | Jenivere's door, conversation, and escort | Door-picking handlers, the original conversation, and the start of the outbound escort verified in the remaster trace. |
 | Extraction and mission completion | Verified on Normal by a cleared-route playtest. The remaster recorded three objectives complete, zero kills, and the unlock of Shipping… and Receiving. |
 | Garrett's remaster script | `NDPlayer.OnBeginScript` verified on Garrett in the completed Normal run. |
-| Basement torch conversation | A scoped relay port is deployed. The original torch starts lit in a fresh run. Player-fired water arrow verification is pending. |
+| Basement torch conversation | Verified by the player in a fresh Normal run after dousing the lit torch with a water arrow. |
 | Training, fail cases, and difficulty variants | Pending gameplay verification. |
 
 ## Original campaign order
