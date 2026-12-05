@@ -80,6 +80,23 @@ export function readModules(chunks) {
   return modules.filter(Boolean);
 }
 
+export function readQuest(chunks) {
+  const bytes = chunks.get("QUEST_DB") ?? Buffer.alloc(0);
+  const values = new Map();
+  for (let offset = 0; offset < bytes.length;) {
+    if (offset + 4 > bytes.length) throw new Error("Truncated quest variable length");
+    const length = bytes.readUInt32LE(offset);
+    const end = offset + 4 + length;
+    if (!length || end + 4 > bytes.length || bytes[end - 1] !== 0) {
+      throw new Error("Truncated quest variable");
+    }
+    const name = cstring(bytes.subarray(offset + 4, end));
+    values.set(name, bytes.readInt32LE(end));
+    offset = end + 4;
+  }
+  return values;
+}
+
 export function readLinks(chunks, tag) {
   const links = chunks.get(`L$${tag.slice(0, 9)}`) ?? Buffer.alloc(0);
   const records = chunks.get(`LD$${tag.slice(0, 8)}`) ?? Buffer.alloc(4);
@@ -105,8 +122,13 @@ export function readLinks(chunks, tag) {
 }
 
 function main([path, ...objects]) {
-  if (!path) throw new Error("Usage: node tools/dark-db.mjs <mission.mis|gamesys.gam> [object ID or name ...]");
+  if (!path) throw new Error("Usage: node tools/dark-db.mjs <mission.mis|gamesys.gam|save.sav> [--quest] [object ID or name ...]");
   const chunks = readDatabase(path);
+  if (objects[0] === "--quest") {
+    for (const [name, value] of readQuest(chunks)) console.log(`${name} = ${value}`);
+    objects.shift();
+    if (!objects.length) return;
+  }
   const names = readNames(chunks);
   const scripts = readScripts(chunks);
   if (objects.length === 0) {
@@ -122,8 +144,14 @@ function main([path, ...objects]) {
     return id;
   }));
   const label = (id) => names.has(id) ? `${id} ${names.get(id)}` : String(id);
+  const positions = new Map(readProperties(chunks.get("P$Position")));
   for (const id of ids) {
     console.log(label(id));
+    const position = positions.get(id);
+    if (position?.length >= 12) {
+      const coordinates = [0, 4, 8].map((offset) => position.readFloatLE(offset).toFixed(2));
+      console.log(`  Position ${coordinates.join(", ")}`);
+    }
     const entry = scripts.find((script) => script.id === id);
     if (entry) console.log(`  Scripts ${JSON.stringify(entry.slots)}; stop inheritance ${entry.stopInheritance}`);
     for (const relation of ["MetaProp", "ScriptParams", "ControlDevice", "AIWatchObj", "AIConversationActor", "Route", "AIPatrol", "AIDoor", "Contains"]) {

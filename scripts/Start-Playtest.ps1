@@ -18,6 +18,11 @@ if ($Trace) {
     }
 }
 
-$env:SteamAppId = '4200960'
-$arguments = @('-userpath', ('"{0}"' -f $profileDir), '-window', '-width', '1280', '-height', '720')
-Start-Process -FilePath (Join-Path $game 'Thief1Remastered.exe') -WorkingDirectory $game -ArgumentList $arguments -PassThru
+$previousSteamAppId = $env:SteamAppId
+try {
+    $env:SteamAppId = '4200960'
+    $arguments = @('-userpath', ('"{0}"' -f $profileDir), '-skipmovies', '-window', '-width', '1280', '-height', '720')
+    Start-Process -FilePath (Join-Path $game 'Thief1Remastered.exe') -WorkingDirectory $game -ArgumentList $arguments -PassThru
+} finally {
+    $env:SteamAppId = $previousSteamAppId
+}

@@ -4,7 +4,7 @@
 
 Running Interference uses a campaign-local Squirrel port for the whistle and Basso rescue scripts. Remaster playtests confirmed the original whistle schema, the signal objective, Basso's inbound route, picking Jenivere's door, their conversation, and the start of the escort. The scout-free Normal run failed after both characters started out. A cleared-route extraction and campaign transition are still open.
 
-The campaign database and original modules are still the imported files. The rescue payload is `miss1.mis.dml` and `sq_scripts/t2_running_interference.nut`. The temporary diagnostic script and aliased OSM were rolled back. The workspace also stages a campaign gamesys DML to free an `NDPlayer` slot on Garrett.
+The campaign database and original modules are still the imported files. The deployed payload is `miss1.mis.dml`, `sq_scripts/t2_running_interference.nut`, and `gamesys.dml`. The gamesys DML frees a slot on Garrett for `NDPlayer` and moves the prior slot to a donor. The temporary diagnostic script and aliased OSM were rolled back.
 
 ## Deploy and roll back
 
@@ -17,6 +17,8 @@ From the workspace in PowerShell 7, with the remaster closed:
 
 Each deployment snapshots the previous and incoming versions of changed files under `backups/<id>/` before applying the payload. Roll back successive deployments in reverse order. Deployment and rollback stop on unexpected file changes.
 
+The current deployment receipts, from newest to oldest, are `20261205-131251-27fad8a8`, `20261205-130350-baae1a0d`, and `20261205-125737-d09ace22`.
+
 ## Reproduce the playtest
 
 1. Run `./scripts/Start-Playtest.ps1 -Trace` on the Windows desktop. The launcher uses a workspace profile for game settings, saves, and the Dark script log. KEX itself still opens its standard engine log.
@@ -26,6 +28,12 @@ Each deployment snapshots the previous and incoming versions of changed files un
 5. Check the mission results and `.local/playtest/remaster/darkscript.log` for `[T2Compat miss1]` messages. Retest on Hard and Expert, including their additional objectives, after the Normal route completes.
 
 The standard launcher can be used for ordinary play. Start on a fresh mission when testing newly deployed DML or script attachment changes.
+
+To inspect a workspace quicksave without changing it:
+
+```powershell
+node tools/dark-db.mjs .local/playtest/remaster/saves/Thief2/quick.sav --quest Basso Jenivere Player
+```
 
 ## Remaining work
 
