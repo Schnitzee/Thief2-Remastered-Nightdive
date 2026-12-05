@@ -1,0 +1,161 @@
+{
+  "AICheatScript": {
+    "status": "unused",
+    "verification": "The original class handles the optional FailOnSee and FailOnKO debug settings. These are outside ordinary campaign play."
+  },
+  "AIKillerHX": {
+    "status": "port-implemented",
+    "verification": "The bank's Hard and Expert patrol count branches need runtime checks",
+    "services": ["Quest", "Link", "Data.RandInt", "Object.Destroy"]
+  },
+  "AIKillerLong": {
+    "status": "port-verified",
+    "verification": "Bank Normal startup selected and omitted three linked long-route patrollers. The other difficulties and save/load remain pending."
+  },
+  "AIKillerWork": {
+    "status": "port-verified",
+    "verification": "Bank Normal startup selected and omitted two linked worker bots. The other difficulties and save/load remain pending."
+  },
+  "Basso": {
+    "status": "port-verified",
+    "replacement": "T2RIBasso",
+    "verification": "miss1 Normal, original route, picking and escort; EXPERIMENTS.md",
+    "services": ["AI.Signal", "Link", "Property", "Sound", "timer"]
+  },
+  "BotStationBot": {
+    "status": "port-implemented",
+    "verification": "Soulforge Normal accepted routes 1056 to 1062 and 1058 to 1061. Arrival, patrol handoff, and timed release await gameplay checks.",
+    "services": ["AI.MakeGotoObjLoc", "ObjActResult", "Property", "Link", "timer"]
+  },
+  "BotStationManager": {
+    "status": "port-verified",
+    "verification": "Soulforge Normal probe dispatched to the original door and both robots at station 821"
+  },
+  "BroadcastSchemaListNoRep": {
+    "status": "port-verified",
+    "verification": "Soulforge Normal dispatched the intro and a selected attack schema. A complete no-repeat cycle and ramble timer need checks.",
+    "services": ["LinkTools.LinkGetData", "LinkTools.LinkSetData", "Data.RandInt", "timer"]
+  },
+  "CameraAlert": {
+    "status": "port-verified",
+    "verification": "Framed, the bank, and Soulforge Normal dispatched original camera links. Soulforge reset its output and model. Power switches, destruction, and persistence are pending.",
+    "services": ["Alertness", "AI.GetAlertLevel", "Link.BroadcastOnAllLinks", "AIAwareness.Time Last Contact", "Property", "timer"]
+  },
+  "CameraAlert2": {
+    "status": "port-implemented",
+    "verification": "The bank's four lobby cameras inherit the shared alert port and use the separate LobbyCamera destruction sequence"
+  },
+  "CameraKiller": {
+    "status": "port-verified",
+    "verification": "Bank Normal startup selected and omitted six original optional cameras. Linked components and other difficulties need checks.",
+    "services": ["Quest", "Data.RandInt", "Object.InheritsFrom", "Object.Destroy", "Link"]
+  },
+  "CleanUpAttack": {
+    "status": "port-implemented",
+    "verification": "Original AIModeChange to Dead sends AbortAttack. The matching message and knockout path need runtime checks."
+  },
+  "DiffBasedKeyDst": {
+    "status": "port-implemented",
+    "verification": "Bank Expert LockID change still needs a runtime key test"
+  },
+  "DoorTranslator": {
+    "status": "port-implemented",
+    "verification": "The bank's original relays translate on and off to the separate lock messages. Door state checks remain pending."
+  },
+  "ExtractionZone": {
+    "status": "port-verified",
+    "replacement": "T2RIExtraction",
+    "verification": "miss1 Normal, three original actors reaching the extraction area",
+    "services": ["Quest", "room messages"]
+  },
+  "GatehouseDoor": {
+    "status": "port-verified",
+    "replacement": "T2RIGatehouseDoor",
+    "verification": "miss1 Normal, original gatehouse route through extraction"
+  },
+  "GuardSummoner": {
+    "status": "port-verified",
+    "verification": "Bank Normal camera alarm reached the original summoners and four original receivers began responding"
+  },
+  "JenDoor": {
+    "status": "port-implemented",
+    "replacement": "T2RIJenDoor",
+    "verification": "miss1 Normal rescue completed; selection voice-over not checked independently"
+  },
+  "Jenivere": {
+    "status": "port-verified",
+    "replacement": "T2RIJenivere",
+    "verification": "miss1 Normal, original conversation and follow behavior"
+  },
+  "Karras": {
+    "status": "port-implemented",
+    "verification": "The priest's own ControlDevice relay is separate from the camera-driven intercom test"
+  },
+  "LobbyCamera": {
+    "status": "port-implemented",
+    "verification": "The original 60-second destruction alarm is pending a lobby gameplay check"
+  },
+  "LoudspeakerRelay": {
+    "status": "port-verified",
+    "verification": "Soulforge Normal played and completed the four intro schemas, suppressed an attack while busy, and played a later attack schema at ten available speakers",
+    "services": ["Sound.PlaySchemaAtObject", "Sound.HaltSchema", "SchemaDone", "Link", "persistent script data"]
+  },
+  "NoPingBack": {
+    "status": "port-implemented",
+    "verification": "Original AIModeChange to Dead uses the matching gamesys donor. Death and knockout checks are pending."
+  },
+  "SlayHaltSpeech": {
+    "status": "port-implemented",
+    "verification": "Original Slain handler halts actor speech. Speech interruption check is pending."
+  },
+  "StdDoor": {
+    "status": "native-verified",
+    "verification": "Native door operation used in the miss1 Normal rescue. Other flags, door classes and mission contexts need individual tests."
+  },
+  "SummonableGuard": {
+    "status": "port-implemented",
+    "verification": "Bank Normal accepted four alarm response routes. Arrival, route cleanup and lowering alertness still need gameplay checks.",
+    "services": ["AI.SetMinimumAlert", "AI.MakeGotoObjLoc", "Route", "ObjActResult", "timer"]
+  },
+  "TransformLock": {
+    "status": "port-implemented",
+    "replacement": "TransformLock",
+    "verification": "Static original assignments; runtime unlock and save/load checks pending",
+    "services": ["ActReact.React", "Property.Set"]
+  },
+  "TrapRelay": {
+    "status": "native-mismatch",
+    "verification": "miss1 object 316 forwarded the wrong polarity with the original flags 0x07",
+    "scopedPorts": [
+      {
+        "mission": 1,
+        "object": 316,
+        "replacement": "T2RIExtinguishRelay",
+        "status": "port-verified",
+        "verification": "Fresh Normal run, a water arrow activated the original conversation"
+      },
+      {
+        "mission": 16,
+        "object": 1679,
+        "replacement": "T2TrapRelay",
+        "status": "port-verified",
+        "verification": "Normal, original Once relay started a single four-part introduction"
+      }
+    ]
+  },
+  "TrapDoorLock": {
+    "status": "port-implemented",
+    "verification": "Bank receivers accept the original TrapLock and TrapUnlock messages. Actual door and key interactions need checks."
+  },
+  "TurretAlert": {
+    "status": "port-verified",
+    "verification": "Framed Normal turrets 1588 and 1589 switched to cap 3 and mode 3 after camera 1586 signaled. Firing, multiple-camera state, and delayed sleep are pending.",
+    "services": ["AI_AlertCap", "AI_Mode", "ScriptParams", "timer"]
+  },
+  "WhistleCall": {
+    "status": "port-verified",
+    "replacement": "T2RIWhistle",
+    "verification": "miss1 Normal, inventory activation, schema, range, signal and objective",
+    "services": ["Sound.PlaySchemaAtObject", "AI.Signal", "Quest", "Link", "persistent script data"]
+  }
+}

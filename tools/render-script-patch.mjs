@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { readDatabase, readLinks, readNames, readProperties, readQuest, readScriptHierarchy } from "./dark-db.mjs";
+
+function quote(text) {
+  assert.match(text, /^[\w .-]+$/, "Expected a name without DML escapes");
+  return '"' + text + '"';
+}
+
+export function renderScriptPatch(campaign, spec) {
+  assert.match(spec.database, /^(dark\.gam|miss[1-9][0-9]*\.mis)$/);
+  const database = readDatabase(join(campaign, spec.database));
+  const gamesys = spec.database === "dark.gam" ? new Map() : readDatabase(join(campaign, "dark.gam"));
+  const names = new Map([...readNames(gamesys), ...readNames(database)]);
+  const quest = readQuest(database);
+  const { records, parents, trace } = readScriptHierarchy(database, gamesys);
+  const flags = new Map(readProperties(database.get("P$TrapFlags")));
+  const links = readLinks(database, "ControlDevice");
+
+  const identity = [];
+  if (spec.fingerprint.quest) {
+    const { name, value } = spec.fingerprint.quest;
+    assert.match(name, /^\w+$/);
+    assert.equal(quest.get(name), value, "Quest fingerprint mismatch for " + name);
+    identity.push("    QVAR " + name + " == " + value);
+  }
+  assert.ok(spec.fingerprint.names.length >= 2, "Require at least two named fingerprint checks");
+  for (const { id, name } of spec.fingerprint.names) {
+    assert.equal(names.get(id), name, "Name fingerprint mismatch for object " + id);
+    identity.push("    NAME " + id + " " + quote(name));
+  }
+
+  const edits = [];
+  const seen = new Set();
+  for (const { id, slot, original, replacement, suppressInherited, trapFlags, controlDevice, comment } of spec.slots) {
+    assert.ok(records.has(id) || parents.has(id) || names.has(id), "Unknown object " + id);
+    assert.ok(Number.isInteger(slot) && slot >= 0 && slot < 4, "Script slot outside 0–3");
+    assert.ok(!seen.has(id), "More than one patch block for object " + id);
+    seen.add(id);
+    const record = records.get(id);
+    assert.equal(record?.slots[slot] || null, original, "Original script slot mismatch for object " + id);
+    if (suppressInherited) {
+      const inherited = trace(id).filter((entry) => entry.donor !== id).map(({ name }) => name).sort();
+      assert.deepEqual(inherited, [...suppressInherited].sort(), "Inherited script mismatch for object " + id);
+    }
+    if (trapFlags !== undefined)
+      assert.equal(flags.get(id)?.readUInt32LE(), trapFlags, "Trap flags mismatch for object " + id);
+    if (controlDevice) {
+      const destinations = links.filter(({ source }) => source === id).map(({ destination }) => destination);
+      assert.deepEqual(destinations, controlDevice, "ControlDevice targets mismatch for object " + id);
+    }
+    if (comment) edits.push(...comment.split("\n").map((line) => "// " + line));
+    edits.push((record ? "" : "+") + 'ObjProp ' + id + ' "Scripts"', "{");
+    edits.push('    "Script ' + slot + '" ' + quote(replacement));
+    if (suppressInherited) edits.push('    "Don\'t Inherit" TRUE');
+    edits.push("}", "");
+  }
+  assert.ok(edits.length, "The patch needs at least one script edit");
+  return ["DML1", "", "FINGERPRINT", "{", ...identity, "}", "", ...edits].join("\n");
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [campaign, manifest] = process.argv.slice(2);
+  if (!campaign || !manifest)
+    throw new Error("Usage: node tools/render-script-patch.mjs <Thief2 campaign path> <attachment manifest.json>");
+  process.stdout.write(renderScriptPatch(campaign, JSON.parse(readFileSync(manifest, "utf8"))));
+}

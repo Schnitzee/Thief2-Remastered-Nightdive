@@ -4,24 +4,27 @@
 
 Running Interference is complete on Normal in the remaster. The cleared-route playtest recorded all three objectives, zero kills, and five knockouts. The remaster unlocked Shipping… and Receiving as the next mission. The trace captured the whistle range, the original route, the door picking and conversation, and all three actors reaching extraction. The player also verified the restored basement guard conversation in a fresh run.
 
-The deployed payload includes the Running Interference mission DML and scripts, a shared object script file, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`. The torch diagnostic probe was removed after the isolated stimulus run.
+The campaign uses the verified Running Interference DML and Squirrel port, the shared object scripts, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`.
+
+The first library batch adds the reusable camera and turret scripts and three general AI handlers. First City Bank and Trust uses its original guard summoners, lobby camera response, door messages, and difficulty selection. Soulforge uses its original bot stations and room speakers. Its one-shot intro relay has a fingerprinted slot replacement generated from `tools/attachments/miss16-camera-relay.json`.
 
 ## Deploy and roll back
 
 From the workspace in PowerShell 7, with the remaster closed:
 
 ```powershell
-./scripts/Deploy.ps1
-./scripts/Rollback.ps1 -BackupId <printed-backup-id>
+$game = Read-Host 'Thief Remastered installation root'
+./scripts/Deploy.ps1 -GamePath $game
+./scripts/Rollback.ps1 -GamePath $game -BackupId '<printed-backup-id>'
 ```
 
 Each deployment snapshots the previous and incoming versions of changed files under `backups/<id>/` before applying the payload. Roll back successive deployments in reverse order. Deployment and rollback stop on unexpected file changes.
 
-The current deployment receipts, from newest to oldest, are `20261205-133500-36a0bade`, `20261205-131251-27fad8a8`, `20261205-130350-baae1a0d`, and `20261205-125737-d09ace22`.
+The library batch deployment receipts, from newest to oldest, are `20261205-184649-a81b6945`, `20261205-184217-23c36b05`, `20261205-183505-3c1cbd2e`, and `20261205-183020-1d7f8994`. Earlier Running Interference receipts are `20261205-133500-36a0bade`, `20261205-131251-27fad8a8`, `20261205-130350-baae1a0d`, and `20261205-125737-d09ace22`.
 
 ## Reproduce the playtest
 
-1. Run `./scripts/Start-Playtest.ps1 -Trace` on the Windows desktop. The launcher uses a workspace profile for game settings, saves, and the Dark script log. KEX itself still opens its standard engine log.
+1. Run `./scripts/Start-Playtest.ps1 -GamePath $game -Trace` on the Windows desktop. The launcher uses a workspace profile for game settings, saves, and the Dark script log. KEX itself still opens its standard engine log.
 2. In the remaster, open **Campaign**, double-click **Thief II: The Metal Age**, and start a fresh **Running Interference** on Normal. Skip the briefing with Escape and select **Play Mission**.
 3. Let Basso finish the briefing at the gatehouse. Select **Birdcall** with the inventory wheel and press Enter to use it. Check the whistle and the signal objective.
 4. Scout and clear the original route. Verify that Basso advances through the mission's route markers, picks Jenivere's door, has the original conversation, and escorts her back outside. Return Garrett to the original extraction area with both characters alive.
@@ -40,18 +43,28 @@ node tools/dark-db.mjs .local/playtest/remaster/saves/Thief2/quick.sav --quest B
 Run the inventory from the workspace.
 
 ```powershell
-$game = 'F:\Steam\steamapps\common\Thief The Dark Project Remastered'
+$game = Read-Host 'Thief Remastered installation root'
+$original = Read-Host 'Original Thief II installation root'
+$fm = Join-Path $game 'fms\Thief2'
 New-Item -ItemType Directory -Path .local/validation -Force | Out-Null
-node tools/audit-campaign.mjs (Join-Path $game 'fms\Thief2') $game |
+node tools/audit-campaign.mjs $fm $game --original $original |
     Set-Content -LiteralPath .local/validation/campaign-audit.txt
+node tools/audit-campaign.mjs $fm $game --original $original --json |
+    Set-Content -LiteralPath .local/validation/campaign-inventory.json
+node tools/test-script-attachments.mjs $fm
+node tools/test-security-traces.mjs .local/validation/security-framed-darkscript.log .local/validation/security-bank-soulforge-darkscript.log
 ```
 
-The audit follows the original mission order and reaches script properties through object donors. It lists exact native module filenames and same-name Squirrel ports. A name match is a lead for the runtime check. The torch relay is an example of a native name match with different behavior.
+The inventory follows the original mission order and records concrete object IDs, script slots, donor chains, link directions, and difficulty properties. It lists class descriptors and hashes from installed original and native modules, local Squirrel declarations, and DML slot assignments. Use `tools/script-dispositions.json` for evidence-backed status and service dependencies. A native name match is a lead for the runtime check. The torch and Soulforge intro relays are matched names with different behavior.
 
-Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Check original script documentation and the installed mission data for message names, timing, and the relevant engine services. Implement a shared class when its behavior applies across missions. Use a fingerprinted mission DML slot replacement when behavior belongs to a particular object or when a named native class conflicts. Verify the original interactions and all objectives in a fresh mission, then record the result in [COMPATIBILITY.md](COMPATIBILITY.md).
+For the recorded security experiment, the workspace-only stimulus raised camera 1586 in Framed, camera 935 in the bank, and camera 64 in Soulforge using `AI.SetMinimumAlert`. The Soulforge stimulus waited 95 simulation seconds. The opening camera 828 used its own engine detection. The test used a copy of the mission selection record for access to later missions, and the standard profile was read for that copy and the engine log. In gameplay, start a fresh mission and approach the cameras normally to test native detection, turret firing, bank guard movement, and the Soulforge bot routes. The trace checker uses the directed experiment's recorded logs.
+
+Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Use the original module and mission data to establish messages, state, timing, and services. Translate shared classes first and retain already equivalent native implementations. Use `tools/render-script-patch.mjs $fm <manifest.json>` for a narrowly scoped DML replacement. The manifest checks the fingerprint, original slot, inherited scripts, and any relevant properties and links before generating the patch. Review a generated block alongside existing DML before applying it to a live campaign. Verify actual gameplay in a fresh mission and record the result in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## Remaining work
 
 - Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.
 - Check the scope of the base achievement patch. The Garrett script-slot adjustment was verified in the completed Normal run.
-- Restore and verify Shipping… and Receiving next. Continue in campaign order using the script inventory in [COMPATIBILITY.md](COMPATIBILITY.md).
+- Verify Shipping… and Receiving's transformer locks, plus natural Framed and bank security response, on a fresh run. Preserve campaign order for mission completion and difficulty checks.
+- Assess high-reuse class families from the inventory, especially body carrying, noisemaker and suspicious behavior, timed potions, and the remaining robot lifecycle. Check native equivalents and the source service dependencies before translating them.
+- Verify camera power switches, turret firing and shutdown, bank guard arrival and difficulty variants, and saving and loading during an active alarm or announcement. Continue the mission-specific library batches in campaign order.

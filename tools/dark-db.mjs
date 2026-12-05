@@ -70,6 +70,39 @@ export function readScripts(chunks) {
   });
 }
 
+export function scriptAssignments(record, chain = [record.id]) {
+  return record.slots.flatMap((name, slot) => name.trim()
+    ? [{ name, donor: record.id, slot, chain, stopInheritance: record.stopInheritance }]
+    : []);
+}
+
+export function readScriptHierarchy(database, gamesys = new Map()) {
+  const records = new Map([...readScripts(gamesys), ...readScripts(database)].map((record) => [record.id, record]));
+  const parents = new Map();
+  for (const { source, destination } of [...readLinks(gamesys, "MetaProp"), ...readLinks(database, "MetaProp")]) {
+    if (!parents.has(source)) parents.set(source, []);
+    parents.get(source).push(destination);
+  }
+
+  function trace(id) {
+    const visited = new Set();
+    const slots = [];
+    function visit(donor, chain) {
+      if (visited.has(donor)) return;
+      visited.add(donor);
+      const record = records.get(donor);
+      if (record) slots.push(...scriptAssignments(record, chain));
+      if (!record?.stopInheritance) {
+        for (const parent of parents.get(donor) ?? []) visit(parent, [...chain, parent]);
+      }
+    }
+    visit(id, [id]);
+    return slots;
+  }
+
+  return { records, parents, trace };
+}
+
 export function readModules(chunks) {
   const bytes = chunks.get("ScrModules") ?? Buffer.alloc(0);
   if (bytes.length % 128 !== 0) throw new Error("Invalid script module list");

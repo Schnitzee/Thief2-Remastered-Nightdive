@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 $Workspace = Split-Path -Parent $PSScriptRoot
-$Campaign = 'F:\Steam\steamapps\common\Thief The Dark Project Remastered\fms\Thief2'
+$Game = [IO.Path]::GetFullPath($GamePath)
 $BackupRoot = Join-Path $Workspace 'backups'
 
 function Resolve-ScopedPath {
@@ -58,4 +58,11 @@ function Enter-DeploymentLock {
     $lockPath = Resolve-ScopedPath $Workspace 'backups\.lock'
     [void][IO.Directory]::CreateDirectory($BackupRoot)
     return [IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None')
+}
+
+$Campaign = Resolve-ScopedPath $Game 'fms\Thief2'
+if (!(Test-Path -LiteralPath (Join-Path $Game 'Thief1Remastered.exe') -PathType Leaf) -or
+    !(Test-Path -LiteralPath (Join-Path $Campaign 'dark.gam') -PathType Leaf) -or
+    !(Test-Path -LiteralPath (Join-Path $Campaign 'miss1.mis') -PathType Leaf)) {
+    throw "Supply the remaster installation with an imported Thief2 campaign: $Game"
 }

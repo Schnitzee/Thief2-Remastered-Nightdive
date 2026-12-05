@@ -1,5 +1,31 @@
 # Experiments and findings
 
+## Library-first inventory and security batch
+
+- This checkout started at `b6cbb92`. The attached porting plan references a related bundle with additional packaging and import files. The working deployment scripts now take `-GamePath`, and the existing campaign was used for validation.
+- The inventory reads shipped root OSMs, the separate `OSM` add-ons, the native remaster DLLs, original mission and gamesys script records, local Squirrel declarations, and the supported DML slot assignment forms. It found 15 root OSMs, 7 add-on OSMs, and 231 class names referenced by concrete campaign objects or their donors. The original compiler's static class descriptors identified 292 distinct names, including library classes outside the static campaign graph. The Remaster filename scan and descriptors are static evidence. Dynamic script additions and effective patch ordering still require runtime inspection.
+- The local original `gen.osm` and the FM copy have the same SHA-256. The installed original also includes T2Fix under its add-on directory. The new ports use original mission data, the stock OSM class descriptors and behavior, the installed Squirrel API documentation, and Telliamed's script references. [General script reference](https://thiefmissions.com/telliamed/scripts.html) · [Mission script reference](https://thiefmissions.com/telliamed/scripts2.html)
+- Framed camera 1586 uses two `ControlDevice` links to turrets 1588 and 1589. The first Normal probe raised the camera's engine alert level. The log recorded an `Alertness` transition to 3, camera model `camnew3`, and both turrets receiving their original sender with cap 3 and mode 3. The probe raised the alert floor. A direct sighting followed by a turret shot still needs a gameplay test. See `.local/validation/security-framed-darkscript.log`.
+- The Framed and Soulforge tests exposed `AIAwareness`'s `Time Last Contact` field to Squirrel. The original OSM uses a 20-second default and accepts a per-camera `ScriptTiming` override in milliseconds. The original timer exchanges the object ID with its intended interval. The port polls every two seconds. It also clears the linked alarm when the remaster clears a camera's alertness without emitting `Alertness`. Soulforge camera 64 returned to level 0 and `camnew1` and sent `TurnOff` after the probe cleared alertness.
+- Soulforge's unforced starting camera 828 activated the original intro relay. The remaster's native relay repeated the introduction. Replacing the inherited relay only on object 1679 applied the verified Thief II Once flag. The next Normal run played and finished `kar1601A` through `kar1601D` in order. A probe during `kar1601D` reached `KarrasAttack` and was suppressed while the intercom was busy. The same alert opened the station 821 circuit and the AI service accepted the original bot routes 1056 to 1062 and 1058 to 1061. See `.local/validation/security-soulforge-final-darkscript.log`.
+- The remaster mapped `convict`, `gen`, `miss16`, and `squirrel` during the Soulforge test. `miss16` is an exact module filename match for a Thief I DLL. The tested intercom and bot station handlers ran from the campaign's Squirrel file.
+- The final Normal bank test loaded its original setup variables and omitted six optional cameras, two workers, and three long-route patrollers. The camera 935 probe reached the original summoners and four original guard and bot responses started. The bank camera was still at level 3 at the release check. Other alert sources and guard arrivals need a natural-play check.
+- In the final Normal Soulforge run, all four opening schemas completed before the camera 64 stimulus at 95 seconds. The attack schema `kar1603G` started at ten available speakers and completed. Further attack requests were ignored while that schema played. Camera 64 sent `TurnOff` after alertness cleared. Both runs are in `.local/validation/security-bank-soulforge-darkscript.log`.
+- The synthetic alert raised awareness on additional cameras through the live AI system. Verify the geography, range, and resulting enemy movement through natural sightings in follow-up gameplay.
+- SHA-256 of `dark.gam` and each of the 15 imported mission databases matched the corresponding file in the original installation after deployment. The temporary probe rolled back, and the workspace profile's pre-test mission selection record was restored.
+
+### Service mappings established in the batch
+
+| Original behavior | Remaster script interface | Evidence |
+| --- | --- | --- |
+| Alertness and model selection | `OnAlertness`, `Property.SetSimple`, `CfgTweqModels` | Framed camera switched to model 4 at alert level 3. |
+| Reset a camera's linked output | `AIAwareness`, `LinkTools.LinkGetData`, `AI.GetAlertLevel`, one-shot timers | Soulforge trace shows a silent native reset and the Squirrel `TurnOff` and model reset. |
+| Relay messages with their original sender | `Link.BroadcastOnAllLinks` | Framed turrets reported camera 1586 as sender. |
+| Clamp and wake stationary security AI | `Property.Set` on `AI_AlertCap` and `AI_Mode` | Framed turrets accepted cap 3 and mode 3. Firing and sleep timing require gameplay evidence. |
+| Move AI to existing route objects | `AI.MakeGotoObjLoc` with action result data | Soulforge accepted requests to the existing bot route markers. |
+| Play a schema at each speaker and chain the next schema | `Sound.PlaySchemaAtObject`, `OnSchemaDone`, `ScriptParams` | The four intro schemas and a later attack schema started at ten speakers and completed. |
+| Single-use relay | `Locked.IsLocked`, `TrapFlags`, `Property.SetSimple` | Running Interference's scoped torch relay remains historical evidence. Soulforge verified the original intro relay's Once behavior. General flag combinations require separate checks. |
+
 ## Remaster baseline
 
 - The installed remaster reported build date December 2, 2026 and Dark Engine version 1.29. Its Squirrel runtime reported game mode `0` and API `13`, so the Thief I service surface is the runtime reference.

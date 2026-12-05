@@ -1,5 +1,8 @@
 #Requires -Version 7.0
-param([Parameter(Mandatory)][ValidatePattern('^[0-9]{8}-[0-9]{6}-[a-f0-9]{8}$')][string]$BackupId)
+param(
+    [Parameter(Mandatory)][string]$GamePath,
+    [Parameter(Mandatory)][ValidatePattern('^[0-9]{8}-[0-9]{6}-[a-f0-9]{8}$')][string]$BackupId
+)
 
 . (Join-Path $PSScriptRoot 'Deployment.Common.ps1')
 

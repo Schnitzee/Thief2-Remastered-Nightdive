@@ -1,5 +1,8 @@
 #Requires -Version 7.0
-param([string]$Payload = (Join-Path (Split-Path -Parent $PSScriptRoot) 'campaign'))
+param(
+    [Parameter(Mandatory)][string]$GamePath,
+    [string]$Payload = (Join-Path (Split-Path -Parent $PSScriptRoot) 'campaign')
+)
 
 . (Join-Path $PSScriptRoot 'Deployment.Common.ps1')
 

@@ -1,0 +1,17 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 387 "Karras"
+    NAME 1680 "LoudspeakerRelay"
+    NAME 1681 "KarrasAttack"
+}
+
+// The intro relay has the original Once flag. Stop inheriting the native
+// relay, which forwards again after the intro has already started.
++ObjProp 1679 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+    "Don't Inherit" TRUE
+}

@@ -1,0 +1,214 @@
+// First City Bank and Trust routes camera alarms through the original
+// summoner markers, guard route links and door controls.
+class GuardSummoner extends SqRootScript
+{
+    function OnTurnOn()
+    {
+        Link.BroadcastOnAllLinks(self, "ComeARunnin", "ControlDevice");
+    }
+}
+
+class SummonableGuard extends SqRootScript
+{
+    function OnComeARunnin()
+    {
+        local source = message().from;
+        if (source == 0 || !Object.Exists(source) || Property.Get(self, "AI_Mode") == eAIMode.kAIM_Dead)
+            return;
+
+        if (!Link.AnyExist("Route", self, source))
+            Link.Create("Route", self, source);
+        if (IsDataSet("ResetAlertTimer"))
+        {
+            KillTimer(GetData("ResetAlertTimer"));
+            ClearData("ResetAlertTimer");
+        }
+        if (!IsDataSet("RespondTimer") && !IsDataSet("Responding"))
+            SetData("RespondTimer", SetOneShotTimer("Respond", 1.0));
+    }
+
+    function OnTimer()
+    {
+        if (message().name == "Respond")
+        {
+            ClearData("RespondTimer");
+            local route = Link.GetOne("Route", self);
+            if (!route || Property.Get(self, "AI_Mode") == eAIMode.kAIM_Dead)
+                return;
+
+            local marker = LinkDest(route);
+            AI.SetMinimumAlert(self, eAIScriptAlertLevel.kHighAlert);
+            if (AI.MakeGotoObjLoc(self, marker, eAIScriptSpeed.kFast,
+                eAIActionPriority.kNormalPriorityAction, "GuardSummoner"))
+            {
+                SetData("Responding", true);
+                if (Engine.ConfigIsDefined("t2compat_trace"))
+                    print("[T2Compat miss7] guard " + self + " responding to " + marker);
+            }
+            else
+                FinishResponse();
+        }
+        else if (message().name == "ResetAlert")
+        {
+            ClearData("ResetAlertTimer");
+            AI.SetMinimumAlert(self, eAIScriptAlertLevel.kNoAlert);
+        }
+    }
+
+    function OnObjActResult()
+    {
+        if (message().action == eAIAction.kAIGoto && message().actdata == "GuardSummoner")
+            FinishResponse();
+    }
+
+    function FinishResponse()
+    {
+        ClearData("Responding");
+        local routes = [];
+        foreach (link in Link.GetAll("Route", self))
+            routes.append(link);
+        foreach (link in routes)
+            Link.Destroy(link);
+        SetData("ResetAlertTimer", SetOneShotTimer("ResetAlert", 8.0));
+    }
+}
+
+class LobbyCamera extends SqRootScript
+{
+    function OnSlain()
+    {
+        Link.BroadcastOnAllLinks(self, "TurnOn", "ControlDevice");
+        SetOneShotTimer("LobbyAlarmOff", 60.0);
+    }
+
+    function OnTimer()
+    {
+        if (message().name == "LobbyAlarmOff")
+            Link.BroadcastOnAllLinks(self, "TurnOff", "ControlDevice");
+    }
+}
+
+class DoorTranslator extends SqRootScript
+{
+    function OnTurnOn() { Link.BroadcastOnAllLinks(self, "TrapLock", "ControlDevice"); }
+    function OnTurnOff() { Link.BroadcastOnAllLinks(self, "TrapUnlock", "ControlDevice"); }
+}
+
+class TrapDoorLock extends SqRootScript
+{
+    function OnTrapLock() { Property.SetSimple(self, "Locked", true); }
+    function OnTrapUnlock() { Property.SetSimple(self, "Locked", false); }
+}
+
+class CameraKiller extends SqRootScript
+{
+    function OnSim()
+    {
+        if (!message().starting || IsDataSet("Selected"))
+            return;
+        SetData("Selected", true);
+
+        // The mission supplies the number of optional cameras to omit on each difficulty.
+        local difficulty = Quest.Get("difficulty");
+        local omit = Quest.Get(difficulty > 1 ? "cam_kill_x" : difficulty == 1 ? "cam_kill_h" : "cam_kill_n");
+        local cameras = [];
+        foreach (link in Link.GetAll("ControlDevice", self))
+            cameras.append(LinkDest(link));
+        local removed = 0;
+        while (removed < omit && cameras.len() > 0)
+        {
+            local index = Data.RandInt(0, cameras.len() - 1);
+            local camera = cameras.remove(index);
+            if (Object.Exists(camera))
+            {
+                RemoveCamera(camera);
+                removed++;
+            }
+        }
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat miss7] camera setup difficulty=" + difficulty + " omitted=" + removed);
+    }
+
+    function RemoveCamera(camera)
+    {
+        local dependents = [];
+        foreach (link in Link.GetAll("ControlDevice", camera))
+        {
+            local target = LinkDest(link);
+            if (Object.InheritsFrom(target, "Turret"))
+                dependents.append(target);
+        }
+        foreach (link in Link.GetAll("~ControlDevice", camera))
+        {
+            local target = LinkDest(link);
+            if (Object.InheritsFrom(target, "Switches"))
+                dependents.append(target);
+        }
+        foreach (link in Link.GetAll("ScriptParams", camera))
+            dependents.append(LinkDest(link));
+        foreach (object in dependents)
+        {
+            if (Object.Exists(object))
+                Object.Destroy(object);
+        }
+        Object.Destroy(camera);
+    }
+}
+
+class AIKillerWork extends SqRootScript
+{
+    questPrefix = "work_kill_";
+    normalEnabled = true;
+
+    function OnSim()
+    {
+        if (!message().starting || IsDataSet("Selected"))
+            return;
+        SetData("Selected", true);
+
+        local difficulty = Quest.Get("difficulty");
+        if (difficulty == 0 && !normalEnabled)
+            return;
+        local omit = Quest.Get(questPrefix + (difficulty > 1 ? "x" : difficulty == 1 ? "h" : "n"));
+        local choices = [];
+        foreach (link in Link.GetAll("ControlDevice", self))
+            choices.append(LinkDest(link));
+        local removed = 0;
+        while (removed < omit && choices.len() > 0)
+        {
+            local index = Data.RandInt(0, choices.len() - 1);
+            local actor = choices.remove(index);
+            if (!Object.Exists(actor))
+                continue;
+            local contents = [];
+            foreach (link in Link.GetAll("Contains", actor))
+                contents.append(LinkDest(link));
+            foreach (item in contents)
+                Object.Destroy(item);
+            Object.Destroy(actor);
+            removed++;
+        }
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat miss7] " + questPrefix + " difficulty=" + difficulty + " omitted=" + removed);
+    }
+}
+
+class AIKillerLong extends AIKillerWork
+{
+    questPrefix = "long_kill_";
+}
+
+class AIKillerHX extends AIKillerWork
+{
+    questPrefix = "hx_kill_";
+    normalEnabled = false;
+}
+
+class DiffBasedKeyDst extends SqRootScript
+{
+    function OnSim()
+    {
+        if (message().starting && Quest.Get("difficulty") > 1)
+            Property.Set(self, "KeyDst", "LockID", 9);
+    }
+}

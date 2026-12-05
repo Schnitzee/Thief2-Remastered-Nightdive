@@ -1,0 +1,23 @@
+{
+  "database": "miss16.mis",
+  "fingerprint": {
+    "quest": { "name": "T2origmis", "value": 1 },
+    "names": [
+      { "id": 387, "name": "Karras" },
+      { "id": 1680, "name": "LoudspeakerRelay" },
+      { "id": 1681, "name": "KarrasAttack" }
+    ]
+  },
+  "slots": [
+    {
+      "id": 1679,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2TrapRelay",
+      "suppressInherited": ["TrapRelay"],
+      "trapFlags": 1,
+      "controlDevice": [1678],
+      "comment": "The intro relay has the original Once flag. Stop inheriting the native\nrelay, which forwards again after the intro has already started."
+    }
+  ]
+}
