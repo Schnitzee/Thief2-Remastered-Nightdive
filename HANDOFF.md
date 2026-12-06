@@ -26,7 +26,11 @@ The Bank retains native knob animation and requirement traps. The missing lever 
 
 Blackmail's original discovery conversation changed the displayed objectives after its original relay was stimulated on Normal. Physical room entry and evidence collection remain open. Continue with the courier's note lifecycle and cemetery scene in `miss8.mis`. Mosley is object 321, `TheNote` is 735, the Pagan is 281, and `MawBounds` is 389. The imported mission already stores the patrol spots, stakeout delays, and watch links.
 
-The courier's original `MawBounds` now has a Squirrel `MawPortal` implementation. The assignment and Trail of Blood successor were checked statically. Test the actual bounds crossing and transition, then restore and test the original note and ambush scripts. The Pagan's `PortalFade` receiver is still missing.
+The courier's original `MawBounds` now has a Squirrel `MawPortal` implementation. The letter uses a scoped inventory-read port for its mandatory objective and voice cue. Static checks confirmed the assignments and Trail of Blood successor. Run the physical letter read and bounds crossing, then address the note's distance and drop handling and the Pagan's ambush and `PortalFade` receiver.
+
+Soulforge's crafted Guiding Beacon now has its pickup cue and original socket objective handlers. The original key, socket lock, and model data were checked statically. `MachineSlot` and the manufacturing stages remain missing, so test installation with the original crafted archetype in a diagnostic before the full manufacturing playthrough.
+
+Masks now has the original Cultivator's world-selection discovery handler. Static checks confirmed the assigned object and voice asset. Verify discovery and the separate collection objective during play.
 
 ## Import, deploy and roll back
 
@@ -68,6 +72,12 @@ The Eavesdropping wax and key-return deployment receipt is `20261206-013417-40d9
 The Bank and Blackmail deployment receipt is `20261206-014821-ef72fd41`. The mission diagnostic attachments and helper messages were rolled back before the campaign scripts were applied.
 
 The Trace the Courier portal deployment receipt is `20261206-015322-15da845e`. The installed mission database still matches the original.
+
+The Trace the Courier letter deployment receipt is `20261206-015839-779e8e17`. The generated patch changes the letter's first script slot and leaves the original mission database intact.
+
+The Soulforge Guiding Beacon deployment receipt is `20261206-020222-e30fb4e0`. The installed mission database still matches the original.
+
+The Masks Cultivator discovery deployment receipt is `20261206-020400-acbd4d9f`.
 
 ## Reproduce the playtest
 

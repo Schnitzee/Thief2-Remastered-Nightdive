@@ -143,6 +143,23 @@
     "verification": "The authored portal bounds on object 389 already assign MawPortal. The inventory confirmed this port and the mission 10 successor. Actual crossing and the Pagan fade receiver remain pending.",
     "services": ["Physics.SubscribeMsg", "PhysEnter", "Quest", "PortalFade"]
   },
+  "GoalScroll": {
+    "status": "port-implemented",
+    "replacement": "T2CourierNoteRead",
+    "verification": "The scoped miss8 slot adds the mandatory read objective and gar0804 inventory cue. Physical inventory use, return, distance and drop handling remain pending."
+  },
+  "Socket": {
+    "status": "port-implemented",
+    "verification": "Soulforge object 846 retains its native lock and original matching beacon key data. The port credits installation on NowUnlocked. Actual installation remains pending."
+  },
+  "GuidingBeacon": {
+    "status": "port-implemented",
+    "verification": "The crafted HomingIntact archetype retains its authored pickup script slot, and GuidBeacVO has its linked sound. Pickup in the remaster remains pending."
+  },
+  "Cultivator": {
+    "status": "port-implemented",
+    "verification": "Masks object 1325 assigns the Cultivator discovery script and the original gar1308 voice asset is present. World selection, audio and separate collection remain to be tested in game."
+  },
   "LoudspeakerRelay": {
     "status": "port-verified",
     "verification": "Soulforge Normal played and completed the four intro schemas, suppressed an attack while busy, and played a later attack schema at ten available speakers",

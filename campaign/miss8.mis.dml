@@ -1,0 +1,14 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 735 "TheNote"
+    NAME 1174 "VOReadNote"
+}
+
+// Restore the read objective and cue on the original scroll.
+ObjProp 735 "Scripts"
+{
+    "Script 0" "T2CourierNoteRead"
+}

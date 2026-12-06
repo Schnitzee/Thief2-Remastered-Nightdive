@@ -30,3 +30,35 @@ class MawPortal extends SqRootScript
             PostMessage(actor, "PortalFade");
     }
 }
+
+// StdScroll still opens the original parchment. This handler restores the
+// objective and voice cue that the missing GoalScroll attached to inventory use.
+class T2CourierNoteRead extends SqRootScript
+{
+    function OnFrobInvEnd()
+    {
+        if (message().Abort || message().Frobber != Object.Named("Player"))
+            return;
+
+        if (!IsDataSet("ReadCuePending"))
+        {
+            SetData("ReadCuePending", true);
+            SetOneShotTimer("ReadCue", 0.1);
+        }
+
+        if (Quest.Get("goal_state_1") == 0)
+        {
+            Quest.Set("goal_state_1", 1);
+            if (Engine.ConfigIsDefined("t2compat_trace"))
+                print("[T2Compat miss8] Garrett read TheNote");
+        }
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "ReadCue" || !IsDataSet("ReadCuePending"))
+            return;
+        ClearData("ReadCuePending");
+        Sound.PlaySchemaAmbient(self, "gar0804");
+    }
+}
