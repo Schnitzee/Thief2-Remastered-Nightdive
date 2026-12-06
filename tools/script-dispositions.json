@@ -148,6 +148,14 @@
     "replacement": "T2CourierNoteRead",
     "verification": "The scoped miss8 slot adds the mandatory read objective and gar0804 inventory cue. Physical inventory use, return, distance and drop handling remain pending."
   },
+  "Socket": {
+    "status": "port-implemented",
+    "verification": "Soulforge object 846 retains its native lock and original matching beacon key data. The port credits installation on NowUnlocked. Actual installation remains pending."
+  },
+  "GuidingBeacon": {
+    "status": "port-implemented",
+    "verification": "The crafted HomingIntact archetype retains its authored pickup script slot, and GuidBeacVO has its linked sound. Pickup in the remaster remains pending."
+  },
   "LoudspeakerRelay": {
     "status": "port-verified",
     "verification": "Soulforge Normal played and completed the four intro schemas, suppressed an attack while busy, and played a later attack schema at ten available speakers",

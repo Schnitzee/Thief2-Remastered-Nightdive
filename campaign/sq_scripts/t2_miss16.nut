@@ -1,4 +1,31 @@
 // Sabotage at Soulforge uses the original intercom and bot station wiring.
+
+// The original beacon key unlocks the socket. TransformLock handles its model.
+class Socket extends SqRootScript
+{
+    function OnNowUnlocked()
+    {
+        if (Quest.Get("goal_state_2") != 0)
+            return;
+
+        Quest.Set("goal_state_2", 1);
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat miss16] Guiding Beacon installed in socket " + self);
+    }
+}
+
+class GuidingBeacon extends SqRootScript
+{
+    function OnFrobWorldEnd()
+    {
+        if (message().Abort)
+            return;
+
+        local voice = Object.Named("GuidBeacVO");
+        if (voice)
+            PostMessage(voice, "TurnOn");
+    }
+}
 class Karras extends SqRootScript
 {
     function OnTurnOn() { Link.BroadcastOnAllLinks(self, "TurnOn", "ControlDevice"); }
