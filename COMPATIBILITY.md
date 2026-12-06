@@ -32,6 +32,16 @@
 
 The security traces use forced high alerts to isolate the engine message dispatch. Soulforge's opening camera activated without the probe. Complete playthroughs of Framed, the bank, and Soulforge are pending.
 
+## Trail of Blood
+
+| Interaction | Evidence |
+| --- | --- |
+| Pagan phantoms | Player verified the appearances in a Normal workspace playtest. The trace shows the original conversations fading actors in to 50% opacity and hiding the doll actors again at the end. The mission defines six phantom conversations. |
+| Ruby insertion | Both original sockets accepted a ruby. The existing `TransformLock` changed each socket's model and made the socket unavailable for further key use. |
+| Skull portal | Player verified transit to the Maw after inserting both rubies. A follow-up blocked an actual bounds entry with zero rubies, verified the lock stayed closed with one ruby, and reached the Maw through the original teleporter after both sockets unlocked. |
+| Ruby consumption | Open. The native key handler unlocks each socket, but both used rubies remain in inventory. The experimental consumption handler did not resolve this. |
+| Other special interactions | Check all ghost conversations, Dewdrop's gift and flash, the eye plants, and the same sequences across difficulties and save and load. |
+
 ## Original campaign order
 
 The static audit reads each mission's requested modules and assigned classes. Candidate native matches are based on class-name strings in the installed DLLs. Runtime registration and gameplay behavior require separate validation.
@@ -39,17 +49,17 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 | Mission | Database | Status |
 | --- | --- | --- |
 | Running Interference | `miss1.mis` | Completed on Normal. Hard and Expert verification pending. |
-| Shipping… and Receiving | `miss2.mis` | Unlocked after the Normal playtest. The `TransformLock` port is deployed for the gearbox and shipping label. Runtime checks and tutorial cues are pending. |
-| Framed | `miss4.mis` | Camera-to-turret alert verified on Normal with an isolated stimulus. Check natural firing, special goals, deposit detection, and lockpick training. |
-| Ambush! | `miss5.mis` | Static inventory complete. Check carried loot and the door sequence. |
-| Eavesdropping | `miss6.mis` | Static inventory complete. Check the eavesdrop and key-copy sequence. |
-| First City Bank and Trust | `miss7.mis` | Normal startup selection and camera-to-guard dispatch verified. Check guard arrival, vault, doors, and recording. |
-| Blackmail | `miss9.mis` | Static inventory complete. Check recording, lock, deposit, and healing-water scripts. |
-| Trace the Courier | `miss8.mis` | Static inventory complete. Check the courier, note, sabotage/failure conditions, and portal. |
-| Trail of Blood | `miss10.mis` | Static inventory complete. Check loadout, loot, doll, and ghost events. |
-| Life of the Party | `miss11.mis` | Static inventory complete. Check alarms, security door, and archer behavior. |
-| Precious Cargo | `miss14.mis` | Static inventory complete. Check tally and transform locks. |
-| Kidnap | `miss15.mis` | Static inventory complete. Check Cavador's patrol, loadout, and extraction. |
-| Casing the Joint | `miss12.mis` | Static inventory complete. Check campaign variables, library, caches, and mission goals. |
-| Masks | `miss13.mis` | Static inventory complete. Check the shared `miss12` module and mission-specific goals. |
-| Sabotage at Soulforge | `miss16.mis` | Normal opening and camera-triggered attack announcement verified. Original bot station routes started. Check physical bot movement, machine stages, and final objectives. |
+| Shipping… and Receiving | `miss2.mis` | Unlocked after the Normal playtest. Check warehouse keypads, shipping label replacement, the gearbox, the scouting orb, and tutorial cues. |
+| Framed | `miss4.mis` | Camera-to-turret alert verified on Normal with an isolated stimulus. Check natural firing, vault security, planting the strongbox, returning Mosley's key, and lockpick training. |
+| Ambush! | `miss5.mis` | Check the coat hanger and Garrett's equipment stash, carried loot, the city gate mechanism, and extraction. |
+| Eavesdropping | `miss6.mis` | Check Karras and Truart's conversation, the randomized key location, the wax impression, and returning the key. |
+| First City Bank and Trust | `miss7.mis` | Normal startup selection and camera-to-guard dispatch verified. Check guard arrival, the vault combination, locking bars, security systems, and wax cylinder retrieval. |
+| Blackmail | `miss9.mis` | Check discovery of Truart's murder, dynamic objectives, murder evidence, and the recording, lock, deposit, and healing-water scripts. |
+| Trace the Courier | `miss8.mis` | Check Mosley's patrol, the letter drop, reading and replacing the letter, the Pagan courier, failure conditions, and the cemetery ambush and portal. |
+| Trail of Blood | `miss10.mis` | Phantom appearances, ruby insertion, and portal transit verified on Normal. Ruby consumption remains open. Check loadout, loot, and the remaining interactions listed above. |
+| Life of the Party | `miss11.mis` | Check the six Karras recordings and their objective counter, rooftop conversations, Angelwatch elevators, alarms, the security door, and archer behavior. |
+| Precious Cargo | `miss14.mis` | Check Lotus's conversation and dying request, the cargo manifest, submarine boarding and transition, loot tally, and transform locks. |
+| Kidnap | `miss15.mis` | Check Cavador's patrol between excavation sites, timed doors, kidnapping, extraction, loadout, and carried-over loot. |
+| Casing the Joint | `miss12.mis` | Check cuckoo clock repair, the hidden staircase, the library ghost, secret passage discovery, confrontation failure conditions, caches, and campaign variables. |
+| Masks | `miss13.mis` | Check inherited objectives, mask security mechanisms, traps, Cultivator discovery, and the shared `miss12` module. |
+| Sabotage at Soulforge | `miss16.mis` | The opening and camera-triggered attack fired in Normal traces. Full audible coverage of Karras's speeches still needs checking. Verify bot arrival, manufacturing machines, Guiding Beacon assembly and installation, signal tower activation, and extraction. |

@@ -261,3 +261,130 @@ class TurretAlert extends SqRootScript
             Property.SetSimple(self, "AI_Mode", eAIMode.kAIM_Asleep);
     }
 }
+
+class Phantom extends SqRootScript
+{
+    function OnPhantomBegin()
+    {
+        local route = Link.GetOne("Route", self);
+        if (route)
+            Object.Teleport(self, vector(), vector(), LinkDest(route));
+        else if (Property.Possessed(self, "AI_IdleOrgn"))
+        {
+            local origin = Property.Get(self, "AI_IdleOrgn", "Original Location");
+            local facing = Property.Get(self, "AI_IdleOrgn", "Original Facing");
+            Object.Teleport(self, origin, vector(0, 0, facing));
+        }
+
+        Property.SetSimple(self, "HasRefs", true);
+        Property.SetSimple(self, "RenderAlpha", 0.0);
+        StartFade("In");
+        Trace("appearing");
+    }
+
+    function OnPhantomEnd()
+    {
+        Sound.HaltSchema(self);
+        StartFade("Out");
+    }
+
+    function OnTimer()
+    {
+        local direction = message().name;
+        if (direction != "In" && direction != "Out")
+            return;
+
+        ClearData("FadeTimer");
+        local alpha = Property.Get(self, "RenderAlpha");
+        if (direction == "In")
+        {
+            local next = alpha + 0.05;
+            if (next >= 0.4999)
+            {
+                Property.SetSimple(self, "RenderAlpha", 0.5);
+                Trace("visible at alpha 0.5");
+                return;
+            }
+            Property.SetSimple(self, "RenderAlpha", next);
+        }
+        else
+        {
+            local next = alpha - 0.05;
+            if (next <= 0.0001)
+            {
+                Property.SetSimple(self, "RenderAlpha", 0.0);
+                Property.SetSimple(self, "HasRefs", false);
+                Trace("hidden");
+                return;
+            }
+            Property.SetSimple(self, "RenderAlpha", next);
+        }
+        StartFade(direction);
+    }
+
+    function StartFade(direction)
+    {
+        if (IsDataSet("FadeTimer"))
+            KillTimer(GetData("FadeTimer"));
+        SetData("FadeTimer", SetOneShotTimer(direction, 0.1));
+    }
+
+    function Trace(state)
+    {
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat gen] Phantom " + self + " " + state);
+    }
+}
+
+class TrigOBBPlayer extends SqRootScript
+{
+    // The physics service uses one subscription bit for both enter and exit.
+    function OnBeginScript() { Physics.SubscribeMsg(self, 4); }
+    function OnEndScript() { Physics.UnsubscribeMsg(self, 4); }
+
+    function OnPhysEnter()
+    {
+        local actor = message().transObj;
+        if (!Object.InheritsFrom(actor, "Avatar") || Link.AnyExist("Population", self, actor))
+            return;
+
+        local occupied = Link.AnyExist("Population", self);
+        Link.Create("Population", self, actor);
+        if (!occupied)
+            Activate(true, actor);
+    }
+
+    function OnPhysExit()
+    {
+        local actor = message().transObj;
+        local occupant = Link.GetOne("Population", self, actor);
+        if (!occupant)
+            return;
+
+        Link.Destroy(occupant);
+        if (!Link.AnyExist("Population", self))
+            Activate(false, actor);
+    }
+
+    function Activate(entering, actor)
+    {
+        local event = entering ? "TurnOn" : "TurnOff";
+        Sound.PlayEnvSchema(self, entering ? "Event Activate" : "Event Deactivate", self, actor);
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat gen] TrigOBBPlayer " + self + " " + event + " actor=" + actor);
+
+        foreach (link in Link.GetAll("ControlDevice", self))
+        {
+            local target = LinkDest(link);
+            // The Thief I teleporter ignores the linked lock count. Gate its
+            // activation here, then let it resolve and move its original target.
+            if (entering && Object.InheritsFrom(target, "TeleportTrap") && Locked.IsLocked(target))
+            {
+                if (Engine.ConfigIsDefined("t2compat_trace"))
+                    print("[T2Compat gen] TrigOBBPlayer " + self + " blocked locked teleporter " + target);
+                continue;
+            }
+            PostMessage(target, event);
+        }
+    }
+}
