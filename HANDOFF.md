@@ -8,6 +8,8 @@ The campaign uses the verified Running Interference DML and Squirrel port, the s
 
 The first library batch adds the reusable camera and turret scripts and three general AI handlers. First City Bank and Trust uses its original guard summoners, lobby camera response, door messages, and difficulty selection. Soulforge uses its original bot stations and room speakers. Its one-shot intro relay has a fingerprinted slot replacement generated from `tools/attachments/miss16-camera-relay.json`.
 
+Trail of Blood now uses the shared `Phantom` and `TrigOBBPlayer` ports. The player verified phantom appearances and transit through the skull on Normal. The bounds trigger respects the teleporter's original two-socket lock. Both rubies still stay in inventory after use. The failed consumption experiment and temporary test positioning were removed from the deployed campaign.
+
 ## Import, deploy and roll back
 
 For an existing Thief II import, open PowerShell 7 in this repository with the remaster closed and run:
@@ -34,6 +36,8 @@ The importer creates a fresh campaign and refuses an existing `fms/Thief2` direc
 Each deployment snapshots the previous and incoming versions of changed files under `backups/<id>/` before applying the payload. Roll back successive deployments in reverse order. Deployment and rollback stop on unexpected file changes.
 
 The library batch deployment receipts, from newest to oldest, are `20261205-184649-a81b6945`, `20261205-184217-23c36b05`, `20261205-183505-3c1cbd2e`, and `20261205-183020-1d7f8994`. Earlier Running Interference receipts are `20261205-133500-36a0bade`, `20261205-131251-27fad8a8`, `20261205-130350-baae1a0d`, and `20261205-125737-d09ace22`.
+
+The Trail of Blood production deployment receipt is `20261205-235204-4de2e85a`. The two test deployments were rolled back before applying it.
 
 ## Reproduce the playtest
 
@@ -76,6 +80,8 @@ Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Use th
 
 ## Remaining work
 
+- Check the Karras and Truart conversation in Eavesdropping and the six Karras recordings in Life of the Party.
+- Revisit used ruby removal in Trail of Blood separately. Inspect the remaster's frob event delivery and which native key behaviors can be reused before replacing any shared key handling.
 - Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.
 - Check the scope of the base achievement patch. The Garrett script-slot adjustment was verified in the completed Normal run.
 - Verify Shipping… and Receiving's transformer locks, plus natural Framed and bank security response, on a fresh run. Preserve campaign order for mission completion and difficulty checks.

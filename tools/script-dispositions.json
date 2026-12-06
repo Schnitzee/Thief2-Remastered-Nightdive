@@ -104,6 +104,11 @@
     "status": "port-implemented",
     "verification": "Original AIModeChange to Dead uses the matching gamesys donor. Death and knockout checks are pending."
   },
+  "Phantom": {
+    "status": "port-verified",
+    "verification": "Trail of Blood Normal showed actors in the original doll and skull conversations, with fade-in and fade-out in the trace. Other missions and save/load are pending.",
+    "services": ["Route", "Object.Teleport", "AI_IdleOrgn", "HasRefs", "RenderAlpha", "Sound.HaltSchema", "timer"]
+  },
   "SlayHaltSpeech": {
     "status": "port-implemented",
     "verification": "Original Slain handler halts actor speech. Speech interruption check is pending."
@@ -112,15 +117,19 @@
     "status": "native-verified",
     "verification": "Native door operation used in the miss1 Normal rescue. Other flags, door classes and mission contexts need individual tests."
   },
+  "StdKey": {
+    "status": "native-mismatch",
+    "verification": "Trail of Blood Normal ruby tool frobs opened both sockets. The native handler kept the rubies in inventory. A Squirrel observer did not fix consumption and was removed."
+  },
   "SummonableGuard": {
     "status": "port-implemented",
     "verification": "Bank Normal accepted four alarm response routes. Arrival, route cleanup and lowering alertness still need gameplay checks.",
     "services": ["AI.SetMinimumAlert", "AI.MakeGotoObjLoc", "Route", "ObjActResult", "timer"]
   },
   "TransformLock": {
-    "status": "port-implemented",
+    "status": "port-verified",
     "replacement": "TransformLock",
-    "verification": "Static original assignments; runtime unlock and save/load checks pending",
+    "verification": "Trail of Blood Normal activated the original model tweqs and cleared the key regions on both sockets. Shipping and save/load checks are pending.",
     "services": ["ActReact.React", "Property.Set"]
   },
   "TrapRelay": {
@@ -146,6 +155,15 @@
   "TrapDoorLock": {
     "status": "port-implemented",
     "verification": "Bank receivers accept the original TrapLock and TrapUnlock messages. Actual door and key interactions need checks."
+  },
+  "TrapTeleporter": {
+    "status": "native-mismatch",
+    "verification": "The native teleporter transported the player when its original linked lock was closed. The shared TrigOBBPlayer port checks locked teleporter recipients before sending TurnOn. Trail of Blood Normal confirmed the gate and the original native destination."
+  },
+  "TrigOBBPlayer": {
+    "status": "port-verified",
+    "verification": "Trail of Blood Normal dispatched both bounds entry and exit and activated the original native teleporter only when unlocked. The tutorial and jukebox triggers in other missions are pending.",
+    "services": ["Physics.SubscribeMsg", "PhysEnter", "PhysExit", "Population", "ControlDevice", "Locked.IsLocked"]
   },
   "TurretAlert": {
     "status": "port-verified",
