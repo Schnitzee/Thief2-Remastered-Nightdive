@@ -1,0 +1,173 @@
+{
+  "database": "miss4.mis",
+  "fingerprint": {
+    "quest": {
+      "name": "T2origmis",
+      "value": 1
+    },
+    "names": [
+      {
+        "id": 813,
+        "name": "V_Door"
+      },
+      {
+        "id": 993,
+        "name": "crime scene"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": 340,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapFlags": 6,
+      "trapQuest": "=0000:door_combo",
+      "comment": "Keep the vault's original reset and decimal-digit operations."
+    },
+    {
+      "id": 20,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=1:goal_state_5",
+      "comment": "Dropping or retrieving Hagen's cloth sets or clears the original deposit variable."
+    },
+    {
+      "id": 1065,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "trapQuest": "\"4026:door_combo",
+      "controlDevice": [
+        341,
+        342,
+        813,
+        1583
+      ]
+    },
+    {
+      "id": 342,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2TrapRelay",
+      "suppressInherited": [
+        "TrapRelay"
+      ],
+      "controlDevice": [
+        344
+      ],
+      "comment": "The original inverter powers the camera down while the vault code matches."
+    },
+    {
+      "id": 1249,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"0:door_combo"
+    },
+    {
+      "id": 1155,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"1:door_combo"
+    },
+    {
+      "id": 1156,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"2:door_combo"
+    },
+    {
+      "id": 1164,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"3:door_combo"
+    },
+    {
+      "id": 1171,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"4:door_combo"
+    },
+    {
+      "id": 1244,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"5:door_combo"
+    },
+    {
+      "id": 1245,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"6:door_combo"
+    },
+    {
+      "id": 1246,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"7:door_combo"
+    },
+    {
+      "id": 1247,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"8:door_combo"
+    },
+    {
+      "id": 1248,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "\"9:door_combo"
+    }
+  ]
+}

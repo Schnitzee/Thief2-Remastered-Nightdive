@@ -1,0 +1,105 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 109 "Player Start"
+    NAME -2264 "CameraGrenade"
+}
+
+// Retain the mission's original keypad combinations and linked outputs.
++ObjProp 322 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1030 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1034 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1038 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1039 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1040 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1041 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1042 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1043 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1044 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1045 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1046 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1068 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1069 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1271 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1899 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}

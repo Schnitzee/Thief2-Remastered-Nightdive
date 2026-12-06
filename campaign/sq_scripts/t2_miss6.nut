@@ -20,7 +20,15 @@ class ListenClosely extends SqRootScript
 {
     function OnSim()
     {
-        if (message().starting && self == Object.Named("StartingPoint"))
+        if (!message().starting || self != Object.Named("StartingPoint"))
+            return;
+        if (IsDataSet("Variant"))
+        {
+            local key = T2EavesLink(self, "keyobj");
+            if (key)
+                SendMessage(LinkDest(key), "T2EavesVariant", GetData("Variant"));
+        }
+        else
             Initialize();
     }
 
@@ -110,6 +118,14 @@ class ListenClosely extends SqRootScript
             local key = LinkDest(T2EavesLink(self, "keyobj"));
             if (Link.AnyExist("Contains", Object.Named("Player"), key))
                 SendMessage(key, "HeardIt");
+            local wax = T2EavesLink(self, "waxobject");
+            if (wax)
+            {
+                SendMessage(LinkDest(wax), "HeardIt");
+                Quest.Set("goal_visible_3", 1);
+            }
+            if (Quest.Get("goal_state_1") == 1)
+                Quest.Set("goal_visible_2", 1);
             T2EavesTrace("key location heard");
         }
 
@@ -134,6 +150,47 @@ class ListenClosely extends SqRootScript
     {
         if (message().name == "KeyHint")
             Sound.PlaySchemaAmbient(self, "gar0607");
+    }
+
+    function OnT2EavesWaxChanged()
+    {
+        local player = Object.Named("Player");
+        local current = T2EavesLink(self, "waxobject");
+        if (current)
+            Link.Destroy(current);
+
+        foreach (link in Link.GetAll("Contains", player))
+        {
+            local wax = LinkDest(link);
+            if (!Object.InheritsFrom(wax, "GoodWax"))
+                continue;
+            local waxLink = Link.Create("ScriptParams", self, wax);
+            if (waxLink)
+                LinkTools.LinkSetData(waxLink, "", "waxobject");
+            Quest.Set("goal_state_2", 1);
+            if (Quest.Get("goal_state_0") == 1)
+            {
+                SendMessage(wax, "HeardIt");
+                Quest.Set("goal_visible_3", 1);
+            }
+            if (!IsDataSet("WaxHintPlayed"))
+            {
+                SetData("WaxHintPlayed", true);
+                Sound.PlaySchemaAmbient(self, "gar0617");
+            }
+            return;
+        }
+        Quest.Set("goal_state_2", 0);
+    }
+
+    function OnT2EavesBadKey()
+    {
+        if (Quest.Get("goal_state_0") == 1)
+        {
+            local hint = Link.GetOne("SoundDescription", message().from);
+            if (hint)
+                Sound.PlaySchemaAmbient(self, LinkDest(hint));
+        }
     }
 }
 
@@ -182,8 +239,15 @@ class KeyGuy extends SqRootScript
 {
     function OnT2EavesVariant()
     {
+        // Original room objects containing the ten authored decoy positions.
+        local returnRooms = ["Acolytes", "Barracks", "UpperCathedral", "RobotVoiceover", "EastTop",
+            "WestTop", "Shack", "CenterSanct", "Closet1", "Catacombs"];
+        local room = Object.Named(returnRooms[message().data.tointeger() - 1]);
         if (IsDataSet("Placed"))
         {
+            // Saves from before the wax port already have a placed key.
+            if (!IsDataSet("ReturnRoom"))
+                SetData("ReturnRoom", room);
             Reply(true);
             return;
         }
@@ -206,6 +270,8 @@ class KeyGuy extends SqRootScript
 
         Object.Destroy(decoy);
         SetData("Placed", true);
+        SetData("ReturnRoom", room);
+        SetData("CurrentRoom", room);
         Reply(true);
     }
 
@@ -216,14 +282,148 @@ class KeyGuy extends SqRootScript
 
     function OnContained()
     {
-        if (message().event == eContainsEvent.kContainAdd &&
-            message().container == Object.Named("Player") && Quest.Get("goal_state_0") == 1)
-            OnHeardIt();
+        if (message().container != Object.Named("Player"))
+            return;
+        if (message().event == eContainsEvent.kContainAdd)
+        {
+            SetData("WasHeld", true);
+            if (Quest.Get("goal_state_0") == 1)
+            {
+                OnHeardIt();
+                local hint = T2EavesLink(self, "returnme");
+                if (hint)
+                    Sound.PlaySchemaAmbient(self, LinkDest(hint));
+            }
+        }
+        PostMessage(self, "T2EavesCheckReturn");
+    }
+
+    function OnObjRoomTransit()
+    {
+        SetData("CurrentRoom", message().ToObjId);
+        if (IsDataSet("WasHeld"))
+            PostMessage(self, "T2EavesCheckReturn");
+    }
+
+    function OnT2EavesCheckReturn()
+    {
+        if (!IsDataSet("WasHeld") || !IsDataSet("ReturnRoom") || !GetData("ReturnRoom"))
+            return;
+        local returned = IsDataSet("CurrentRoom") && GetData("CurrentRoom") == GetData("ReturnRoom") &&
+            !Link.AnyExist("Contains", Object.Named("Player"), self);
+        Quest.Set("goal_state_3", returned ? 1 : 0);
     }
 
     function OnFrobToolEnd()
     {
         if (!message().Abort && message().DstObjId)
             PostMessage(message().DstObjId, "RealKeyFrob");
+    }
+}
+
+class BadKey extends SqRootScript
+{
+    function OnContained()
+    {
+        if (message().event == eContainsEvent.kContainAdd && message().container == Object.Named("Player"))
+            PostMessage("StartingPoint", "T2EavesBadKey");
+    }
+
+    function OnFrobToolEnd()
+    {
+        if (!message().Abort && message().DstObjId)
+            PostMessage(message().DstObjId, "FakeKeyFrob");
+    }
+}
+
+class PuttyKnife extends SqRootScript
+{
+    function OnFrobToolEnd()
+    {
+        if (!message().Abort && message().DstObjId)
+            PostMessage(message().DstObjId, "PuttyKnifeFrob");
+    }
+}
+
+class WaxCube extends SqRootScript
+{
+    function OnRealKeyFrob() { PressKey(message().from); }
+    function OnFakeKeyFrob() { PressKey(message().from); }
+
+    function PressKey(key)
+    {
+        local kind = 0;
+        if (key && Object.InheritsFrom(key, "Key"))
+            kind = T2EavesLink(self, "realkey", key) ? 2 : 1;
+
+        SetData("Impression", kind);
+        local combineType = kind && Property.Possessed(key, "CombineType")
+            ? Property.Get(key, "CombineType") : "";
+        SetData("CombineType", kind ? combineType + "wax" : "blank");
+        local model = Property.Get(self, "CfgTweqModels", "Model " + kind);
+        if (typeof model == "string" && model.len())
+            Property.SetSimple(self, "ModelName", model);
+
+        if (kind == 2)
+        {
+            Quest.Set("goal_state_1", 1);
+            if (Quest.Get("goal_visible_1") == 1)
+                Quest.Set("goal_visible_2", 1);
+        }
+        else if (kind == 1 && !IsDataSet("BadHintPlayed"))
+        {
+            SetData("BadHintPlayed", true);
+            local hint = T2EavesLink(self, "screwed");
+            if (hint)
+                Sound.PlaySchemaAmbient(self, LinkDest(hint));
+        }
+    }
+
+    function OnPuttyKnifeFrob()
+    {
+        local held = Link.GetOne("~Contains", message().from);
+        if (!held)
+            return;
+        local owner = LinkDest(held);
+        local kind = IsDataSet("Impression") ? GetData("Impression") : 0;
+        local archetypes = ["JunkWax", "BadWax", "GoodWax"];
+        local wax = Object.Create(archetypes[kind]);
+        if (!wax)
+            return;
+        Property.SetSimple(wax, "CombineType", IsDataSet("CombineType") ? GetData("CombineType") : "blank");
+        if (kind == 2)
+        {
+            local hint = T2EavesLink(self, "havewax");
+            if (hint)
+            {
+                local hintLink = Link.Create("ScriptParams", wax, LinkDest(hint));
+                if (hintLink)
+                    LinkTools.LinkSetData(hintLink, "", "havewax");
+            }
+        }
+        if (Container.Add(wax, owner, 0, 0) < 0)
+            Object.Destroy(wax);
+    }
+}
+
+class WaxDoll extends SqRootScript
+{
+    function OnHeardIt() { Property.SetSimple(self, "GameName", "Name_WaxBankKey"); }
+
+    function OnContained()
+    {
+        if (message().container == Object.Named("Player"))
+            PostMessage("StartingPoint", "T2EavesWaxChanged");
+    }
+}
+
+class KillWax extends SqRootScript
+{
+    function OnContained()
+    {
+        if (message().event != eContainsEvent.kContainAdd && message().event != eContainsEvent.kContainRemove)
+            return;
+        ActReact.React("tweq_control", 1.0, self, 0, eTweqType.kTweqTypeDelete,
+            message().event == eContainsEvent.kContainAdd ? eTweqDo.kTweqDoHalt : eTweqDo.kTweqDoActivate);
     }
 }

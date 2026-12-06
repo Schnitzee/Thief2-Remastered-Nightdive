@@ -33,4 +33,20 @@ const occupiedRoomSlot = structuredClone(listeningRooms);
 occupiedRoomSlot.slots[1].slot = 0;
 assert.throws(() => renderScriptPatch(campaign, occupiedRoomSlot), /Original script slot mismatch/);
 
-console.log("Verified the Eavesdropping and Soulforge attachments and five rejection cases.");
+const keypad = JSON.parse(readFileSync(new URL("./attachments/miss4-vault-keypad.json", import.meta.url), "utf8"));
+const keypadPatch = readFileSync(new URL("../campaign/miss4.mis.dml", import.meta.url), "utf8");
+assert.equal(renderScriptPatch(campaign, keypad), keypadPatch.replaceAll("\r\n", "\n"));
+
+const alteredCode = structuredClone(keypad);
+alteredCode.slots.find((slot) => slot.replacement === "T2MatchQuestDigits").trapQuest = '"0000:door_combo';
+assert.throws(() => renderScriptPatch(campaign, alteredCode), /Quest directive mismatch/);
+
+const warehouse = JSON.parse(readFileSync(new URL("./attachments/miss2-warehouse-keypads.json", import.meta.url), "utf8"));
+const warehousePatch = readFileSync(new URL("../campaign/miss2.mis.dml", import.meta.url), "utf8");
+assert.equal(renderScriptPatch(campaign, warehouse), warehousePatch.replaceAll("\r\n", "\n"));
+
+const bank = JSON.parse(readFileSync(new URL("./attachments/miss7-vault-inverters.json", import.meta.url), "utf8"));
+const bankPatch = readFileSync(new URL("../campaign/miss7.mis.dml", import.meta.url), "utf8");
+assert.equal(renderScriptPatch(campaign, bank), bankPatch.replaceAll("\r\n", "\n"));
+
+console.log("Verified the Shipping, Framed, Eavesdropping, Bank and Soulforge attachments and six rejection cases.");

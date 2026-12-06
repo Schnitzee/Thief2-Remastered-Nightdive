@@ -17,6 +17,7 @@ export function renderScriptPatch(campaign, spec) {
   const quest = readQuest(database);
   const { records, parents, trace } = readScriptHierarchy(database, gamesys);
   const flags = new Map(readProperties(database.get("P$TrapFlags")));
+  const questDirectives = new Map(readProperties(database.get("P$TrapQVar")));
   const links = readLinks(database, "ControlDevice");
 
   const identity = [];
@@ -34,7 +35,7 @@ export function renderScriptPatch(campaign, spec) {
 
   const edits = [];
   const seen = new Set();
-  for (const { id, slot, original, replacement, suppressInherited, trapFlags, controlDevice, comment } of spec.slots) {
+  for (const { id, slot, original, replacement, suppressInherited, trapFlags, trapQuest, controlDevice, comment } of spec.slots) {
     assert.ok(records.has(id) || parents.has(id) || names.has(id), "Unknown object " + id);
     assert.ok(Number.isInteger(slot) && slot >= 0 && slot < 4, "Script slot outside 0–3");
     assert.ok(!seen.has(id), "More than one patch block for object " + id);
@@ -47,6 +48,12 @@ export function renderScriptPatch(campaign, spec) {
     }
     if (trapFlags !== undefined)
       assert.equal(flags.get(id)?.readUInt32LE(), trapFlags, "Trap flags mismatch for object " + id);
+    if (trapQuest !== undefined) {
+      const raw = questDirectives.get(id);
+      assert.ok(raw && raw.length >= 5 && raw.readUInt32LE() === raw.length - 4 && raw.at(-1) === 0,
+        "Missing or invalid TrapQVar property on object " + id);
+      assert.equal(raw.toString("latin1", 4, raw.length - 1), trapQuest, "Quest directive mismatch for object " + id);
+    }
     if (controlDevice) {
       const destinations = links.filter(({ source }) => source === id).map(({ destination }) => destination);
       assert.deepEqual(destinations, controlDevice, "ControlDevice targets mismatch for object " + id);

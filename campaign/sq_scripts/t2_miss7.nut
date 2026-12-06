@@ -212,3 +212,136 @@ class DiffBasedKeyDst extends SqRootScript
             Property.Set(self, "KeyDst", "LockID", 9);
     }
 }
+
+class NaggingLever extends SqRootScript
+{
+    function OnSim()
+    {
+        if (message().starting && !IsDataSet("Poll"))
+            SetData("Poll", SetOneShotTimer("LeverState", 0.01));
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "LeverState")
+            return;
+        ClearData("Poll");
+        if (!Property.Possessed(self, "StTweqJoints"))
+            return;
+
+        local state = Property.Get(self, "StTweqJoints", "AnimS");
+        Link.BroadcastOnAllLinks(self, (state & 2) != 0 ? "TurnOn" : "TurnOff", "ControlDevice");
+        local player = Object.Named("Player");
+        local near = player && (Object.Position(player) - Object.Position(self)).Length() <= 50.0;
+        SetData("Poll", SetOneShotTimer("LeverState", near ? 0.01 : 10.0));
+    }
+}
+
+class SmoothRelay extends SqRootScript
+{
+    function OnTurnOn()
+    {
+        if (!IsDataSet("On") && !IsDataSet("Pending"))
+            SetData("Pending", SetOneShotTimer("Stable", 0.25));
+    }
+
+    function OnTurnOff()
+    {
+        if (IsDataSet("Pending"))
+        {
+            KillTimer(GetData("Pending"));
+            ClearData("Pending");
+        }
+        ClearData("On");
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "Stable" || !IsDataSet("Pending"))
+            return;
+        ClearData("Pending");
+        SetData("On", true);
+        Link.BroadcastOnAllLinks(self, "TurnOn", "ControlDevice");
+    }
+}
+
+class IveBeenFrobbed extends SqRootScript
+{
+    function OnFrobWorldEnd()
+    {
+        if (!message().Abort)
+            Link.BroadcastOnAllLinks(self, "IveBeenFrobbed", "ControlDevice");
+    }
+}
+
+class FrobTracker extends SqRootScript
+{
+    function OnSim()
+    {
+        if (message().starting && !IsDataSet("Timeout") && !IsDataSet("Triggered"))
+            SetData("Timeout", SetOneShotTimer("FrobLimit", 8.0 * 60 * 60));
+    }
+
+    function OnIveBeenFrobbed()
+    {
+        if (IsDataSet("Triggered"))
+            return;
+        local count = IsDataSet("Count") ? GetData("Count") + 1 : 1;
+        SetData("Count", count);
+        if (count >= 60)
+        {
+            if (IsDataSet("Timeout"))
+                KillTimer(GetData("Timeout"));
+            Trigger();
+        }
+    }
+
+    function OnTimer()
+    {
+        if (message().name == "FrobLimit" && !IsDataSet("Triggered"))
+            Trigger();
+    }
+
+    function Trigger()
+    {
+        ClearData("Timeout");
+        SetData("Triggered", true);
+        Link.BroadcastOnAllLinks(self, "TurnOn", "ControlDevice");
+    }
+}
+
+// The Bank cylinder and the copy in Blackmail share this inventory script.
+class TheRecording extends SqRootScript
+{
+    function OnFrobInvEnd()
+    {
+        if (!message().Abort)
+            PlayRecording();
+    }
+
+    function PlayRecording()
+    {
+        if (IsDataSet("Playing"))
+            return;
+        local link = Link.GetOne("SoundDescription", self);
+        if (!link)
+            return;
+
+        local schema = LinkDest(link);
+        SetData("Playing", Object.GetName(schema));
+        if (!Sound.PlaySchemaAmbient(self, schema))
+            ClearData("Playing");
+        else if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat recording] started " + GetData("Playing"));
+    }
+
+    function OnSchemaDone()
+    {
+        if (IsDataSet("Playing") && GetData("Playing").tolower() == message().name.tolower())
+        {
+            ClearData("Playing");
+            if (Engine.ConfigIsDefined("t2compat_trace"))
+                print("[T2Compat recording] finished " + message().name);
+        }
+    }
+}

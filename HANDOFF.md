@@ -10,13 +10,23 @@ The first library batch adds the reusable camera and turret scripts and three ge
 
 Trail of Blood now uses the shared `Phantom` and `TrigOBBPlayer` ports. The player verified phantom appearances and transit through the skull on Normal. The bounds trigger respects the teleporter's original two-socket lock. Both rubies still stay in inventory after use. The failed consumption experiment and temporary test positioning were removed from the deployed campaign.
 
-Eavesdropping restores the bell, the Karras and Truart conversation, and the linked random key selection. The player verified the bell and dialogue in the remaster. The Normal trace verified the first recording variant and its matching original key location. The complete dialogue timing and wax and key-return interactions still need checks.
+Eavesdropping restores the bell, the Karras and Truart conversation, and linked random key selection. The player verified the bell and dialogue. A Normal diagnostic verified variant 1, wrong and right wax impressions, inventory and goal changes, and returning the key to its original room. Physical tool use, full dialogue timing, other variants, and save/load remain open.
 
 The shared scouting orb port restores camera attachment after the existing engine throw. Shipping… and Receiving verified the inventory throw, a settled orb becoming the camera, and native Attack returning the view. The player accepted the orb for now and verified native mechanical eye zoom. Prioritize mission-specific events in campaign order on `codex/development`.
 
 In Shipping… and Receiving, a Normal key-service test verified that the original metal gear changes the gearbox model and unlocks its linked gate. The player verified the shipping label swap on Expert.
 
-Framed's shared `TrigRoomDeposit` port was verified with the original strongbox and quest trap on Normal. The player's inventory presence suppressed the objective, a drop in the correct room completed it, and pickup cleared it. The vault probe found that the remaster's native quest-var traps leave the combination at zero. Restore the decimal keypad operations, original revert relay and odometer before validating full vault behavior.
+Framed's Normal diagnostics verified both evidence deposits and that retrieving the evidence clears their objectives. The original keypad circuit now accepts the correct suffix, animates its four display wheels, opens the vault door, and disables the vault camera while the code matches. A different suffix closes the door and restores the camera. Mosley's key unlocked the original records-room door. The test returned the key to its original desk position through the engine's containment and position services.
+
+Shipping… and Receiving reused the same decimal trigger and odometer. A Normal check in the same game launch as Framed verified that a code with a leading zero reaches the original switch and opens its linked bay door. Keep the physical controls, additional codes, reset timing, sound, and save and load checks open.
+
+An Ambush! Normal diagnostic verified objective reveals and completion through the original apartment, coat-hook lever, Shalebridge key, gate and exit room. The remaster recorded three objectives, zero kills and zero knockouts. Manual play and another difficulty remain open.
+
+The Bank retains native knob animation and requirement traps. The missing lever poll and stable relay were ported, and seven scoped inverters reuse `T2TrapRelay`. Normal diagnostics exercised both authored knob combinations and observed the vault and lock response, then completed the collection objective with the original wax cylinder. The shared recording played through its schema callback. The original 60-frob and eight-hour fallback is implemented and still needs a directed test.
+
+Blackmail's original discovery conversation changed the displayed objectives after its original relay was stimulated on Normal. Physical room entry and evidence collection remain open. Continue with the courier's note lifecycle and cemetery scene in `miss8.mis`. Mosley is object 321, `TheNote` is 735, the Pagan is 281, and `MawBounds` is 389. The imported mission already stores the patrol spots, stakeout delays, and watch links.
+
+The courier's original `MawBounds` now has a Squirrel `MawPortal` implementation. The assignment and Trail of Blood successor were checked statically. Test the actual bounds crossing and transition, then restore and test the original note and ambush scripts. The Pagan's `PortalFade` receiver is still missing.
 
 ## Import, deploy and roll back
 
@@ -50,6 +60,14 @@ The Trail of Blood production deployment receipt is `20261205-235204-4de2e85a`. 
 The Eavesdropping production deployment receipt is `20261206-002454-a85e416f`. The temporary listening-room and recording probes were removed before deployment.
 
 The scouting orb production deployment receipt is `20261206-004028-293869a7`.
+
+The Shipping and Framed keypad deployment receipt is `20261206-012520-9d32ca44`. The audited patch files match the working tree and the original mission databases match the source hashes.
+
+The Eavesdropping wax and key-return deployment receipt is `20261206-013417-40d9c92f`. The temporary placement and inventory probe was rolled back first.
+
+The Bank and Blackmail deployment receipt is `20261206-014821-ef72fd41`. The mission diagnostic attachments and helper messages were rolled back before the campaign scripts were applied.
+
+The Trace the Courier portal deployment receipt is `20261206-015322-15da845e`. The installed mission database still matches the original.
 
 ## Reproduce the playtest
 
@@ -93,10 +111,11 @@ Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Use th
 ## Remaining work
 
 - Prioritize mission-specific interactions in the order listed in [COMPATIBILITY.md](COMPATIBILITY.md). Then verify scouting orb recovery and a second throw, positive damage return, the activation flash, and save and restore of the camera state.
-- Verify the full Eavesdropping audio sequence, its alternate listening room and location variants, and the wax and key-return sequence. In Life of the Party, confirm the remaining five recordings and the final objective transition.
+- Verify the full Eavesdropping audio sequence, alternate listening room, other location variants, manual wax tools, and save/load. In Life of the Party, confirm the remaining five recordings and the final objective transition.
 - Revisit used ruby removal in Trail of Blood separately. Inspect the remaster's frob event delivery and which native key behaviors can be reused before replacing any shared key handling.
 - Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.
 - Check the scope of the base achievement patch. The Garrett script-slot adjustment was verified in the completed Normal run.
-- Verify Shipping… and Receiving's warehouse controls and manual gear use. Check natural Framed and bank security response on fresh runs. Preserve campaign order for mission completion and difficulty checks.
+- Verify manual keypad and gear use in Shipping… and Receiving and manual keypad and key use in Framed. Check natural Framed and bank security response on fresh runs. Preserve campaign order for mission completion and difficulty checks.
+- Verify the Bank knobs by hand, the Hall of Records and deposit box, and normal cylinder playback from inventory. Check Blackmail's natural discovery trigger and evidence pickup.
 - Assess high-reuse class families from the inventory, especially body carrying, noisemaker and suspicious behavior, timed potions, and the remaining robot lifecycle. Check native equivalents and the source service dependencies before translating them.
 - Verify camera power switches, turret firing and shutdown, bank guard arrival and difficulty variants, and saving and loading during an active alarm or announcement. Continue the mission-specific library batches in campaign order.
