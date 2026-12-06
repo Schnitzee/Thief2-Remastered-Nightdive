@@ -52,12 +52,12 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 | Shipping… and Receiving | `miss2.mis` | Unlocked after the Normal playtest. Check warehouse keypads, shipping label replacement, the gearbox, the scouting orb, and tutorial cues. |
 | Framed | `miss4.mis` | Camera-to-turret alert verified on Normal with an isolated stimulus. Check natural firing, vault security, planting the strongbox, returning Mosley's key, and lockpick training. |
 | Ambush! | `miss5.mis` | Check the coat hanger and Garrett's equipment stash, carried loot, the city gate mechanism, and extraction. |
-| Eavesdropping | `miss6.mis` | Check Karras and Truart's conversation, the randomized key location, the wax impression, and returning the key. |
+| Eavesdropping | `miss6.mis` | The player verified the midnight bell and Karras and Truart conversation. The Normal trace confirmed variant 1 selected the matching speech and replaced the decoy with the real key. Check full playback timing, the other variants, the alternate listening room, wax, and returning the key. |
 | First City Bank and Trust | `miss7.mis` | Normal startup selection and camera-to-guard dispatch verified. Check guard arrival, the vault combination, locking bars, security systems, and wax cylinder retrieval. |
 | Blackmail | `miss9.mis` | Check discovery of Truart's murder, dynamic objectives, murder evidence, and the recording, lock, deposit, and healing-water scripts. |
 | Trace the Courier | `miss8.mis` | Check Mosley's patrol, the letter drop, reading and replacing the letter, the Pagan courier, failure conditions, and the cemetery ambush and portal. |
 | Trail of Blood | `miss10.mis` | Phantom appearances, ruby insertion, and portal transit verified on Normal. Ruby consumption remains open. Check loadout, loot, and the remaining interactions listed above. |
-| Life of the Party | `miss11.mis` | Check the six Karras recordings and their objective counter, rooftop conversations, Angelwatch elevators, alarms, the security door, and archer behavior. |
+| Life of the Party | `miss11.mis` | The player heard the first Angelwatch recording and the native Victrola returned a playback callback. All six authored audio files and objective links are present. Check the other five in play, objective completion, rooftop conversations, Angelwatch elevators, alarms, the security door, and archer behavior. |
 | Precious Cargo | `miss14.mis` | Check Lotus's conversation and dying request, the cargo manifest, submarine boarding and transition, loot tally, and transform locks. |
 | Kidnap | `miss15.mis` | Check Cavador's patrol between excavation sites, timed doors, kidnapping, extraction, loadout, and carried-over loot. |
 | Casing the Joint | `miss12.mis` | Check cuckoo clock repair, the hidden staircase, the library ghost, secret passage discovery, confrontation failure conditions, caches, and campaign variables. |

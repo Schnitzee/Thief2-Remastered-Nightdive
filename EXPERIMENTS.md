@@ -1,5 +1,12 @@
 # Experiments and findings
 
+## Eavesdropping and Angelwatch audio
+
+- In the baseline Normal run, Garrett entered the authentic `ListenAtDoor` room and its entry event fired. The original `ListenClosely`, `SoundGuy`, and `KeyGuy` assignments had no remaster implementation. The key-location node still lacked a schema link and the real key stayed at its staging location. See `.local/validation/eavesdropping-baseline-darkscript.log`.
+- The remaster port follows the two listening rooms' original bell and `convcont` links. It chooses one variant for both the speech and the real key. The second objective becomes visible when playback reaches the key-location line's original completion marker. The room patch preserves the existing voice-over trigger on both listening rooms. [Original mission script behavior](https://thiefmissions.com/telliamed/scripts2.html#ListenClosely)
+- The player verified the bell and conversation by ear. A Normal workspace run selected variant 1, replaced the original decoy, played through the bell, and advanced to the second dialogue schema. The diagnostic trace covered the opening portion. The first dialogue callback arrived about 17 seconds after playback started, while the installed IMA ADPCM file reports about 34 seconds. Check for truncation during a full mixed-audio test. See `.local/validation/eavesdropping-candidate-darkscript.log`.
+- Life of the Party has six objective Victrolas playing `karvic01` through `karvic06`. All six link to requirement trap 872 and the objective reveal trap. The separate `karvic00` machine is outside that objective chain. A Normal workspace frob at machine 447 returned a native `karvic01` callback, and the player heard the recording. All six assets and links were inspected. The other five machines and final objective transition still need runtime checks.
+
 ## Trail of Blood phantoms and skull portal
 
 - The original `miss10.mis` links six room triggers to six native conversations with 12 phantom actors. The stored conversation actions send `PhantomBegin` and `PhantomEnd`. The original `gen.osm` uses the actor's `Route` destination or `AI_IdleOrgn` and fades in 0.05 steps at 100 ms intervals up to 0.5. The remaster modules lack the `Phantom` and `TrigOBBPlayer` classes. The same-name Squirrel ports use the imported attachments and preserve the original conversation and portal links. [General script reference](https://thiefmissions.com/telliamed/scripts.html#Phantom) · [Physics event definitions](https://github.com/Xanfre/nvscript/blob/master/lg/lg/scrservices.h)

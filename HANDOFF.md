@@ -10,6 +10,8 @@ The first library batch adds the reusable camera and turret scripts and three ge
 
 Trail of Blood now uses the shared `Phantom` and `TrigOBBPlayer` ports. The player verified phantom appearances and transit through the skull on Normal. The bounds trigger respects the teleporter's original two-socket lock. Both rubies still stay in inventory after use. The failed consumption experiment and temporary test positioning were removed from the deployed campaign.
 
+Eavesdropping restores the bell, the Karras and Truart conversation, and the linked random key selection. The player verified the bell and dialogue in the remaster. The Normal trace verified the first recording variant and its matching original key location. The complete dialogue timing and wax and key-return interactions still need checks.
+
 ## Import, deploy and roll back
 
 For an existing Thief II import, open PowerShell 7 in this repository with the remaster closed and run:
@@ -38,6 +40,8 @@ Each deployment snapshots the previous and incoming versions of changed files un
 The library batch deployment receipts, from newest to oldest, are `20261205-184649-a81b6945`, `20261205-184217-23c36b05`, `20261205-183505-3c1cbd2e`, and `20261205-183020-1d7f8994`. Earlier Running Interference receipts are `20261205-133500-36a0bade`, `20261205-131251-27fad8a8`, `20261205-130350-baae1a0d`, and `20261205-125737-d09ace22`.
 
 The Trail of Blood production deployment receipt is `20261205-235204-4de2e85a`. The two test deployments were rolled back before applying it.
+
+The Eavesdropping production deployment receipt is `20261206-002454-a85e416f`. The temporary listening-room and recording probes were removed before deployment.
 
 ## Reproduce the playtest
 
@@ -80,7 +84,7 @@ Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Use th
 
 ## Remaining work
 
-- Check the Karras and Truart conversation in Eavesdropping and the six Karras recordings in Life of the Party.
+- Verify the full Eavesdropping audio sequence, its alternate listening room and location variants, and the wax and key-return sequence. In Life of the Party, confirm the remaining five recordings and the final objective transition.
 - Revisit used ruby removal in Trail of Blood separately. Inspect the remaster's frob event delivery and which native key behaviors can be reused before replacing any shared key handling.
 - Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.
 - Check the scope of the base achievement patch. The Garrett script-slot adjustment was verified in the completed Normal run.

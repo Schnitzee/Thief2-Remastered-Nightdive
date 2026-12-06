@@ -25,4 +25,12 @@ const unexpectedMission = structuredClone(fixture);
 unexpectedMission.database = "miss4.mis";
 assert.throws(() => renderScriptPatch(campaign, unexpectedMission), /Name fingerprint mismatch/);
 
-console.log("Verified the generated Soulforge attachment and four rejection cases.");
+const listeningRooms = JSON.parse(readFileSync(new URL("./attachments/miss6-listening-rooms.json", import.meta.url), "utf8"));
+const listeningPatch = readFileSync(new URL("../campaign/miss6.mis.dml", import.meta.url), "utf8");
+assert.equal(renderScriptPatch(campaign, listeningRooms), listeningPatch.replaceAll("\r\n", "\n"));
+
+const occupiedRoomSlot = structuredClone(listeningRooms);
+occupiedRoomSlot.slots[1].slot = 0;
+assert.throws(() => renderScriptPatch(campaign, occupiedRoomSlot), /Original script slot mismatch/);
+
+console.log("Verified the Eavesdropping and Soulforge attachments and five rejection cases.");

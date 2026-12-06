@@ -1,0 +1,26 @@
+{
+  "database": "miss6.mis",
+  "fingerprint": {
+    "quest": { "name": "T2origmis", "value": 1 },
+    "names": [
+      { "id": 157, "name": "Conversation2" },
+      { "id": 732, "name": "ListenAtDoor" },
+      { "id": 1021, "name": "KeySpeech" }
+    ]
+  },
+  "slots": [
+    {
+      "id": 157,
+      "slot": 1,
+      "original": null,
+      "replacement": "T2EavesListeningRoom",
+      "comment": "Forward player room transitions to ListenClosely and keep the original VO trigger."
+    },
+    {
+      "id": 732,
+      "slot": 1,
+      "original": null,
+      "replacement": "T2EavesListeningRoom"
+    }
+  ]
+}

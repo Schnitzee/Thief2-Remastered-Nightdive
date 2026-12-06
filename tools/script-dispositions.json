@@ -91,6 +91,15 @@
     "status": "port-implemented",
     "verification": "The priest's own ControlDevice relay is separate from the camera-driven intercom test"
   },
+  "KeyGuy": {
+    "status": "port-implemented",
+    "verification": "Eavesdropping Normal variant 1 relocated the real key using the original decoy link. The key-return goal and wax interaction still need work."
+  },
+  "ListenClosely": {
+    "status": "port-implemented",
+    "verification": "The player heard the bell and dialogue at the original door. The opening callbacks and location variant were traced. The full sequence, objective transition and alternate room still need tests.",
+    "services": ["PlayerRoomEnter", "PlayerRoomExit", "ScriptParams", "SoundDescription", "Sound.PlaySchemaAmbient", "SchemaDone", "Quest"]
+  },
   "LobbyCamera": {
     "status": "port-implemented",
     "verification": "The original 60-second destruction alarm is pending a lobby gameplay check"
@@ -112,6 +121,10 @@
   "SlayHaltSpeech": {
     "status": "port-implemented",
     "verification": "Original Slain handler halts actor speech. Speech interruption check is pending."
+  },
+  "SoundGuy": {
+    "status": "port-implemented",
+    "verification": "Eavesdropping Normal variant 1 installed the linked key-location schema. The other variants still need testing."
   },
   "StdDoor": {
     "status": "native-verified",
@@ -169,6 +182,10 @@
     "status": "port-verified",
     "verification": "Framed Normal turrets 1588 and 1589 switched to cap 3 and mode 3 after camera 1586 signaled. Firing, multiple-camera state, and delayed sleep are pending.",
     "services": ["AI_AlertCap", "AI_Mode", "ScriptParams", "timer"]
+  },
+  "Victrola": {
+    "status": "native-verified",
+    "verification": "A player frob on Angelwatch machine 447 played karvic01 in the remaster. Check the other five and the original objective chain."
   },
   "WhistleCall": {
     "status": "port-verified",
