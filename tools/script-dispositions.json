@@ -306,9 +306,19 @@
       }
     ]
   },
+  "SubDoorJoints": {
+    "status": "port-verified",
+    "verification": "Precious Cargo Normal hatches 164 and 237 opened and closed with the original reverse and forward joint directions respectively. Manual use and other hatch variants remain pending.",
+    "services": ["DoorOpening", "DoorClose", "ActReact.React", "CfgTweqJoints"]
+  },
   "TrapDoorLock": {
     "status": "port-implemented",
     "verification": "Bank receivers accept the original TrapLock and TrapUnlock messages. Actual door and key interactions need checks."
+  },
+  "TrapFindSecret": {
+    "status": "port-verified",
+    "verification": "Framed Normal used the original sconce link to award one credit and clear the Hidden flag on trap 2044. The trap locked and closing the door preserved the credit. The second Framed secret remains pending.",
+    "services": ["DarkStat", "DarkGame.FoundObject", "TrapFlags", "Locked"]
   },
   "TrapTeleporter": {
     "status": "native-mismatch",

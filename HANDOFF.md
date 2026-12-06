@@ -87,6 +87,8 @@ The Soulforge Guiding Beacon deployment receipt is `20261206-020222-e30fb4e0`. T
 
 The Masks Cultivator discovery deployment receipt is `20261206-020400-acbd4d9f`.
 
+The Framed secret credit and Precious Cargo hatch animation deployment receipt is `20261206-151754-69c791d2`. The combined diagnostics were rolled back before deploying the two verified script files. The Normal evidence is in `.local/validation/mission-audit-batch-darkscript.log`.
+
 ## Reproduce the playtest
 
 1. Run `./scripts/Start-Playtest.ps1 -GamePath $game -Trace` on the Windows desktop. The launcher uses a workspace profile for game settings, saves, and the Dark script log. KEX itself still opens its standard engine log.
