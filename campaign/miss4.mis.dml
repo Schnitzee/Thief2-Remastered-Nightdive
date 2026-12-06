@@ -94,7 +94,7 @@ FINGERPRINT
     "Don't Inherit" TRUE
 }
 
-// These torch sconces operate the original sliding secret doors with rotate tweqs.
+// Restore the rotate levers on the original torch-sconce circuits.
 +ObjProp 1511 "Scripts"
 {
     "Script 0" "T2RotateLever"
