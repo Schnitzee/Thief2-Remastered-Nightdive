@@ -30,6 +30,8 @@ The courier's original `MawBounds` now has a Squirrel `MawPortal` implementation
 
 Soulforge's crafted Guiding Beacon now has its pickup cue and original socket objective handlers. The original key, socket lock, and model data were checked statically. `MachineSlot` and the manufacturing stages remain missing, so test installation with the original crafted archetype in a diagnostic before the full manufacturing playthrough.
 
+Masks now has the original Cultivator's world-selection discovery handler. Static checks confirmed the assigned object and voice asset. Verify discovery and the separate collection objective during play.
+
 ## Import, deploy and roll back
 
 For an existing Thief II import, open PowerShell 7 in this repository with the remaster closed and run:
@@ -74,6 +76,8 @@ The Trace the Courier portal deployment receipt is `20261206-015322-15da845e`. T
 The Trace the Courier letter deployment receipt is `20261206-015839-779e8e17`. The generated patch changes the letter's first script slot and leaves the original mission database intact.
 
 The Soulforge Guiding Beacon deployment receipt is `20261206-020222-e30fb4e0`. The installed mission database still matches the original.
+
+The Masks Cultivator discovery deployment receipt is `20261206-020400-acbd4d9f`.
 
 ## Reproduce the playtest
 

@@ -156,6 +156,10 @@
     "status": "port-implemented",
     "verification": "The crafted HomingIntact archetype retains its authored pickup script slot, and GuidBeacVO has its linked sound. Pickup in the remaster remains pending."
   },
+  "Cultivator": {
+    "status": "port-implemented",
+    "verification": "Masks object 1325 assigns the Cultivator discovery script and the original gar1308 voice asset is present. World selection, audio and separate collection remain to be tested in game."
+  },
   "LoudspeakerRelay": {
     "status": "port-verified",
     "verification": "Soulforge Normal played and completed the four intro schemas, suppressed an attack while busy, and played a later attack schema at ten available speakers",

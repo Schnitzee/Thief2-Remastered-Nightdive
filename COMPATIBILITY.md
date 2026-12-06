@@ -67,5 +67,5 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 | Precious Cargo | `miss14.mis` | Check Lotus's conversation and dying request, the cargo manifest, submarine boarding and transition, loot tally, and transform locks. |
 | Kidnap | `miss15.mis` | Check Cavador's patrol between excavation sites, timed doors, kidnapping, extraction, loadout, and carried-over loot. |
 | Casing the Joint | `miss12.mis` | Check cuckoo clock repair, the hidden staircase, the library ghost, secret passage discovery, confrontation failure conditions, caches, and campaign variables. |
-| Masks | `miss13.mis` | Check inherited objectives, mask security mechanisms, traps, Cultivator discovery, and the shared `miss12` module. |
+| Masks | `miss13.mis` | Ported the Cultivator discovery objective and original voice cue. The script attachment and audio asset passed static checks. Verify discovery and collection separately in game, along with inherited objectives, mask security, and traps. |
 | Sabotage at Soulforge | `miss16.mis` | The opening and camera-triggered attack fired in Normal traces. Ported the Guiding Beacon pickup cue and installation objective using the original beacon and socket. Static checks passed. Manufacturing and antenna scripts remain open, along with installation and extraction playtests. |

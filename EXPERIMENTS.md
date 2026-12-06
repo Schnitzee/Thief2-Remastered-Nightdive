@@ -27,6 +27,10 @@
 
 - The assembly output archetype `HomingIntact` and socket 846 have matching original key data. The socket starts locked and uses `TransformLock` for the `homplug1` model. Both stock script assignments are missing from the remaster's native modules. The ports send the pickup cue to the authored voice relay and record objective 2 after the original socket unlock. Static checks confirmed the assignments, models, linked pickup sound, and original mission data. A runtime installation and the upstream manufacturing chain remain open. [Original Guiding Beacon and Socket scripts](https://thiefmissions.com/telliamed/scripts2.html#GuidingBeacon)
 
+## Masks Cultivator discovery
+
+- The original Cultivator object 1325 has the `Cultivator` script from `miss12.osm`. No remaster native class matched. The same-name port restores `gar1308` and goal 3 when the artifact receives its original world-selection event. The separate collection objective still targets object 1325. The assignment and voice asset were checked statically. [Original Cultivator behavior](https://thiefmissions.com/telliamed/scripts2.html#Cultivator)
+
 ## Scouting orb
 
 - The imported gamesys attaches `CamGrenade` to the orb archetype and `CamReturn` to Garrett. The stock module descriptors identify both as Thief II scripts, and the native remaster module scan found neither implementation. The original orb checks velocity once per second with a squared speed threshold of 4 and also acts on the physics sleep event. The original activation removes the launch responsibility link, and `CamReturn` reacts to positive damage. [Original script reference](https://thiefmissions.com/telliamed/scripts.html#CamGrenade) · [Thief II manual](https://www.notice-facile.com/en/manual/2418986/p%2Bc%2Bthief-2)
