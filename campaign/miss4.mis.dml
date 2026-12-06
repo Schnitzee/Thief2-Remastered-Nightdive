@@ -93,3 +93,40 @@ FINGERPRINT
     "Script 0" "T2SetQuestDigits"
     "Don't Inherit" TRUE
 }
+
+// These torch sconces operate the original sliding secret doors with rotate tweqs.
++ObjProp 1511 "Scripts"
+{
+    "Script 0" "T2RotateLever"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 205 "Scripts"
+{
+    "Script 0" "T2RotateLever"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 27 "Scripts"
+{
+    "Script 0" "T2RotateLever"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 226 "Scripts"
+{
+    "Script 0" "T2RotateLever"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1579 "Scripts"
+{
+    "Script 0" "T2RotateLever"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1758 "Scripts"
+{
+    "Script 0" "T2RotateLever"
+    "Don't Inherit" TRUE
+}

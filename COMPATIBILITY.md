@@ -29,6 +29,7 @@
 | `BotStationManager` and `BotStationBot` | Soulforge station 821 dispatched to door 822 and AI accepted the two original bot routes. | Physical arrival, patrol handoff, alert release and failure cases. |
 | `Karras`, `CleanUpAttack`, `NoPingBack`, and `SlayHaltSpeech` | Implemented. | Individual handlers and gameplay effects. |
 | `TrapRelay` | Campaign-local replacements preserve the Running Interference torch, Soulforge intro, Framed camera cutoff, and Bank vault relay polarity. | Audit the other Thief II flag combinations and switches. |
+| `StdLever` on Framed torch sconces | Three manual uses opened, closed, and reopened the cave door on Normal. A script message opened a second linked door in the same run. | Other sconces, discovery credit, and save and load. |
 
 The security traces use forced high alerts to isolate the engine message dispatch. Soulforge's opening camera activated without the probe. Complete playthroughs of Framed, the bank, and Soulforge are pending.
 

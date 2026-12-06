@@ -18,6 +18,8 @@ In Shipping… and Receiving, a Normal key-service test verified that the origin
 
 Framed's Normal diagnostics verified both evidence deposits and that retrieving the evidence clears their objectives. The original keypad circuit now accepts the correct suffix, animates its four display wheels, opens the vault door, and disables the vault camera while the code matches. A different suffix closes the door and restores the camera. Mosley's key unlocked the original records-room door. The test returned the key to its original desk position through the engine's containment and position services.
 
+Framed's cave sconce now operates its original secret door. A Normal playtest used the sconce three times and verified open, closed, and open door states. A second sconce opened its door when activated by a script message in the same run. The clean campaign deployment is `20261206-091034-86006863`. The other sconces and secret discovery credit still need checks.
+
 Shipping… and Receiving reused the same decimal trigger and odometer. A Normal check in the same game launch as Framed verified that a code with a leading zero reaches the original switch and opens its linked bay door. Keep the physical controls, additional codes, reset timing, sound, and save and load checks open.
 
 An Ambush! Normal diagnostic verified objective reveals and completion through the original apartment, coat-hook lever, Shalebridge key, gate and exit room. The remaster recorded three objectives, zero kills and zero knockouts. Manual play and another difficulty remain open.
