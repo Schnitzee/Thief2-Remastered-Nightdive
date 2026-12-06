@@ -1,0 +1,20 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 157 "Conversation2"
+    NAME 732 "ListenAtDoor"
+    NAME 1021 "KeySpeech"
+}
+
+// Forward player room transitions to ListenClosely and keep the original VO trigger.
+ObjProp 157 "Scripts"
+{
+    "Script 1" "T2EavesListeningRoom"
+}
+
+ObjProp 732 "Scripts"
+{
+    "Script 1" "T2EavesListeningRoom"
+}
