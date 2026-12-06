@@ -10,6 +10,8 @@ The first library batch adds the reusable camera and turret scripts and three ge
 
 Trail of Blood now uses the shared `Phantom` and `TrigOBBPlayer` ports. The player verified phantom appearances and transit through the skull on Normal. The bounds trigger respects the teleporter's original two-socket lock. Both rubies still stay in inventory after use. The failed consumption experiment and temporary test positioning were removed from the deployed campaign.
 
+Dewdrop's original doll and ghost scripts now activate and fade in a staged Normal run. The probe exercised two attackers, three distant attackers, and three attackers with one nearby. The last case summoned the ghost once and issued the world flash. The ghost's voice call reported failure, and combat blinding still needs a natural test. The clean deployment receipt is `20261206-150432-c227668f`.
+
 Eavesdropping restores the bell, the Karras and Truart conversation, and linked random key selection. The player verified the bell and dialogue. A Normal diagnostic verified variant 1, wrong and right wax impressions, inventory and goal changes, and returning the key to its original room. Physical tool use, full dialogue timing, other variants, and save/load remain open.
 
 The shared scouting orb port restores camera attachment after the existing engine throw. Shipping… and Receiving verified the inventory throw, a settled orb becoming the camera, and native Attack returning the view. The player accepted the orb for now and verified native mechanical eye zoom. Prioritize mission-specific events in campaign order on `codex/development`.
@@ -84,6 +86,10 @@ The cemetery pause trigger deployment receipt is `20261206-020513-88860bba`.
 The Soulforge Guiding Beacon deployment receipt is `20261206-020222-e30fb4e0`. The installed mission database still matches the original.
 
 The Masks Cultivator discovery deployment receipt is `20261206-020400-acbd4d9f`.
+
+The Framed secret credit and Precious Cargo hatch animation deployment receipt is `20261206-151754-69c791d2`. The combined diagnostics were rolled back before deploying the two verified script files. The Normal evidence is in `.local/validation/mission-audit-batch-darkscript.log`.
+
+The Kidnap patrol, sensor, and Cavador deployment receipt is `20261206-152249-2cb17d92`. The diagnostic DML and shortened sensor timer were removed before the clean script deployment. The Normal observations and remaining natural-play checks are in [EXPERIMENTS.md](EXPERIMENTS.md#kidnap-patrol-and-excavation-sensors).
 
 ## Reproduce the playtest
 

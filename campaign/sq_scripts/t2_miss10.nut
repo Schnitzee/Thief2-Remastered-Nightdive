@@ -1,0 +1,92 @@
+// Trail of Blood's doll summons the original ghost when its carrier is cornered.
+class DewDropDoll extends SqRootScript
+{
+    function OnSim()
+    {
+        if (message().starting && !IsDataSet("Used") && !IsDataSet("WatchTimer"))
+            ScheduleCheck();
+    }
+
+    function ScheduleCheck()
+    {
+        SetData("WatchTimer", SetOneShotTimer("DewdropThreat", 3.0));
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "DewdropThreat")
+            return;
+        ClearData("WatchTimer");
+        if (!IsDataSet("Used") && !SummonIfCornered())
+            ScheduleCheck();
+    }
+
+    function SummonIfCornered()
+    {
+        local containment = Link.GetOne("~Contains", self);
+        if (!containment)
+            return false;
+        local carrier = LinkDest(containment);
+        local position = Object.Position(carrier);
+        local nearby = false;
+        local mechanists = 0;
+        foreach (link in Link.GetAll("~AIAttack", carrier))
+        {
+            local attacker = LinkDest(link);
+            if (!Object.InheritsFrom(attacker, "Mechanist"))
+                continue;
+            ++mechanists;
+            if ((Object.Position(attacker) - position).Length() <= 10.0)
+                nearby = true;
+        }
+        if (mechanists < 3 || !nearby)
+            return false;
+
+        foreach (link in Link.GetAll("ScriptParams", self))
+        {
+            if (LinkTools.LinkGetData(link, "") != "myghost")
+                continue;
+            local ghost = LinkDest(link);
+            if (Object.Teleport(ghost, position + vector(0, 0, 4), vector()) < 0)
+                return false;
+            SetData("Used", true);
+            DrkPowerups.TriggerWorldFlash(ghost);
+            SendMessage(ghost, "PowerOn");
+            if (Engine.ConfigIsDefined("t2compat_trace"))
+                print("[T2Compat miss10] Dewdrop flash at " + ghost + " with " + mechanists + " Mechanists attacking");
+            return true;
+        }
+        return false;
+    }
+}
+
+class DewDropGhost extends SqRootScript
+{
+    function OnPowerOn()
+    {
+        if (IsDataSet("Powered"))
+            return;
+        SetData("Powered", true);
+        local started = Sound.PlaySchemaAtObject(self, "pg31001c", self);
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat miss10] Dewdrop schema started=" + started);
+        SetOneShotTimer("DewdropFade", 1.0, 1);
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "DewdropFade")
+            return;
+        local seconds = message().data;
+        if (seconds >= 24)
+        {
+            if (Engine.ConfigIsDefined("t2compat_trace"))
+                print("[T2Compat miss10] Dewdrop ghost expired");
+            Object.Destroy(self);
+            return;
+        }
+        Property.SetSimple(self, "RenderAlpha", Property.Get(self, "RenderAlpha") * 0.9);
+        Property.SetSimple(self, "SelfLit", (Property.Get(self, "SelfLit") * 0.9).tointeger());
+        SetOneShotTimer("DewdropFade", 1.0, seconds + 1);
+    }
+}

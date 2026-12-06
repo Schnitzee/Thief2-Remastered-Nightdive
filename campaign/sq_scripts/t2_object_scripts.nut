@@ -13,6 +13,19 @@ class TransformLock extends SqRootScript
     }
 }
 
+// Keep the authored hatch joints in step with the native door.
+class SubDoorJoints extends SqRootScript
+{
+    function OnDoorOpening() { MoveJoints(eTweqDo.kTweqDoReverse); }
+    function OnDoorClose() { MoveJoints(eTweqDo.kTweqDoForward); }
+
+    function MoveJoints(direction)
+    {
+        if (Property.Possessed(self, "CfgTweqJoints"))
+            ActReact.React("tweq_control", 1.0, self, 0, eTweqType.kTweqTypeJoints, direction);
+    }
+}
+
 // Evidence items stay in the mission's linked room after being dropped.
 class TrigRoomDeposit extends SqRootScript
 {

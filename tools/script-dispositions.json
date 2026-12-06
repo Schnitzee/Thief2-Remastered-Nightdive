@@ -22,6 +22,11 @@
     "verification": "miss1 Normal, original route, picking and escort; EXPERIMENTS.md",
     "services": ["AI.Signal", "Link", "Property", "Sound", "timer"]
   },
+  "BlueLightSensor": {
+    "status": "port-verified",
+    "verification": "Kidnap Normal sensor 547 sent two arrival messages and one delayed departure to its linked receiver. Return canceled the first close. The diagnostic used eight seconds; the default four-minute timer and physical doors remain pending.",
+    "services": ["ScriptParams", "Object.Position", "ControlDevice", "Locked.IsLocked", "ScriptTiming", "timer"]
+  },
   "BotStationBot": {
     "status": "port-implemented",
     "verification": "Soulforge Normal accepted routes 1056 to 1062 and 1058 to 1061. Arrival, patrol handoff, and timed release await gameplay checks.",
@@ -151,6 +156,14 @@
     "status": "port-implemented",
     "replacement": "T2CourierNoteRead",
     "verification": "Unverified draft for inventory use, pursuit distance and letter release. The attachment passed static checks."
+  },
+  "DewDropDoll": {
+    "status": "port-verified",
+    "verification": "A Normal diagnostic verified the authored attacker count and distance gates and a single world flash service call. Natural blinding remains open."
+  },
+  "DewDropGhost": {
+    "status": "port-implemented",
+    "verification": "Normal diagnostic verified placement, opacity and light fade, and removal at 24 seconds. The original voice schema did not start."
   },
   "Courier": {
     "status": "port-implemented",
@@ -298,9 +311,29 @@
       }
     ]
   },
+  "MrCavador": {
+    "status": "port-verified",
+    "verification": "Kidnap Normal diagnostic knockout removed incoming guard watch links without failing Cavador's survival goal. The slain message failed it. Physical knockout and extraction remain pending.",
+    "services": ["AIWatchObj", "Quest", "Knockout", "Slain"]
+  },
+  "RandPatrolPt": {
+    "status": "port-verified",
+    "verification": "Kidnap Normal route 2 retained its five original gates and the other branches lost their patrol links. Natural patrol, the other routes, and difficulty variants remain pending.",
+    "services": ["TrapQVar", "Quest", "Data.RandInt", "Engine.ConfigGetInt", "Object.Destroy"]
+  },
+  "SubDoorJoints": {
+    "status": "port-verified",
+    "verification": "Precious Cargo Normal hatches 164 and 237 opened and closed with the original reverse and forward joint directions respectively. Manual use and other hatch variants remain pending.",
+    "services": ["DoorOpening", "DoorClose", "ActReact.React", "CfgTweqJoints"]
+  },
   "TrapDoorLock": {
     "status": "port-implemented",
     "verification": "Bank receivers accept the original TrapLock and TrapUnlock messages. Actual door and key interactions need checks."
+  },
+  "TrapFindSecret": {
+    "status": "port-verified",
+    "verification": "Framed Normal used the original sconce link to award one credit and clear the Hidden flag on trap 2044. The trap locked and closing the door preserved the credit. The second Framed secret remains pending.",
+    "services": ["DarkStat", "DarkGame.FoundObject", "TrapFlags", "Locked"]
   },
   "TrapTeleporter": {
     "status": "native-mismatch",

@@ -55,6 +55,15 @@ class T2LinkedPatrolTrap extends T2QuestDeviceTrap
     }
 }
 
+class TrapFindSecret extends T2QuestDeviceTrap
+{
+    function Activate(turnOn)
+    {
+        if (turnOn && Property.Possessed(self, "DarkStat") && (Property.Get(self, "DarkStat") & 4) != 0)
+            DarkGame.FoundObject(self);
+    }
+}
+
 // Attach only to authored keypad digit operations and their reset traps.
 class T2SetQuestDigits extends T2QuestDeviceTrap
 {
