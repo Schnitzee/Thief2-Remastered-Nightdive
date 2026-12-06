@@ -20,6 +20,8 @@
 
 ## Trace the Courier cemetery exit
 
+- The original `PaganAttack` relay links to `PaganPause`, which assigns the missing `StickingPoint` script. The port removes the Pagan's specific watch link on `TurnOn` and restores it on `TurnOff`. The relay, marker, and original watch link were checked statically. [Original StickingPoint behavior](https://thiefmissions.com/telliamed/scripts2.html#StickingPoint)
+
 - The original physics trigger `MawBounds` 389 already assigns `MawPortal`. The inventory found its original `miss8` class and no matching native remaster class. The port subscribes to entry into the authored bounds, forwards `PortalFade` to creatures, and supplies the original exit objective and ending timer when Garrett enters. A previously failed objective stays failed. The campaign order still leads directly to Trail of Blood. Static assignment and order checks passed. The Pagan's response to `PortalFade` and the end-to-end progression still require a runtime check. [Original MawPortal behavior](https://thiefmissions.com/telliamed/scripts2.html#MawPortal)
 - The original letter, `TheNote` 735, assigns `GoalScroll`, `StdScroll`, `TrigWorldFocus` and `StdKey`. `GoalScroll` had no native match and the original read objective is mandatory. The generated DML replaces its slot with a focused inventory-use handler for objective 1 and the original `gar0804` cue. The existing scroll and focus path still use the original parchment and `VOReadNote` link. Static attachment and schema checks passed. The remaining distance, drop and handoff behavior still needs work. [Original GoalScroll behavior](https://thiefmissions.com/telliamed/scripts2.html#GoalScroll)
 

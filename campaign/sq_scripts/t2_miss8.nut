@@ -62,3 +62,24 @@ class T2CourierNoteRead extends SqRootScript
         Sound.PlaySchemaAmbient(self, "gar0804");
     }
 }
+
+// The cemetery ambush relay controls the Pagan's original pause marker.
+class StickingPoint extends SqRootScript
+{
+    function OnTurnOn()
+    {
+        local pagan = Object.Named("ThePagan");
+        if (!pagan)
+            return;
+        local watch = Link.GetOne("AIWatchObj", pagan, self);
+        if (watch)
+            Link.Destroy(watch);
+    }
+
+    function OnTurnOff()
+    {
+        local pagan = Object.Named("ThePagan");
+        if (pagan && !Link.AnyExist("AIWatchObj", pagan, self))
+            Link.Create("AIWatchObj", pagan, self);
+    }
+}
