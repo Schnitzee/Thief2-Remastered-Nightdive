@@ -152,8 +152,14 @@
   "TransformLock": {
     "status": "port-verified",
     "replacement": "TransformLock",
-    "verification": "Trail of Blood Normal activated the original model tweqs and cleared the key regions on both sockets. Shipping and save/load checks are pending.",
+    "verification": "Trail of Blood Normal activated both original ruby socket model tweqs. A Shipping Normal key-service test changed the gearbox model and unlocked its linked gate. The player verified the label on Expert. Save and load are pending.",
     "services": ["ActReact.React", "Property.Set"]
+  },
+  "TrigRoomDeposit": {
+    "status": "port-verified",
+    "replacement": "TrigRoomDeposit",
+    "verification": "Framed Normal kept the strongbox objective incomplete while held in Hagen's office, completed it on deposit and cleared it on pickup. The other authored deposits, manual controls and persistence are pending.",
+    "services": ["ObjRoomTransit", "Contained", "Route", "ControlDevice"]
   },
   "TrapRelay": {
     "status": "native-mismatch",

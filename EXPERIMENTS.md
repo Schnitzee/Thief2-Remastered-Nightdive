@@ -1,10 +1,17 @@
 # Experiments and findings
 
+## Framed evidence and vault
+
+- `TrigRoomDeposit` is assigned to Hagen's cloth and the strongbox. Their original `Route` links select the vault and Hagen's office. The common port tracks real room and containment events and sends on and off messages along the original quest-trap links. In a Normal remaster diagnostic, carrying the strongbox into the office left its goal unset. Dropping it completed the objective. Picking it up cleared the objective. The diagnostic staged the player and item and used the engine's containment service. See `.local/validation/framed-deposit-darkscript.log`. [Original deposit trigger reference](https://thiefmissions.com/telliamed/scripts.html#TrigRoomDeposit)
+- Direct activation of the vault's four original digit traps left `door_combo` at zero. Their append operator and the code trigger's suffix operator are Thief II extensions. The vault circuit also uses an `Odometer` display and `TrapRevert`, both absent from the requested native modules. The static assignment inventory finds five other odometers in Shipping… and Receiving and one in Soulforge. [Quest variable operations](https://thiefmissions.com/telliamed/qvars.html)
+
 ## Scouting orb
 
 - The imported gamesys attaches `CamGrenade` to the orb archetype and `CamReturn` to Garrett. The stock module descriptors identify both as Thief II scripts, and the native remaster module scan found neither implementation. The original orb checks velocity once per second with a squared speed threshold of 4 and also acts on the physics sleep event. The original activation removes the launch responsibility link, and `CamReturn` reacts to positive damage. [Original script reference](https://thiefmissions.com/telliamed/scripts.html#CamGrenade) · [Thief II manual](https://www.notice-facile.com/en/manual/2418986/p%2Bc%2Bthief-2)
 - A temporary Shipping… and Receiving Normal probe supplied a stock orb to Garrett. Inventory Use invoked the inherited native throw on object 2173 and removed it from inventory. Physics reported that the orb was asleep, and `Camera.DynamicAttach` switched the camera parent from Garrett 2065 to the orb. A physical Attack input returned it to Garrett. This exercised the real throw and native return controls. See `.local/validation/scouting-orb-service-test-darkscript.log`.
 - The shared port uses the original throw link and Garrett's existing flash effect. It relies on the remaster's camera and inventory services for view control, launch, and retrieval. The inventory finds 37 original orb assignments across 14 missions. Gameplay checks for damage return, flash, retrieval and rethrow, and save and load remain open.
+- The player accepted the deployed orb behavior. The release trace independently confirmed that the thrown orb became the camera and that its launch responsibility link was removed. See `.local/validation/scouting-orb-release-darkscript.log`.
+- The remaster registers Garrett's mechanical eye commands `zoominsome`, `zoomoutsome`, and `zoomoutfull`. The player confirmed working zoom with original key assignments `]`, `[`, and `P` in an isolated profile. The test bindings were removed after verification.
 
 ## Eavesdropping and Angelwatch audio
 
@@ -89,5 +96,9 @@ The trace recorded torch 58 sending `TurnOff` to relay 316 and the relay sending
 ## Shared lock behavior
 
 Shipping… and Receiving has a direct `TransformLock` attachment on shipping label 320 and an inherited attachment on metal gearbox 1960. Both have the original model tweqs, lock, and key region. The shared Squirrel implementation uses the unlock event to activate those models and clear the lock's region mask. The requested native module candidates lack that class. The stock mission assigns `TrolRoutePrinter` to a patrol point, but no matching class name appeared in the shipped legacy modules. It remains an investigation lead. [Original Dark Engine script reference](https://thiefmissions.com/telliamed/scripts.html#TransformLock)
+
+A temporary Normal test called the remaster's key service with stock gear 1961 and gearbox 1960. The existing port handled `NowUnlocked`, changed `glocmet0` to `glocmet1`, cleared key region 2, and unlocked the original linked gate 878. The test exercised the lock circuit directly. Carrying and using the gear by hand remains open. On Normal, the original difficulty rules remove the false label and its destination and leave objective 2 inactive. Its minimum difficulty is Hard. The remaster found the base game's `t1fixed` mission patch and rejected it by fingerprint. See `.local/validation/shipping-key-service-darkscript.log`.
+
+The player verified that the shipping label worked on Expert.
 - The remaster's `-userpath` switch redirected Dark script logging, game settings, and test saves to the workspace. KEX's bootstrap log used the standard diagnostic location. Diagnostic logs were read or copied out for evidence.
 - The NewDark service reference selects different calls by game mode. Examples include the extra stimulus-source argument and network sound calls in the Thief II interface. The rescue port uses remaster-supported AI, sound, links, properties, and quest services. This avoids rebuilding legacy native modules against the wrong service ABI.

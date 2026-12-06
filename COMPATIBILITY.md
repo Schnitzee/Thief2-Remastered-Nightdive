@@ -36,6 +36,8 @@ The security traces use forced high alerts to isolate the engine message dispatc
 
 The Shipping… and Receiving Normal probe used Garrett's inventory control to throw a stock orb. The camera attached when physics reported that it had settled, and Attack returned the camera to Garrett. The shared port also implements the original speed check, the activation flash and return on damage. Those paths, physical retrieval and rethrow, and save and load still need gameplay verification.
 
+The player accepted the scouting orb for now and verified that Garrett's mechanical eye zoom works with the remaster's native commands. Further tool checks follow the mission-specific audit.
+
 ## Trail of Blood
 
 | Interaction | Evidence |
@@ -53,8 +55,8 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 | Mission | Database | Status |
 | --- | --- | --- |
 | Running Interference | `miss1.mis` | Completed on Normal. Hard and Expert verification pending. |
-| Shipping… and Receiving | `miss2.mis` | Scouting orb throw, settled camera attachment, and Attack return verified with an isolated Normal probe. Check orb retrieval, damage return and persistence, shipping label replacement, the gearbox, warehouse controls, and tutorial cues. |
-| Framed | `miss4.mis` | Camera-to-turret alert verified on Normal with an isolated stimulus. Check natural firing, vault security, planting the strongbox, returning Mosley's key, and lockpick training. |
+| Shipping… and Receiving | `miss2.mis` | The player verified the label swap on Expert. A Normal key-service probe verified the gearbox model change and release of the original linked gate. Check manual gear use, warehouse controls, and tutorial cues. |
+| Framed | `miss4.mis` | Normal diagnostics verified camera-to-turret alert and that dropping the strongbox in Hagen's office completes its objective. Picking it back up clears the objective. The vault's digit traps leave the combination unchanged. Check the other evidence deposit, vault controls, key return, and natural firing. |
 | Ambush! | `miss5.mis` | Check the coat hanger and Garrett's equipment stash, carried loot, the city gate mechanism, and extraction. |
 | Eavesdropping | `miss6.mis` | The player verified the midnight bell and Karras and Truart conversation. The Normal trace confirmed variant 1 selected the matching speech and replaced the decoy with the real key. Check full playback timing, the other variants, the alternate listening room, wax, and returning the key. |
 | First City Bank and Trust | `miss7.mis` | Normal startup selection and camera-to-guard dispatch verified. Check guard arrival, the vault combination, locking bars, security systems, and wax cylinder retrieval. |
