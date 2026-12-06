@@ -2,7 +2,6 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 $Workspace = Split-Path -Parent $PSScriptRoot
-$Game = [IO.Path]::GetFullPath($GamePath)
 $BackupRoot = Join-Path $Workspace 'backups'
 
 function Resolve-ScopedPath {
@@ -25,6 +24,42 @@ function Resolve-ScopedPath {
         }
     }
     return $path
+}
+
+function Resolve-GameInstallation {
+    param([Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$GamePath,
+        [switch]$AllowMissingCampaign)
+
+    $item = Get-Item -LiteralPath $GamePath -Force
+    if ($item.PSProvider.Name -ne 'FileSystem' -or !$item.PSIsContainer) {
+        throw 'GamePath must be an existing filesystem directory.'
+    }
+    # Accept either the installation root or its exact fms/Thief2 directory.
+    if ($item.Name -ieq 'Thief2' -and $item.Parent -and $item.Parent.Name -ieq 'fms') {
+        $item = $item.Parent.Parent
+    }
+    $gameRoot = $item.FullName
+    $exe = Resolve-ScopedPath $gameRoot 'Thief1Remastered.exe'
+    if (!(Test-Path -LiteralPath $exe -PathType Leaf)) {
+        throw "Not a Thief Remastered installation (executable missing): $gameRoot"
+    }
+    $campaignPath = Resolve-ScopedPath $gameRoot 'fms/Thief2'
+    if ($AllowMissingCampaign -and !(Test-Path -LiteralPath $campaignPath)) {
+        return [pscustomobject]@{ Game = $gameRoot; Campaign = $campaignPath }
+    }
+    if (!(Test-Path -LiteralPath $campaignPath -PathType Container)) {
+        throw "Imported Thief II campaign not found: $campaignPath"
+    }
+    foreach ($required in @('dark.gam', 'miss1.mis')) {
+        $requiredPath = Resolve-ScopedPath $campaignPath $required
+        if (!(Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
+            throw "Imported Thief II campaign is incomplete (missing $required): $campaignPath"
+        }
+    }
+    return [pscustomobject]@{
+        Game = $gameRoot
+        Campaign = (Get-Item -LiteralPath $campaignPath -Force).FullName
+    }
 }
 
 function Get-FileState {
@@ -58,11 +93,4 @@ function Enter-DeploymentLock {
     $lockPath = Resolve-ScopedPath $Workspace 'backups\.lock'
     [void][IO.Directory]::CreateDirectory($BackupRoot)
     return [IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None')
-}
-
-$Campaign = Resolve-ScopedPath $Game 'fms\Thief2'
-if (!(Test-Path -LiteralPath (Join-Path $Game 'Thief1Remastered.exe') -PathType Leaf) -or
-    !(Test-Path -LiteralPath (Join-Path $Campaign 'dark.gam') -PathType Leaf) -or
-    !(Test-Path -LiteralPath (Join-Path $Campaign 'miss1.mis') -PathType Leaf)) {
-    throw "Supply the remaster installation with an imported Thief2 campaign: $Game"
 }

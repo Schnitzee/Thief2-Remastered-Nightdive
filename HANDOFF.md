@@ -8,13 +8,26 @@ The campaign uses the verified Running Interference DML and Squirrel port, the s
 
 The first library batch adds the reusable camera and turret scripts and three general AI handlers. First City Bank and Trust uses its original guard summoners, lobby camera response, door messages, and difficulty selection. Soulforge uses its original bot stations and room speakers. Its one-shot intro relay has a fingerprinted slot replacement generated from `tools/attachments/miss16-camera-relay.json`.
 
-## Deploy and roll back
+## Import, deploy and roll back
 
-From the workspace in PowerShell 7, with the remaster closed:
+For an existing Thief II import, open PowerShell 7 in this repository with the remaster closed and run:
 
 ```powershell
+./scripts/Deploy.ps1
+```
+
+Enter the Thief Remastered installation folder at the prompt. For a fresh import or deployment with explicit paths, use:
+
+```powershell
+$original = Read-Host 'Original Thief II installation root'
 $game = Read-Host 'Thief Remastered installation root'
+./scripts/Import-Thief2.ps1 -Thief2Path $original -GamePath $game
 ./scripts/Deploy.ps1 -GamePath $game
+```
+
+The importer creates a fresh campaign and refuses an existing `fms/Thief2` directory. Supply the same remaster path and the printed receipt ID to roll back:
+
+```powershell
 ./scripts/Rollback.ps1 -GamePath $game -BackupId '<printed-backup-id>'
 ```
 

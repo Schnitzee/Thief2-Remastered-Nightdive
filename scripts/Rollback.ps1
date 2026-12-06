@@ -5,6 +5,7 @@ param(
 )
 
 . (Join-Path $PSScriptRoot 'Deployment.Common.ps1')
+$Campaign = (Resolve-GameInstallation -GamePath $GamePath).Campaign
 
 $lock = Enter-DeploymentLock
 try {

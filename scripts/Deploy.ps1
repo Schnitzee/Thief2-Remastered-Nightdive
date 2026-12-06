@@ -1,10 +1,17 @@
 #Requires -Version 7.0
+[CmdletBinding()]
 param(
-    [Parameter(Mandatory)][string]$GamePath,
+    [ValidateNotNullOrEmpty()][string]$GamePath,
     [string]$Payload = (Join-Path (Split-Path -Parent $PSScriptRoot) 'campaign')
 )
 
 . (Join-Path $PSScriptRoot 'Deployment.Common.ps1')
+
+if (!$PSBoundParameters.ContainsKey('GamePath')) {
+    $GamePath = (Read-Host 'Thief Remastered installation folder').Trim().Trim('"')
+    if (!$GamePath) { throw 'Enter the Thief Remastered installation folder.' }
+}
+$Campaign = (Resolve-GameInstallation -GamePath $GamePath).Campaign
 
 $payloadRoot = [IO.Path]::GetFullPath($Payload)
 $relativePayload = [IO.Path]::GetRelativePath($Workspace, $payloadRoot)
@@ -20,6 +27,7 @@ $files = @(Get-ChildItem -LiteralPath $payloadRoot -Recurse -File -Force |
     Sort-Object { $_.Extension -eq '.dml' }, FullName)
 if (!$files.Count) { throw "Payload is empty: $payloadRoot" }
 
+Write-Output "Deployment destination: $Campaign"
 $lock = Enter-DeploymentLock
 try {
     $id = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
