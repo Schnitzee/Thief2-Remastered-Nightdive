@@ -12,3 +12,47 @@ class TransformLock extends SqRootScript
             print("[T2Compat] TransformLock handled NowUnlocked for " + self);
     }
 }
+
+// Evidence items stay in the mission's linked room after being dropped.
+class TrigRoomDeposit extends SqRootScript
+{
+    function OnObjRoomTransit()
+    {
+        local room = message().ToObjId;
+        local targetRoom = false;
+        foreach (link in Link.GetAll("Route", self))
+        {
+            local target = LinkDest(link);
+            if (room == target || (room && Object.InheritsFrom(room, target)))
+            {
+                targetRoom = true;
+                break;
+            }
+        }
+        SetData("InTargetRoom", targetRoom);
+        SetDeposited(targetRoom && !Link.AnyExist("~Contains", self));
+    }
+
+    function OnContained()
+    {
+        if (message().event == eContainsEvent.kContainAdd)
+            SetDeposited(false);
+        else if (message().event == eContainsEvent.kContainRemove && IsDataSet("InTargetRoom"))
+            SetDeposited(GetData("InTargetRoom"));
+    }
+
+    function SetDeposited(deposited)
+    {
+        if (deposited == IsDataSet("Deposited"))
+            return;
+        if (deposited)
+            SetData("Deposited", true);
+        else
+            ClearData("Deposited");
+
+        local event = deposited ? "TurnOn" : "TurnOff";
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat] TrigRoomDeposit " + self + " " + event);
+        Link.BroadcastOnAllLinks(self, event, "ControlDevice");
+    }
+}

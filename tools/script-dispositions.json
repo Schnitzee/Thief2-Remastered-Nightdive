@@ -50,6 +50,16 @@
     "verification": "Bank Normal startup selected and omitted six original optional cameras. Linked components and other difficulties need checks.",
     "services": ["Quest", "Data.RandInt", "Object.InheritsFrom", "Object.Destroy", "Link"]
   },
+  "CamGrenade": {
+    "status": "port-implemented",
+    "verification": "Shipping and Receiving Normal verified native inventory throw, settled camera attachment, and Attack return with the workspace probe. Flash, pickup, repeat use and save/load need checks.",
+    "services": ["CulpableFor", "Physics.SubscribeMsg", "Physics.GetVelocity", "Camera.DynamicAttach", "DrkPowerups.TriggerWorldFlash"]
+  },
+  "CamReturn": {
+    "status": "port-implemented",
+    "verification": "Original positive damage handler is implemented using the camera service. A damage test while viewing an orb is pending.",
+    "services": ["Damage", "Camera.GetCameraParent", "Camera.CameraReturn"]
+  },
   "CleanUpAttack": {
     "status": "port-implemented",
     "verification": "Original AIModeChange to Dead sends AbortAttack. The matching message and knockout path need runtime checks."
@@ -142,8 +152,14 @@
   "TransformLock": {
     "status": "port-verified",
     "replacement": "TransformLock",
-    "verification": "Trail of Blood Normal activated the original model tweqs and cleared the key regions on both sockets. Shipping and save/load checks are pending.",
+    "verification": "Trail of Blood Normal activated both original ruby socket model tweqs. A Shipping Normal key-service test changed the gearbox model and unlocked its linked gate. The player verified the label on Expert. Save and load are pending.",
     "services": ["ActReact.React", "Property.Set"]
+  },
+  "TrigRoomDeposit": {
+    "status": "port-verified",
+    "replacement": "TrigRoomDeposit",
+    "verification": "Framed Normal kept the strongbox objective incomplete while held in Hagen's office, completed it on deposit and cleared it on pickup. The other authored deposits, manual controls and persistence are pending.",
+    "services": ["ObjRoomTransit", "Contained", "Route", "ControlDevice"]
   },
   "TrapRelay": {
     "status": "native-mismatch",

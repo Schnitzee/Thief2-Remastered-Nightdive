@@ -12,6 +12,12 @@ Trail of Blood now uses the shared `Phantom` and `TrigOBBPlayer` ports. The play
 
 Eavesdropping restores the bell, the Karras and Truart conversation, and the linked random key selection. The player verified the bell and dialogue in the remaster. The Normal trace verified the first recording variant and its matching original key location. The complete dialogue timing and wax and key-return interactions still need checks.
 
+The shared scouting orb port restores camera attachment after the existing engine throw. Shipping… and Receiving verified the inventory throw, a settled orb becoming the camera, and native Attack returning the view. The player accepted the orb for now and verified native mechanical eye zoom. Prioritize mission-specific events in campaign order on `codex/development`.
+
+In Shipping… and Receiving, a Normal key-service test verified that the original metal gear changes the gearbox model and unlocks its linked gate. The player verified the shipping label swap on Expert.
+
+Framed's shared `TrigRoomDeposit` port was verified with the original strongbox and quest trap on Normal. The player's inventory presence suppressed the objective, a drop in the correct room completed it, and pickup cleared it. The vault probe found that the remaster's native quest-var traps leave the combination at zero. Restore the decimal keypad operations, original revert relay and odometer before validating full vault behavior.
+
 ## Import, deploy and roll back
 
 For an existing Thief II import, open PowerShell 7 in this repository with the remaster closed and run:
@@ -42,6 +48,8 @@ The library batch deployment receipts, from newest to oldest, are `20261205-1846
 The Trail of Blood production deployment receipt is `20261205-235204-4de2e85a`. The two test deployments were rolled back before applying it.
 
 The Eavesdropping production deployment receipt is `20261206-002454-a85e416f`. The temporary listening-room and recording probes were removed before deployment.
+
+The scouting orb production deployment receipt is `20261206-004028-293869a7`.
 
 ## Reproduce the playtest
 
@@ -84,10 +92,11 @@ Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Use th
 
 ## Remaining work
 
+- Prioritize mission-specific interactions in the order listed in [COMPATIBILITY.md](COMPATIBILITY.md). Then verify scouting orb recovery and a second throw, positive damage return, the activation flash, and save and restore of the camera state.
 - Verify the full Eavesdropping audio sequence, its alternate listening room and location variants, and the wax and key-return sequence. In Life of the Party, confirm the remaining five recordings and the final objective transition.
 - Revisit used ruby removal in Trail of Blood separately. Inspect the remaster's frob event delivery and which native key behaviors can be reused before replacing any shared key handling.
 - Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.
 - Check the scope of the base achievement patch. The Garrett script-slot adjustment was verified in the completed Normal run.
-- Verify Shipping… and Receiving's transformer locks, plus natural Framed and bank security response, on a fresh run. Preserve campaign order for mission completion and difficulty checks.
+- Verify Shipping… and Receiving's warehouse controls and manual gear use. Check natural Framed and bank security response on fresh runs. Preserve campaign order for mission completion and difficulty checks.
 - Assess high-reuse class families from the inventory, especially body carrying, noisemaker and suspicious behavior, timed potions, and the remaining robot lifecycle. Check native equivalents and the source service dependencies before translating them.
 - Verify camera power switches, turret firing and shutdown, bank guard arrival and difficulty variants, and saving and loading during an active alarm or announcement. Continue the mission-specific library batches in campaign order.
