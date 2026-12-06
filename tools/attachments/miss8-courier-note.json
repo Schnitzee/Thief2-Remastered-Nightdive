@@ -1,0 +1,20 @@
+{
+  "database": "miss8.mis",
+  "fingerprint": {
+    "quest": { "name": "T2origmis", "value": 1 },
+    "names": [
+      { "id": 735, "name": "TheNote" },
+      { "id": 1174, "name": "VOReadNote" }
+    ]
+  },
+  "slots": [
+    {
+      "id": 735,
+      "slot": 0,
+      "original": "GoalScroll",
+      "replacement": "T2CourierNoteRead",
+      "controlDevice": [1174],
+      "comment": "Restore the read objective and cue on the original scroll."
+    }
+  ]
+}

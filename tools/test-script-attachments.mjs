@@ -49,4 +49,8 @@ const bank = JSON.parse(readFileSync(new URL("./attachments/miss7-vault-inverter
 const bankPatch = readFileSync(new URL("../campaign/miss7.mis.dml", import.meta.url), "utf8");
 assert.equal(renderScriptPatch(campaign, bank), bankPatch.replaceAll("\r\n", "\n"));
 
-console.log("Verified the Shipping, Framed, Eavesdropping, Bank and Soulforge attachments and six rejection cases.");
+const courier = JSON.parse(readFileSync(new URL("./attachments/miss8-courier-note.json", import.meta.url), "utf8"));
+const courierPatch = readFileSync(new URL("../campaign/miss8.mis.dml", import.meta.url), "utf8");
+assert.equal(renderScriptPatch(campaign, courier), courierPatch.replaceAll("\r\n", "\n"));
+
+console.log("Verified the Shipping, Framed, Eavesdropping, Bank, Courier and Soulforge attachments and six rejection cases.");
