@@ -84,11 +84,17 @@ class LoudspeakerRelay extends SqRootScript
         }
 
         local count = 0;
+        local targets = "";
         foreach (link in Link.GetAll("ControlDevice", self))
         {
-            if (Sound.PlaySchemaAtObject(self, schema, LinkDest(link)))
+            local speaker = LinkDest(link);
+            if (Sound.PlaySchemaAtObject(self, schema, speaker))
+            {
                 count++;
+                targets += " " + speaker;
+            }
         }
+        print("[intercom probe] accepted " + Object.GetName(schema) + " targets=" + targets);
         if (count > 0)
         {
             SetData("CurrentSchema", schema);
@@ -106,7 +112,7 @@ class LoudspeakerRelay extends SqRootScript
         if (message().name.tolower() != Object.GetName(schema).tolower())
             return;
 
-        local remaining = GetData("SchemaCount") - 1;
+        print("[intercom probe] completed " + Object.GetName(schema) + " at ms=" + message().time + " target=" + message().targetObject); local remaining = GetData("SchemaCount") - 1;
         if (remaining > 0)
         {
             SetData("SchemaCount", remaining);
