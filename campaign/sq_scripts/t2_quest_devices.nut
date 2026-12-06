@@ -46,6 +46,15 @@ class T2QuestDeviceTrap extends SqRootScript
     }
 }
 
+class T2LinkedPatrolTrap extends T2QuestDeviceTrap
+{
+    function Activate(turnOn)
+    {
+        foreach (link in Link.GetAll("ControlDevice", self))
+            Property.SetSimple(LinkDest(link), "AI_Patrol", turnOn);
+    }
+}
+
 // Attach only to authored keypad digit operations and their reset traps.
 class T2SetQuestDigits extends T2QuestDeviceTrap
 {

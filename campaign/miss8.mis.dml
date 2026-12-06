@@ -5,10 +5,37 @@ FINGERPRINT
     QVAR T2origmis == 1
     NAME 735 "TheNote"
     NAME 1174 "VOReadNote"
+    NAME 321 "Firstguy"
+    NAME 281 "ThePagan"
 }
 
-// Restore the read objective and cue on the original scroll.
+// Restore the letter's inventory use, placement and tracking.
 ObjProp 735 "Scripts"
 {
     "Script 0" "T2CourierNoteRead"
+}
+
+// Thief II patrol traps change the linked AI's patrol state.
++ObjProp 823 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 825 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 897 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 299 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
 }

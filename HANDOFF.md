@@ -28,7 +28,7 @@ The Bank retains native knob animation and requirement traps. The missing lever 
 
 Blackmail's original discovery conversation changed the displayed objectives after its original relay was stimulated on Normal. Physical room entry and evidence collection remain open. Continue with the courier's note lifecycle and cemetery scene in `miss8.mis`. Mosley is object 321, `TheNote` is 735, the Pagan is 281, and `MawBounds` is 389. The imported mission already stores the patrol spots, stakeout delays, and watch links.
 
-The courier's original `MawBounds` now has a Squirrel `MawPortal` implementation. The letter uses a scoped inventory-read port for its mandatory objective and voice cue. Static checks confirmed the assignments and Trail of Blood successor. Run the physical letter read and bounds crossing, then address the note's distance and drop handling and the Pagan's ambush and `PortalFade` receiver.
+Trace the Courier has an **unverified draft** for letter tracking and release, Mosley's original stakeout dispatch, the four linked patrol traps, the Pagan's pickup and ambush, and portal cleanup at the existing `MawBounds` trigger. Two staged Normal runs ended when Mosley spotted Garrett before dropping the letter. The draft was archived for Git review and the diagnostic payloads were rolled back from the installed campaign. Resume with a full handoff and ambush check in a fresh mission. The workspace probes and traces are under `.local/courier-handoff-probe/` and `.local/validation/`.
 
 The original cemetery relay can now remove and restore the Pagan's pause-marker watch link. The remaining Pagan ambush handlers and the in-game sequence still need verification.
 
