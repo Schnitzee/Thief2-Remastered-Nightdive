@@ -50,6 +50,16 @@
     "verification": "Bank Normal startup selected and omitted six original optional cameras. Linked components and other difficulties need checks.",
     "services": ["Quest", "Data.RandInt", "Object.InheritsFrom", "Object.Destroy", "Link"]
   },
+  "CamGrenade": {
+    "status": "port-implemented",
+    "verification": "Shipping and Receiving Normal verified native inventory throw, settled camera attachment, and Attack return with the workspace probe. Flash, pickup, repeat use and save/load need checks.",
+    "services": ["CulpableFor", "Physics.SubscribeMsg", "Physics.GetVelocity", "Camera.DynamicAttach", "DrkPowerups.TriggerWorldFlash"]
+  },
+  "CamReturn": {
+    "status": "port-implemented",
+    "verification": "Original positive damage handler is implemented using the camera service. A damage test while viewing an orb is pending.",
+    "services": ["Damage", "Camera.GetCameraParent", "Camera.CameraReturn"]
+  },
   "CleanUpAttack": {
     "status": "port-implemented",
     "verification": "Original AIModeChange to Dead sends AbortAttack. The matching message and knockout path need runtime checks."

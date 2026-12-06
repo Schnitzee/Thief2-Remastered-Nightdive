@@ -12,6 +12,8 @@ Trail of Blood now uses the shared `Phantom` and `TrigOBBPlayer` ports. The play
 
 Eavesdropping restores the bell, the Karras and Truart conversation, and the linked random key selection. The player verified the bell and dialogue in the remaster. The Normal trace verified the first recording variant and its matching original key location. The complete dialogue timing and wax and key-return interactions still need checks.
 
+The shared scouting orb port restores camera attachment after the existing engine throw. Shipping… and Receiving verified the inventory throw, a settled orb becoming the camera, and native Attack returning the view. Continue shared script audit work on `codex/development`.
+
 ## Import, deploy and roll back
 
 For an existing Thief II import, open PowerShell 7 in this repository with the remaster closed and run:
@@ -42,6 +44,8 @@ The library batch deployment receipts, from newest to oldest, are `20261205-1846
 The Trail of Blood production deployment receipt is `20261205-235204-4de2e85a`. The two test deployments were rolled back before applying it.
 
 The Eavesdropping production deployment receipt is `20261206-002454-a85e416f`. The temporary listening-room and recording probes were removed before deployment.
+
+The scouting orb production deployment receipt is `20261206-004028-293869a7`.
 
 ## Reproduce the playtest
 
@@ -84,6 +88,8 @@ Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Use th
 
 ## Remaining work
 
+- Verify scouting orb recovery and a second throw, positive damage return, the activation flash, and save and restore of the camera state.
+- Check the original mechanical-eye commands in the workspace profile. Then prioritize mission-specific interactions in the order listed in [COMPATIBILITY.md](COMPATIBILITY.md). Resume the remaining shared tools after those mission checks.
 - Verify the full Eavesdropping audio sequence, its alternate listening room and location variants, and the wax and key-return sequence. In Life of the Party, confirm the remaining five recordings and the final objective transition.
 - Revisit used ruby removal in Trail of Blood separately. Inspect the remaster's frob event delivery and which native key behaviors can be reused before replacing any shared key handling.
 - Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.

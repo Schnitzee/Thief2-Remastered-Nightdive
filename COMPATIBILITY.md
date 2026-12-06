@@ -32,6 +32,10 @@
 
 The security traces use forced high alerts to isolate the engine message dispatch. Soulforge's opening camera activated without the probe. Complete playthroughs of Framed, the bank, and Soulforge are pending.
 
+## Scouting orb
+
+The Shipping… and Receiving Normal probe used Garrett's inventory control to throw a stock orb. The camera attached when physics reported that it had settled, and Attack returned the camera to Garrett. The shared port also implements the original speed check, the activation flash and return on damage. Those paths, physical retrieval and rethrow, and save and load still need gameplay verification.
+
 ## Trail of Blood
 
 | Interaction | Evidence |
@@ -49,7 +53,7 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 | Mission | Database | Status |
 | --- | --- | --- |
 | Running Interference | `miss1.mis` | Completed on Normal. Hard and Expert verification pending. |
-| Shipping… and Receiving | `miss2.mis` | Unlocked after the Normal playtest. Check warehouse keypads, shipping label replacement, the gearbox, the scouting orb, and tutorial cues. |
+| Shipping… and Receiving | `miss2.mis` | Scouting orb throw, settled camera attachment, and Attack return verified with an isolated Normal probe. Check orb retrieval, damage return and persistence, shipping label replacement, the gearbox, warehouse controls, and tutorial cues. |
 | Framed | `miss4.mis` | Camera-to-turret alert verified on Normal with an isolated stimulus. Check natural firing, vault security, planting the strongbox, returning Mosley's key, and lockpick training. |
 | Ambush! | `miss5.mis` | Check the coat hanger and Garrett's equipment stash, carried loot, the city gate mechanism, and extraction. |
 | Eavesdropping | `miss6.mis` | The player verified the midnight bell and Karras and Truart conversation. The Normal trace confirmed variant 1 selected the matching speech and replaced the decoy with the real key. Check full playback timing, the other variants, the alternate listening room, wax, and returning the key. |

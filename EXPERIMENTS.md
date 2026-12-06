@@ -1,5 +1,11 @@
 # Experiments and findings
 
+## Scouting orb
+
+- The imported gamesys attaches `CamGrenade` to the orb archetype and `CamReturn` to Garrett. The stock module descriptors identify both as Thief II scripts, and the native remaster module scan found neither implementation. The original orb checks velocity once per second with a squared speed threshold of 4 and also acts on the physics sleep event. The original activation removes the launch responsibility link, and `CamReturn` reacts to positive damage. [Original script reference](https://thiefmissions.com/telliamed/scripts.html#CamGrenade) · [Thief II manual](https://www.notice-facile.com/en/manual/2418986/p%2Bc%2Bthief-2)
+- A temporary Shipping… and Receiving Normal probe supplied a stock orb to Garrett. Inventory Use invoked the inherited native throw on object 2173 and removed it from inventory. Physics reported that the orb was asleep, and `Camera.DynamicAttach` switched the camera parent from Garrett 2065 to the orb. A physical Attack input returned it to Garrett. This exercised the real throw and native return controls. See `.local/validation/scouting-orb-service-test-darkscript.log`.
+- The shared port uses the original throw link and Garrett's existing flash effect. It relies on the remaster's camera and inventory services for view control, launch, and retrieval. The inventory finds 37 original orb assignments across 14 missions. Gameplay checks for damage return, flash, retrieval and rethrow, and save and load remain open.
+
 ## Eavesdropping and Angelwatch audio
 
 - In the baseline Normal run, Garrett entered the authentic `ListenAtDoor` room and its entry event fired. The original `ListenClosely`, `SoundGuy`, and `KeyGuy` assignments had no remaster implementation. The key-location node still lacked a schema link and the real key stayed at its staging location. See `.local/validation/eavesdropping-baseline-darkscript.log`.
