@@ -1,0 +1,46 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 149 "TheRecording"
+    NAME 1626 "FrobTracker"
+}
+
+// The original inverter unlocks the vault controls and changes the indicator.
++ObjProp 101 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+    "Don't Inherit" TRUE
+}
+
+// These six inverted inputs recognize the alternate vault combination.
+ObjProp 1466 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+}
+
+ObjProp 1467 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+}
+
+ObjProp 1468 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+}
+
+ObjProp 1469 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+}
+
+ObjProp 1497 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+}
+
+ObjProp 1498 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+}

@@ -1,0 +1,225 @@
+{
+  "database": "miss2.mis",
+  "fingerprint": {
+    "quest": {
+      "name": "T2origmis",
+      "value": 1
+    },
+    "names": [
+      {
+        "id": 109,
+        "name": "Player Start"
+      },
+      {
+        "id": -2264,
+        "name": "CameraGrenade"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": 322,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"0666:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1906
+      ],
+      "comment": "Retain the mission's original keypad combinations and linked outputs."
+    },
+    {
+      "id": 1030,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"7002:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1028
+      ]
+    },
+    {
+      "id": 1034,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"0590:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        304
+      ]
+    },
+    {
+      "id": 1038,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"6013:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1012
+      ]
+    },
+    {
+      "id": 1039,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"5188:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1029
+      ]
+    },
+    {
+      "id": 1040,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"7933:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1016
+      ]
+    },
+    {
+      "id": 1041,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"0266:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        300
+      ]
+    },
+    {
+      "id": 1042,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"0457:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        302
+      ]
+    },
+    {
+      "id": 1043,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"0928:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1033
+      ]
+    },
+    {
+      "id": 1044,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"6937:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1010
+      ]
+    },
+    {
+      "id": 1045,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"7732:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1037
+      ]
+    },
+    {
+      "id": 1046,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"0624:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1021
+      ]
+    },
+    {
+      "id": 1068,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "trapQuest": "\"0457:door_combo",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ]
+    },
+    {
+      "id": 1069,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "trapQuest": "\"0000:door_combo",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ]
+    },
+    {
+      "id": 1271,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"0420:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1272
+      ]
+    },
+    {
+      "id": 1899,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": "\"7002:door_combo",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "controlDevice": [
+        1896,
+        1898
+      ]
+    }
+  ]
+}

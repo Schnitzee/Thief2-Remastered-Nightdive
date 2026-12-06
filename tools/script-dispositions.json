@@ -102,8 +102,32 @@
     "verification": "The priest's own ControlDevice relay is separate from the camera-driven intercom test"
   },
   "KeyGuy": {
+    "status": "port-verified",
+    "verification": "Eavesdropping Normal variant 1 placed the real key. The wrong room left the return goal incomplete, the authored room completed it, and pickup cleared it. The other locations, manual play and old saves remain pending."
+  },
+  "NaggingLever": {
+    "status": "port-verified",
+    "verification": "Bank Normal polled the six authored knob states and drove the original requirement traps. Manual knob frobs remain pending."
+  },
+  "SmoothRelay": {
+    "status": "port-verified",
+    "verification": "Bank Normal opened the original vault through both requirement paths in separate diagnostics. Cancellation timing and save/load remain pending."
+  },
+  "FrobTracker": {
     "status": "port-implemented",
-    "verification": "Eavesdropping Normal variant 1 relocated the real key using the original decoy link. The key-return goal and wax interaction still need work."
+    "verification": "Original 60-frob and eight-hour fallback. The threshold and timer remain pending."
+  },
+  "IveBeenFrobbed": {
+    "status": "port-implemented",
+    "verification": "Original frob message forwarding. Physical knob use remains pending."
+  },
+  "TheRecording": {
+    "status": "port-verified",
+    "verification": "Bank Normal confirmed m07wax playback started and finished without accepting a simultaneous request. Manual inventory use and the Blackmail copy remain pending."
+  },
+  "OhMyGod": {
+    "status": "port-verified",
+    "verification": "Blackmail Normal ran the original conversation after its room relay was stimulated. The objectives screen retired the confrontation and revealed the evidence goal. Natural room entry and evidence collection remain pending."
   },
   "ListenClosely": {
     "status": "port-implemented",
@@ -136,6 +160,26 @@
     "status": "port-implemented",
     "verification": "Eavesdropping Normal variant 1 installed the linked key-location schema. The other variants still need testing."
   },
+  "WaxCube": {
+    "status": "port-verified",
+    "verification": "A Normal diagnostic used the authored tool messages to create false and genuine impressions with the expected objective and model changes. Manual frobs and other key locations remain pending."
+  },
+  "WaxDoll": {
+    "status": "port-verified",
+    "verification": "Normal containment of the genuine wax set its goal and removing the wax cleared the goal. Naming after dialogue and persistence remain pending."
+  },
+  "PuttyKnife": {
+    "status": "port-implemented",
+    "verification": "The wax cube's cutout handler responded to a diagnostic message from the original knife. Manual frob delivery remains pending."
+  },
+  "BadKey": {
+    "status": "port-implemented",
+    "verification": "A decoy sent the diagnostic impression message without completing the objective. Manual frob delivery and the discovery cue remain pending."
+  },
+  "KillWax": {
+    "status": "port-implemented",
+    "verification": "The port sends native delete-tweq commands on containment changes. Delayed deletion remains pending."
+  },
   "StdDoor": {
     "status": "native-verified",
     "verification": "Native door operation used in the miss1 Normal rescue. Other flags, door classes and mission contexts need individual tests."
@@ -161,9 +205,37 @@
     "verification": "Framed Normal kept the strongbox objective incomplete while held in Hagen's office, completed it on deposit and cleared it on pickup. The other authored deposits, manual controls and persistence are pending.",
     "services": ["ObjRoomTransit", "Contained", "Route", "ControlDevice"]
   },
+  "Odometer": {
+    "status": "port-verified",
+    "replacement": "Odometer",
+    "verification": "Framed and Shipping Normal diagnostics animated native joints to show their authored keypad suffixes. Audio, Soulforge's instance, and persistence still need gameplay checks.",
+    "services": ["Quest.SubscribeMsg", "JointPos", "CfgTweqJoints", "TweqComplete", "Sound.PlaySchemaAtObject"]
+  },
+  "NumberButton": {
+    "status": "port-implemented",
+    "replacement": "NumberButton",
+    "verification": "Shipping's buttons appended their authored texture digits in a Normal diagnostic. Native StdButton supplies interaction, feedback, and link output. Manual activation and projectile collision still need gameplay checks.",
+    "services": ["FrobWorldEnd", "PhysCollision", "OTxtRepr0", "Quest", "StdButton"]
+  },
+  "TrapRevert": {
+    "status": "port-implemented",
+    "replacement": "TrapRevert",
+    "verification": "Attached to Framed's original reset circuit. The stock delay and reverse output still need a directed timer test.",
+    "services": ["ScriptTiming", "TrapFlags", "ControlDevice", "persistent timer"]
+  },
+  "TrapSetQVar": {
+    "status": "native-mismatch",
+    "verification": "Framed's native digit traps left the combination at zero. Scoped replacements verified digit entry and clear the cloth deposit objective on pickup. The original property strings and flags are preserved.",
+    "scopedPorts": [{"mission": 4, "object": 20, "replacement": "T2SetQuestDigits"}, {"mission": 4, "object": 340, "replacement": "T2SetQuestDigits"}]
+  },
+  "TrigQVar": {
+    "status": "native-mismatch",
+    "verification": "Framed matched the original four-digit suffix and controlled the vault door and camera. Shipping matched the four-digit suffix with a leading zero and opened the linked bay door.",
+    "scopedPorts": [{"mission": 2, "object": 1046, "replacement": "T2MatchQuestDigits"}, {"mission": 4, "object": 1065, "replacement": "T2MatchQuestDigits"}]
+  },
   "TrapRelay": {
     "status": "native-mismatch",
-    "verification": "miss1 object 316 forwarded the wrong polarity with the original flags 0x07",
+    "verification": "Running Interference, Framed and Bank contained native relays that ignored Thief II inversion flags. The Bank replacements are enumerated in tools/attachments/miss7-vault-inverters.json.",
     "scopedPorts": [
       {
         "mission": 1,
@@ -171,6 +243,13 @@
         "replacement": "T2RIExtinguishRelay",
         "status": "port-verified",
         "verification": "Fresh Normal run, a water arrow activated the original conversation"
+      },
+      {
+        "mission": 4,
+        "object": 342,
+        "replacement": "T2TrapRelay",
+        "status": "port-verified",
+        "verification": "The correct Normal vault code disabled the original camera, and the next invalid suffix re-enabled it."
       },
       {
         "mission": 16,

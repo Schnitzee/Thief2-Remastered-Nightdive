@@ -1,0 +1,96 @@
+{
+  "database": "miss7.mis",
+  "fingerprint": {
+    "quest": {
+      "name": "T2origmis",
+      "value": 1
+    },
+    "names": [
+      {
+        "id": 149,
+        "name": "TheRecording"
+      },
+      {
+        "id": 1626,
+        "name": "FrobTracker"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": 101,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2TrapRelay",
+      "suppressInherited": [
+        "TrapRelay"
+      ],
+      "controlDevice": [
+        98,
+        1087
+      ],
+      "comment": "The original inverter unlocks the vault controls and changes the indicator."
+    },
+    {
+      "id": 1466,
+      "slot": 0,
+      "original": "TrapRelay",
+      "replacement": "T2TrapRelay",
+      "trapFlags": 2,
+      "controlDevice": [
+        1457
+      ],
+      "comment": "These six inverted inputs recognize the alternate vault combination."
+    },
+    {
+      "id": 1467,
+      "slot": 0,
+      "original": "TrapRelay",
+      "replacement": "T2TrapRelay",
+      "trapFlags": 2,
+      "controlDevice": [
+        1457
+      ]
+    },
+    {
+      "id": 1468,
+      "slot": 0,
+      "original": "TrapRelay",
+      "replacement": "T2TrapRelay",
+      "trapFlags": 2,
+      "controlDevice": [
+        1457
+      ]
+    },
+    {
+      "id": 1469,
+      "slot": 0,
+      "original": "TrapRelay",
+      "replacement": "T2TrapRelay",
+      "trapFlags": 2,
+      "controlDevice": [
+        1457
+      ]
+    },
+    {
+      "id": 1497,
+      "slot": 0,
+      "original": "TrapRelay",
+      "replacement": "T2TrapRelay",
+      "trapFlags": 2,
+      "controlDevice": [
+        1457
+      ]
+    },
+    {
+      "id": 1498,
+      "slot": 0,
+      "original": "TrapRelay",
+      "replacement": "T2TrapRelay",
+      "trapFlags": 2,
+      "controlDevice": [
+        1457
+      ]
+    }
+  ]
+}

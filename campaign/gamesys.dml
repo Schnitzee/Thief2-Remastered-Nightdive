@@ -24,3 +24,10 @@ ObjProp "Garrett" "Scripts"
 {
     "Script 3" ""
 }
+
+// The Squirrel NumberButton supplies the decimal operation. The native
+// button still handles its model, sound and original ControlDevice links.
+ObjProp "NumberButton" "Scripts"
+{
+    "Script 1" "StdButton"
+}
