@@ -22,6 +22,11 @@
     "verification": "miss1 Normal, original route, picking and escort; EXPERIMENTS.md",
     "services": ["AI.Signal", "Link", "Property", "Sound", "timer"]
   },
+  "BlueLightSensor": {
+    "status": "port-verified",
+    "verification": "Kidnap Normal sensor 547 sent two arrival messages and one delayed departure to its linked receiver. Return canceled the first close. The diagnostic used eight seconds; the default four-minute timer and physical doors remain pending.",
+    "services": ["ScriptParams", "Object.Position", "ControlDevice", "Locked.IsLocked", "ScriptTiming", "timer"]
+  },
   "BotStationBot": {
     "status": "port-implemented",
     "verification": "Soulforge Normal accepted routes 1056 to 1062 and 1058 to 1061. Arrival, patrol handoff, and timed release await gameplay checks.",
@@ -305,6 +310,16 @@
         "verification": "Normal, original Once relay started a single four-part introduction"
       }
     ]
+  },
+  "MrCavador": {
+    "status": "port-verified",
+    "verification": "Kidnap Normal diagnostic knockout removed incoming guard watch links without failing Cavador's survival goal. The slain message failed it. Physical knockout and extraction remain pending.",
+    "services": ["AIWatchObj", "Quest", "Knockout", "Slain"]
+  },
+  "RandPatrolPt": {
+    "status": "port-verified",
+    "verification": "Kidnap Normal route 2 retained its five original gates and the other branches lost their patrol links. Natural patrol, the other routes, and difficulty variants remain pending.",
+    "services": ["TrapQVar", "Quest", "Data.RandInt", "Engine.ConfigGetInt", "Object.Destroy"]
   },
   "SubDoorJoints": {
     "status": "port-verified",
