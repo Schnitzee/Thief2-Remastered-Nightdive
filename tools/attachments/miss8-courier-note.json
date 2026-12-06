@@ -1,10 +1,27 @@
 {
   "database": "miss8.mis",
   "fingerprint": {
-    "quest": { "name": "T2origmis", "value": 1 },
+    "quest": {
+      "name": "T2origmis",
+      "value": 1
+    },
     "names": [
-      { "id": 735, "name": "TheNote" },
-      { "id": 1174, "name": "VOReadNote" }
+      {
+        "id": 735,
+        "name": "TheNote"
+      },
+      {
+        "id": 1174,
+        "name": "VOReadNote"
+      },
+      {
+        "id": 321,
+        "name": "Firstguy"
+      },
+      {
+        "id": 281,
+        "name": "ThePagan"
+      }
     ]
   },
   "slots": [
@@ -13,8 +30,63 @@
       "slot": 0,
       "original": "GoalScroll",
       "replacement": "T2CourierNoteRead",
-      "controlDevice": [1174],
-      "comment": "Restore the read objective and cue on the original scroll."
+      "controlDevice": [
+        1174
+      ],
+      "comment": "Restore the letter's inventory use, placement and tracking."
+    },
+    {
+      "id": 823,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2LinkedPatrolTrap",
+      "suppressInherited": [
+        "TrapPatrol"
+      ],
+      "trapFlags": 1,
+      "controlDevice": [
+        749
+      ],
+      "comment": "Thief II patrol traps change the linked AI's patrol state."
+    },
+    {
+      "id": 825,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2LinkedPatrolTrap",
+      "suppressInherited": [
+        "TrapPatrol"
+      ],
+      "trapFlags": 1,
+      "controlDevice": [
+        281
+      ]
+    },
+    {
+      "id": 897,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2LinkedPatrolTrap",
+      "suppressInherited": [
+        "TrapPatrol"
+      ],
+      "trapFlags": 1,
+      "controlDevice": [
+        281
+      ]
+    },
+    {
+      "id": 299,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2LinkedPatrolTrap",
+      "suppressInherited": [
+        "TrapPatrol"
+      ],
+      "trapFlags": 1,
+      "controlDevice": [
+        281
+      ]
     }
   ]
 }

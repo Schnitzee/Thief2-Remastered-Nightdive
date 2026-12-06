@@ -168,6 +168,85 @@
         "TrapSetQVar"
       ],
       "trapQuest": "\"9:door_combo"
+    },
+    {
+      "id": 1511,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RotateLever",
+      "suppressInherited": [
+        "StdLever"
+      ],
+      "controlDevice": [
+        415,
+        2044,
+        476
+      ],
+      "comment": "Restore the rotate levers on the original torch-sconce circuits."
+    },
+    {
+      "id": 205,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RotateLever",
+      "suppressInherited": [
+        "StdLever"
+      ],
+      "controlDevice": [
+        1531,
+        207,
+        1533
+      ]
+    },
+    {
+      "id": 27,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RotateLever",
+      "suppressInherited": [
+        "StdLever"
+      ],
+      "controlDevice": [
+        343,
+        1960,
+        692
+      ]
+    },
+    {
+      "id": 226,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RotateLever",
+      "suppressInherited": [
+        "StdLever"
+      ],
+      "controlDevice": [
+        222,
+        1646
+      ]
+    },
+    {
+      "id": 1579,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RotateLever",
+      "suppressInherited": [
+        "StdLever"
+      ],
+      "controlDevice": [
+        2044,
+        1561
+      ]
+    },
+    {
+      "id": 1758,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RotateLever",
+      "suppressInherited": [
+        "StdLever"
+      ],
+      "controlDevice": []
     }
   ]
 }

@@ -150,7 +150,19 @@
   "GoalScroll": {
     "status": "port-implemented",
     "replacement": "T2CourierNoteRead",
-    "verification": "The scoped miss8 slot adds the mandatory read objective and gar0804 inventory cue. Physical inventory use, return, distance and drop handling remain pending."
+    "verification": "Unverified draft for inventory use, pursuit distance and letter release. The attachment passed static checks."
+  },
+  "Courier": {
+    "status": "port-implemented",
+    "verification": "The note was protected while carried by Mosley in a staged Normal run. The authored lookbacks and release still need a playtest."
+  },
+  "Moseley": {
+    "status": "port-implemented",
+    "verification": "A staged Normal detection failed the trail goal while Mosley held the note. Successful stakeout dispatch and the difficulty variants remain unverified."
+  },
+  "ThePagan": {
+    "status": "port-implemented",
+    "verification": "Unverified draft for pickup, cemetery watch, ambush, retreat and portal fade. The full gameplay chain still needs a run."
   },
   "Socket": {
     "status": "port-implemented",
