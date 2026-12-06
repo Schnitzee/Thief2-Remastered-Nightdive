@@ -152,6 +152,14 @@
     "replacement": "T2CourierNoteRead",
     "verification": "Unverified draft for inventory use, pursuit distance and letter release. The attachment passed static checks."
   },
+  "DewDropDoll": {
+    "status": "port-verified",
+    "verification": "A Normal diagnostic verified the authored attacker count and distance gates and a single world flash service call. Natural blinding remains open."
+  },
+  "DewDropGhost": {
+    "status": "port-implemented",
+    "verification": "Normal diagnostic verified placement, opacity and light fade, and removal at 24 seconds. The original voice schema did not start."
+  },
   "Courier": {
     "status": "port-implemented",
     "verification": "The note was protected while carried by Mosley in a staged Normal run. The authored lookbacks and release still need a playtest."
