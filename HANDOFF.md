@@ -26,6 +26,8 @@ The Bank retains native knob animation and requirement traps. The missing lever 
 
 Blackmail's original discovery conversation changed the displayed objectives after its original relay was stimulated on Normal. Physical room entry and evidence collection remain open. Continue with the courier's note lifecycle and cemetery scene in `miss8.mis`. Mosley is object 321, `TheNote` is 735, the Pagan is 281, and `MawBounds` is 389. The imported mission already stores the patrol spots, stakeout delays, and watch links.
 
+The courier's original `MawBounds` now has a Squirrel `MawPortal` implementation. The assignment and Trail of Blood successor were checked statically. Test the actual bounds crossing and transition, then restore and test the original note and ambush scripts. The Pagan's `PortalFade` receiver is still missing.
+
 ## Import, deploy and roll back
 
 For an existing Thief II import, open PowerShell 7 in this repository with the remaster closed and run:
@@ -64,6 +66,8 @@ The Shipping and Framed keypad deployment receipt is `20261206-012520-9d32ca44`.
 The Eavesdropping wax and key-return deployment receipt is `20261206-013417-40d9c92f`. The temporary placement and inventory probe was rolled back first.
 
 The Bank and Blackmail deployment receipt is `20261206-014821-ef72fd41`. The mission diagnostic attachments and helper messages were rolled back before the campaign scripts were applied.
+
+The Trace the Courier portal deployment receipt is `20261206-015322-15da845e`. The installed mission database still matches the original.
 
 ## Reproduce the playtest
 

@@ -138,6 +138,11 @@
     "status": "port-implemented",
     "verification": "The original 60-second destruction alarm is pending a lobby gameplay check"
   },
+  "MawPortal": {
+    "status": "port-implemented",
+    "verification": "The authored portal bounds on object 389 already assign MawPortal. The inventory confirmed this port and the mission 10 successor. Actual crossing and the Pagan fade receiver remain pending.",
+    "services": ["Physics.SubscribeMsg", "PhysEnter", "Quest", "PortalFade"]
+  },
   "LoudspeakerRelay": {
     "status": "port-verified",
     "verification": "Soulforge Normal played and completed the four intro schemas, suppressed an attack while busy, and played a later attack schema at ten available speakers",
