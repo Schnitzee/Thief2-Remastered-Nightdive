@@ -143,6 +143,10 @@
     "verification": "The authored portal bounds on object 389 already assign MawPortal. The inventory confirmed this port and the mission 10 successor. Actual crossing and the Pagan fade receiver remain pending.",
     "services": ["Physics.SubscribeMsg", "PhysEnter", "Quest", "PortalFade"]
   },
+  "StickingPoint": {
+    "status": "port-implemented",
+    "verification": "The original PaganAttack relay, PaganPause marker, and Pagan AIWatchObj link were confirmed statically. Runtime pause and release remain pending."
+  },
   "GoalScroll": {
     "status": "port-implemented",
     "replacement": "T2CourierNoteRead",

@@ -28,6 +28,8 @@ Blackmail's original discovery conversation changed the displayed objectives aft
 
 The courier's original `MawBounds` now has a Squirrel `MawPortal` implementation. The letter uses a scoped inventory-read port for its mandatory objective and voice cue. Static checks confirmed the assignments and Trail of Blood successor. Run the physical letter read and bounds crossing, then address the note's distance and drop handling and the Pagan's ambush and `PortalFade` receiver.
 
+The original cemetery relay can now remove and restore the Pagan's pause-marker watch link. The remaining Pagan ambush handlers and the in-game sequence still need verification.
+
 Soulforge's crafted Guiding Beacon now has its pickup cue and original socket objective handlers. The original key, socket lock, and model data were checked statically. `MachineSlot` and the manufacturing stages remain missing, so test installation with the original crafted archetype in a diagnostic before the full manufacturing playthrough.
 
 Masks now has the original Cultivator's world-selection discovery handler. Static checks confirmed the assigned object and voice asset. Verify discovery and the separate collection objective during play.
@@ -74,6 +76,8 @@ The Bank and Blackmail deployment receipt is `20261206-014821-ef72fd41`. The mis
 The Trace the Courier portal deployment receipt is `20261206-015322-15da845e`. The installed mission database still matches the original.
 
 The Trace the Courier letter deployment receipt is `20261206-015839-779e8e17`. The generated patch changes the letter's first script slot and leaves the original mission database intact.
+
+The cemetery pause trigger deployment receipt is `20261206-020513-88860bba`.
 
 The Soulforge Guiding Beacon deployment receipt is `20261206-020222-e30fb4e0`. The installed mission database still matches the original.
 
