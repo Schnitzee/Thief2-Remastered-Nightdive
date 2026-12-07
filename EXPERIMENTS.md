@@ -8,6 +8,10 @@
 
 - The bank and both mansion databases supply the original on and off textures on all 16 terrain switches. The V1 port passes both resources to the native nearby-terrain service using the original trap direction and lock flags. Instrument world and inventory interactions now call the original environmental sound event across the five databases that assign the script. Both changes require engine checks. [Original terrain and instrument scripts](https://thiefmissions.com/telliamed/scripts.html#TrapTexture)
 
+## Worker robots and knockout handling
+
+- The worker robot's two authored metaproperties are present in the imported gamesys. The V1 port restores the original search response, the 17-second search interval and the high-alert camera state. The separate robot slay handler converts dead mode with positive hit points to a native slay. Test search initiation and completion, high-alert interruption, recovery and authored destruction effects in a grouped playtest. [Original robot scripts](https://thiefmissions.com/telliamed/scripts.html#WorkerRobot)
+
 ## Framed evidence and vault
 
 - Framed's remaining-objectives voice relay is missing from the exact native modules. The V1 port subscribes to objective state and visibility and sends changes through the original `TimeToGo` → `VO_TimeToGo` link. The mission retains final extraction goal 7. [Original TrapNonFinalComplete behavior](https://thiefmissions.com/telliamed/scripts.html#TrapNonFinalComplete)

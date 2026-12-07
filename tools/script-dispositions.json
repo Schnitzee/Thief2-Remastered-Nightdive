@@ -338,6 +338,16 @@
     "verification": "Trail of Blood Normal showed actors in the original doll and skull conversations, with fade-in and fade-out in the trace. Other missions and save/load are pending.",
     "services": ["Route", "Object.Teleport", "AI_IdleOrgn", "HasRefs", "RenderAlpha", "Sound.HaltSchema", "timer"]
   },
+  "RobotSlayScript": {
+    "status": "port-implemented",
+    "verification": "Check the original robot knockout-to-slay behavior and destruction effects in gameplay.",
+    "services": ["AIModeChange", "HitPoints", "Damage.Slay"]
+  },
+  "WorkerRobot": {
+    "status": "port-implemented",
+    "verification": "Original WorkerBot search and alert metaproperties exist in the imported gamesys. Check both authored search signals, camera deployment, timed recovery and save/load.",
+    "services": ["Alertness", "AI.Signal", "Object.AddMetaProperty", "Object.RemoveMetaProperty", "persistent timers"]
+  },
   "SlayHaltSpeech": {
     "status": "port-implemented",
     "verification": "Original Slain handler halts actor speech. Speech interruption check is pending."
