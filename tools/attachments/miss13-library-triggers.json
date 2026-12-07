@@ -1,0 +1,32 @@
+{
+  "database": "miss13.mis",
+  "fingerprint": {
+    "quest": { "name": "T2origmis", "value": 1 },
+    "names": [
+      { "id": 2183, "name": "ConversationJukebox" },
+      { "id": 865, "name": "LibSecretRoom" }
+    ]
+  },
+  "slots": [
+    {
+      "id": 932,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": "=31:LibBooks",
+      "controlDevice": [934, 931, 979, 935, 936, 978],
+      "comment": "Use the shared comparison for the Masks library reward."
+    },
+    {
+      "id": 2240,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": "&1:LibBooks",
+      "controlDevice": [1340, 2242],
+      "comment": "Retire the original library hint after the first clue."
+    }
+  ]
+}

@@ -207,6 +207,8 @@ class T2MatchQuestDigits extends SqRootScript
             case '"': matched = value % setting.modulus == setting.value; break;
             case '=': matched = value == setting.value; break;
             case '<': matched = value < setting.value; break;
+            case '>': matched = value > setting.value; break;
+            case '&': matched = (value & setting.value) != 0; break;
             default: return;
         }
         if (matched == IsDataSet("Matched"))
