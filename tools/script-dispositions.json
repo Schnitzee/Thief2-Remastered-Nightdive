@@ -29,8 +29,8 @@
     "verification": "SF-01 V1. The original bellows slot, authored HIPStage0, stage-one archetype, and output marker were inspected. Insertion and emitted item recovery await runtime."
   },
   "AntennaManager": {
-    "status": "port-implemented",
-    "verification": "SF-02 V1 draft. The original manager has eight incoming joint levers and uses an exact AnimS value of zero. Thresholds are 5, 6 and 7. Original switch dispatch, reversal and save/load need runtime checks.",
+    "status": "port-verified",
+    "verification": "SF-02 V2 on Normal. Directed joint states and control messages verified 4 to 5 to 4 active switches and the resulting objective reversal. Manual input, Hard and Expert thresholds, and save/load remain open.",
     "services": ["ControlDevice", "StTweqJoints.AnimS", "Quest", "AntVORelay"]
   },
   "AICatchPlayer": {

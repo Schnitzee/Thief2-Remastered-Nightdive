@@ -54,6 +54,17 @@ function evaluate(scenario) {
         reason: "Missing ordered observation " + step.name, expected: step.contains,
       };
     }
+    const previous = result.evidence.at(-1);
+    const currentTime = readTime(trace[line]);
+    const previousTime = previous ? readTime(previous.actual) : null;
+    const elapsed = currentTime === null || previousTime === null ? null : currentTime - previousTime;
+    if (step.minSeconds !== undefined || step.maxSeconds !== undefined) {
+      if (elapsed === null) return { ...result, status: "INCONCLUSIVE", reason: "Missing interval for " + step.name };
+      if (elapsed < (step.minSeconds ?? 0) * 1000 || elapsed > (step.maxSeconds ?? Infinity) * 1000) {
+        return { ...result, status: "FAIL", reason: "Unexpected interval for " + step.name,
+          durationMs: elapsed, line: line + 1, actual: trace[line] };
+      }
+    }
     result.evidence.push({ step: step.name, expected: step.contains, line: line + 1, actual: trace[line] });
     offset = line + 1;
   }

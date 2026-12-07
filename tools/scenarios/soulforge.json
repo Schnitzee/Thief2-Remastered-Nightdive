@@ -1,0 +1,49 @@
+[
+  {
+    "id": "SF-02",
+    "mission": "miss16.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "905": "AntennaManager", "1680": "LoudspeakerRelay" },
+      "quest": { "T2origmis": 1, "num_antenna_norm": 5, "num_antenna_hard": 6, "num_antenna_exp": 7 }
+    },
+    "preconditions": ["Fresh Soulforge on Normal"],
+    "objects": { "manager": 905 },
+    "stimulus": "Stage four, five, then four original antenna switches in their exact active joint state and send the control signal.",
+    "bypasses": ["Manual switch use and joint animation"],
+    "reset": "Fresh Soulforge mission",
+    "timeoutSeconds": 8,
+    "steps": [
+      { "name": "four is insufficient", "contains": "[T2TEST SF-02] configuration active=4 goals=0,0,0" },
+      { "name": "five satisfies Normal", "contains": "[T2TEST SF-02] configuration active=5 goals=1,1,1" },
+      { "name": "return to four clears the goals", "contains": "[T2TEST SF-02] configuration active=4 goals=0,0,0" }
+    ]
+  },
+  {
+    "id": "SF-AUDIO-INTRO",
+    "mission": "miss16.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "1678": "KarrasIntro", "1680": "LoudspeakerRelay" },
+      "quest": { "T2origmis": 1, "num_antenna_norm": 5 }
+    },
+    "preconditions": ["Fresh Soulforge with the original camera and intro relay"],
+    "objects": { "camera": 828, "introRelay": 1679, "speakerRelay": 1680 },
+    "stimulus": "Allow the first camera to start the intro. Compare each relay interval with the original recording length.",
+    "bypasses": ["Engine callback timing test. Audible playback also requires checking the game mix."],
+    "reset": "Fresh Soulforge mission, no pause menu",
+    "timeoutSeconds": 86,
+    "steps": [
+      { "name": "A starts", "contains": "intercom kar1601A speakers=" },
+      { "name": "A runs 15.32 seconds", "contains": "intercom finished kar1601A", "minSeconds": 14.5, "maxSeconds": 16.5 },
+      { "name": "B starts", "contains": "intercom kar1601B speakers=" },
+      { "name": "B runs 17.28 seconds", "contains": "intercom finished kar1601B", "minSeconds": 16.5, "maxSeconds": 18.5 },
+      { "name": "C starts", "contains": "intercom kar1601C speakers=" },
+      { "name": "C runs 16.64 seconds", "contains": "intercom finished kar1601C", "minSeconds": 15.8, "maxSeconds": 17.8 },
+      { "name": "D starts", "contains": "intercom kar1601D speakers=" },
+      { "name": "D runs 28.05 seconds", "contains": "intercom finished kar1601D", "minSeconds": 27.2, "maxSeconds": 29.2 }
+    ]
+  }
+]

@@ -44,6 +44,9 @@
 
 ## Soulforge Guiding Beacon installation
 
+- Candidate `e54564a` on Normal passed `SF-02`. Authoring-state changes and direct input messages verified a 4 → 5 → 4 switch cycle and restored goals 3, 4, and 5 to incomplete after reversal. Bellows 1879 and linking machine 1921 created the expected HIPStage1 and RegRound through directed input messages. The temporary product observer did not receive their IDs, so the first run left the rest of the chain and socket untested.
+- The same Soulforge trace recorded the part B callback after 0.907 seconds versus 17.276 seconds from the original campaign WAV. The new scenario uses per-step timing to catch early callbacks. The opening trace in `.local/validation/soulforge-progression-darkscript.log` passed the antenna gate and failed the audio gate as expected. The combined Blackmail launch encountered a Vulkan device error before Soulforge simulation. Starting Soulforge in a fresh remaster process recovered.
+
 - The assembly output archetype `HomingIntact` and socket 846 have matching original key data. The socket starts locked and uses `TransformLock` for the `homplug1` model. Both stock script assignments are missing from the remaster's native modules. The ports send the pickup cue to the authored voice relay and record objective 2 after the original socket unlock. Static checks confirmed the assignments, models, linked pickup sound, and original mission data. A runtime installation and the upstream manufacturing chain remain open. [Original Guiding Beacon and Socket scripts](https://thiefmissions.com/telliamed/scripts2.html#GuidingBeacon)
 
 ## Casing the Joint to Masks
