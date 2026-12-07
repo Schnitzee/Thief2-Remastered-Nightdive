@@ -2,6 +2,10 @@
 
 ## Current state
 
+Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
+
+Casing and Masks completed two directed Normal transitions (V2). Casing's original clock, staircase and exit advanced the campaign. Masks inherited both tested letter states and adjusted the secret total after a directed native discovery call. The original mask and Cultivator objectives advanced through engine events. The trace runner and evidence are described in [EXPERIMENTS.md](EXPERIMENTS.md#casing-the-joint-to-masks). Scoped clean deployment `20261206-204736-30ed8d6c` includes the tested clock and library changes. The V1 confrontation handler remains in source for a separate test.
+
 Running Interference is complete on Normal in the remaster. The cleared-route playtest recorded all three objectives, zero kills, and five knockouts. The remaster unlocked Shipping… and Receiving as the next mission. The trace captured the whistle range, the original route, the door picking and conversation, and all three actors reaching extraction. The player also verified the restored basement guard conversation in a fresh run.
 
 The campaign uses the verified Running Interference DML and Squirrel port, the shared object scripts, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`.
@@ -9,6 +13,8 @@ The campaign uses the verified Running Interference DML and Squirrel port, the s
 The first library batch adds the reusable camera and turret scripts and three general AI handlers. First City Bank and Trust uses its original guard summoners, lobby camera response, door messages, and difficulty selection. Soulforge uses its original bot stations and room speakers. Its one-shot intro relay has a fingerprinted slot replacement generated from `tools/attachments/miss16-camera-relay.json`.
 
 Trail of Blood now uses the shared `Phantom` and `TrigOBBPlayer` ports. The player verified phantom appearances and transit through the skull on Normal. The bounds trigger respects the teleporter's original two-socket lock. Both rubies still stay in inventory after use. The failed consumption experiment and temporary test positioning were removed from the deployed campaign.
+
+Trail of Blood's V1 `FixLootGoal` port reads the three original difficulty traps targeting bonus goals 3, 4 and 5. Test a real transition with loot from Trace the Courier to confirm the new goals count only loot earned in Trail of Blood. [Original loot adjustment](https://thiefmissions.com/telliamed/scripts2.html#FixLootGoal)
 
 Dewdrop's original doll and ghost scripts now activate and fade in a staged Normal run. The probe exercised two attackers, three distant attackers, and three attackers with one nearby. The last case summoned the ghost once and issued the world flash. The ghost's voice call reported failure, and combat blinding still needs a natural test. The clean deployment receipt is `20261206-150432-c227668f`.
 
@@ -28,15 +34,19 @@ An Ambush! Normal diagnostic verified objective reveals and completion through t
 
 The Bank retains native knob animation and requirement traps. The missing lever poll and stable relay were ported, and seven scoped inverters reuse `T2TrapRelay`. Normal diagnostics exercised both authored knob combinations and observed the vault and lock response, then completed the collection objective with the original wax cylinder. The shared recording played through its schema callback. The original 60-frob and eight-hour fallback is implemented and still needs a directed test.
 
-Blackmail's original discovery conversation changed the displayed objectives after its original relay was stimulated on Normal. Physical room entry and evidence collection remain open. Continue with the courier's note lifecycle and cemetery scene in `miss8.mis`. Mosley is object 321, `TheNote` is 735, the Pagan is 281, and `MawBounds` is 389. The imported mission already stores the patrol spots, stakeout delays, and watch links.
+Blackmail passed `BL-01` on Normal (V2). Directed entry into its authored discovery room triggered the original conversation, retired the confrontation goal and revealed the evidence goal. Engine containment completed evidence collection after a directed bedroom entry. The loot and extraction objectives remain separate. A manual route, pickup and loadout recording still need checks.
+
+Soulforge's Karras opening passed `SF-AUDIO-INTRO` with 77.348 seconds of playback in a fresh Normal game. The game recording matched the opening, middle, and tail of all four original clips. The clean campaign deployment receipt is `20261206-211221-f8f65cbf`. The clip buffers and original speaker routing are documented in [EXPERIMENTS.md](EXPERIMENTS.md#soulforge-opening-speech-audio).
+
+The Soulforge voice-delay receivers and sermon hall metaproperty trigger are V1 ports on the development branch. Test the five- and twenty-second delays, opposite inputs sent in quick succession, and the two sermon hall recipients in a later batch.
 
 Trace the Courier has an **unverified draft** for letter tracking and release, Mosley's original stakeout dispatch, the four linked patrol traps, the Pagan's pickup and ambush, and portal cleanup at the existing `MawBounds` trigger. Two staged Normal runs ended when Mosley spotted Garrett before dropping the letter. The draft was archived for Git review and the diagnostic payloads were rolled back from the installed campaign. Resume with a full handoff and ambush check in a fresh mission. The workspace probes and traces are under `.local/courier-handoff-probe/` and `.local/validation/`.
 
 The original cemetery relay can now remove and restore the Pagan's pause-marker watch link. The remaining Pagan ambush handlers and the in-game sequence still need verification.
 
-Soulforge's crafted Guiding Beacon now has its pickup cue and original socket objective handlers. The original key, socket lock, and model data were checked statically. `MachineSlot` and the manufacturing stages remain missing, so test installation with the original crafted archetype in a diagnostic before the full manufacturing playthrough.
+Soulforge candidate `e54564a` adds the shared machine contacts, original manufacturing recipes and difficulty-specific antenna goals. Normal directed checks `SF-01`, `SF-02`, and `SF-03` passed through all five recipe stages and the authored socket. The original antenna manager advanced and cleared the goals as four active switches changed to five and back to four. The two physical bellows approaches did not yield a contact event. Next confirm a real item drop in each slot type, manual controls and socket use, and Hard and Expert antenna thresholds. The scoped diagnostics `20261206-204736-b42dc61b` and `20261206-205826-cb226dfa` were rolled back.
 
-Masks now has the original Cultivator's world-selection discovery handler. Static checks confirmed the assigned object and voice asset. Verify discovery and the separate collection objective during play.
+Masks uses the original Cultivator discovery cue and separate collection objective. Directed engine messages verified both state changes. The original audio cue and manual interaction still need checks.
 
 ## Import, deploy and roll back
 
@@ -132,12 +142,12 @@ Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Use th
 
 ## Remaining work
 
-- Prioritize mission-specific interactions in the order listed in [COMPATIBILITY.md](COMPATIBILITY.md). Then verify scouting orb recovery and a second throw, positive damage return, the activation flash, and save and restore of the camera state.
+- Prioritize progression-critical interactions in [COMPATIBILITY.md](COMPATIBILITY.md), including the unfinished Soulforge chain and courier handoff. Then verify scouting orb recovery and a second throw, positive damage return, the activation flash, and save and restore of the camera state.
 - Verify the full Eavesdropping audio sequence, alternate listening room, other location variants, manual wax tools, and save/load. In Life of the Party, confirm the remaining five recordings and the final objective transition.
 - Revisit used ruby removal in Trail of Blood separately. Inspect the remaster's frob event delivery and which native key behaviors can be reused before replacing any shared key handling.
 - Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.
 - Check the scope of the base achievement patch. The Garrett script-slot adjustment was verified in the completed Normal run.
 - Verify manual keypad and gear use in Shipping… and Receiving and manual keypad and key use in Framed. Check natural Framed and bank security response on fresh runs. Preserve campaign order for mission completion and difficulty checks.
-- Verify the Bank knobs by hand, the Hall of Records and deposit box, and normal cylinder playback from inventory. Check Blackmail's natural discovery trigger and evidence pickup.
+- Verify the Bank knobs by hand, the Hall of Records and deposit box, and normal cylinder playback from inventory. Check Blackmail's manual discovery, evidence pickup and extraction.
 - Assess high-reuse class families from the inventory, especially body carrying, noisemaker and suspicious behavior, timed potions, and the remaining robot lifecycle. Check native equivalents and the source service dependencies before translating them.
-- Verify camera power switches, turret firing and shutdown, bank guard arrival and difficulty variants, and saving and loading during an active alarm or announcement. Continue the mission-specific library batches in campaign order.
+- Verify camera power switches, turret firing and shutdown, bank guard arrival and difficulty variants, and saving and loading during an active alarm or announcement.

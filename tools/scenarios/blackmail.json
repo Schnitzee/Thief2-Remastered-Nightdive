@@ -1,0 +1,22 @@
+[
+  {
+    "id": "BL-01",
+    "mission": "miss9.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "556": "TheSheriffisDead", "557": "bn2convtrig" },
+      "quest": { "T2origmis": 1, "goal_target_2": 238 }
+    },
+    "preconditions": ["Fresh Blackmail mission with the confrontation goal visible"],
+    "objects": { "room": 557, "conversation": 556, "bedroom": 230, "evidence": 238 },
+    "stimulus": "Stage room entry, wait for the authored conversation, enter the bedroom, and add the original evidence through engine containment.",
+    "bypasses": ["Travel and evasion", "Manual evidence pickup"],
+    "reset": "Fresh Blackmail mission",
+    "timeoutSeconds": 70,
+    "steps": [
+      { "name": "confrontation cancelled and evidence goal revealed", "contains": "[T2TEST BL-01] revealed confrontation=2 evidence=0" },
+      { "name": "bedroom and original evidence counted", "contains": "[T2TEST BL-01] collected bedroom=1 evidence=1 held=true" }
+    ]
+  }
+]

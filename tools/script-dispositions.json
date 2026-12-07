@@ -1,4 +1,82 @@
 {
+  "FixLootGoal": {
+    "status": "port-implemented",
+    "verification": "V1. Trail of Blood objects 312, 1570 and 1571 name bonus loot goals 3, 4 and 5. The port adds carried loot once on Difficulty. Verify a real transition with nonzero loot."
+  },
+  "TrapDelayer": {
+    "status": "port-implemented",
+    "verification": "V1. Soulforge objects 2534 and 2541 have the original voice-relay links and use five and twenty seconds. Each control message keeps its own timer. Engine and save/load checks remain open."
+  },
+  "TrapAddMetaProp": {
+    "status": "port-implemented",
+    "verification": "V1. Soulforge's SermonHallCenter trigger links to object 1667, which applies authored donor -3528 to 2211 and 2213. Runtime pending."
+  },
+  "RollingMachine": {
+    "status": "port-verified",
+    "verification": "SF-01 V2. The receiver rejected a missing plate and made the expected HIPStage2 with both original inputs staged. Contact entry, optional recipes, and persistence remain open."
+  },
+  "LinkingMachine": {
+    "status": "port-verified",
+    "verification": "SF-01 V2. Directed inputs from the original gauge and node yielded a RegRound at LinkingMachineOutput."
+  },
+  "SealingMachine": {
+    "status": "port-verified",
+    "verification": "SF-01 V2. Directed inputs in reverse order yielded HIPStage3 from the manufactured stage-two part and regulating round. The other order, rejection outputs, and optional recipes remain open."
+  },
+  "FusingMachine": {
+    "status": "port-verified",
+    "verification": "SF-01 V2. The directed HIPStage3 input made the original beacon at the linked output and completed assembly. Test physical input, recovery and optional recipes."
+  },
+  "AmalgMachine": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1 draft of the optional component and mine recipes. Runtime pending."
+  },
+  "MachineSlot": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1. Eight original Soulforge contacts lead to six machine receivers. Two staged movements near the bellows slot produced no input event. Confirm the original tray approach, insertion, and contact loss.",
+    "services": ["Physics.SubscribeMsg", "PhysContactCreate", "PhysContactDestroy", "ScriptParams"]
+  },
+  "BellowingMachine": {
+    "status": "port-verified",
+    "verification": "SF-01 V2. The original receiver emitted HIPStage1 at BellowsOutput after a directed input message. Staged physical insertion did not produce a contact callback."
+  },
+  "AntennaManager": {
+    "status": "port-verified",
+    "verification": "SF-02 V2 on Normal. Directed joint states and control messages verified 4 to 5 to 4 active switches and the resulting objective reversal. Manual input, Hard and Expert thresholds, and save/load remain open.",
+    "services": ["ControlDevice", "StTweqJoints.AnimS", "Quest", "AntVORelay"]
+  },
+  "AICatchPlayer": {
+    "status": "port-implemented",
+    "verification": "CJ-02 V1 draft from the original HighAlert and positive-HP dead-mode handlers. The Hard diagnostic ended before the assertion. Natural detection and knockout remain to be tested."
+  },
+  "TrackHid": {
+    "status": "port-verified",
+    "verification": "CJ-02 V2 across a real Normal Casing-to-Masks transition. Diagnostic secret registration cleared Hid0 in Casing, and Masks restored the clear flag and reduced its initial secret total from 11 to 10. Natural secret registration remains open."
+  },
+  "BarkLetter": {
+    "status": "port-implemented",
+    "verification": "CJ-02 Normal opened the original letter text and advanced its goal after the delay. The voice playback itself has not been confirmed."
+  },
+  "KarrasLetter12": {
+    "status": "port-verified",
+    "verification": "CJ-02 V2 on Normal. Reading the original Casing letter completed the optional goal, and the actual transition to Masks carried its discovery and held item. An unread run did not grant either."
+  },
+  "KarrasLetter": {
+    "status": "port-implemented",
+    "verification": "The Casing letter arrived in Masks on Normal. Reading Masks' original local copy as the first discovery awaits gameplay."
+  },
+  "M13Goals": {
+    "status": "port-verified",
+    "verification": "MK-01 V2 on Normal. Original mask fixtures satisfied the first, wooden, and three-mask states, and original Cultivator containment completed the separate collection goal. Physical pickups and difficulty variants remain open."
+  },
+  "LibraryBook": {
+    "status": "port-verified",
+    "verification": "CJ-02 V2 on Normal. Reading the original book set its LibBooks bit and cleared whispers through AmbientHacked. Other books, saves and natural play are pending."
+  },
+  "ConvJukebox": {
+    "status": "port-verified",
+    "verification": "CJ-02 V2 on Normal. A message from original bounds marker 7 positioned ghost 979, removed the used sender link, and locked the jukebox. Natural bounds entry and the audio sequence remain pending."
+  },
   "AICheatScript": {
     "status": "unused",
     "verification": "The original class handles the optional FailOnSee and FailOnKO debug settings. These are outside ordinary campaign play."
@@ -45,6 +123,14 @@
     "status": "port-verified",
     "verification": "Framed, the bank, and Soulforge Normal dispatched original camera links. Soulforge reset its output and model. Power switches, destruction, and persistence are pending.",
     "services": ["Alertness", "AI.GetAlertLevel", "Link.BroadcastOnAllLinks", "AIAwareness.Time Last Contact", "Property", "timer"]
+  },
+  "Clock": {
+    "status": "port-verified",
+    "verification": "V2 in Casing the Joint Normal. The original time and both hands initialized, reached twelve after key service and scripted frobs, and advanced at the original one-minute interval. Save/load and physical inventory use remain open."
+  },
+  "CrazyClock": {
+    "status": "port-verified",
+    "verification": "V2 in Casing the Joint Normal. The original relay opened the staircase and advanced its objective, then closed the staircase a minute later. Physical frob, the locked adjustment, and the five Masks clocks remain open."
   },
   "CameraAlert2": {
     "status": "port-implemented",
@@ -132,7 +218,7 @@
   },
   "OhMyGod": {
     "status": "port-verified",
-    "verification": "Blackmail Normal ran the original conversation after its room relay was stimulated. The objectives screen retired the confrontation and revealed the evidence goal. Natural room entry and evidence collection remain pending."
+    "verification": "BL-01 V2 on Normal. Directed entry into the authored room fired the original conversation, retired confrontation, and revealed the evidence goal. A staged bedroom entry and engine containment completed both objectives. Manual entry, pickup, and extraction remain open."
   },
   "ListenClosely": {
     "status": "port-implemented",
@@ -178,20 +264,20 @@
     "verification": "Unverified draft for pickup, cemetery watch, ambush, retreat and portal fade. The full gameplay chain still needs a run."
   },
   "Socket": {
-    "status": "port-implemented",
-    "verification": "Soulforge object 846 retains its native lock and original matching beacon key data. The port credits installation on NowUnlocked. Actual installation remains pending."
+    "status": "port-verified",
+    "verification": "SF-03 V2. The manufactured beacon passed the original key check on Soulforge socket 846. The socket unlocked, changed model to homplug0, and completed installation. Manual pickup and use remain open."
   },
   "GuidingBeacon": {
     "status": "port-implemented",
     "verification": "The crafted HomingIntact archetype retains its authored pickup script slot, and GuidBeacVO has its linked sound. Pickup in the remaster remains pending."
   },
   "Cultivator": {
-    "status": "port-implemented",
-    "verification": "Masks object 1325 assigns the Cultivator discovery script and the original gar1308 voice asset is present. World selection, audio and separate collection remain to be tested in game."
+    "status": "port-verified",
+    "verification": "MK-01 V2 on Normal. The original object accepted the discovery message when the letter was unread. Carrying the letter knowledge over skipped the rediscovery. Containment completed the separate collection goal. Manual selection and the gar1308 cue remain open."
   },
   "LoudspeakerRelay": {
     "status": "port-verified",
-    "verification": "Soulforge Normal played and completed the four intro schemas, suppressed an attack while busy, and played a later attack schema at ten available speakers",
+    "verification": "SF-AUDIO-INTRO passed in a fresh Normal game. The natural opening camera started one sequence, all four durations matched the source clips, and the game mix matched fragments throughout A to D. Earlier checks covered the attack suppression and a later attack at ten speakers. Opening speaker coverage while moving remains open.",
     "services": ["Sound.PlaySchemaAtObject", "Sound.HaltSchema", "SchemaDone", "Link", "persistent script data"]
   },
   "NoPingBack": {
