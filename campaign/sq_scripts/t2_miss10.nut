@@ -1,3 +1,24 @@
+class FixLootGoal extends SqRootScript
+{
+    function OnDifficulty()
+    {
+        if (IsDataSet("Adjusted") || !Property.Possessed(self, "TrapQVar"))
+            return;
+
+        local index = Property.Get(self, "TrapQVar");
+        if (index != "3" && index != "4" && index != "5")
+            return;
+
+        local goal = "goal_loot_" + index;
+        local carried = Quest.Get("total_loot");
+        if (carried > 0)
+        {
+            Quest.Set(goal, Quest.Get(goal) + carried);
+            SetData("Adjusted", true);
+        }
+    }
+}
+
 // Trail of Blood's doll summons the original ghost when its carrier is cornered.
 class DewDropDoll extends SqRootScript
 {

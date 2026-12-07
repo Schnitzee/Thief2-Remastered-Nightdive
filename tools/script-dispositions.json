@@ -1,4 +1,8 @@
 {
+  "FixLootGoal": {
+    "status": "port-implemented",
+    "verification": "V1. Trail of Blood objects 312, 1570 and 1571 name bonus loot goals 3, 4 and 5. The port adds carried loot once on Difficulty. Verify a real transition with nonzero loot."
+  },
   "TrapDelayer": {
     "status": "port-implemented",
     "verification": "V1. Soulforge objects 2534 and 2541 have the original voice-relay links and use five and twenty seconds. Each control message keeps its own timer. Engine and save/load checks remain open."
