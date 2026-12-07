@@ -32,6 +32,21 @@ class TrapAddMetaProp extends SqRootScript
     }
 }
 
+class OnOffFlame extends SqRootScript
+{
+    function OnTurnOn()
+    {
+        Object.AddMetaProperty(self, "LowPeriodHeatSource");
+        Property.SetSimple(self, "HasRefs", true);
+    }
+
+    function OnTurnOff()
+    {
+        Object.RemoveMetaProperty(self, "LowPeriodHeatSource");
+        Property.SetSimple(self, "HasRefs", false);
+    }
+}
+
 class AntennaManager extends SqRootScript
 {
     function OnTurnOn() { CheckAntennas(); }

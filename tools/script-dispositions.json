@@ -36,6 +36,10 @@
     "status": "port-implemented",
     "verification": "V1. Soulforge's SermonHallCenter trigger links to object 1667, which applies authored donor -3528 to 2211 and 2213. Runtime pending."
   },
+  "OnOffFlame": {
+    "status": "port-implemented",
+    "verification": "V1. Five original Soulforge flame objects retain their two authored control senders. TurnOn restores both visibility and the original heat source donor. TurnOff removes both. Runtime pending."
+  },
   "RollingMachine": {
     "status": "port-verified",
     "verification": "SF-01 V2. The receiver rejected a missing plate and made the expected HIPStage2 with both original inputs staged. Contact entry, optional recipes, and persistence remain open."
