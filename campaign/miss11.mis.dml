@@ -13,3 +13,34 @@ FINGERPRINT
     "Script 0" "T2MatchQuestDigits"
     "Don't Inherit" TRUE
 }
+
+// Life of the Party - prevent fog washing out the night sky.
+
+TagBlock "SKYOBJVAR"
+{
+    "Enable Fog" FALSE
+}
+
+TagBlock "STAROBJVAR"
+{
+    "Enable Fog" FALSE
+}
+
+TagBlock "CLOUDOBJVAR"
+{
+    "Enable Fog" FALSE
+}
+
+// Severely reduce environmental fog.
+TagBlock "FOGZONEVAR"
+{
+    "global dist" 2000.0
+    "zone 1 dist" 2000.0
+    "zone 2 dist" 2000.0
+    "zone 3 dist" 2000.0
+    "zone 4 dist" 2000.0
+    "zone 5 dist" 2000.0
+    "zone 6 dist" 2000.0
+    "zone 7 dist" 2000.0
+    "zone 8 dist" 2000.0
+}
