@@ -113,6 +113,21 @@ class TrapFindSecret extends T2QuestDeviceTrap
     }
 }
 
+class TrapTexture extends T2QuestDeviceTrap
+{
+    function Activate(turnOn)
+    {
+        local onTexture = Property.Get(self, "TerrRepOn");
+        local offTexture = Property.Get(self, "TerrRepOff");
+        if (typeof onTexture != "string" || typeof offTexture != "string" ||
+            onTexture == "" || offTexture == "")
+            return;
+
+        AnimTexture.ChangeTexture(self, null, turnOn ? offTexture : onTexture,
+            null, turnOn ? onTexture : offTexture);
+    }
+}
+
 // Attach to authored keypad operations and scoped quest assignments.
 class T2SetQuestDigits extends T2QuestDeviceTrap
 {
@@ -207,6 +222,8 @@ class T2MatchQuestDigits extends SqRootScript
             case '"': matched = value % setting.modulus == setting.value; break;
             case '=': matched = value == setting.value; break;
             case '<': matched = value < setting.value; break;
+            case '>': matched = value > setting.value; break;
+            case '&': matched = (value & setting.value) != 0; break;
             default: return;
         }
         if (matched == IsDataSet("Matched"))

@@ -1,0 +1,32 @@
+{
+  "database": "miss12.mis",
+  "fingerprint": {
+    "quest": { "name": "T2origmis", "value": 1 },
+    "names": [
+      { "id": 343, "name": "ConversationJukebox" },
+      { "id": 374, "name": "KarrasLetter" }
+    ]
+  },
+  "slots": [
+    {
+      "id": 189,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": "=31:LibBooks",
+      "controlDevice": [161, 935, 361, 229, 241, 228],
+      "comment": "Restore the library reward circuit after all five clues."
+    },
+    {
+      "id": 286,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": ">3:DrSSecrets",
+      "controlDevice": [293],
+      "comment": "Keep the original Hard secret requirement."
+    }
+  ]
+}

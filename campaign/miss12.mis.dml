@@ -1,0 +1,22 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 343 "ConversationJukebox"
+    NAME 374 "KarrasLetter"
+}
+
+// Restore the library reward circuit after all five clues.
++ObjProp 189 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
+// Keep the original Hard secret requirement.
++ObjProp 286 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}

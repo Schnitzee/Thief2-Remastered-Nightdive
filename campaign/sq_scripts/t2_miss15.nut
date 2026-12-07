@@ -104,3 +104,28 @@ class MrCavador extends SqRootScript
             Link.Destroy(link);
     }
 }
+class VisitDecal extends SqRootScript
+{
+    function OnTurnOn()
+    {
+        foreach (link in Link.GetAll("ScriptParams", self, self))
+        {
+            local location = LinkTools.LinkGetData(link, "");
+            if (typeof location != "string")
+                continue;
+            local divider = location.find(":");
+            if (divider == null || divider == 0 || divider == location.len() - 1)
+                continue;
+
+            local valid = true;
+            foreach (index, character in location)
+            {
+                if (index != divider && (character < '0' || character > '9'))
+                    valid = false;
+            }
+            if (valid)
+                DarkGame.SetAutomapLocationVisited(location.slice(0, divider).tointeger(),
+                    location.slice(divider + 1).tointeger());
+        }
+    }
+}

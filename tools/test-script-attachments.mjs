@@ -57,4 +57,10 @@ const recordings = JSON.parse(readFileSync(new URL("./attachments/miss11-recordi
 const recordingPatch = readFileSync(new URL("../campaign/miss11.mis.dml", import.meta.url), "utf8");
 assert.equal(renderScriptPatch(campaign, recordings), recordingPatch.replaceAll("\r\n", "\n"));
 
-console.log("Verified the Shipping, Framed, Eavesdropping, Bank, Courier, Angelwatch and Soulforge attachments and six rejection cases.");
+for (const mission of [12, 13]) {
+  const library = JSON.parse(readFileSync(new URL(`./attachments/miss${mission}-library-triggers.json`, import.meta.url), "utf8"));
+  const libraryPatch = readFileSync(new URL(`../campaign/miss${mission}.mis.dml`, import.meta.url), "utf8");
+  assert.equal(renderScriptPatch(campaign, library), libraryPatch.replaceAll("\r\n", "\n"));
+}
+
+console.log("Verified nine campaign attachment manifests and six rejection cases.");

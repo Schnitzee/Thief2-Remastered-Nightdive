@@ -281,9 +281,24 @@
     "status": "port-verified",
     "verification": "A Normal diagnostic verified the authored attacker count and distance gates and a single world flash service call. Natural blinding remains open."
   },
+  "DoubleButton": {
+    "status": "port-implemented",
+    "verification": "All 65 original switches use the same two-joint donor with joint 2 as the primary. Four operate linked hatches in Precious Cargo. Check manual and projectile use, paired joint motion, locked input and linked devices.",
+    "services": ["FrobWorldEnd", "PhysCollision", "StTweqJoints", "TweqComplete", "ControlDevice"]
+  },
+  "VisitDecal": {
+    "status": "port-implemented",
+    "verification": "Kidnap's original marker has 12 map-room links for page 1. Confirm visiting the authored area reveals the proper overlay.",
+    "services": ["ScriptParams", "DarkGame.SetAutomapLocationVisited"]
+  },
+  "PhysARContact": {
+    "status": "port-implemented",
+    "verification": "Original assignments on one Shipping cauldron and two Soulforge cauldrons confirmed. Check stimulus delivery during contact and removal on separation.",
+    "services": ["PhysContactCreate", "PhysContactDestroy", "ActReact.BeginContact", "ActReact.EndContact"]
+  },
   "DewDropGhost": {
     "status": "port-implemented",
-    "verification": "Normal diagnostic verified placement, opacity and light fade, and removal at 24 seconds. The original voice schema did not start."
+    "verification": "Normal diagnostic verified placement, light and opacity fade, and removal after 24 seconds. The positional object request returned false. A V1 revision requests the same schema by ID at the ghost's new coordinates. Confirm the actual audio."
   },
   "Courier": {
     "status": "port-implemented",
@@ -314,6 +329,21 @@
     "verification": "SF-AUDIO-INTRO passed in a fresh Normal game. The natural opening camera started one sequence, all four durations matched the source clips, and the game mix matched fragments throughout A to D. Earlier checks covered the attack suppression and a later attack at ten speakers. Opening speaker coverage while moving remains open.",
     "services": ["Sound.PlaySchemaAtObject", "Sound.HaltSchema", "SchemaDone", "Link", "persistent script data"]
   },
+  "InstantiateSuspicious": {
+    "status": "port-implemented",
+    "verification": "The three original Life of the Party objects and the Precious Cargo object inherit SuspObj. Check their concrete property and AI discovery in gameplay.",
+    "services": ["Property.PossessedSimple", "Property.CopyFrom", "Object.Archetype"]
+  },
+  "Instrument": {
+    "status": "port-implemented",
+    "verification": "Original assignments checked in five mission databases. Confirm the authored sound on world and inventory frobs.",
+    "services": ["FrobWorldEnd", "FrobInvEnd", "Sound.PlayEnvSchema"]
+  },
+  "SecurityDoor": {
+    "status": "port-implemented",
+    "verification": "Original door attachments and inherited SuspObj checked statically. Check suspicious flags on both starting orientations, returning to the initial state, and guard response.",
+    "services": ["Door.GetDoorState", "DoorOpen", "DoorClose", "SuspObj", "persistent script data"]
+  },
   "NoPingBack": {
     "status": "port-implemented",
     "verification": "Original AIModeChange to Dead uses the matching gamesys donor. Death and knockout checks are pending."
@@ -322,6 +352,21 @@
     "status": "port-verified",
     "verification": "Trail of Blood Normal showed actors in the original doll and skull conversations, with fade-in and fade-out in the trace. Other missions and save/load are pending.",
     "services": ["Route", "Object.Teleport", "AI_IdleOrgn", "HasRefs", "RenderAlpha", "Sound.HaltSchema", "timer"]
+  },
+  "NoticesPlayerBumps": {
+    "status": "port-implemented",
+    "verification": "The original assignments cover 32 AI across seven missions. Check physical contact with Garrett, repeated bumps, and recovery during an active alert.",
+    "services": ["PhysCollision", "AI.GetAlertLevel", "AI.SetMinimumAlert", "AI_AlertCap", "persistent timers"]
+  },
+  "RobotSlayScript": {
+    "status": "port-implemented",
+    "verification": "Check the original robot knockout-to-slay behavior and destruction effects in gameplay.",
+    "services": ["AIModeChange", "HitPoints", "Damage.Slay"]
+  },
+  "WorkerRobot": {
+    "status": "port-implemented",
+    "verification": "Original WorkerBot search and alert metaproperties exist in the imported gamesys. Check both authored search signals, camera deployment, timed recovery and save/load.",
+    "services": ["Alertness", "AI.Signal", "Object.AddMetaProperty", "Object.RemoveMetaProperty", "persistent timers"]
   },
   "SlayHaltSpeech": {
     "status": "port-implemented",
@@ -369,6 +414,11 @@
     "replacement": "TransformLock",
     "verification": "Trail of Blood Normal activated both original ruby socket model tweqs. A Shipping Normal key-service test changed the gearbox model and unlocked its linked gate. The player verified the label on Expert. Save and load are pending.",
     "services": ["ActReact.React", "Property.Set"]
+  },
+  "TrigRoomObject": {
+    "status": "port-implemented",
+    "verification": "Kidnap Cavador 792 routes to CavNappedZone 133 and signals the authored goal trap 1844. Check real carried-AI room transit and natural extraction.",
+    "services": ["ObjRoomTransit", "Route", "ControlDevice", "Object.InheritsFrom"]
   },
   "TrigRoomDeposit": {
     "status": "port-verified",
@@ -454,6 +504,11 @@
     "status": "port-verified",
     "verification": "Framed Normal used the original sconce link to award one credit and clear the Hidden flag on trap 2044. The trap locked and closing the door preserved the credit. The second Framed secret remains pending.",
     "services": ["DarkStat", "DarkGame.FoundObject", "TrapFlags", "Locked"]
+  },
+  "TrapTexture": {
+    "status": "port-implemented",
+    "verification": "The bank and both mansion missions supply both texture paths on all 16 original traps. Check each direction of swapping and the surrounding radius in gameplay.",
+    "services": ["AnimTexture.ChangeTexture", "TerrRepOn", "TerrRepOff", "TrapFlags", "Locked"]
   },
   "TrapTeleporter": {
     "status": "native-mismatch",

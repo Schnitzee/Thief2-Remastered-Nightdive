@@ -1,5 +1,31 @@
 # Experiments and findings
 
+## Suspicious doors and objects
+
+- The original assignments use `SecurityDoor` on doors in eight mission databases. The port records the starting orientation after difficulty setup and updates the authored suspicious flag on a settled open or close. The four original `InstantiateSuspicious` objects in Life of the Party and Precious Cargo inherit their property from valid donors. The port gives those objects their own copy. Guard investigations and save/load are pending. [Original object scripts](https://thiefmissions.com/telliamed/scripts.html#SecurityDoor)
+
+## Terrain switches and instruments
+
+- The bank and both mansion databases supply the original on and off textures on all 16 terrain switches. The V1 port passes both resources to the native nearby-terrain service using the original trap direction and lock flags. Instrument world and inventory interactions now call the original environmental sound event across the five databases that assign the script. Both changes require engine checks. [Original terrain and instrument scripts](https://thiefmissions.com/telliamed/scripts.html#TrapTexture)
+
+## Worker robots and knockout handling
+
+- The worker robot's two authored metaproperties are present in the imported gamesys. The V1 port restores the original search response, the 17-second search interval and the high-alert camera state. The separate robot slay handler converts dead mode with positive hit points to a native slay. Test search initiation and completion, high-alert interruption, recovery and authored destruction effects in a grouped playtest. [Original robot scripts](https://thiefmissions.com/telliamed/scripts.html#WorkerRobot)
+
+- The V1 bump handler uses the original one-second moderate alert floor on the 32 authored AI. It restores the previous floor and preserves a different floor set during the interval. Check manual contact with Garrett and repeated collisions in gameplay. [Original bump behavior](https://thiefmissions.com/telliamed/scripts.html#NoticesPlayerBumps)
+
+## Dual-joint buttons and hatch controls
+
+- The same original two-joint switch donor is used by 65 objects across ten missions. The four Precious Cargo switches link to two original hatch doors. The port keeps joint 1 in the opposite direction from authored primary joint 2 and sends the output at joint completion. The original collision handler limits projectile input to submodel 4 and excludes creatures and avatars. Engine checks should cover both hatches, a locked switch, and other linked circuits. [Original DoubleButton and lever behavior](https://thiefmissions.com/telliamed/scripts.html#DoubleButton)
+
+## Cauldron contact and Kidnap's map
+
+- Shipping and Soulforge use the same cauldron donor for all three `PhysARContact` assignments. The native stimulus service now receives the original source and contact target on entry and exit. Kidnap marker 786 has 12 authored self-links for page 1. Its `TurnOn` port marks precisely those linked locations through the native automap service. These changes are V1 and need a grouped runtime check. [Original contact and automap scripts](https://thiefmissions.com/telliamed/scripts.html#PhysARContact)
+
+## Kidnap extraction relay
+
+- Cavador 792 assigns the original `TrigRoomObject` and links to `CavNappedZone` 133. Its existing receiver 1844 uses `=1:goal_state_0`. The V1 port sends the authored output when Cavador enters or leaves that zone and ignores transit within it. Headless checks passed for entry, movement to an inherited room, and exit. Verify crossing the actual boundary with Cavador in Garrett's arms and then completing the mission. [Original room trigger](https://thiefmissions.com/telliamed/scripts.html#TrigRoomObject)
+
 ## Framed evidence and vault
 
 - Framed's remaining-objectives voice relay is missing from the exact native modules. The V1 port subscribes to objective state and visibility and sends changes through the original `TimeToGo` → `VO_TimeToGo` link. The mission retains final extraction goal 7. [Original TrapNonFinalComplete behavior](https://thiefmissions.com/telliamed/scripts.html#TrapNonFinalComplete)
@@ -90,6 +116,12 @@
 - The player accepted the deployed orb behavior. The release trace independently confirmed that the thrown orb became the camera and that its launch responsibility link was removed. See `.local/validation/scouting-orb-release-darkscript.log`.
 - The remaster registers Garrett's mechanical eye commands `zoominsome`, `zoomoutsome`, and `zoomoutfull`. The player confirmed working zoom with original key assignments `]`, `[`, and `P` in an isolated profile. The test bindings were removed after verification.
 
+## Trail of Blood eye-plant cave water
+
+- At authored cave room 342, the water surface blended into the submerged rock under the existing blue lighting. Applying `WaterColor` to the three blue flow objects returned 0.65 from the engine but produced a near-identical entrance view. The mission's `WATERBANKS` block controls the rendered surface. Raising ordinary water banks 0 and 1 from 0.35 to 0.65 produced a visible surface edge without changing the compared dry wall. The authored colors and toxic bank are preserved. A fresh Normal comparison staged the same entrance position with test receipt `20261207-075821-0c9562a3`. The two entrance captures are in `.local/validation/trail-of-blood-eye-cave-entrance.jpg` and `.local/validation/trail-of-blood-eye-cave-entrance-waterbank.jpg`. [Original Dark Engine water bank format](https://www.ttlg.com/forums/showthread.php?p=2144694&t=140102&viewfull=1)
+
+The mission water bank tint and PCX palette trials still left the surface dark. The final campaign-local blue-water materials use the existing water texture in two scrolling additive passes. The player accepted the dimmer revision in a fresh Normal run. Two stationary frames captured roughly half a second apart showed changing surface detail in the near pool while the dry wall crop was identical. Captures are in `.local/validation/trail-water-steady-1.jpg` and `.local/validation/trail-water-steady-2.jpg`. The clean release receipt is `20261207-082926-23802bf9`. The material is shared by blue water in the imported campaign. Trail of Blood is the visual verification site.
+
 ## Eavesdropping and Angelwatch audio
 
 - In the baseline Normal run, Garrett entered the authentic `ListenAtDoor` room and its entry event fired. The original `ListenClosely`, `SoundGuy`, and `KeyGuy` assignments had no remaster implementation. The key-location node still lacked a schema link and the real key stayed at its staging location. See `.local/validation/eavesdropping-baseline-darkscript.log`.
@@ -99,6 +131,8 @@
 - Life of the Party has six objective Victrolas playing `karvic01` through `karvic06`. All six link to requirement trap 872 and the objective reveal trap. The separate `karvic00` machine is outside that objective chain. A Normal workspace frob at machine 447 returned a native `karvic01` callback, and the player heard the recording. All six assets and links were inspected. The other five machines and final objective transition still need runtime checks.
 
 ## Trail of Blood phantoms and skull portal
+
+- The Dewdrop audio follow-up confirmed the original `pg31001C` schema and its 4.64-second sample in the imported files. The prior remaster call returned false immediately after the ghost moved. The V1 revision requests the same schema at its new position with the native location-based service. The cause of the failed object-based playback and the revised audio remain unverified.
 
 - Dewdrop doll 1421 and ghost 1577 have their original `myghost` link and script assignments. A single Normal diagnostic staged attack links using existing Mechanists and checked the three-second poll. Two attackers and three attackers beyond ten feet left the ghost in its original location. Adding a nearby attacker summoned it four feet above Garrett, called the world flash service once, reduced opacity and light, and removed the ghost after 24 seconds. Both child phantoms still appeared. The voice asset and schema are present, but positional playback returned false. The staged attackers were in stasis, so the trace does not establish blinding during combat. See `.local/validation/trail-dewdrop-d3d11-darkscript.log`. [Original Dewdrop scripts](https://thiefmissions.com/telliamed/scripts2.html#DewDropDoll)
 

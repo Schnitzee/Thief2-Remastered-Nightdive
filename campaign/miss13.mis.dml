@@ -1,0 +1,22 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 2183 "ConversationJukebox"
+    NAME 865 "LibSecretRoom"
+}
+
+// Use the shared comparison for the Masks library reward.
++ObjProp 932 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
+// Retire the original library hint after the first clue.
++ObjProp 2240 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
