@@ -111,7 +111,7 @@ class TransmogrifyMachine extends SqRootScript
         if (!result)
             return false;
 
-        if (product == "FlashBomb")
+        if (product == "Flashbomb")
             Property.Remove(result, "PhysType");
         MoveToOutput(result, output);
         Consume(inputs);
@@ -155,5 +155,129 @@ class BellowingMachine extends TransmogrifyMachine
             Make("HIPStage1", ["HIPStage0"]);
         else if (Input("FluxSpheroid") && Input("BantamNode"))
             Make("CameraGrenade", ["FluxSpheroid", "BantamNode"]);
+    }
+}
+
+class LinkingMachine extends TransmogrifyMachine
+{
+    function InputKey(item, slot)
+    {
+        return Ingredient(item, ["InvGauge", "BantamNode"]);
+    }
+
+    function Process()
+    {
+        if (Input("InvGauge") && Input("BantamNode"))
+            Make("RegRound", ["InvGauge", "BantamNode"]);
+    }
+}
+
+class RollingMachine extends TransmogrifyMachine
+{
+    function Process()
+    {
+        local first = Input("Slot1");
+        local second = Input("Slot2");
+        if (!first)
+            return;
+
+        local inputs = ["Slot1", "Slot2"];
+        if (IsKind(second, "PlateO'Metal"))
+        {
+            if (IsKind(first, "HIPStage1"))
+            {
+                Make("HIPStage2", inputs);
+                return;
+            }
+            if (IsKind(first, "FlareMixture"))
+            {
+                Make("Flare", inputs);
+                return;
+            }
+            if (IsKind(first, "CombatBotBoiler"))
+            {
+                local boilers = (IsDataSet("Boilers") ? GetData("Boilers") : 0) + 1;
+                if (boilers == 5)
+                {
+                    if (Make("QuoteList", inputs))
+                        ClearData("Boilers");
+                }
+                else
+                {
+                    Consume(inputs);
+                    SetData("Boilers", boilers);
+                }
+                return;
+            }
+        }
+        Eject(first, 1, "Slot1");
+    }
+}
+
+class SealingMachine extends TransmogrifyMachine
+{
+    function Process()
+    {
+        local first = Input("Slot1");
+        local second = Input("Slot2");
+        local inputs = ["Slot1", "Slot2"];
+        if (Pair(first, second, "MineBulb", "PlateO'Metal"))
+            Make("Mine", inputs);
+        else if (Pair(first, second, "HIPStage2", "RegRound"))
+            Make("HIPStage3", inputs);
+        else if (IsKind(first, "MineBulb") && IsKind(second, "BantamNode"))
+            Make("ExplosiveCharge", inputs, "ManufactureSecret3");
+        else
+        {
+            Eject(first, 1, "Slot1");
+            Eject(second, 2, "Slot2");
+        }
+    }
+
+    function Pair(first, second, kindA, kindB)
+    {
+        return (IsKind(first, kindA) && IsKind(second, kindB)) ||
+            (IsKind(first, kindB) && IsKind(second, kindA));
+    }
+}
+
+class FusingMachine extends TransmogrifyMachine
+{
+    rejectOutput = 2;
+
+    function InputKey(item, slot)
+    {
+        return Ingredient(item, ["HIPStage3", "AcidMixture", "WireSpool", "PlateO'Metal", "FluxSpheroid"]);
+    }
+
+    function Process()
+    {
+        if (Input("HIPStage3"))
+        {
+            if (Make("HomingIntact", ["HIPStage3"]))
+                Quest.Set("goal_state_1", 1);
+        }
+        else if (Input("AcidMixture") && Input("WireSpool"))
+            Make("FluxSpheroid", ["AcidMixture", "WireSpool"]);
+        else if (Input("PlateO'Metal") && Input("FluxSpheroid"))
+            Make("Flashbomb", ["PlateO'Metal", "FluxSpheroid"], "ManufactureSecret2");
+    }
+}
+
+class AmalgMachine extends TransmogrifyMachine
+{
+    function InputKey(item, slot)
+    {
+        return Ingredient(item, ["IronChassis", "QuickLimeMixture", "AcidMixture", "FlareMixture"]);
+    }
+
+    function Process()
+    {
+        if (Input("IronChassis") && Input("QuickLimeMixture"))
+            Make("MineBulb", ["IronChassis", "QuickLimeMixture"]);
+        else if (Input("QuickLimeMixture") && Input("AcidMixture"))
+            Make("FlareMixture", ["QuickLimeMixture", "AcidMixture"]);
+        else if (Input("IronChassis") && Input("FlareMixture"))
+            Make("FlashMine", ["IronChassis", "FlareMixture"], "ManufactureSecret1");
     }
 }

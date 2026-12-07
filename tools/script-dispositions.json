@@ -1,4 +1,24 @@
 {
+  "RollingMachine": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1 draft. Two authored inputs select the plate-backed HIPStage2 recipe or recover the unprocessed part. Physical contacts, optional products and persistence are pending."
+  },
+  "LinkingMachine": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1 draft. The original gauge and node recipe uses the linked round output. Runtime pending."
+  },
+  "SealingMachine": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1 draft. Both accepted orientations of the stage-two part and round make the stage-three part. Separate rejection outputs and optional recipes await runtime."
+  },
+  "FusingMachine": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1 draft. Completing the original stage-three recipe creates the beacon and updates the assembly goal. Input, output, failed attempts and installation await runtime."
+  },
+  "AmalgMachine": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1 draft of the optional component and mine recipes. Runtime pending."
+  },
   "MachineSlot": {
     "status": "port-implemented",
     "verification": "SF-01 V1. Eight original Soulforge contacts lead to six machine receivers. Physical insertion and contact loss await runtime tests.",
