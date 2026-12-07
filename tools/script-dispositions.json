@@ -1,4 +1,24 @@
 {
+  "TrackHid": {
+    "status": "port-verified",
+    "verification": "CJ-02 V2 across a real Normal Casing-to-Masks transition. Diagnostic secret registration cleared Hid0 in Casing, and Masks restored the clear flag and reduced its initial secret total from 11 to 10. Natural secret registration remains open."
+  },
+  "BarkLetter": {
+    "status": "port-implemented",
+    "verification": "CJ-02 Normal opened the original letter text and advanced its goal after the delay. The voice playback itself has not been confirmed."
+  },
+  "KarrasLetter12": {
+    "status": "port-verified",
+    "verification": "CJ-02 V2 on Normal. Reading the original Casing letter completed the optional goal, and the actual transition to Masks carried its discovery and held item. An unread run did not grant either."
+  },
+  "KarrasLetter": {
+    "status": "port-implemented",
+    "verification": "The Casing letter arrived in Masks on Normal. Reading Masks' original local copy as the first discovery awaits gameplay."
+  },
+  "M13Goals": {
+    "status": "port-verified",
+    "verification": "MK-01 V2 on Normal. Original mask fixtures satisfied the first, wooden, and three-mask states, and original Cultivator containment completed the separate collection goal. Physical pickups and difficulty variants remain open."
+  },
   "LibraryBook": {
     "status": "port-verified",
     "verification": "CJ-02 V2 on Normal. Reading the original book set its LibBooks bit and cleared whispers through AmbientHacked. Other books, saves and natural play are pending."

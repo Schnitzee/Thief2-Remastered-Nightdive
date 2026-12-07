@@ -1,3 +1,27 @@
+// Both missions use the same named secret doors and campaign flags.
+class TrackHid extends SqRootScript
+{
+    function OnSim()
+    {
+        if (!message().starting || !Property.Possessed(self, "DarkStat") ||
+            !Quest.Get("Hid" + Object.GetName(self)))
+            return;
+
+        local stats = Property.Get(self, "DarkStat");
+        if ((stats & 4) != 0)
+        {
+            Property.SetSimple(self, "DarkStat", stats & ~4);
+            Quest.Set("DrSScrtCnt", Quest.Get("DrSScrtCnt") - 1);
+        }
+    }
+
+    function OnEndScript()
+    {
+        if (Property.Possessed(self, "DarkStat") && (Property.Get(self, "DarkStat") & 4) == 0)
+            Quest.Set("Hid" + Object.GetName(self), 1, eQuestDataType.kQuestDataCampaign);
+    }
+}
+
 class LibraryBook extends SqRootScript
 {
     function OnBeginScript()
@@ -56,6 +80,128 @@ class ConvJukebox extends SqRootScript
         foreach (link in selectionLinks)
             Link.Destroy(link);
         Property.SetSimple(self, "Locked", true);
+    }
+}
+
+class BarkLetter extends SqRootScript
+{
+    function OnFrobInvEnd()
+    {
+        SetOneShotTimer("ReadLetter", 0.2);
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "ReadLetter")
+            return;
+        local link = Link.GetOne("SoundDescription", self);
+        if (link)
+        {
+            Sound.PlayVoiceOver(self, LinkDest(link));
+            ReadLetter();
+        }
+    }
+
+    function ReadLetter() {}
+}
+
+class KarrasLetter extends BarkLetter
+{
+    function OnSim()
+    {
+        if (message().starting && !IsDataSet("CheckedCarryover"))
+        {
+            SetData("CheckedCarryover", true);
+            if (Quest.Get("T2CasingHeldLetter"))
+                Container.Add(self, Object.Named("Player"), 0, 0);
+        }
+    }
+
+    function ReadLetter()
+    {
+        Quest.Set("goal_state_3", 1);
+        Quest.Set("goal_visible_4", 1);
+    }
+}
+
+class KarrasLetter12 extends BarkLetter
+{
+    function OnContained()
+    {
+        if (message().container == Object.Named("Player"))
+            Quest.Set("T2CasingHeldLetter", message().event == eContainsEvent.kContainAdd ? 1 : 0,
+                eQuestDataType.kQuestDataCampaign);
+    }
+
+    function ReadLetter()
+    {
+        Quest.Set("goal_state_4", 1);
+        Quest.Set("T2CasingReadLetter", 1, eQuestDataType.kQuestDataCampaign);
+    }
+}
+
+class M13Goals extends SqRootScript
+{
+    function OnSim()
+    {
+        if (message().starting && self == Object.Named("Player") && Quest.Get("T2CasingReadLetter"))
+        {
+            Quest.Set("goal_state_3", 1);
+            Quest.Set("goal_visible_4", 1);
+        }
+    }
+
+    function OnContainer()
+    {
+        if (self != Object.Named("Player") ||
+            (message().event != eContainsEvent.kContainAdd && message().event != eContainsEvent.kContainCombine))
+            return;
+
+        local item = message().containee;
+        if (item == Quest.Get("goal_target_4"))
+        {
+            Quest.Set("goal_state_3", 1);
+            Quest.Set("goal_state_4", 1);
+        }
+        else if (Property.Possessed(item, "CombineType"))
+        {
+            local kind = Property.Get(item, "CombineType");
+            if (kind == "LCMaskSpecial")
+            {
+                Quest.Set("goal_state_1", 1);
+                PostMessage(self, "T2CombineSpecialMask", item);
+            }
+            else if (kind == "LCMask")
+                PostMessage(self, "T2CountMasks");
+        }
+    }
+
+    function OnT2CombineSpecialMask()
+    {
+        local item = message().data;
+        local contained = Link.GetOne("Contains", self, item);
+        if (contained && Property.Get(item, "CombineType") == "LCMaskSpecial")
+        {
+            local slot = Container.IsHeld(self, item);
+            Property.SetSimple(item, "CombineType", "LCMask");
+            Container.Remove(item, self);
+            Container.Add(item, self, slot, 1);
+        }
+    }
+
+    function OnT2CountMasks()
+    {
+        local count = 0;
+        foreach (link in Link.GetAll("Contains", self))
+        {
+            local item = LinkDest(link);
+            if (Property.Possessed(item, "CombineType") && Property.Get(item, "CombineType") == "LCMask")
+                count += Property.Possessed(item, "StackCount") ? Property.Get(item, "StackCount") : 1;
+        }
+        if (count > 0)
+            Quest.Set("goal_state_0", 1);
+        if (count >= 3)
+            Quest.Set("goal_state_2", 1);
     }
 }
 
