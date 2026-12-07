@@ -1,3 +1,42 @@
+// All original conveyors are horizontal. Their velocity is authored in belt
+// coordinates, with X pointing along the length of the belt.
+class ConveyorBelt extends SqRootScript
+{
+    function OnBeginScript() { Physics.SubscribeMsg(self, 2); }
+    function OnEndScript() { Physics.UnsubscribeMsg(self, 2); }
+
+    function OnPhysContactCreate()
+    {
+        local item = message().contactObj;
+        if (item <= 0 || !Physics.HasPhysics(item) || !Property.Possessed(self, "ConveyorVel"))
+            return;
+
+        local speed = Property.Get(self, "ConveyorVel");
+        local yaw = Object.Facing(self).z * 0.0174532925199433;
+        local sine = sin(yaw);
+        local cosine = cos(yaw);
+        local velocity = vector(speed.x * cosine - speed.y * sine,
+                                speed.x * sine + speed.y * cosine, speed.z);
+        if (item == Object.Named("Player"))
+            Property.SetSimple(item, "ConveyorVel", velocity);
+        else
+            Physics.ControlVelocity(item, velocity);
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat miss16] conveyor " + self + " carrying " + item + " velocity=" + velocity);
+    }
+
+    function OnPhysContactDestroy()
+    {
+        local item = message().contactObj;
+        if (item <= 0 || !Object.Exists(item))
+            return;
+        if (item == Object.Named("Player"))
+            Property.Remove(item, "ConveyorVel");
+        else if (Physics.HasPhysics(item))
+            Physics.StopControlVelocity(item);
+    }
+}
+
 // The stock contacts and ScriptParams links identify the machine and input number.
 class MachineSlot extends SqRootScript
 {
