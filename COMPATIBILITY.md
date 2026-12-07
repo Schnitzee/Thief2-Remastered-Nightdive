@@ -53,7 +53,7 @@ The player accepted the scouting orb for now and verified that Garrett's mechani
 | Ruby insertion | Both original sockets accepted a ruby. The existing `TransformLock` changed each socket's model and made the socket unavailable for further key use. |
 | Skull portal | Player verified transit to the Maw after inserting both rubies. A follow-up blocked an actual bounds entry with zero rubies, verified the lock stayed closed with one ruby, and reached the Maw through the original teleporter after both sockets unlocked. |
 | Ruby consumption | Open. The native key handler unlocks each socket, but both used rubies remain in inventory. The experimental consumption handler did not resolve this. |
-| Dewdrop | A staged Normal run verified the three-Mechanist threshold, the nearby-attacker condition, the flash service call, and the ghost's fade and removal. The sound service declined the ghost's line in the test. Natural combat blinding and save and load still need checks. |
+| Dewdrop | A staged Normal run verified the three-Mechanist threshold, the nearby-attacker condition, the flash service call, and the ghost's fade and removal. A V1 follow-up requests the original line at the ghost's new coordinates after the object-based call failed. Check the audible line, natural combat blinding, and save and load. |
 | Other special interactions | The doll-room phantoms still appeared, and the eyeball plants rendered in the Maw during the Dewdrop diagnostic. Check the plants' response, the other ghost encounters, and difficulty variants. |
 
 ## Original campaign order

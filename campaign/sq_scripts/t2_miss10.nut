@@ -88,7 +88,10 @@ class DewDropGhost extends SqRootScript
         if (IsDataSet("Powered"))
             return;
         SetData("Powered", true);
-        local started = Sound.PlaySchemaAtObject(self, "pg31001c", self);
+        // The ghost is repositioned immediately before PowerOn. Use its
+        // new coordinates without waiting for its sound emitter to update.
+        local schema = Object.Named("pg31001C");
+        local started = schema && Sound.PlaySchemaAtLocation(self, schema, Object.Position(self));
         if (Engine.ConfigIsDefined("t2compat_trace"))
             print("[T2Compat miss10] Dewdrop schema started=" + started);
         SetOneShotTimer("DewdropFade", 1.0, 1);

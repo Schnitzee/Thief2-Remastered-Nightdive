@@ -298,7 +298,7 @@
   },
   "DewDropGhost": {
     "status": "port-implemented",
-    "verification": "Normal diagnostic verified placement, opacity and light fade, and removal at 24 seconds. The original voice schema did not start."
+    "verification": "Normal diagnostic verified placement, light and opacity fade, and removal after 24 seconds. The positional object request returned false. A V1 revision requests the same schema by ID at the ghost's new coordinates. Confirm the actual audio."
   },
   "Courier": {
     "status": "port-implemented",
