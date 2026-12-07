@@ -1,0 +1,22 @@
+{
+  "database": "miss11.mis",
+  "fingerprint": {
+    "quest": { "name": "T2origmis", "value": 1 },
+    "names": [
+      { "id": 356, "name": "groundout" },
+      { "id": 1066, "name": "infiltrate" }
+    ]
+  },
+  "slots": [
+    {
+      "id": 1174,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": "=1:goal_visible_3",
+      "controlDevice": [1038],
+      "comment": "Retire the original spying objective when the Victrolas reveal the replacement goal."
+    }
+  ]
+}

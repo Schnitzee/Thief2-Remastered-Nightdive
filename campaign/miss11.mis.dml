@@ -1,0 +1,15 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 356 "groundout"
+    NAME 1066 "infiltrate"
+}
+
+// Retire the original spying objective when the Victrolas reveal the replacement goal.
++ObjProp 1174 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
