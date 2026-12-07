@@ -1,4 +1,9 @@
 {
+  "RenewableResource": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1. Sixteen original fixtures link to ingredient or supply archetypes. The original 180-second fallback, authored stock caps, crystal-to-arrow counting, and pickup link lifecycle are implemented. One authored link has no positive cap. Runtime and save/load checks remain open.",
+    "services": ["ScriptParams", "Contains", "StackCount", "Object.BeginCreate", "TrigWorldFrob", "ControlDevice", "timer"]
+  },
   "SlayFind": {
     "status": "port-implemented",
     "verification": "V1. The original shared donor attaches this class across ten missions. The port credits an authored hidden object on Slain and uses the same engine secret service exercised in Framed. Runtime pending."

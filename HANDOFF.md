@@ -40,6 +40,8 @@ Soulforge's Karras opening passed `SF-AUDIO-INTRO` with 77.348 seconds of playba
 
 The Soulforge voice-delay receivers and sermon hall metaproperty trigger are V1 ports on the development branch. Test the five- and twenty-second delays, opposite inputs sent in quick succession, and the two sermon hall recipients in a later batch.
 
+Soulforge's `RenewableResource` port is V1 and covers the four authored beacon ingredient fixtures. Verify the retry path by using one ingredient incorrectly, collecting its replacement after the original timer, then completing the correct recipe.
+
 Trace the Courier has an **unverified draft** for letter tracking and release, Mosley's original stakeout dispatch, the four linked patrol traps, the Pagan's pickup and ambush, and portal cleanup at the existing `MawBounds` trigger. Two staged Normal runs ended when Mosley spotted Garrett before dropping the letter. The draft was archived for Git review and the diagnostic payloads were rolled back from the installed campaign. Resume with a full handoff and ambush check in a fresh mission. The workspace probes and traces are under `.local/courier-handoff-probe/` and `.local/validation/`.
 
 The original cemetery relay can now remove and restore the Pagan's pause-marker watch link. The remaining Pagan ambush handlers and the in-game sequence still need verification.

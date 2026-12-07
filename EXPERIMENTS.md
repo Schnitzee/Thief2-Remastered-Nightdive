@@ -44,6 +44,7 @@
 
 ## Soulforge Guiding Beacon installation
 
+- The refill inventory identified sixteen `RenewableResource` fixtures, including the HIPStage0, plate, gauge and Bantam node sources. Each of those four has a cap of one item held. The V1 port keeps the authored respawn timer, counts crystals by their inventory arrow form, and tracks an issued item through its original pickup signal. The stock water fixture 811 has an empty link datum and no positive cap. Check pickup, destruction, full inventory, and a retry after consuming ingredients. [Original refill behavior](https://thiefmissions.com/telliamed/scripts2.html#RenewableResource)
 - Static inspection found two unported voice delays. Soulforge's ramble relay uses the original five-second default and the antenna voice relay specifies twenty seconds. Each incoming signal gets its own timer and forwards through the authored links. The separate sermon hall trap applies its single authored metaproperty to both original recipients. These two ports are V1. [Original Soulforge trap behavior](https://thiefmissions.com/telliamed/scripts2.html#TrapDelayer)
 
 - Candidate `e54564a` on Normal passed `SF-02`. Authoring-state changes and direct input messages verified a 4 → 5 → 4 switch cycle and restored goals 3, 4, and 5 to incomplete after reversal. Bellows 1879 and linking machine 1921 created the expected HIPStage1 and RegRound through directed input messages. The temporary product observer did not receive their IDs, so the first run left the rest of the chain and socket untested.
