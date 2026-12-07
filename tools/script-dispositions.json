@@ -1,19 +1,19 @@
 {
   "RollingMachine": {
-    "status": "port-implemented",
-    "verification": "SF-01 V1 draft. Two authored inputs select the plate-backed HIPStage2 recipe or recover the unprocessed part. Physical contacts, optional products and persistence are pending."
+    "status": "port-verified",
+    "verification": "SF-01 V2. The receiver rejected a missing plate and made the expected HIPStage2 with both original inputs staged. Contact entry, optional recipes, and persistence remain open."
   },
   "LinkingMachine": {
-    "status": "port-implemented",
-    "verification": "SF-01 V1 draft. The original gauge and node recipe uses the linked round output. Runtime pending."
+    "status": "port-verified",
+    "verification": "SF-01 V2. Directed inputs from the original gauge and node yielded a RegRound at LinkingMachineOutput."
   },
   "SealingMachine": {
-    "status": "port-implemented",
-    "verification": "SF-01 V1 draft. Both accepted orientations of the stage-two part and round make the stage-three part. Separate rejection outputs and optional recipes await runtime."
+    "status": "port-verified",
+    "verification": "SF-01 V2. Directed inputs in reverse order yielded HIPStage3 from the manufactured stage-two part and regulating round. The other order, rejection outputs, and optional recipes remain open."
   },
   "FusingMachine": {
-    "status": "port-implemented",
-    "verification": "SF-01 V1 draft. Completing the original stage-three recipe creates the beacon and updates the assembly goal. Input, output, failed attempts and installation await runtime."
+    "status": "port-verified",
+    "verification": "SF-01 V2. The directed HIPStage3 input made the original beacon at the linked output and completed assembly. Test physical input, recovery and optional recipes."
   },
   "AmalgMachine": {
     "status": "port-implemented",
@@ -21,12 +21,12 @@
   },
   "MachineSlot": {
     "status": "port-implemented",
-    "verification": "SF-01 V1. Eight original Soulforge contacts lead to six machine receivers. Physical insertion and contact loss await runtime tests.",
+    "verification": "SF-01 V1. Eight original Soulforge contacts lead to six machine receivers. Two staged movements near the bellows slot produced no input event. Confirm the original tray approach, insertion, and contact loss.",
     "services": ["Physics.SubscribeMsg", "PhysContactCreate", "PhysContactDestroy", "ScriptParams"]
   },
   "BellowingMachine": {
-    "status": "port-implemented",
-    "verification": "SF-01 V1. The original bellows slot, authored HIPStage0, stage-one archetype, and output marker were inspected. Insertion and emitted item recovery await runtime."
+    "status": "port-verified",
+    "verification": "SF-01 V2. The original receiver emitted HIPStage1 at BellowsOutput after a directed input message. Staged physical insertion did not produce a contact callback."
   },
   "AntennaManager": {
     "status": "port-verified",
@@ -252,8 +252,8 @@
     "verification": "Unverified draft for pickup, cemetery watch, ambush, retreat and portal fade. The full gameplay chain still needs a run."
   },
   "Socket": {
-    "status": "port-implemented",
-    "verification": "Soulforge object 846 retains its native lock and original matching beacon key data. The port credits installation on NowUnlocked. Actual installation remains pending."
+    "status": "port-verified",
+    "verification": "SF-03 V2. The manufactured beacon passed the original key check on Soulforge socket 846. The socket unlocked, changed model to homplug0, and completed installation. Manual pickup and use remain open."
   },
   "GuidingBeacon": {
     "status": "port-implemented",
