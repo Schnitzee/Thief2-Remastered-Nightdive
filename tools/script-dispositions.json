@@ -206,7 +206,7 @@
   },
   "OhMyGod": {
     "status": "port-verified",
-    "verification": "Blackmail Normal ran the original conversation after its room relay was stimulated. The objectives screen retired the confrontation and revealed the evidence goal. Natural room entry and evidence collection remain pending."
+    "verification": "BL-01 V2 on Normal. Directed entry into the authored room fired the original conversation, retired confrontation, and revealed the evidence goal. A staged bedroom entry and engine containment completed both objectives. Manual entry, pickup, and extraction remain open."
   },
   "ListenClosely": {
     "status": "port-implemented",
@@ -260,8 +260,8 @@
     "verification": "The crafted HomingIntact archetype retains its authored pickup script slot, and GuidBeacVO has its linked sound. Pickup in the remaster remains pending."
   },
   "Cultivator": {
-    "status": "port-implemented",
-    "verification": "Masks object 1325 assigns the Cultivator discovery script and the original gar1308 voice asset is present. World selection, audio and separate collection remain to be tested in game."
+    "status": "port-verified",
+    "verification": "MK-01 V2 on Normal. The original object accepted the discovery message when the letter was unread. Carrying the letter knowledge over skipped the rediscovery. Containment completed the separate collection goal. Manual selection and the gar1308 cue remain open."
   },
   "LoudspeakerRelay": {
     "status": "port-verified",
