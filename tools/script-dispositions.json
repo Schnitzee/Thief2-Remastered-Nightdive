@@ -1,4 +1,8 @@
 {
+  "SlayFind": {
+    "status": "port-implemented",
+    "verification": "V1. The original shared donor attaches this class across ten missions. The port credits an authored hidden object on Slain and uses the same engine secret service exercised in Framed. Runtime pending."
+  },
   "FixLootGoal": {
     "status": "port-implemented",
     "verification": "V1. Trail of Blood objects 312, 1570 and 1571 name bonus loot goals 3, 4 and 5. The port adds carried loot once on Difficulty. Verify a real transition with nonzero loot."
