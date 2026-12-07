@@ -66,6 +66,122 @@
     ]
   },
   {
+    "id": "SF-REFILL",
+    "mission": "miss16.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "905": "AntennaManager", "907": "BellowsInput" },
+      "quest": { "T2origmis": 1 }
+    },
+    "preconditions": ["Fresh mission and empty HIPStage0 stock at fixture 129"],
+    "objects": { "fixture": 129 },
+    "stimulus": "Observe stock, send its native frob signal, add the item to inventory, then destroy it to stand in for consuming it.",
+    "bypasses": ["Travel and manual pickup", "Manufacturing an ingredient", "The fixture timer is shortened to six seconds"],
+    "reset": "Fresh Soulforge mission",
+    "timeoutSeconds": 20,
+    "steps": [
+      { "name": "fixture issues stock", "contains": "[T2TEST SF-REFILL] issued id=" },
+      { "name": "stock enters inventory", "contains": "[T2TEST SF-REFILL] picked-up held=true" },
+      { "name": "one held item prevents another issue", "contains": "[T2TEST SF-REFILL] cap held=true occupied=false", "minSeconds": 5.5, "maxSeconds": 6.5 },
+      { "name": "consumed stock is replaced", "contains": "[T2TEST SF-REFILL] replacement available=true correct=true", "minSeconds": 5.5, "maxSeconds": 6.5 }
+    ]
+  },
+  {
+    "id": "SF-DELAY",
+    "mission": "miss16.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "905": "AntennaManager", "1680": "LoudspeakerRelay" },
+      "quest": { "T2origmis": 1 }
+    },
+    "preconditions": ["The original delay relays and both authored receivers are active"],
+    "objects": { "ramble": 2534, "rambleReceiver": 2533, "antenna": 2541, "antennaReceiver": 2540 },
+    "stimulus": "Send TurnOn to both original relays, then send TurnOff 400 ms later.",
+    "bypasses": ["Original upstream triggers and listening to the recordings"],
+    "reset": "Fresh Soulforge mission",
+    "timeoutSeconds": 22,
+    "steps": [
+      { "name": "send simultaneous inputs", "contains": "[T2TEST SF-DELAY] submitted" },
+      { "name": "first original receiver at five seconds", "contains": "[T2TEST SF-DELAY] received target=2533 event=TurnOn", "minSeconds": 4.85, "maxSeconds": 5.15 },
+      { "name": "first independent off signal", "contains": "[T2TEST SF-DELAY] received target=2533 event=TurnOff", "minSeconds": 0.25, "maxSeconds": 0.55 },
+      { "name": "second original receiver at twenty seconds", "contains": "[T2TEST SF-DELAY] received target=2540 event=TurnOn", "minSeconds": 14.45, "maxSeconds": 14.75 },
+      { "name": "second independent off signal", "contains": "[T2TEST SF-DELAY] received target=2540 event=TurnOff", "minSeconds": 0.25, "maxSeconds": 0.55 }
+    ]
+  },
+  {
+    "id": "SF-SERMON",
+    "mission": "miss16.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "905": "AntennaManager", "1680": "LoudspeakerRelay" },
+      "quest": { "T2origmis": 1 }
+    },
+    "preconditions": ["Neither original actor starts with donor -3528"],
+    "objects": { "trap": 1667, "firstActor": 2211, "secondActor": 2213 },
+    "stimulus": "Send TurnOn to the authored sermon trap and query both recipients for the donor.",
+    "bypasses": ["Entering the original trigger and observing downstream AI behavior"],
+    "reset": "Fresh Soulforge mission",
+    "timeoutSeconds": 1,
+    "steps": [
+      { "name": "both actors lack the donor", "contains": "[T2TEST SF-SERMON] before first=false second=false" },
+      { "name": "both actors have the donor", "contains": "[T2TEST SF-SERMON] after first=true second=true" }
+    ]
+  },
+  {
+    "id": "SF-BELT",
+    "mission": "miss16.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "905": "AntennaManager", "907": "BellowsInput", "1879": "BellowingMachine" },
+      "quest": { "T2origmis": 1 }
+    },
+    "preconditions": ["The original belt and bellows input are present and HIPStage0 still exists"],
+    "objects": { "conveyor": 1389, "ingredient": 2039, "input": 907, "bellows": 1879 },
+    "stimulus": "Drop the original ingredient above the conveyor with downward velocity. Wait for the belt, the physical slot, and the machine to process it. Then stage Garrett on the same belt.",
+    "bypasses": ["Manual pickup, travel and drop input"],
+    "reset": "Fresh Soulforge mission",
+    "timeoutSeconds": 6,
+    "steps": [
+      { "name": "authored belt has a velocity", "contains": "[T2TEST SF-BELT] fixture property=true" },
+      { "name": "original belt carries the physical ingredient", "contains": "conveyor 1389 carrying 2039 velocity=0.000000 -5.000000 0.000000", "minSeconds": 0.1, "maxSeconds": 0.7 },
+      { "name": "real bellows makes the first intermediate", "contains": "[T2TEST SF-BELT] product machine=1879 type=HIPStage1 created=true", "minSeconds": 1, "maxSeconds": 2.8 },
+      { "name": "the original input has been consumed", "contains": "[T2TEST SF-BELT] measure exists=false" },
+      { "name": "conveyor also moves Garrett", "contains": "[T2TEST SF-BELT] rider belt-velocity=true" }
+    ]
+  },
+  {
+    "id": "SF-FLAME",
+    "mission": "miss16.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "905": "AntennaManager", "907": "BellowsInput" },
+      "quest": { "T2origmis": 1 }
+    },
+    "preconditions": ["The five original flame objects are loaded"],
+    "objects": { "flames": [1297, 1304, 1319, 1324, 1449] },
+    "stimulus": "Send TurnOn and TurnOff to each original flame. Read visibility and the authored heat donor after both messages.",
+    "bypasses": ["Original upstream controls, visual inspection and heat exposure"],
+    "reset": "Fresh Soulforge mission",
+    "timeoutSeconds": 1,
+    "steps": [
+      { "name": "first flame visible and hot", "contains": "[T2TEST SF-FLAME] on target=1297 refs=1 heat=true" },
+      { "name": "first flame dark and cold", "contains": "[T2TEST SF-FLAME] off target=1297 refs=0 heat=false" },
+      { "name": "second flame visible and hot", "contains": "[T2TEST SF-FLAME] on target=1304 refs=1 heat=true" },
+      { "name": "second flame dark and cold", "contains": "[T2TEST SF-FLAME] off target=1304 refs=0 heat=false" },
+      { "name": "third flame visible and hot", "contains": "[T2TEST SF-FLAME] on target=1319 refs=1 heat=true" },
+      { "name": "third flame dark and cold", "contains": "[T2TEST SF-FLAME] off target=1319 refs=0 heat=false" },
+      { "name": "fourth flame visible and hot", "contains": "[T2TEST SF-FLAME] on target=1324 refs=1 heat=true" },
+      { "name": "fourth flame dark and cold", "contains": "[T2TEST SF-FLAME] off target=1324 refs=0 heat=false" },
+      { "name": "fifth flame visible and hot", "contains": "[T2TEST SF-FLAME] on target=1449 refs=1 heat=true" },
+      { "name": "fifth flame dark and cold", "contains": "[T2TEST SF-FLAME] off target=1449 refs=0 heat=false" }
+    ]
+  },
+  {
     "id": "SF-AUDIO-INTRO",
     "mission": "miss16.mis",
     "difficulty": "Normal",
