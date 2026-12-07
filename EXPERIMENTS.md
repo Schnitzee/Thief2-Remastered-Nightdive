@@ -20,6 +20,10 @@
 
 - Shipping and Soulforge use the same cauldron donor for all three `PhysARContact` assignments. The native stimulus service now receives the original source and contact target on entry and exit. Kidnap marker 786 has 12 authored self-links for page 1. Its `TurnOn` port marks precisely those linked locations through the native automap service. These changes are V1 and need a grouped runtime check. [Original contact and automap scripts](https://thiefmissions.com/telliamed/scripts.html#PhysARContact)
 
+## Kidnap extraction relay
+
+- Cavador 792 assigns the original `TrigRoomObject` and links to `CavNappedZone` 133. Its existing receiver 1844 uses `=1:goal_state_0`. The V1 port sends the authored output when Cavador enters or leaves that zone and ignores transit within it. Headless checks passed for entry, movement to an inherited room, and exit. Verify crossing the actual boundary with Cavador in Garrett's arms and then completing the mission. [Original room trigger](https://thiefmissions.com/telliamed/scripts.html#TrigRoomObject)
+
 ## Framed evidence and vault
 
 - Framed's remaining-objectives voice relay is missing from the exact native modules. The V1 port subscribes to objective state and visibility and sends changes through the original `TimeToGo` → `VO_TimeToGo` link. The mission retains final extraction goal 7. [Original TrapNonFinalComplete behavior](https://thiefmissions.com/telliamed/scripts.html#TrapNonFinalComplete)

@@ -92,22 +92,36 @@ class Instrument extends SqRootScript
     }
 }
 
+function T2MatchesLinkedRoom(host, room)
+{
+    if (!room)
+        return false;
+    foreach (link in Link.GetAll("Route", host))
+    {
+        local target = LinkDest(link);
+        if (room == target || Object.InheritsFrom(room, target))
+            return true;
+    }
+    return false;
+}
+
+// Cavador's objective trap follows his own room transit, even while carried.
+class TrigRoomObject extends SqRootScript
+{
+    function OnObjRoomTransit()
+    {
+        local entered = T2MatchesLinkedRoom(self, message().ToObjId);
+        if (entered != T2MatchesLinkedRoom(self, message().FromObjId))
+            Link.BroadcastOnAllLinks(self, entered ? "TurnOn" : "TurnOff", "ControlDevice");
+    }
+}
+
 // Evidence items stay in the mission's linked room after being dropped.
 class TrigRoomDeposit extends SqRootScript
 {
     function OnObjRoomTransit()
     {
-        local room = message().ToObjId;
-        local targetRoom = false;
-        foreach (link in Link.GetAll("Route", self))
-        {
-            local target = LinkDest(link);
-            if (room == target || (room && Object.InheritsFrom(room, target)))
-            {
-                targetRoom = true;
-                break;
-            }
-        }
+        local targetRoom = T2MatchesLinkedRoom(self, message().ToObjId);
         SetData("InTargetRoom", targetRoom);
         SetDeposited(targetRoom && !Link.AnyExist("~Contains", self));
     }

@@ -46,15 +46,20 @@ Link <- {
             outputs.append(event);
     },
     GetAll = function(relation, obj, destination = null) {
+        if (relation == "Route")
+            return [133];
         return relation == "ScriptParams" && obj == destination ? ["1:0", "1:11", "1:x"] : [];
     }
 };
+LinkDest <- function(link) { return link; };
 LinkTools <- { LinkGetData = function(link, field) { return link; } };
 DarkGame <- {
     SetAutomapLocationVisited = function(page, room) { visited.append([page, room]); }
 };
 Object <- {
-    InheritsFrom = function(obj, name) { return obj == 50 && name == "Creature"; }
+    InheritsFrom = function(obj, target) {
+        return (obj == 50 && target == "Creature") || (obj == 134 && target == 133);
+    }
 };
 Property <- {
     Possessed = function(obj, prop) { return prop == "SuspObj" || prop == "StTweqJoints"; },
@@ -142,4 +147,15 @@ assert(contacts[0][1] == cauldron.self && contacts[0][2] == 68 && contacts[1][2]
 VisitDecal().OnTurnOn();
 assert(visited.len() == 2 && visited[0][0] == 1 && visited[0][1] == 0 && visited[1][1] == 11);
 
-print("Passed headless door, button, terrain, contact and automap checks.\n");
+outputs.clear();
+local cavador = TrigRoomObject();
+cavador.input = { FromObjId = 0, ToObjId = 133 };
+cavador.OnObjRoomTransit();
+cavador.input = { FromObjId = 133, ToObjId = 134 };
+cavador.OnObjRoomTransit();
+assert(outputs.len() == 1 && outputs[0] == "TurnOn", "Linked subrooms must share one entry.");
+cavador.input = { FromObjId = 134, ToObjId = 135 };
+cavador.OnObjRoomTransit();
+assert(outputs.len() == 2 && outputs[1] == "TurnOff", "Leaving the linked zone must clear the output.");
+
+print("Passed headless door, button, terrain, contact, automap and extraction relay checks.\n");

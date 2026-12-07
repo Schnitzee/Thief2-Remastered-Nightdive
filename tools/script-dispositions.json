@@ -410,6 +410,11 @@
     "verification": "Trail of Blood Normal activated both original ruby socket model tweqs. A Shipping Normal key-service test changed the gearbox model and unlocked its linked gate. The player verified the label on Expert. Save and load are pending.",
     "services": ["ActReact.React", "Property.Set"]
   },
+  "TrigRoomObject": {
+    "status": "port-implemented",
+    "verification": "Kidnap Cavador 792 routes to CavNappedZone 133 and signals the authored goal trap 1844. Check real carried-AI room transit and natural extraction.",
+    "services": ["ObjRoomTransit", "Route", "ControlDevice", "Object.InheritsFrom"]
+  },
   "TrigRoomDeposit": {
     "status": "port-verified",
     "replacement": "TrigRoomDeposit",
