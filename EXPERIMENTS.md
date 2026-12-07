@@ -39,6 +39,8 @@
 
 ## Trace the Courier cemetery exit
 
+- The original starting point 9 assigns `PickPocketGoalScript`, which has no native class match. The original database requires six successful pickpockets on Expert and uses two quest traps for success and an unreachable target. The V1 port uses the native `DrSPocketOK` counter, retains the five-second check and containment callback, and checks the original eligible slots, movable items and living containers. [Original pickpocket goal behavior](https://thiefmissions.com/telliamed/scripts2.html#PickPocketGoalScript)
+
 - **Unverified draft.** The original watch actions and patrol paths still control the drop and pickup. The new handlers restore the letter's tracking and release, the `Stakeout` fanout, the linked patrol targets, and the Pagan's pickup, ambush, retreat, and fade. A staged Normal run confirmed Mosley's detection failure with the letter in her inventory. The second staged run also failed before the drop. Neither run verified a successful transfer, the ambush, or the exit. The diagnostic payloads were rolled back. See `.local/validation/courier-handoff-first-darkscript.log` and `.local/validation/courier-handoff-second-darkscript.log`. [Original Courier script behavior](https://thiefmissions.com/telliamed/scripts2.html#Courier) · [Original patrol trap behavior](https://thiefmissions.com/telliamed/scripts.html#TrapPatrol)
 
 - The original `PaganAttack` relay links to `PaganPause`, which assigns the missing `StickingPoint` script. The port removes the Pagan's specific watch link on `TurnOn` and restores it on `TurnOff`. The relay, marker, and original watch link were checked statically. [Original StickingPoint behavior](https://thiefmissions.com/telliamed/scripts2.html#StickingPoint)

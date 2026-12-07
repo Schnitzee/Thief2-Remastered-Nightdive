@@ -1,4 +1,8 @@
 {
+  "PickPocketGoalScript": {
+    "status": "port-implemented",
+    "verification": "TC-04 V1. The original Trace the Courier starting point assigns this script. Expert requires six native DrSPocketOK successes. The port checks eligible belt and alternate slots and publishes the original PickPockStat values for the authored quest traps."
+  },
   "PlayerTally": {
     "status": "port-implemented",
     "verification": "PC-01 and TC-03 V1. Precious Cargo and Trace the Courier attach this script to the native starting point. It writes real inventory counts by CombineType to the original CarryInv campaign variables."

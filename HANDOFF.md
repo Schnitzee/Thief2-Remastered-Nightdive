@@ -46,6 +46,8 @@ The V1 `PlayerTally` and `Loadup` pair covers both original inventory handoffs. 
 
 Trace the Courier has an **unverified draft** for letter tracking and release, Mosley's original stakeout dispatch, the four linked patrol traps, the Pagan's pickup and ambush, and portal cleanup at the existing `MawBounds` trigger. Two staged Normal runs ended when Mosley spotted Garrett before dropping the letter. The draft was archived for Git review and the diagnostic payloads were rolled back from the installed campaign. Resume with a full handoff and ambush check in a fresh mission. The workspace probes and traces are under `.local/courier-handoff-probe/` and `.local/validation/`.
 
+The Expert pickpocket objective now has a V1 port. Check that the authored objective advances at six real thefts and fails only when the remaining eligible items cannot cover the shortfall.
+
 The original cemetery relay can now remove and restore the Pagan's pause-marker watch link. The remaining Pagan ambush handlers and the in-game sequence still need verification.
 
 Soulforge candidate `e54564a` adds the shared machine contacts, original manufacturing recipes and difficulty-specific antenna goals. Normal directed checks `SF-01`, `SF-02`, and `SF-03` passed through all five recipe stages and the authored socket. The original antenna manager advanced and cleared the goals as four active switches changed to five and back to four. The two physical bellows approaches did not yield a contact event. Next confirm a real item drop in each slot type, manual controls and socket use, and Hard and Expert antenna thresholds. The scoped diagnostics `20261206-204736-b42dc61b` and `20261206-205826-cb226dfa` were rolled back.
