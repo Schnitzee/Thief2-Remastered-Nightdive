@@ -16,6 +16,10 @@
 
 - The same original two-joint switch donor is used by 65 objects across ten missions. The four Precious Cargo switches link to two original hatch doors. The port keeps joint 1 in the opposite direction from authored primary joint 2 and sends the output at joint completion. The original collision handler limits projectile input to submodel 4 and excludes creatures and avatars. Engine checks should cover both hatches, a locked switch, and other linked circuits. [Original DoubleButton and lever behavior](https://thiefmissions.com/telliamed/scripts.html#DoubleButton)
 
+## Cauldron contact and Kidnap's map
+
+- Shipping and Soulforge use the same cauldron donor for all three `PhysARContact` assignments. The native stimulus service now receives the original source and contact target on entry and exit. Kidnap marker 786 has 12 authored self-links for page 1. Its `TurnOn` port marks precisely those linked locations through the native automap service. These changes are V1 and need a grouped runtime check. [Original contact and automap scripts](https://thiefmissions.com/telliamed/scripts.html#PhysARContact)
+
 ## Framed evidence and vault
 
 - Framed's remaining-objectives voice relay is missing from the exact native modules. The V1 port subscribes to objective state and visibility and sends changes through the original `TimeToGo` → `VO_TimeToGo` link. The mission retains final extraction goal 7. [Original TrapNonFinalComplete behavior](https://thiefmissions.com/telliamed/scripts.html#TrapNonFinalComplete)

@@ -37,6 +37,27 @@ class ConveyorBelt extends SqRootScript
     }
 }
 
+// Reconnect the authored cauldron stimulus while an object touches it.
+class PhysARContact extends SqRootScript
+{
+    function OnBeginScript() { Physics.SubscribeMsg(self, ePhysScriptMsgType.kContactMsg); }
+    function OnEndScript() { Physics.UnsubscribeMsg(self, ePhysScriptMsgType.kContactMsg); }
+
+    function OnPhysContactCreate()
+    {
+        local target = message().contactObj;
+        if (target > 0)
+            ActReact.BeginContact(self, target);
+    }
+
+    function OnPhysContactDestroy()
+    {
+        local target = message().contactObj;
+        if (target > 0)
+            ActReact.EndContact(self, target);
+    }
+}
+
 // The stock contacts and ScriptParams links identify the machine and input number.
 class MachineSlot extends SqRootScript
 {

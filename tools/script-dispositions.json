@@ -286,6 +286,16 @@
     "verification": "All 65 original switches use the same two-joint donor with joint 2 as the primary. Four operate linked hatches in Precious Cargo. Check manual and projectile use, paired joint motion, locked input and linked devices.",
     "services": ["FrobWorldEnd", "PhysCollision", "StTweqJoints", "TweqComplete", "ControlDevice"]
   },
+  "VisitDecal": {
+    "status": "port-implemented",
+    "verification": "Kidnap's original marker has 12 map-room links for page 1. Confirm visiting the authored area reveals the proper overlay.",
+    "services": ["ScriptParams", "DarkGame.SetAutomapLocationVisited"]
+  },
+  "PhysARContact": {
+    "status": "port-implemented",
+    "verification": "Original assignments on one Shipping cauldron and two Soulforge cauldrons confirmed. Check stimulus delivery during contact and removal on separation.",
+    "services": ["PhysContactCreate", "PhysContactDestroy", "ActReact.BeginContact", "ActReact.EndContact"]
+  },
   "DewDropGhost": {
     "status": "port-implemented",
     "verification": "Normal diagnostic verified placement, opacity and light fade, and removal at 24 seconds. The original voice schema did not start."

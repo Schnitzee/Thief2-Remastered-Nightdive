@@ -23,13 +23,17 @@ locked <- false;
 jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
 outputs <- [];
 terrainChanges <- [];
+contacts <- [];
+visited <- [];
 Door <- { GetDoorState = function(obj) { return doorState; } };
 Locked <- { IsLocked = function(obj) { return locked; } };
 Sound <- { PlayEnvSchema = function(...) {} };
 ActReact <- {
     React = function(reaction, intensity, obj, source, type, action) {
         jointState.AnimS = action == eTweqDo.kTweqDoForward ? 1 : 3;
-    }
+    },
+    BeginContact = function(source, target) { contacts.append(["begin", source, target]); },
+    EndContact = function(source, target) { contacts.append(["end", source, target]); }
 };
 AnimTexture <- {
     ChangeTexture = function(obj, oldFamily, oldTexture, newFamily, newTexture) {
@@ -41,7 +45,13 @@ Link <- {
         if (relation == "ControlDevice")
             outputs.append(event);
     },
-    GetAll = function(relation, obj) { return []; }
+    GetAll = function(relation, obj, destination = null) {
+        return relation == "ScriptParams" && obj == destination ? ["1:0", "1:11", "1:x"] : [];
+    }
+};
+LinkTools <- { LinkGetData = function(link, field) { return link; } };
+DarkGame <- {
+    SetAutomapLocationVisited = function(page, room) { visited.append([page, room]); }
 };
 Object <- {
     InheritsFrom = function(obj, name) { return obj == 50 && name == "Creature"; }
@@ -70,6 +80,8 @@ Property <- {
 dofile("campaign/sq_scripts/t2_object_scripts.nut");
 dofile("campaign/sq_scripts/t2_quest_devices.nut");
 dofile("campaign/sq_scripts/t2_double_button.nut");
+dofile("campaign/sq_scripts/t2_manufacturing.nut");
+dofile("campaign/sq_scripts/t2_miss15.nut");
 
 local door = SecurityDoor();
 door.input = { starting = true };
@@ -118,4 +130,16 @@ texture.OnTurnOff();
 assert(terrainChanges.len() == 2 && terrainChanges[0][0] == terrainChanges[1][1] &&
     terrainChanges[0][1] == terrainChanges[1][0], "Terrain switch directions must be reversible.");
 
-print("Passed headless door, dual-joint button, and terrain switch checks.\n");
+local cauldron = PhysARContact();
+cauldron.input = { contactObj = 0 };
+cauldron.OnPhysContactCreate();
+cauldron.input = { contactObj = 68 };
+cauldron.OnPhysContactCreate();
+cauldron.OnPhysContactDestroy();
+assert(contacts.len() == 2 && contacts[0][0] == "begin" && contacts[1][0] == "end");
+assert(contacts[0][1] == cauldron.self && contacts[0][2] == 68 && contacts[1][2] == 68);
+
+VisitDecal().OnTurnOn();
+assert(visited.len() == 2 && visited[0][0] == 1 && visited[0][1] == 0 && visited[1][1] == 11);
+
+print("Passed headless door, button, terrain, contact and automap checks.\n");
