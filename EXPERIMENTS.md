@@ -12,6 +12,10 @@
 
 - The worker robot's two authored metaproperties are present in the imported gamesys. The V1 port restores the original search response, the 17-second search interval and the high-alert camera state. The separate robot slay handler converts dead mode with positive hit points to a native slay. Test search initiation and completion, high-alert interruption, recovery and authored destruction effects in a grouped playtest. [Original robot scripts](https://thiefmissions.com/telliamed/scripts.html#WorkerRobot)
 
+## Dual-joint buttons and hatch controls
+
+- The same original two-joint switch donor is used by 65 objects across ten missions. The four Precious Cargo switches link to two original hatch doors. The port keeps joint 1 in the opposite direction from authored primary joint 2 and sends the output at joint completion. The original collision handler limits projectile input to submodel 4 and excludes creatures and avatars. Engine checks should cover both hatches, a locked switch, and other linked circuits. [Original DoubleButton and lever behavior](https://thiefmissions.com/telliamed/scripts.html#DoubleButton)
+
 ## Framed evidence and vault
 
 - Framed's remaining-objectives voice relay is missing from the exact native modules. The V1 port subscribes to objective state and visibility and sends changes through the original `TimeToGo` → `VO_TimeToGo` link. The mission retains final extraction goal 7. [Original TrapNonFinalComplete behavior](https://thiefmissions.com/telliamed/scripts.html#TrapNonFinalComplete)

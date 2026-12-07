@@ -1,0 +1,121 @@
+// Standalone Squirrel tests for message handling. Engine services are mocked.
+class SqRootScript
+{
+    self = 42;
+    input = null;
+    data = null;
+    constructor() { data = {}; }
+
+    function message() { return input; }
+    function IsDataSet(name) { return name in data; }
+    function SetData(name, value) { data[name] <- value; }
+    function GetData(name) { return data[name]; }
+    function ClearData(name) { data.rawdelete(name); }
+}
+
+eDoorStatus <- { kDoorClosed = 0, kDoorOpen = 1, kDoorClosing = 2, kDoorOpening = 3 };
+eTweqType <- { kTweqTypeJoints = 2 };
+eTweqDirection <- { kTweqDirForward = 0, kTweqDirReverse = 1 };
+eTweqDo <- { kTweqDoForward = 6, kTweqDoReverse = 7 };
+doorState <- eDoorStatus.kDoorClosed;
+doorSuspicion <- false;
+locked <- false;
+jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
+outputs <- [];
+terrainChanges <- [];
+Door <- { GetDoorState = function(obj) { return doorState; } };
+Locked <- { IsLocked = function(obj) { return locked; } };
+Sound <- { PlayEnvSchema = function(...) {} };
+ActReact <- {
+    React = function(reaction, intensity, obj, source, type, action) {
+        jointState.AnimS = action == eTweqDo.kTweqDoForward ? 1 : 3;
+    }
+};
+AnimTexture <- {
+    ChangeTexture = function(obj, oldFamily, oldTexture, newFamily, newTexture) {
+        terrainChanges.append([oldTexture, newTexture]);
+    }
+};
+Link <- {
+    BroadcastOnAllLinks = function(obj, event, relation) {
+        if (relation == "ControlDevice")
+            outputs.append(event);
+    },
+    GetAll = function(relation, obj) { return []; }
+};
+Object <- {
+    InheritsFrom = function(obj, name) { return obj == 50 && name == "Creature"; }
+};
+Property <- {
+    Possessed = function(obj, prop) { return prop == "SuspObj" || prop == "StTweqJoints"; },
+    Get = function(obj, prop, field = null) {
+        if (prop == "StTweqJoints")
+            return jointState[field];
+        if (prop == "TerrRepOn")
+            return "fam\\test\\on";
+        if (prop == "TerrRepOff")
+            return "fam\\test\\off";
+        throw "Unexpected property " + prop;
+    },
+    Set = function(obj, prop, field, value) {
+        if (prop == "SuspObj" && field == "Is Suspicious")
+            doorSuspicion = value;
+        else if (prop == "StTweqJoints")
+            jointState[field] = value;
+        else
+            throw "Unexpected property " + prop;
+    }
+};
+
+dofile("campaign/sq_scripts/t2_object_scripts.nut");
+dofile("campaign/sq_scripts/t2_quest_devices.nut");
+dofile("campaign/sq_scripts/t2_double_button.nut");
+
+local door = SecurityDoor();
+door.input = { starting = true };
+door.OnSim();
+door.OnDoorOpen();
+assert(doorSuspicion, "Opening an initially closed door must look suspicious.");
+doorState = eDoorStatus.kDoorOpen;
+door.OnSim();
+door.OnDoorClose();
+assert(!doorSuspicion, "A resumed simulation must retain the door's initial state.");
+door = SecurityDoor();
+door.input = { starting = true };
+doorState = eDoorStatus.kDoorOpening;
+door.OnSim();
+door.OnDoorClose();
+assert(doorSuspicion, "Closing a door that began opening must look suspicious.");
+door.OnDoorOpen();
+assert(!doorSuspicion, "Reopening the door must clear its suspicious flag.");
+
+local button = DoubleButton();
+button.input = { Abort = false };
+button.OnFrobWorldEnd();
+assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
+assert(outputs.len() == 0, "Button output must wait for the joints.");
+button.input = { Type = eTweqType.kTweqTypeJoints, Dir = eTweqDirection.kTweqDirReverse };
+button.OnTweqComplete();
+button.OnTweqComplete();
+assert(outputs.len() == 1 && outputs[0] == "TurnOff");
+button.input = { Submod = 4, collObj = 50 };
+button.OnPhysCollision();
+assert(jointState.AnimS == 3, "A creature must not activate the button.");
+button.input = { Submod = 4, collObj = 51 };
+locked = true;
+button.OnPhysCollision();
+assert(jointState.AnimS == 3, "A locked button must stay in place.");
+locked = false;
+button.OnPhysCollision();
+assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 1);
+button.input = { Type = eTweqType.kTweqTypeJoints, Dir = eTweqDirection.kTweqDirForward };
+button.OnTweqComplete();
+assert(outputs.len() == 2 && outputs[1] == "TurnOn");
+
+local texture = TrapTexture();
+texture.OnTurnOn();
+texture.OnTurnOff();
+assert(terrainChanges.len() == 2 && terrainChanges[0][0] == terrainChanges[1][1] &&
+    terrainChanges[0][1] == terrainChanges[1][0], "Terrain switch directions must be reversible.");
+
+print("Passed headless door, dual-joint button, and terrain switch checks.\n");

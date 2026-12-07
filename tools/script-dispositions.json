@@ -281,6 +281,11 @@
     "status": "port-verified",
     "verification": "A Normal diagnostic verified the authored attacker count and distance gates and a single world flash service call. Natural blinding remains open."
   },
+  "DoubleButton": {
+    "status": "port-implemented",
+    "verification": "All 65 original switches use the same two-joint donor with joint 2 as the primary. Four operate linked hatches in Precious Cargo. Check manual and projectile use, paired joint motion, locked input and linked devices.",
+    "services": ["FrobWorldEnd", "PhysCollision", "StTweqJoints", "TweqComplete", "ControlDevice"]
+  },
   "DewDropGhost": {
     "status": "port-implemented",
     "verification": "Normal diagnostic verified placement, opacity and light fade, and removal at 24 seconds. The original voice schema did not start."

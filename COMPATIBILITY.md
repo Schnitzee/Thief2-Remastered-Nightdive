@@ -35,6 +35,7 @@
 | `PlayerTally` and `Loadup` | V1 ports preserve the original inventory handoff for Trace the Courier → Trail of Blood and Precious Cargo → Kidnap. | Real transitions, stack counts, save and load. |
 | `SubDoorJoints` | Two Precious Cargo hatches on Normal opened with reversed joints and closed with forward joints through their original native door handlers. | Manual hatch use, the other hatch variants, and submarine boarding. |
 | `SecurityDoor` and `InstantiateSuspicious` | V1 ports restore per-object suspicious flags using the original assignments and native door state messages. | Both starting orientations, normal door use, guard response, and save/load. |
+| `DoubleButton` | V1 port covers 65 original dual-joint switches, including the four Precious Cargo hatch controls. | Player and projectile input, both joint positions, linked outputs, and save/load. |
 
 The security traces use forced high alerts to isolate the engine message dispatch. Soulforge's opening camera activated without the probe. Complete playthroughs of Framed, the bank, and Soulforge are pending.
 
