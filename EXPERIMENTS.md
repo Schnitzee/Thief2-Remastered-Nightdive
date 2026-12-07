@@ -4,6 +4,10 @@
 
 - The original assignments use `SecurityDoor` on doors in eight mission databases. The port records the starting orientation after difficulty setup and updates the authored suspicious flag on a settled open or close. The four original `InstantiateSuspicious` objects in Life of the Party and Precious Cargo inherit their property from valid donors. The port gives those objects their own copy. Guard investigations and save/load are pending. [Original object scripts](https://thiefmissions.com/telliamed/scripts.html#SecurityDoor)
 
+## Terrain switches and instruments
+
+- The bank and both mansion databases supply the original on and off textures on all 16 terrain switches. The V1 port passes both resources to the native nearby-terrain service using the original trap direction and lock flags. Instrument world and inventory interactions now call the original environmental sound event across the five databases that assign the script. Both changes require engine checks. [Original terrain and instrument scripts](https://thiefmissions.com/telliamed/scripts.html#TrapTexture)
+
 ## Framed evidence and vault
 
 - Framed's remaining-objectives voice relay is missing from the exact native modules. The V1 port subscribes to objective state and visibility and sends changes through the original `TimeToGo` → `VO_TimeToGo` link. The mission retains final extraction goal 7. [Original TrapNonFinalComplete behavior](https://thiefmissions.com/telliamed/scripts.html#TrapNonFinalComplete)

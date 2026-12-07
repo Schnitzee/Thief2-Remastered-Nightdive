@@ -81,6 +81,17 @@ class InstantiateSuspicious extends SqRootScript
     }
 }
 
+class Instrument extends SqRootScript
+{
+    function OnFrobWorldEnd() { PlayInstrument(); }
+    function OnFrobInvEnd() { PlayInstrument(); }
+
+    function PlayInstrument()
+    {
+        Sound.PlayEnvSchema(self, "Event Activate", self);
+    }
+}
+
 // Evidence items stay in the mission's linked room after being dropped.
 class TrigRoomDeposit extends SqRootScript
 {

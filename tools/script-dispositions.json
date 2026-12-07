@@ -319,6 +319,11 @@
     "verification": "The three original Life of the Party objects and the Precious Cargo object inherit SuspObj. Check their concrete property and AI discovery in gameplay.",
     "services": ["Property.PossessedSimple", "Property.CopyFrom", "Object.Archetype"]
   },
+  "Instrument": {
+    "status": "port-implemented",
+    "verification": "Original assignments checked in five mission databases. Confirm the authored sound on world and inventory frobs.",
+    "services": ["FrobWorldEnd", "FrobInvEnd", "Sound.PlayEnvSchema"]
+  },
   "SecurityDoor": {
     "status": "port-implemented",
     "verification": "Original door attachments and inherited SuspObj checked statically. Check suspicious flags on both starting orientations, returning to the initial state, and guard response.",
@@ -464,6 +469,11 @@
     "status": "port-verified",
     "verification": "Framed Normal used the original sconce link to award one credit and clear the Hidden flag on trap 2044. The trap locked and closing the door preserved the credit. The second Framed secret remains pending.",
     "services": ["DarkStat", "DarkGame.FoundObject", "TrapFlags", "Locked"]
+  },
+  "TrapTexture": {
+    "status": "port-implemented",
+    "verification": "The bank and both mansion missions supply both texture paths on all 16 original traps. Check each direction of swapping and the surrounding radius in gameplay.",
+    "services": ["AnimTexture.ChangeTexture", "TerrRepOn", "TerrRepOff", "TrapFlags", "Locked"]
   },
   "TrapTeleporter": {
     "status": "native-mismatch",
