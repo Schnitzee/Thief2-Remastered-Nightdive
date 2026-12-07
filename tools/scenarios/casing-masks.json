@@ -1,0 +1,45 @@
+[
+  {
+    "id": "CJ-01-CLOCK",
+    "mission": "miss12.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "127": "Hid0", "767": "Street" },
+      "quest": { "T2origmis": 1 }
+    },
+    "preconditions": ["Fresh Casing the Joint mission and original cuckoo 948"],
+    "objects": { "cuckoo": 948, "clock": 777, "lever": 778, "door": 127 },
+    "stimulus": "Use the original key service and send clock frob messages. Allow sixty simulation seconds for the original timer.",
+    "bypasses": ["Physical inventory pickup", "Manual item use and clock frobs"],
+    "reset": "Fresh Casing mission",
+    "timeoutSeconds": 150,
+    "steps": [
+      { "name": "authored lock and hands", "contains": "[Casing check] initial clock=560 locked=true hour=280 minute=120 door=0" },
+      { "name": "accepted cuckoo", "contains": "[Casing check] cuckoo key result=true" },
+      { "name": "stair opens and objective advances", "contains": "[Casing check] open interval clock=0 locked=false hour=0 minute=0 door=1 secret=4 goal0=1" },
+      { "name": "one-minute close", "contains": "[Casing check] after a minute clock=1 locked=false hour=0.5 minute=6 door=0 secret=4 goal0=1" }
+    ]
+  },
+  {
+    "id": "MK-01-LETTER-CARRY",
+    "mission": "miss13.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "1014": "KarrasLetter", "2183": "ConversationJukebox" },
+      "quest": { "T2origmis": 1 }
+    },
+    "preconditions": ["Casing completed via the original staircase and street objectives", "Masks started via Continue"],
+    "objects": { "previousLetter": 374, "nextLetter": 1014, "cultivator": 1325 },
+    "stimulus": "Read the original letter in Casing, enter the original street exit, and continue into Masks.",
+    "bypasses": ["Staged letter pickup and inventory frob", "Staged position in the authored exit room"],
+    "reset": "Fresh Casing campaign start",
+    "timeoutSeconds": 180,
+    "steps": [
+      { "name": "letter read and retained", "contains": "[Casing check] letter goal=1 held flag=1 read flag=1" },
+      { "name": "street exit entered", "contains": "[Casing check] street entry dispatched" },
+      { "name": "next-mission state", "contains": "[Masks check] Carryover mask goals=0,2,2 letter known=1 letter held=true cultivator goal=0 cultivator visible=1" }
+    ]
+  }
+]
