@@ -53,4 +53,8 @@ const courier = JSON.parse(readFileSync(new URL("./attachments/miss8-courier-not
 const courierPatch = readFileSync(new URL("../campaign/miss8.mis.dml", import.meta.url), "utf8");
 assert.equal(renderScriptPatch(campaign, courier), courierPatch.replaceAll("\r\n", "\n"));
 
-console.log("Verified the Shipping, Framed, Eavesdropping, Bank, Courier and Soulforge attachments and six rejection cases.");
+const recordings = JSON.parse(readFileSync(new URL("./attachments/miss11-recording-goal.json", import.meta.url), "utf8"));
+const recordingPatch = readFileSync(new URL("../campaign/miss11.mis.dml", import.meta.url), "utf8");
+assert.equal(renderScriptPatch(campaign, recordings), recordingPatch.replaceAll("\r\n", "\n"));
+
+console.log("Verified the Shipping, Framed, Eavesdropping, Bank, Courier, Angelwatch and Soulforge attachments and six rejection cases.");

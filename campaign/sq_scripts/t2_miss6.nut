@@ -88,6 +88,8 @@ class ListenClosely extends SqRootScript
         if (!link)
             return;
         local schema = LinkDest(link);
+        if (Object.InheritsFrom(schema, "KARRAS_SCRIPTED"))
+            T2BufferSpeechSchema(schema, "KARRAS_SCRIPTED");
         SetData("Line", node);
         SetData("Schema", schema);
         if (Sound.PlaySchemaAmbient(self, schema))

@@ -32,6 +32,21 @@ class TrapAddMetaProp extends SqRootScript
     }
 }
 
+class OnOffFlame extends SqRootScript
+{
+    function OnTurnOn()
+    {
+        Object.AddMetaProperty(self, "LowPeriodHeatSource");
+        Property.SetSimple(self, "HasRefs", true);
+    }
+
+    function OnTurnOff()
+    {
+        Object.RemoveMetaProperty(self, "LowPeriodHeatSource");
+        Property.SetSimple(self, "HasRefs", false);
+    }
+}
+
 class AntennaManager extends SqRootScript
 {
     function OnTurnOn() { CheckAntennas(); }
@@ -193,17 +208,9 @@ class LoudspeakerRelay extends SqRootScript
 
     function PrepareIntroSample(schema)
     {
-        // Keep the four imported clips buffered so a streamed voice cannot
-        // resume partway through the next sample in the chain.
-        local flags = Property.Get(schema, "SchPlayParams", "Flags");
-        if (typeof flags == "integer" && (flags & 32) != 0)
-        {
-            Property.CopyFrom(schema, "SchPlayParams", "KARRAS_SCRIPTED");
-            Property.Set(schema, "SchPlayParams", "Flags", flags & ~32);
-        }
+        local flags = T2BufferSpeechSchema(schema, "KARRAS_SCRIPTED");
         if (Engine.ConfigIsDefined("t2compat_trace"))
-            print("[T2Compat miss16] intro flags " + Object.GetName(schema) + "=" +
-                Property.Get(schema, "SchPlayParams", "Flags"));
+            print("[T2Compat miss16] intro flags " + Object.GetName(schema) + "=" + flags);
     }
 
     function PlayIntro(schema)

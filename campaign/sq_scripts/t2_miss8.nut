@@ -37,6 +37,74 @@ function T2CourierTrace(text)
         print("[T2Compat miss8] " + text);
 }
 
+// The original starting point monitors the engine's successful pickpocket
+// count. Its quest traps still decide how the Expert objective is displayed.
+class PickPocketGoalScript extends SqRootScript
+{
+    function OnSim()
+    {
+        if (message().starting && Target() > 0 && !IsDataSet("PickPocketTimer"))
+            ScheduleCheck();
+    }
+
+    function OnContained() { CheckPickpockets(); }
+
+    function OnTimer()
+    {
+        if (message().name == "PickPocketCheck")
+        {
+            ScheduleCheck();
+            CheckPickpockets();
+        }
+    }
+
+    function ScheduleCheck()
+    {
+        SetData("PickPocketTimer", SetOneShotTimer("PickPocketCheck", 5.0));
+    }
+
+    function Target() { return Quest.Get("QPickPocketTarget" + Quest.Get("difficulty")); }
+
+    function CheckPickpockets()
+    {
+        local target = Target();
+        local status = Quest.Get("PickPockStat");
+        if (target <= 0 || status == 1)
+            return;
+
+        local remaining = target - Quest.Get("DrSPocketOK");
+        if (remaining <= 0)
+        {
+            Quest.Set("PickPockStat", 1);
+            T2CourierTrace("pickpocket target met");
+            return;
+        }
+
+        // A movably frobbable item on a belt or alternate slot counts as
+        // available unless its container is dead. The scan includes non-AI.
+        foreach (link in Link.GetAll("Contains", 0, 0))
+        {
+            local item = LinkDest(link);
+            local reverse = Link.GetOne("~Contains", item);
+            if (!reverse)
+                continue;
+            local owner = LinkDest(reverse);
+            local slot = Container.IsHeld(owner, item);
+            if ((slot == -1 || slot == -3) &&
+                Property.Possessed(item, "FrobInfo") &&
+                (Property.Get(item, "FrobInfo", "World Action") & 1) &&
+                (!Property.Possessed(owner, "AI_Mode") || Property.Get(owner, "AI_Mode") != eAIMode.kAIM_Dead) &&
+                --remaining == 0)
+                return;
+        }
+        if (status != -1)
+        {
+            Quest.Set("PickPockStat", -1);
+            T2CourierTrace("pickpocket target unreachable");
+        }
+    }
+}
+
 function T2CourierFail(reason)
 {
     if (Quest.Get("goal_state_0") != 0)

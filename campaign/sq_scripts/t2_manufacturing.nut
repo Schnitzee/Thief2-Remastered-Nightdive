@@ -1,3 +1,42 @@
+// All original conveyors are horizontal. Their velocity is authored in belt
+// coordinates, with X pointing along the length of the belt.
+class ConveyorBelt extends SqRootScript
+{
+    function OnBeginScript() { Physics.SubscribeMsg(self, 2); }
+    function OnEndScript() { Physics.UnsubscribeMsg(self, 2); }
+
+    function OnPhysContactCreate()
+    {
+        local item = message().contactObj;
+        if (item <= 0 || !Physics.HasPhysics(item) || !Property.Possessed(self, "ConveyorVel"))
+            return;
+
+        local speed = Property.Get(self, "ConveyorVel");
+        local yaw = Object.Facing(self).z * 0.0174532925199433;
+        local sine = sin(yaw);
+        local cosine = cos(yaw);
+        local velocity = vector(speed.x * cosine - speed.y * sine,
+                                speed.x * sine + speed.y * cosine, speed.z);
+        if (item == Object.Named("Player"))
+            Property.SetSimple(item, "ConveyorVel", velocity);
+        else
+            Physics.ControlVelocity(item, velocity);
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat miss16] conveyor " + self + " carrying " + item + " velocity=" + velocity);
+    }
+
+    function OnPhysContactDestroy()
+    {
+        local item = message().contactObj;
+        if (item <= 0 || !Object.Exists(item))
+            return;
+        if (item == Object.Named("Player"))
+            Property.Remove(item, "ConveyorVel");
+        else if (Physics.HasPhysics(item))
+            Physics.StopControlVelocity(item);
+    }
+}
+
 // The stock contacts and ScriptParams links identify the machine and input number.
 class MachineSlot extends SqRootScript
 {
@@ -279,5 +318,89 @@ class AmalgMachine extends TransmogrifyMachine
             Make("FlareMixture", ["QuickLimeMixture", "AcidMixture"]);
         else if (Input("IronChassis") && Input("FlareMixture"))
             Make("FlashMine", ["IronChassis", "FlareMixture"], "ManufactureSecret1");
+    }
+}
+
+class RenewableResource extends SqRootScript
+{
+    function OnSim()
+    {
+        if (message().starting && !IsDataSet("RefillTimer"))
+            ScheduleRefill();
+    }
+
+    function ScheduleRefill()
+    {
+        local seconds = Property.Possessed(self, "ScriptTiming") ? Property.Get(self, "ScriptTiming") : 180;
+        SetData("RefillTimer", SetOneShotTimer("Refill", seconds.tofloat()));
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "Refill")
+            return;
+
+        ScheduleRefill();
+        local source = Link.GetOne("ScriptParams", self);
+        if (!source || Link.AnyExist("~ControlDevice", self))
+            return;
+
+        local limit = LinkTools.LinkGetData(source, "");
+        if (typeof limit != "string" || limit == "" || limit.tointeger() <= 0)
+            return;
+
+        local ingredient = LinkDest(source);
+        local player = Object.Named("Player");
+        if (player && CountHeld(player, ingredient) < limit.tointeger())
+            IssueItem(ingredient);
+    }
+
+    function OnTurnOn()
+    {
+        local issued = Link.GetOne("~ControlDevice", self, message().from);
+        if (issued)
+            Link.Destroy(issued);
+    }
+
+    function CountHeld(player, ingredient)
+    {
+        // Crystal pickups become these arrow archetypes in Garrett's inventory.
+        local crystals = {
+            WaterCrystal = "water", EarthCrystal = "EarthArrow",
+            AirCrystal = "GasArrow", FireCrystal = "firearr"
+        };
+        local name = Object.GetName(ingredient);
+        local arrow = name in crystals ? Object.Named(crystals[name]) : 0;
+        local count = 0;
+        foreach (link in Link.GetAll("Contains", player))
+        {
+            local item = LinkDest(link);
+            if (Object.InheritsFrom(item, ingredient) || (arrow && Object.InheritsFrom(item, arrow)))
+                count += Property.Possessed(item, "StackCount") ? Property.Get(item, "StackCount") : 1;
+        }
+        return count;
+    }
+
+    function IssueItem(ingredient)
+    {
+        local item = Object.BeginCreate(ingredient);
+        if (!item)
+            return;
+
+        for (local index = 0; index < 4; ++index)
+        {
+            local field = "Script " + index;
+            local script = Property.Get(item, "Scripts", field);
+            if (typeof script != "string" || script == "")
+            {
+                Property.Set(item, "Scripts", field, "TrigWorldFrob");
+                break;
+            }
+        }
+        Property.Remove(item, "PhysInitVel");
+        Property.Remove(item, "PhysType");
+        Object.Teleport(item, vector(), vector(), self);
+        Link.Create("ControlDevice", item, self);
+        Object.EndCreate(item);
     }
 }

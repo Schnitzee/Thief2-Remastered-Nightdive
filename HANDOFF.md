@@ -40,11 +40,19 @@ Soulforge's Karras opening passed `SF-AUDIO-INTRO` with 77.348 seconds of playba
 
 The Soulforge voice-delay receivers and sermon hall metaproperty trigger are V1 ports on the development branch. Test the five- and twenty-second delays, opposite inputs sent in quick succession, and the two sermon hall recipients in a later batch.
 
+Soulforge passed five directed Normal scenarios (V2). The HIPStage0 fixture respected its cap and issued a replacement. Both voice relays preserved their independent five- and twenty-second delays. The sermon trap applied the original donor to both actors. All five flames changed visibility and heat in both directions. The original belt 1389 carried a real HIPStage0 into bellows slot 907 and the original machine produced HIPStage1. The player also moved on the belt. Check manual drops into the other machine slots, natural pickup and refills, and downstream audio and AI behavior.
+
+The V1 `PlayerTally` and `Loadup` pair covers both original inventory handoffs. Verify that Trace the Courier → Trail of Blood and Precious Cargo → Kidnap transfer supplies once, including after save/load. Check the separate loot tally during those same transitions.
+
 Trace the Courier has an **unverified draft** for letter tracking and release, Mosley's original stakeout dispatch, the four linked patrol traps, the Pagan's pickup and ambush, and portal cleanup at the existing `MawBounds` trigger. Two staged Normal runs ended when Mosley spotted Garrett before dropping the letter. The draft was archived for Git review and the diagnostic payloads were rolled back from the installed campaign. Resume with a full handoff and ambush check in a fresh mission. The workspace probes and traces are under `.local/courier-handoff-probe/` and `.local/validation/`.
+
+The Expert pickpocket objective passed `TC-04` (V2). The live objective stayed open at five staged successes, completed at six, and failed after the probe reset the statistic and made too few valid pockets available. Test six real thefts during the same natural handoff, ambush, and portal run.
 
 The original cemetery relay can now remove and restore the Pagan's pause-marker watch link. The remaining Pagan ambush handlers and the in-game sequence still need verification.
 
-Soulforge candidate `e54564a` adds the shared machine contacts, original manufacturing recipes and difficulty-specific antenna goals. Normal directed checks `SF-01`, `SF-02`, and `SF-03` passed through all five recipe stages and the authored socket. The original antenna manager advanced and cleared the goals as four active switches changed to five and back to four. The two physical bellows approaches did not yield a contact event. Next confirm a real item drop in each slot type, manual controls and socket use, and Hard and Expert antenna thresholds. The scoped diagnostics `20261206-204736-b42dc61b` and `20261206-205826-cb226dfa` were rolled back.
+Soulforge candidate `e54564a` adds the shared machine contacts, original manufacturing recipes and difficulty-specific antenna goals. Normal directed checks `SF-01`, `SF-02`, and `SF-03` passed through all five recipe stages and the authored socket. The original antenna manager advanced and cleared the goals as four active switches changed to five and back to four. With the bellows conveyor now checked, verify the gauge and node on the linking inputs, the rolling and sealing pairs, the fusing input and controls, manual socket use, and Hard and Expert antenna thresholds. The scoped diagnostics were rolled back.
+
+The Courier and Soulforge clean deployment receipt is `20261207-022233-85fb2163` from `.local/dec7-verified-release`. The five-file payload uses the source at `5f52bbb`. The shared quest device file excludes Framed's unrelated V1 exit voice handler for this deployment. The Courier and Soulforge diagnostic payloads were rolled back and the game was closed.
 
 Masks uses the original Cultivator discovery cue and separate collection objective. Directed engine messages verified both state changes. The original audio cue and manual interaction still need checks.
 
