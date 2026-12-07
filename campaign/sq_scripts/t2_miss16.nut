@@ -1,5 +1,37 @@
 // Sabotage at Soulforge uses the original intercom and bot station wiring.
 
+class TrapDelayer extends SqRootScript
+{
+    function OnTurnOn() { Delay("TurnOn"); }
+    function OnTurnOff() { Delay("TurnOff"); }
+
+    function Delay(event)
+    {
+        local seconds = Property.Possessed(self, "ScriptTiming") ? Property.Get(self, "ScriptTiming") : 5;
+        SetOneShotTimer("Delay", seconds.tofloat(), event);
+    }
+
+    function OnTimer()
+    {
+        if (message().name == "Delay")
+            Link.BroadcastOnAllLinks(self, message().data, "ControlDevice");
+    }
+}
+
+class TrapAddMetaProp extends SqRootScript
+{
+    function OnTurnOn()
+    {
+        local metaproperty = Link.GetOne("ScriptParams", self);
+        if (!metaproperty)
+            return;
+
+        local donor = LinkDest(metaproperty);
+        foreach (link in Link.GetAll("ControlDevice", self))
+            Object.AddMetaProperty(LinkDest(link), donor);
+    }
+}
+
 class AntennaManager extends SqRootScript
 {
     function OnTurnOn() { CheckAntennas(); }

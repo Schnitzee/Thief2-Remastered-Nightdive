@@ -1,4 +1,12 @@
 {
+  "TrapDelayer": {
+    "status": "port-implemented",
+    "verification": "V1. Soulforge objects 2534 and 2541 have the original voice-relay links and use five and twenty seconds. Each control message keeps its own timer. Engine and save/load checks remain open."
+  },
+  "TrapAddMetaProp": {
+    "status": "port-implemented",
+    "verification": "V1. Soulforge's SermonHallCenter trigger links to object 1667, which applies authored donor -3528 to 2211 and 2213. Runtime pending."
+  },
   "RollingMachine": {
     "status": "port-verified",
     "verification": "SF-01 V2. The receiver rejected a missing plate and made the expected HIPStage2 with both original inputs staged. Contact entry, optional recipes, and persistence remain open."
