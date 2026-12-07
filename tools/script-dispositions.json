@@ -1,4 +1,8 @@
 {
+  "AICatchPlayer": {
+    "status": "port-implemented",
+    "verification": "CJ-02 V1 draft from the original HighAlert and positive-HP dead-mode handlers. The Hard diagnostic ended before the assertion. Natural detection and knockout remain to be tested."
+  },
   "TrackHid": {
     "status": "port-verified",
     "verification": "CJ-02 V2 across a real Normal Casing-to-Masks transition. Diagnostic secret registration cleared Hid0 in Casing, and Masks restored the clear flag and reduced its initial secret total from 11 to 10. Natural secret registration remains open."

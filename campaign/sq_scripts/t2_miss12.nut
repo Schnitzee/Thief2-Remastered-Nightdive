@@ -22,6 +22,18 @@ class TrackHid extends SqRootScript
     }
 }
 
+class AICatchPlayer extends SqRootScript
+{
+    function OnHighAlert() { Quest.Set("goal_state_11", 3); }
+
+    function OnAIModeChange()
+    {
+        if (Property.Get(self, "AI_Mode") == eAIMode.kAIM_Dead &&
+            Property.Get(self, "HitPoints") > 0)
+            OnHighAlert();
+    }
+}
+
 class LibraryBook extends SqRootScript
 {
     function OnBeginScript()
