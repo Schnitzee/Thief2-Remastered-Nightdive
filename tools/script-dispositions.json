@@ -1,4 +1,13 @@
 {
+  "MachineSlot": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1. Eight original Soulforge contacts lead to six machine receivers. Physical insertion and contact loss await runtime tests.",
+    "services": ["Physics.SubscribeMsg", "PhysContactCreate", "PhysContactDestroy", "ScriptParams"]
+  },
+  "BellowingMachine": {
+    "status": "port-implemented",
+    "verification": "SF-01 V1. The original bellows slot, authored HIPStage0, stage-one archetype, and output marker were inspected. Insertion and emitted item recovery await runtime."
+  },
   "AntennaManager": {
     "status": "port-implemented",
     "verification": "SF-02 V1 draft. The original manager has eight incoming joint levers and uses an exact AnimS value of zero. Thresholds are 5, 6 and 7. Original switch dispatch, reversal and save/load need runtime checks.",
