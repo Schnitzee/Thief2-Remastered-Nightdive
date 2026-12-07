@@ -90,6 +90,10 @@
 - The player accepted the deployed orb behavior. The release trace independently confirmed that the thrown orb became the camera and that its launch responsibility link was removed. See `.local/validation/scouting-orb-release-darkscript.log`.
 - The remaster registers Garrett's mechanical eye commands `zoominsome`, `zoomoutsome`, and `zoomoutfull`. The player confirmed working zoom with original key assignments `]`, `[`, and `P` in an isolated profile. The test bindings were removed after verification.
 
+## Trail of Blood eye-plant cave water
+
+- At authored cave room 342, the water surface blended into the submerged rock under the existing blue lighting. Applying `WaterColor` to the three blue flow objects returned 0.65 from the engine but produced a near-identical entrance view. The mission's `WATERBANKS` block controls the rendered surface. Raising ordinary water banks 0 and 1 from 0.35 to 0.65 produced a visible surface edge without changing the compared dry wall. The authored colors and toxic bank are preserved. A fresh Normal comparison staged the same entrance position with test receipt `20261207-075821-0c9562a3`. The two entrance captures are in `.local/validation/trail-of-blood-eye-cave-entrance.jpg` and `.local/validation/trail-of-blood-eye-cave-entrance-waterbank.jpg`. [Original Dark Engine water bank format](https://www.ttlg.com/forums/showthread.php?p=2144694&t=140102&viewfull=1)
+
 ## Eavesdropping and Angelwatch audio
 
 - In the baseline Normal run, Garrett entered the authentic `ListenAtDoor` room and its entry event fired. The original `ListenClosely`, `SoundGuy`, and `KeyGuy` assignments had no remaster implementation. The key-location node still lacked a schema link and the real key stayed at its staging location. See `.local/validation/eavesdropping-baseline-darkscript.log`.
