@@ -46,6 +46,14 @@
     "verification": "Framed, the bank, and Soulforge Normal dispatched original camera links. Soulforge reset its output and model. Power switches, destruction, and persistence are pending.",
     "services": ["Alertness", "AI.GetAlertLevel", "Link.BroadcastOnAllLinks", "AIAwareness.Time Last Contact", "Property", "timer"]
   },
+  "Clock": {
+    "status": "port-verified",
+    "verification": "V2 in Casing the Joint Normal. The original time and both hands initialized, reached twelve after key service and scripted frobs, and advanced at the original one-minute interval. Save/load and physical inventory use remain open."
+  },
+  "CrazyClock": {
+    "status": "port-verified",
+    "verification": "V2 in Casing the Joint Normal. The original relay opened the staircase and advanced its objective, then closed the staircase a minute later. Physical frob, the locked adjustment, and the five Masks clocks remain open."
+  },
   "CameraAlert2": {
     "status": "port-implemented",
     "verification": "The bank's four lobby cameras inherit the shared alert port and use the separate LobbyCamera destruction sequence"
