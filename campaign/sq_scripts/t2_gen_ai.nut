@@ -89,3 +89,39 @@ class RobotSlayScript extends SqRootScript
             Damage.Slay(self, 0);
     }
 }
+
+class NoticesPlayerBumps extends SqRootScript
+{
+    function OnBeginScript() { Physics.SubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+    function OnEndScript() { Physics.UnsubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+
+    function OnPhysCollision()
+    {
+        local player = Object.Named("Player");
+        local moderate = eAIScriptAlertLevel.kModerateAlert;
+        if (!player || message().collObj != player || AI.GetAlertLevel(self) > moderate)
+            return;
+
+        if (IsDataSet("BumpTimer"))
+            KillTimer(GetData("BumpTimer"));
+        else
+        {
+            local minimum = Property.Get(self, "AI_AlertCap", "Min level");
+            SetData("BeforeBump", minimum == null ? eAIScriptAlertLevel.kNoAlert : minimum);
+        }
+        AI.SetMinimumAlert(self, moderate);
+        SetData("BumpTimer", SetOneShotTimer("RestoreBumpAlert", 1.0));
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "RestoreBumpAlert" || !IsDataSet("BumpTimer"))
+            return;
+
+        // Preserve an alert floor set by another script while the timer ran.
+        if (Property.Get(self, "AI_AlertCap", "Min level") == eAIScriptAlertLevel.kModerateAlert)
+            AI.SetMinimumAlert(self, GetData("BeforeBump"));
+        ClearData("BeforeBump");
+        ClearData("BumpTimer");
+    }
+}

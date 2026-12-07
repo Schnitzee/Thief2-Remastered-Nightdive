@@ -4,19 +4,27 @@ class SqRootScript
     self = 42;
     input = null;
     data = null;
-    constructor() { data = {}; }
+    timers = null;
+    timerSequence = 0;
+    reply = null;
+    constructor() { data = {}; timers = {}; }
 
     function message() { return input; }
     function IsDataSet(name) { return name in data; }
     function SetData(name, value) { data[name] <- value; }
     function GetData(name) { return data[name]; }
     function ClearData(name) { data.rawdelete(name); }
+    function SetOneShotTimer(name, seconds) { timers[++timerSequence] <- [name, seconds]; return timerSequence; }
+    function KillTimer(id) { timers.rawdelete(id); }
+    function Reply(value) { reply = value; }
 }
 
 eDoorStatus <- { kDoorClosed = 0, kDoorOpen = 1, kDoorClosing = 2, kDoorOpening = 3 };
 eTweqType <- { kTweqTypeJoints = 2 };
 eTweqDirection <- { kTweqDirForward = 0, kTweqDirReverse = 1 };
 eTweqDo <- { kTweqDoForward = 6, kTweqDoReverse = 7 };
+eAIScriptAlertLevel <- { kNoAlert = 0, kModerateAlert = 2, kHighAlert = 3 };
+eAIMode <- { kAIM_Dead = 5 };
 doorState <- eDoorStatus.kDoorClosed;
 doorSuspicion <- false;
 locked <- false;
@@ -25,9 +33,21 @@ outputs <- [];
 terrainChanges <- [];
 contacts <- [];
 visited <- [];
+alertFloor <- 0;
+alertLevel <- 0;
+hitPoints <- 4;
+slays <- [];
+metaproperties <- {};
+signals <- [];
 Door <- { GetDoorState = function(obj) { return doorState; } };
 Locked <- { IsLocked = function(obj) { return locked; } };
 Sound <- { PlayEnvSchema = function(...) {} };
+AI <- {
+    GetAlertLevel = function(obj) { return alertLevel; },
+    SetMinimumAlert = function(obj, value) { alertFloor = value; },
+    Signal = function(obj, signal) { signals.append(signal); }
+};
+Damage <- { Slay = function(victim, culprit) { slays.append(victim); } };
 ActReact <- {
     React = function(reaction, intensity, obj, source, type, action) {
         jointState.AnimS = action == eTweqDo.kTweqDoForward ? 1 : 3;
@@ -59,7 +79,11 @@ DarkGame <- {
 Object <- {
     InheritsFrom = function(obj, target) {
         return (obj == 50 && target == "Creature") || (obj == 134 && target == 133);
-    }
+    },
+    Named = function(name) { return name == "Player" ? 55 : 0; },
+    AddMetaProperty = function(obj, name) { metaproperties[name] <- true; },
+    RemoveMetaProperty = function(obj, name) { metaproperties.rawdelete(name); },
+    HasMetaProperty = function(obj, name) { return name in metaproperties; }
 };
 Property <- {
     Possessed = function(obj, prop) { return prop == "SuspObj" || prop == "StTweqJoints"; },
@@ -70,6 +94,10 @@ Property <- {
             return "fam\\test\\on";
         if (prop == "TerrRepOff")
             return "fam\\test\\off";
+        if (prop == "AI_AlertCap" && field == "Min level")
+            return alertFloor;
+        if (prop == "HitPoints")
+            return hitPoints;
         throw "Unexpected property " + prop;
     },
     Set = function(obj, prop, field, value) {
@@ -87,6 +115,7 @@ dofile("campaign/sq_scripts/t2_quest_devices.nut");
 dofile("campaign/sq_scripts/t2_double_button.nut");
 dofile("campaign/sq_scripts/t2_manufacturing.nut");
 dofile("campaign/sq_scripts/t2_miss15.nut");
+dofile("campaign/sq_scripts/t2_gen_ai.nut");
 
 local door = SecurityDoor();
 door.input = { starting = true };
@@ -158,4 +187,43 @@ cavador.input = { FromObjId = 134, ToObjId = 135 };
 cavador.OnObjRoomTransit();
 assert(outputs.len() == 2 && outputs[1] == "TurnOff", "Leaving the linked zone must clear the output.");
 
-print("Passed headless door, button, terrain, contact, automap and extraction relay checks.\n");
+local worker = WorkerRobot();
+worker.OnDoISearch_();
+assert(worker.reply == 1);
+worker.OnDoSearch();
+worker.OnDoneATurnAround();
+assert(signals.len() == 2 && worker.timers[1][1] == 17.0);
+worker.input = { level = eAIScriptAlertLevel.kHighAlert };
+worker.OnAlertness();
+worker.OnDoneATurnAround();
+assert(signals.len() == 2 && !("M-WorkBot-Searching" in metaproperties));
+assert("M-WorkBot-CameraOut" in metaproperties);
+worker.input = { level = eAIScriptAlertLevel.kNoAlert };
+worker.OnAlertness();
+worker.OnDoISearch_();
+assert(worker.reply == 1);
+
+local robot = RobotSlayScript();
+robot.input = { mode = eAIMode.kAIM_Dead };
+robot.OnAIModeChange();
+hitPoints = 0;
+robot.OnAIModeChange();
+assert(slays.len() == 1);
+
+local guard = NoticesPlayerBumps();
+guard.input = { collObj = 55 };
+alertFloor = 1;
+guard.OnPhysCollision();
+guard.OnPhysCollision();
+assert(alertFloor == 2 && guard.timers.len() == 1);
+guard.input = { name = "RestoreBumpAlert" };
+guard.OnTimer();
+assert(alertFloor == 1);
+guard.input = { collObj = 55 };
+guard.OnPhysCollision();
+alertFloor = 3;
+guard.input = { name = "RestoreBumpAlert" };
+guard.OnTimer();
+assert(alertFloor == 3, "Restoring the bump floor must preserve a later high-alert floor.");
+
+print("Passed headless door, button, terrain, contact, automap, extraction and AI checks.\n");

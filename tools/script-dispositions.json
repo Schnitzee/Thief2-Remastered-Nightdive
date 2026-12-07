@@ -353,6 +353,11 @@
     "verification": "Trail of Blood Normal showed actors in the original doll and skull conversations, with fade-in and fade-out in the trace. Other missions and save/load are pending.",
     "services": ["Route", "Object.Teleport", "AI_IdleOrgn", "HasRefs", "RenderAlpha", "Sound.HaltSchema", "timer"]
   },
+  "NoticesPlayerBumps": {
+    "status": "port-implemented",
+    "verification": "The original assignments cover 32 AI across seven missions. Check physical contact with Garrett, repeated bumps, and recovery during an active alert.",
+    "services": ["PhysCollision", "AI.GetAlertLevel", "AI.SetMinimumAlert", "AI_AlertCap", "persistent timers"]
+  },
   "RobotSlayScript": {
     "status": "port-implemented",
     "verification": "Check the original robot knockout-to-slay behavior and destruction effects in gameplay.",
