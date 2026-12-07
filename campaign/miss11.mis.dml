@@ -18,17 +18,17 @@ FINGERPRINT
 
 TagBlock "SKYOBJVAR"
 {
-    "Enable Fog" FALSE
+    "Enable Fog" TRUE
 }
 
 TagBlock "STAROBJVAR"
 {
-    "Enable Fog" FALSE
+    "Enable Fog" TRUE
 }
 
 TagBlock "CLOUDOBJVAR"
 {
-    "Enable Fog" FALSE
+    "Enable Fog" TRUE
 }
 
 // Severely reduce environmental fog.
