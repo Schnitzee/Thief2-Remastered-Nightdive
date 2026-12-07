@@ -21,6 +21,14 @@
       {
         "id": 281,
         "name": "ThePagan"
+      },
+      {
+        "id": 1300,
+        "name": "QVarTrigPocketsPicked"
+      },
+      {
+        "id": 1346,
+        "name": "QVTrigPocketsToBePicked"
       }
     ]
   },
@@ -87,6 +95,43 @@
       "controlDevice": [
         281
       ]
+    },
+    {
+      "id": 1300,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": "=1:PickPockStat",
+      "controlDevice": [1305],
+      "comment": "Preserve the original pickpocket success and impossible-target quest circuits."
+    },
+    {
+      "id": 1305,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapFlags": 8,
+      "trapQuest": "=1:goal_state_2"
+    },
+    {
+      "id": 1346,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": "<0:PickPockStat",
+      "controlDevice": [1342]
+    },
+    {
+      "id": 1342,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapFlags": 9,
+      "trapQuest": "=3:GOAL_STATE_2"
     }
   ]
 }

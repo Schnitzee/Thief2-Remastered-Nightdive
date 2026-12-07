@@ -113,7 +113,7 @@ class TrapFindSecret extends T2QuestDeviceTrap
     }
 }
 
-// Attach only to authored keypad digit operations and their reset traps.
+// Attach to authored keypad operations and scoped quest assignments.
 class T2SetQuestDigits extends T2QuestDeviceTrap
 {
     function Activate(turnOn)
@@ -175,14 +175,14 @@ class T2MatchQuestDigits extends SqRootScript
     function OnBeginScript()
     {
         local setting = T2ReadQuestDigits(self);
-        if (setting != null && setting.operator == '"')
+        if (setting != null)
             Quest.SubscribeMsg(self, setting.name);
     }
 
     function OnEndScript()
     {
         local setting = T2ReadQuestDigits(self);
-        if (setting != null && setting.operator == '"')
+        if (setting != null)
             Quest.UnsubscribeMsg(self, setting.name);
     }
 
@@ -197,10 +197,18 @@ class T2MatchQuestDigits extends SqRootScript
     function Update()
     {
         local setting = T2ReadQuestDigits(self);
-        if (setting == null || setting.operator != '"')
+        if (setting == null)
             return;
 
-        local matched = Quest.Get(setting.name) % setting.modulus == setting.value;
+        local value = Quest.Get(setting.name);
+        local matched = false;
+        switch (setting.operator)
+        {
+            case '"': matched = value % setting.modulus == setting.value; break;
+            case '=': matched = value == setting.value; break;
+            case '<': matched = value < setting.value; break;
+            default: return;
+        }
         if (matched == IsDataSet("Matched"))
             return;
         if (matched)
@@ -209,7 +217,7 @@ class T2MatchQuestDigits extends SqRootScript
             ClearData("Matched");
         Link.BroadcastOnAllLinks(self, matched ? "TurnOn" : "TurnOff", "ControlDevice");
         if (Engine.ConfigIsDefined("t2compat_trace"))
-            print("[T2Compat] decimal trigger " + self + " matched=" + matched);
+            print("[T2Compat] quest trigger " + self + " matched=" + matched);
     }
 }
 

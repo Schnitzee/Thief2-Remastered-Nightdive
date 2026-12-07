@@ -7,6 +7,8 @@ FINGERPRINT
     NAME 1174 "VOReadNote"
     NAME 321 "Firstguy"
     NAME 281 "ThePagan"
+    NAME 1300 "QVarTrigPocketsPicked"
+    NAME 1346 "QVTrigPocketsToBePicked"
 }
 
 // Restore the letter's inventory use, placement and tracking.
@@ -37,5 +39,30 @@ ObjProp 735 "Scripts"
 +ObjProp 299 "Scripts"
 {
     "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
+// Preserve the original pickpocket success and impossible-target quest circuits.
++ObjProp 1300 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1305 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1346 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1342 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
     "Don't Inherit" TRUE
 }

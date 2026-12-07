@@ -1,0 +1,24 @@
+[
+  {
+    "id": "TC-04",
+    "mission": "miss8.mis",
+    "difficulty": "Expert",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "9": "StartingPoint", "1300": "QVarTrigPocketsPicked", "1346": "QVTrigPocketsToBePicked" },
+      "quest": { "T2origmis": 1, "QPickPocketTarget2": 6, "goal_min_diff_2": 2 }
+    },
+    "preconditions": ["The original six-pickpocket objective starts open"],
+    "objects": { "startingPoint": 9, "successTrigger": 1300, "successTrap": 1305, "failureTrigger": 1346, "failureTrap": 1342 },
+    "stimulus": "Stage the native statistic at five and six, then reset the fixture and remove eligible stock. Observe the objective through the original two quest circuits.",
+    "bypasses": ["Manual pickpocketing and producing the native stat through frob", "A disposable reset between success and unreachable cases"],
+    "reset": "Fresh Trace the Courier on Expert",
+    "timeoutSeconds": 19,
+    "steps": [
+      { "name": "objective begins open", "contains": "[T2TEST TC-04] CheckInitial target=6 count=0 status=0 goal=0" },
+      { "name": "five successes leave it open", "contains": "[T2TEST TC-04] StillOpen target=6 count=5 status=0 goal=0" },
+      { "name": "six successes complete it", "contains": "[T2TEST TC-04] Completed target=6 count=6 status=1 goal=1" },
+      { "name": "unreachable target fails the original goal", "contains": "[T2TEST TC-04] Unreachable target=6 count=0 status=-1 goal=3" }
+    ]
+  }
+]
