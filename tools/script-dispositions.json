@@ -314,6 +314,16 @@
     "verification": "SF-AUDIO-INTRO passed in a fresh Normal game. The natural opening camera started one sequence, all four durations matched the source clips, and the game mix matched fragments throughout A to D. Earlier checks covered the attack suppression and a later attack at ten speakers. Opening speaker coverage while moving remains open.",
     "services": ["Sound.PlaySchemaAtObject", "Sound.HaltSchema", "SchemaDone", "Link", "persistent script data"]
   },
+  "InstantiateSuspicious": {
+    "status": "port-implemented",
+    "verification": "The three original Life of the Party objects and the Precious Cargo object inherit SuspObj. Check their concrete property and AI discovery in gameplay.",
+    "services": ["Property.PossessedSimple", "Property.CopyFrom", "Object.Archetype"]
+  },
+  "SecurityDoor": {
+    "status": "port-implemented",
+    "verification": "Original door attachments and inherited SuspObj checked statically. Check suspicious flags on both starting orientations, returning to the initial state, and guard response.",
+    "services": ["Door.GetDoorState", "DoorOpen", "DoorClose", "SuspObj", "persistent script data"]
+  },
   "NoPingBack": {
     "status": "port-implemented",
     "verification": "Original AIModeChange to Dead uses the matching gamesys donor. Death and knockout checks are pending."

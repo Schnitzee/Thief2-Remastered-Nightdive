@@ -36,6 +36,51 @@ class SubDoorJoints extends SqRootScript
     }
 }
 
+// Compare the settled state with the door's authored starting state.
+class SecurityDoor extends SqRootScript
+{
+    function OnSim()
+    {
+        if (!message().starting || IsDataSet("InitialDoorOpen"))
+            return;
+
+        local state = Door.GetDoorState(self);
+        switch (state)
+        {
+            case eDoorStatus.kDoorOpen:
+            case eDoorStatus.kDoorOpening:
+                SetData("InitialDoorOpen", 1);
+                break;
+            case eDoorStatus.kDoorClosed:
+            case eDoorStatus.kDoorClosing:
+                SetData("InitialDoorOpen", 0);
+                break;
+        }
+    }
+
+    function OnDoorOpen() { UpdateSuspicion(true); }
+    function OnDoorClose() { UpdateSuspicion(false); }
+
+    function UpdateSuspicion(open)
+    {
+        if (!Property.Possessed(self, "SuspObj"))
+            return;
+
+        if (!IsDataSet("InitialDoorOpen"))
+            SetData("InitialDoorOpen", open ? 1 : 0);
+        Property.Set(self, "SuspObj", "Is Suspicious", (open ? 1 : 0) != GetData("InitialDoorOpen"));
+    }
+}
+
+class InstantiateSuspicious extends SqRootScript
+{
+    function OnBeginScript()
+    {
+        if (Property.Possessed(self, "SuspObj") && !Property.PossessedSimple(self, "SuspObj"))
+            Property.CopyFrom(self, "SuspObj", Object.Archetype(self));
+    }
+}
+
 // Evidence items stay in the mission's linked room after being dropped.
 class TrigRoomDeposit extends SqRootScript
 {

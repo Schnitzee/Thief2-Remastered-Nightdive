@@ -1,5 +1,9 @@
 # Experiments and findings
 
+## Suspicious doors and objects
+
+- The original assignments use `SecurityDoor` on doors in eight mission databases. The port records the starting orientation after difficulty setup and updates the authored suspicious flag on a settled open or close. The four original `InstantiateSuspicious` objects in Life of the Party and Precious Cargo inherit their property from valid donors. The port gives those objects their own copy. Guard investigations and save/load are pending. [Original object scripts](https://thiefmissions.com/telliamed/scripts.html#SecurityDoor)
+
 ## Framed evidence and vault
 
 - Framed's remaining-objectives voice relay is missing from the exact native modules. The V1 port subscribes to objective state and visibility and sends changes through the original `TimeToGo` → `VO_TimeToGo` link. The mission retains final extraction goal 7. [Original TrapNonFinalComplete behavior](https://thiefmissions.com/telliamed/scripts.html#TrapNonFinalComplete)
