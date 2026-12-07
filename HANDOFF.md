@@ -34,6 +34,8 @@ The Bank retains native knob animation and requirement traps. The missing lever 
 
 Blackmail passed `BL-01` on Normal (V2). Directed entry into its authored discovery room triggered the original conversation, retired the confrontation goal and revealed the evidence goal. Engine containment completed evidence collection after a directed bedroom entry. The loot and extraction objectives remain separate. A manual route, pickup and loadout recording still need checks.
 
+Soulforge's Karras opening passed `SF-AUDIO-INTRO` with 77.348 seconds of playback in a fresh Normal game. The game recording matched the opening, middle, and tail of all four original clips. The clean campaign deployment receipt is `20261206-211221-f8f65cbf`. The clip buffers and original speaker routing are documented in [EXPERIMENTS.md](EXPERIMENTS.md#soulforge-opening-speech-audio).
+
 Trace the Courier has an **unverified draft** for letter tracking and release, Mosley's original stakeout dispatch, the four linked patrol traps, the Pagan's pickup and ambush, and portal cleanup at the existing `MawBounds` trigger. Two staged Normal runs ended when Mosley spotted Garrett before dropping the letter. The draft was archived for Git review and the diagnostic payloads were rolled back from the installed campaign. Resume with a full handoff and ambush check in a fresh mission. The workspace probes and traces are under `.local/courier-handoff-probe/` and `.local/validation/`.
 
 The original cemetery relay can now remove and restore the Pagan's pause-marker watch link. The remaining Pagan ambush handlers and the in-game sequence still need verification.

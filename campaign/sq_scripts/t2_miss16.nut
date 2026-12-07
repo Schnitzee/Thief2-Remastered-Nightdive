@@ -145,25 +145,69 @@ class LoudspeakerRelay extends SqRootScript
                 Sound.HaltSchema(LinkDest(link), oldName, self);
         }
 
-        local count = 0;
-        local targets = "";
-        foreach (link in Link.GetAll("ControlDevice", self))
-        {
-            local speaker = LinkDest(link);
-            if (Sound.PlaySchemaAtObject(self, schema, speaker))
-            {
-                count++;
-                targets += " " + speaker;
-            }
-        }
-        print("[intercom probe] accepted " + Object.GetName(schema) + " targets=" + targets);
+        local name = Object.GetName(schema);
+        local intro = IsIntroName(name);
+        if (intro)
+            PrepareIntroSample(schema);
+        local count = intro ? PlayIntro(schema) : PlayBroadcast(schema);
         if (count > 0)
         {
             SetData("CurrentSchema", schema);
             SetData("SchemaCount", count);
         }
         if (Engine.ConfigIsDefined("t2compat_trace"))
-            print("[T2Compat miss16] intercom " + Object.GetName(schema) + " speakers=" + count);
+            print("[T2Compat miss16] intercom " + name + " speakers=" + count);
+    }
+
+    function PrepareIntroSample(schema)
+    {
+        // Keep the four imported clips buffered so a streamed voice cannot
+        // resume partway through the next sample in the chain.
+        local flags = Property.Get(schema, "SchPlayParams", "Flags");
+        if (typeof flags == "integer" && (flags & 32) != 0)
+        {
+            Property.CopyFrom(schema, "SchPlayParams", "KARRAS_SCRIPTED");
+            Property.Set(schema, "SchPlayParams", "Flags", flags & ~32);
+        }
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat miss16] intro flags " + Object.GetName(schema) + "=" +
+                Property.Get(schema, "SchPlayParams", "Flags"));
+    }
+
+    function PlayIntro(schema)
+    {
+        // One spatial source keeps the opener audible in the remaster's mix.
+        local player = Object.Named("Player");
+        if (!player)
+            return 0;
+        local listener = Object.Position(player);
+        local speakers = [];
+        foreach (link in Link.GetAll("ControlDevice", self))
+        {
+            local speaker = LinkDest(link);
+            if (Object.Exists(speaker))
+                speakers.append({ id = speaker, distance = (Object.Position(speaker) - listener).Length() });
+        }
+        local name = Object.GetName(schema);
+        speakers.sort(@(a, b) a.distance <=> b.distance);
+        foreach (speaker in speakers)
+        {
+            if (!Sound.PlaySchemaAtObject(self, name, speaker.id))
+                continue;
+            if (Engine.ConfigIsDefined("t2compat_trace"))
+                print("[T2Compat miss16] intro speaker=" + speaker.id);
+            return 1;
+        }
+        return 0;
+    }
+
+    function PlayBroadcast(schema)
+    {
+        local count = 0;
+        foreach (link in Link.GetAll("ControlDevice", self))
+            if (Sound.PlaySchemaAtObject(self, schema, LinkDest(link)))
+                count++;
+        return count;
     }
 
     function OnSchemaDone()
@@ -174,7 +218,7 @@ class LoudspeakerRelay extends SqRootScript
         if (message().name.tolower() != Object.GetName(schema).tolower())
             return;
 
-        print("[intercom probe] completed " + Object.GetName(schema) + " at ms=" + message().time + " target=" + message().targetObject); local remaining = GetData("SchemaCount") - 1;
+        local remaining = GetData("SchemaCount") - 1;
         if (remaining > 0)
         {
             SetData("SchemaCount", remaining);
@@ -187,6 +231,11 @@ class LoudspeakerRelay extends SqRootScript
         local next = Link.GetOne("ScriptParams", schema);
         if (next)
             PostMessage(self, "PlaySchema", LinkDest(next));
+    }
+
+    function IsIntroName(name)
+    {
+        return name.len() == 8 && name.slice(0, 7).tolower() == "kar1601";
     }
 
     function IsAttackSchema(schema)
