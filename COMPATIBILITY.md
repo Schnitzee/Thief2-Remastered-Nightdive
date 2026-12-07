@@ -32,6 +32,7 @@
 | `StdLever` on Framed torch sconces | Three manual uses opened, closed, and reopened the cave door on Normal. A script message opened a second linked door in the same run. | Other sconces and save and load. |
 | `TrapFindSecret` | Normal Framed test opened the cave door through its original sconce, awarded one secret credit, cleared the hidden flag, and locked the one-shot trap. Closing the door preserved the credit. | The second Framed secret and save and load. |
 | `SlayFind` | V1 port uses the same engine secret service when an authored hidden object is destroyed. | Destruction, duplicate events, and carryover into Masks. |
+| `PlayerTally` and `Loadup` | V1 ports preserve the original inventory handoff for Trace the Courier → Trail of Blood and Precious Cargo → Kidnap. | Real transitions, stack counts, save and load. |
 | `SubDoorJoints` | Two Precious Cargo hatches on Normal opened with reversed joints and closed with forward joints through their original native door handlers. | Manual hatch use, the other hatch variants, and submarine boarding. |
 
 The security traces use forced high alerts to isolate the engine message dispatch. Soulforge's opening camera activated without the probe. Complete playthroughs of Framed, the bank, and Soulforge are pending.

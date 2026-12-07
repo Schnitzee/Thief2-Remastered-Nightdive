@@ -16,6 +16,8 @@
 
 ## Precious Cargo hatches
 
+- Static inspection found `PlayerTally` on the original player factory in Precious Cargo and Trace the Courier, and `Loadup` on the receiving factories in Kidnap and Trail of Blood. The paired V1 port uses the original `CarryInv` variables and the original supplies by CombineType. Test both actual transitions with a mix of counted and nonstacking items. [Original inventory handoff](https://thiefmissions.com/telliamed/scripts2.html#PlayerTally)
+
 - Fourteen Precious Cargo objects inherit `SubDoorJoints` and retain their original joint configuration and native door handling. A Normal diagnostic sent open and close messages to hatches 164 and 237. Both native doors opened and closed, and both joint states switched to reverse during opening and forward after closing. The probe measured door and joint states remotely. See `.local/validation/mission-audit-batch-darkscript.log`. [Original hatch script](https://thiefmissions.com/telliamed/scripts.html#SubDoorJoints)
 
 ## Kidnap patrol and excavation sensors
