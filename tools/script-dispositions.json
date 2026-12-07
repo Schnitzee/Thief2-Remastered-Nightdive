@@ -1,4 +1,12 @@
 {
+  "LibraryBook": {
+    "status": "port-verified",
+    "verification": "CJ-02 V2 on Normal. Reading the original book set its LibBooks bit and cleared whispers through AmbientHacked. Other books, saves and natural play are pending."
+  },
+  "ConvJukebox": {
+    "status": "port-verified",
+    "verification": "CJ-02 V2 on Normal. A message from original bounds marker 7 positioned ghost 979, removed the used sender link, and locked the jukebox. Natural bounds entry and the audio sequence remain pending."
+  },
   "AICheatScript": {
     "status": "unused",
     "verification": "The original class handles the optional FailOnSee and FailOnKO debug settings. These are outside ordinary campaign play."
