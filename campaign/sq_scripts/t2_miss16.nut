@@ -1,5 +1,40 @@
 // Sabotage at Soulforge uses the original intercom and bot station wiring.
 
+class AntennaManager extends SqRootScript
+{
+    function OnTurnOn() { CheckAntennas(); }
+    function OnTurnOff() { CheckAntennas(); }
+
+    function CheckAntennas()
+    {
+        local active = 0;
+        foreach (link in Link.GetAll("~ControlDevice", self))
+        {
+            local lever = LinkDest(link);
+            if (Property.Possessed(lever, "StTweqJoints") &&
+                Property.Get(lever, "StTweqJoints", "AnimS") == 0)
+                ++active;
+        }
+
+        local difficulty = Quest.Get("difficulty");
+        local variable = difficulty == 2 ? "num_antenna_exp"
+            : difficulty == 1 ? "num_antenna_hard" : "num_antenna_norm";
+        local required = Quest.Get(variable);
+        if (required <= 0)
+            return;
+
+        local state = active >= required ? 1 : 0;
+        for (local goal = 3; goal <= 5; ++goal)
+            Quest.Set("goal_state_" + goal, state);
+
+        local voice = Object.Named("AntVORelay");
+        if (voice)
+            PostMessage(voice, "TurnOn");
+        if (Engine.ConfigIsDefined("t2compat_trace"))
+            print("[T2Compat miss16] antenna active=" + active + " required=" + required + " state=" + state);
+    }
+}
+
 // The original beacon key unlocks the socket. TransformLock handles its model.
 class Socket extends SqRootScript
 {

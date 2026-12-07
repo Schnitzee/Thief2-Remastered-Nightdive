@@ -1,4 +1,9 @@
 {
+  "AntennaManager": {
+    "status": "port-implemented",
+    "verification": "SF-02 V1 draft. The original manager has eight incoming joint levers and uses an exact AnimS value of zero. Thresholds are 5, 6 and 7. Original switch dispatch, reversal and save/load need runtime checks.",
+    "services": ["ControlDevice", "StTweqJoints.AnimS", "Quest", "AntVORelay"]
+  },
   "AICatchPlayer": {
     "status": "port-implemented",
     "verification": "CJ-02 V1 draft from the original HighAlert and positive-HP dead-mode handlers. The Hard diagnostic ended before the assertion. Natural detection and knockout remain to be tested."
