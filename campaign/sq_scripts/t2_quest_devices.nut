@@ -1,3 +1,52 @@
+class TrapNonFinalComplete extends SqRootScript
+{
+    function OnBeginScript()
+    {
+        for (local goal = 0; goal <= 20; ++goal)
+        {
+            Quest.SubscribeMsg(self, "goal_state_" + goal);
+            Quest.SubscribeMsg(self, "goal_visible_" + goal);
+        }
+    }
+
+    function OnEndScript()
+    {
+        for (local goal = 0; goal <= 20; ++goal)
+        {
+            Quest.UnsubscribeMsg(self, "goal_state_" + goal);
+            Quest.UnsubscribeMsg(self, "goal_visible_" + goal);
+        }
+    }
+
+    function OnQuestChange()
+    {
+        local ready = OnlyFinalGoalsRemain();
+        if (ready == IsDataSet("Ready"))
+            return;
+
+        if (ready)
+            SetData("Ready", true);
+        else
+            ClearData("Ready");
+        Link.BroadcastOnAllLinks(self, ready ? "TurnOn" : "TurnOff", "ControlDevice");
+    }
+
+    function OnlyFinalGoalsRemain()
+    {
+        for (local goal = 0; goal <= 20; ++goal)
+        {
+            if (!Quest.Get("goal_visible_" + goal) || Quest.Get("goal_final_" + goal))
+                continue;
+
+            local state = Quest.Get("goal_state_" + goal);
+            local satisfied = Quest.Get("goal_reverse_" + goal) ? 0 : 1;
+            if (state != 2 && state != satisfied)
+                return false;
+        }
+        return true;
+    }
+}
+
 function T2ReadQuestDigits(objectId)
 {
     local directive = Property.Get(objectId, "TrapQVar");

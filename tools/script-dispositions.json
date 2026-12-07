@@ -1,4 +1,8 @@
 {
+  "TrapNonFinalComplete": {
+    "status": "port-implemented",
+    "verification": "V1. Framed's TimeToGo relay watches goals before the original final extraction and controls VO_TimeToGo. The port recognizes reversed, invisible and inactive goals and clears its output if prerequisites reverse. Runtime pending."
+  },
   "RenewableResource": {
     "status": "port-implemented",
     "verification": "SF-01 V1. Sixteen original fixtures link to ingredient or supply archetypes. The original 180-second fallback, authored stock caps, crystal-to-arrow counting, and pickup link lifecycle are implemented. One authored link has no positive cap. Runtime and save/load checks remain open.",

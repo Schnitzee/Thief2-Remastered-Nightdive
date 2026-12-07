@@ -2,6 +2,8 @@
 
 ## Framed evidence and vault
 
+- Framed's remaining-objectives voice relay is missing from the exact native modules. The V1 port subscribes to objective state and visibility and sends changes through the original `TimeToGo` → `VO_TimeToGo` link. The mission retains final extraction goal 7. [Original TrapNonFinalComplete behavior](https://thiefmissions.com/telliamed/scripts.html#TrapNonFinalComplete)
+
 - The cave sconce's original `ControlDevice` links open door 415 and activate find-secret trap 2044. The Normal diagnostic sent `TurnOn` and `TurnOff` to the sconce. The door opened and closed, the secret count changed from 0 to 1 and stayed there, and the trap lost its Hidden flag and locked itself. The second trap, 2045, has the same authored Hidden and Once flags. See `.local/validation/mission-audit-batch-darkscript.log`. [Original find-secret script](https://thiefmissions.com/telliamed/scripts.html#TrapFindSecret)
 
 - The cave sconce 1511 forwards player use to the original joint lever 1319. A Normal trace showed the lever animating and the cave door staying closed. The rotating sconces now handle the original `SynchUp` message, use the authored rotation, and send `TurnOn` or `TurnOff` along their existing links when the rotation completes. In the second Normal run, a diagnostic placed Garrett in front of the sconce. Three right-clicks produced the door states closed, open, closed, and open. The same run sent `TurnOn` to sconce 205, which opened door 207. The cave secret counter stayed at zero in this run. See `.local/validation/framed-torch-port-first-darkscript.log` and `.local/validation/framed-torch-synch-darkscript.log`. [Original lever script reference](https://thiefmissions.com/telliamed/scripts.html#StdLever)
