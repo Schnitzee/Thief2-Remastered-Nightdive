@@ -2,7 +2,7 @@
 
 ## Standalone release installer
 
-- V1 tested the extracted release ZIP in a workspace installation fixture. The installer read the original Thief II installation, copied all 15 original mission databases and 22 movies, installed the 35 tracked campaign files and the byte-identical HD pack, and selected the new pack in the campaign metadata. A repeat install through the Windows launcher accepted an installation path containing spaces and reported no changes. The test covered installation and left gameplay verification at its existing status.
+- V1 tested the extracted release ZIP in a workspace installation fixture. The installer read the original Thief II installation, copied all 15 original mission databases and 22 movies, installed the 34 tracked campaign files and the byte-identical HD pack, and selected the new pack in the campaign metadata. A repeat install through the Windows launcher accepted an installation path containing spaces and reported no changes. The test covered installation and left gameplay verification at its existing status.
 
 ## Custom HD pack mission reload
 
