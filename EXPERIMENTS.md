@@ -1,5 +1,35 @@
 # Experiments and findings
 
+## Standalone release installer
+
+- V1 tested the extracted release ZIP in a workspace installation fixture. The installer read the original Thief II installation, copied all 15 original mission databases and 22 movies, installed the 34 tracked campaign files and the byte-identical HD pack, and selected the new pack in the campaign metadata. A repeat install through the Windows launcher accepted an installation path containing spaces and reported no changes. The test covered installation and left gameplay verification at its existing status.
+
+## Custom HD pack mission reload
+
+- The reported remaster 1.1.7314 crash is a native access violation at `0x14012C0FF` following Game Mode shutdown. The original crash archive is under `.local/hd-ai-stability/evidence/`. The scaled pack preserves the stable pack's 4,203 files and adds 1,044 matched terrain PNG and scale-only material pairs, including 201 sky frames under `fam/sky` and `fam/skyhw`.
+- Converting the PNGs to mipmapped BC7 alone reproduced the access violation on Direct3D when starting Ambush! after leaving Running Interference. Explicit terrain passes using a separate texture resource passed the same two-mission sequence on Direct3D, but using these passes for the sky made it flat gray. Putting the converted custom sky textures back on the native paths restored the sky visually and reproduced the access violation on Vulkan. These trials isolate a compatibility issue with the custom sky replacements in the tested configuration. The exact engine fault inside the renderer is unresolved.
+- The final pack uses mipmapped BC7 and explicit shaded material passes for all 843 non-sky additions. It retains the original dimensions and authored `terrain_scale` values. It omits the 201 custom sky pairs so the stable sky resources are visible. It uses the archive path in the Thief II campaign metadata and the original scale and material conventions from the supplied packs. [Microsoft DirectXTex Texconv](https://github.com/microsoft/DirectXTex/wiki/Texconv)
+- V1 checked archive integrity, unchanged stable entries, and every custom texture's dimensions, mip chain, compression format, and material directives. Rebuilding from the original two inputs with the checked-in tool reproduced the same 5,889 entry contents as the deployed archive.
+- V3 on Vulkan with the isolated workspace profile. Selected Thief II using the game menu, entered Running Interference, used End Game, then entered Ambush! in the same process, used End Game again, and quit normally. Both missions reached Game Mode, and the crash archive timestamp stayed at the previous failing run. Logs are under `.local/hd-ai-stability/evidence/compatible-vulkan`. This covers the reproduced menu transition. Longer sessions and other missions remain open.
+
+### Rebuild and deploy the custom HD pack
+
+Use PowerShell 7.5 or newer and the Windows `texconv.exe` from the Microsoft DirectXTex release. The reference build used the `may2026` release with SHA-256 `dcfdec10244e02cf5037fba089c55fb7e1326b1c8181742d77d15fa5cb5eef06`. Keep the converter and generated files in the workspace. Assign the game installation folder to `$game` before running these commands from the repository root. [Microsoft DirectXTex releases](https://github.com/microsoft/DirectXTex/releases)
+
+```powershell
+$pack = '.local/hd-ai-deploy/thief2_hd.kpf'
+./tools/Build-HdTexturePack.ps1 -Baseline "$game/mods/thief2_hd_old.kpf" `
+    -SourcePack "$game/mods/thief2_hd_ai_scaled.kpf" `
+    -Texconv ./.local/hd-ai-stability/texconv.exe -Output $pack
+./scripts/Deploy.ps1 -GamePath $game -HdPack $pack
+```
+
+The campaign-local experiment used receipt `20261208-021459-9ca5814d`. The user then installed the byte-identical archive at `mods/thief2_hd.kpf` and updated the live campaign metadata. The old baseline is now `mods/thief2_hd_old.kpf` on this installation. Use that baseline path to rebuild from the original inputs.
+
+The Git LFS archive at the repository root has SHA-256 `ec50b8d967593feed101053b0616746a06ec585e12c91d2d8937d2ae3adadf71`. The default deployment installs that archive to `mods/thief2_hd.kpf` and selects it in the imported campaign's metadata. Use the rollback ID printed for that deployment to restore the previous archive and metadata together.
+
+V1 deployment checks used the real archive with a workspace fixture. A default installation updated the pack and metadata, the repeat install reported no changes, and rollback restored both files to their previous hashes. The fixture also verified custom campaign-only payloads and rollback of receipts created before HD pack support.
+
 ## Suspicious doors and objects
 
 - The original assignments use `SecurityDoor` on doors in eight mission databases. The port records the starting orientation after difficulty setup and updates the authored suspicious flag on a settled open or close. The four original `InstantiateSuspicious` objects in Life of the Party and Precious Cargo inherit their property from valid donors. The port gives those objects their own copy. Guard investigations and save/load are pending. [Original object scripts](https://thiefmissions.com/telliamed/scripts.html#SecurityDoor)

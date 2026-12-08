@@ -72,6 +72,40 @@ function Get-FileState {
     return $null
 }
 
+function Assert-HdPackArchive {
+    param([string]$Path)
+
+    try {
+        $archive = [IO.Compression.ZipFile]::OpenRead($Path)
+        try {
+            if (!$archive.Entries.Count) { throw 'Empty archive.' }
+        } finally {
+            $archive.Dispose()
+        }
+    } catch {
+        throw "Cannot read HD pack as a KPF archive: $Path. Extract the complete release ZIP or run 'git lfs pull' in a Git checkout. $($_.Exception.Message)"
+    }
+}
+
+function Resolve-DeploymentTarget {
+    param($Installation, [string]$Path, [string]$Scope)
+
+    if (!$Scope -or $Scope -eq 'campaign') {
+        return Resolve-ScopedPath $Installation.Campaign $Path
+    }
+    if ($Scope -eq 'hd-pack' -and $Path -ceq 'thief2_hd.kpf') {
+        return Resolve-ScopedPath $Installation.Game 'mods/thief2_hd.kpf'
+    }
+    throw "Unsupported deployment target: $Scope/$Path"
+}
+
+function Resolve-DeploymentBackupFile {
+    param([string]$Backup, [string]$Stage, [string]$Path, [string]$Scope)
+
+    if ($Scope -eq 'hd-pack') { $Stage += '-mods' }
+    return Resolve-ScopedPath $Backup (Join-Path $Stage $Path)
+}
+
 function Copy-FileAtomically {
     param([string]$Source, [string]$Target)
 
