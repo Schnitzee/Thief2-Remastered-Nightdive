@@ -1,5 +1,31 @@
 # Experiments and findings
 
+## Custom HD pack mission reload
+
+- The reported remaster 1.1.7314 crash is a native access violation at `0x14012C0FF` following Game Mode shutdown. The original crash archive is under `.local/hd-ai-stability/evidence/`. The scaled pack preserves the stable pack's 4,203 files and adds 1,044 matched terrain PNG and scale-only material pairs, including 201 sky frames under `fam/sky` and `fam/skyhw`.
+- Converting the PNGs to mipmapped BC7 alone reproduced the access violation on Direct3D when starting Ambush! after leaving Running Interference. Explicit terrain passes using a separate texture resource passed the same two-mission sequence on Direct3D, but using these passes for the sky made it flat gray. Putting the converted custom sky textures back on the native paths restored the sky visually and reproduced the access violation on Vulkan. These trials isolate a compatibility issue with the custom sky replacements in the tested configuration. The exact engine fault inside the renderer is unresolved.
+- The final pack uses mipmapped BC7 and explicit shaded material passes for all 843 non-sky additions. It retains the original dimensions and authored `terrain_scale` values. It omits the 201 custom sky pairs so the stable sky resources are visible. It uses the archive path in the Thief II campaign metadata and the original scale and material conventions from the supplied packs. [Microsoft DirectXTex Texconv](https://github.com/microsoft/DirectXTex/wiki/Texconv)
+- V1 checked archive integrity, unchanged stable entries, and every custom texture's dimensions, mip chain, compression format, and material directives. Rebuilding from the original two inputs with the checked-in tool reproduced the same 5,889 entry contents as the deployed archive.
+- V3 on Vulkan with the isolated workspace profile. Selected Thief II using the game menu, entered Running Interference, used End Game, then entered Ambush! in the same process, used End Game again, and quit normally. Both missions reached Game Mode, and the crash archive timestamp stayed at the previous failing run. Logs are under `.local/hd-ai-stability/evidence/compatible-vulkan`. This covers the reproduced menu transition. Longer sessions and other missions remain open.
+
+### Rebuild and deploy the custom HD pack
+
+Use PowerShell 7.5 or newer and the Windows `texconv.exe` from the Microsoft DirectXTex release. The reference build used the `may2026` release with SHA-256 `dcfdec10244e02cf5037fba089c55fb7e1326b1c8181742d77d15fa5cb5eef06`. Keep the converter and generated files in the workspace. Assign the game installation folder to `$game` before running these commands from the repository root. [Microsoft DirectXTex releases](https://github.com/microsoft/DirectXTex/releases)
+
+```powershell
+$pack = 'thief2_hd_ai_compatible'
+$payload = '.local/hd-ai-deploy'
+./tools/Build-HdTexturePack.ps1 -Baseline "$game/mods/thief2_hd.kpf" `
+    -SourcePack "$game/mods/thief2_hd_ai_scaled.kpf" `
+    -Texconv ./.local/hd-ai-stability/texconv.exe -Output "$payload/hd-ai/$pack.kpf"
+$metadata = Get-Content -LiteralPath "$game/fms/Thief2/campaigninfo.json" -Raw | ConvertFrom-Json
+$metadata.mod_hd = "../fms/Thief2/hd-ai/$pack"
+$metadata | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath "$payload/campaigninfo.json" -Encoding utf8
+./scripts/Deploy.ps1 -GamePath $game -Payload $payload
+```
+
+The local deployment receipt is `20261208-021459-9ca5814d`. To restore the preceding HD pack selection and remove the campaign-local copy, use `./scripts/Rollback.ps1 -GamePath $game -BackupId 20261208-021459-9ca5814d`. A new deployment prints its own rollback ID. The original archives remain in the remaster's `mods` directory.
+
 ## Suspicious doors and objects
 
 - The original assignments use `SecurityDoor` on doors in eight mission databases. The port records the starting orientation after difficulty setup and updates the authored suspicious flag on a settled open or close. The four original `InstantiateSuspicious` objects in Life of the Party and Precious Cargo inherit their property from valid donors. The port gives those objects their own copy. Guard investigations and save/load are pending. [Original object scripts](https://thiefmissions.com/telliamed/scripts.html#SecurityDoor)

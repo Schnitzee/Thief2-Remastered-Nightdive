@@ -1,5 +1,7 @@
 # Campaign scripting compatibility
 
+The optional custom HD texture pack passed a two-mission load and exit cycle on Vulkan (V3) with the 843 rebuilt terrain textures and stable sky resources. Original mission and script resources were preserved. See the [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) for scope and remaining verification.
+
 ## Running Interference
 
 | Feature | Evidence |
