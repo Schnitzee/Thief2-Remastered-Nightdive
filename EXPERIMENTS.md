@@ -1,5 +1,9 @@
 # Experiments and findings
 
+## Standalone release installer
+
+- V1 tested the extracted release ZIP in a workspace installation fixture. The installer read the original Thief II installation, copied all 15 original mission databases and 22 movies, installed the 35 tracked campaign files and the byte-identical HD pack, and selected the new pack in the campaign metadata. A repeat install through the Windows launcher accepted an installation path containing spaces and reported no changes. The test covered installation and left gameplay verification at its existing status.
+
 ## Custom HD pack mission reload
 
 - The reported remaster 1.1.7314 crash is a native access violation at `0x14012C0FF` following Game Mode shutdown. The original crash archive is under `.local/hd-ai-stability/evidence/`. The scaled pack preserves the stable pack's 4,203 files and adds 1,044 matched terrain PNG and scale-only material pairs, including 201 sky frames under `fam/sky` and `fam/skyhw`.

@@ -38,16 +38,7 @@ if (!$PSBoundParameters.ContainsKey('Payload') -or $PSBoundParameters.ContainsKe
     }
 }
 if ($packPath) {
-    try {
-        $archive = [IO.Compression.ZipFile]::OpenRead($packPath)
-        try {
-            if (!$archive.Entries.Count) { throw 'Empty archive.' }
-        } finally {
-            $archive.Dispose()
-        }
-    } catch {
-        throw "Cannot read HD pack as a KPF archive: $packPath. For a Git checkout, run 'git lfs pull'. $($_.Exception.Message)"
-    }
+    Assert-HdPackArchive $packPath
 }
 
 Write-Output "Deployment destination: $Campaign"

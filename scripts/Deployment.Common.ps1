@@ -72,6 +72,21 @@ function Get-FileState {
     return $null
 }
 
+function Assert-HdPackArchive {
+    param([string]$Path)
+
+    try {
+        $archive = [IO.Compression.ZipFile]::OpenRead($Path)
+        try {
+            if (!$archive.Entries.Count) { throw 'Empty archive.' }
+        } finally {
+            $archive.Dispose()
+        }
+    } catch {
+        throw "Cannot read HD pack as a KPF archive: $Path. Extract the complete release ZIP or run 'git lfs pull' in a Git checkout. $($_.Exception.Message)"
+    }
+}
+
 function Resolve-DeploymentTarget {
     param($Installation, [string]$Path, [string]$Scope)
 
