@@ -13,18 +13,18 @@
 Use PowerShell 7.5 or newer and the Windows `texconv.exe` from the Microsoft DirectXTex release. The reference build used the `may2026` release with SHA-256 `dcfdec10244e02cf5037fba089c55fb7e1326b1c8181742d77d15fa5cb5eef06`. Keep the converter and generated files in the workspace. Assign the game installation folder to `$game` before running these commands from the repository root. [Microsoft DirectXTex releases](https://github.com/microsoft/DirectXTex/releases)
 
 ```powershell
-$pack = 'thief2_hd_ai_compatible'
-$payload = '.local/hd-ai-deploy'
-./tools/Build-HdTexturePack.ps1 -Baseline "$game/mods/thief2_hd.kpf" `
+$pack = '.local/hd-ai-deploy/thief2_hd.kpf'
+./tools/Build-HdTexturePack.ps1 -Baseline "$game/mods/thief2_hd_old.kpf" `
     -SourcePack "$game/mods/thief2_hd_ai_scaled.kpf" `
-    -Texconv ./.local/hd-ai-stability/texconv.exe -Output "$payload/hd-ai/$pack.kpf"
-$metadata = Get-Content -LiteralPath "$game/fms/Thief2/campaigninfo.json" -Raw | ConvertFrom-Json
-$metadata.mod_hd = "../fms/Thief2/hd-ai/$pack"
-$metadata | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath "$payload/campaigninfo.json" -Encoding utf8
-./scripts/Deploy.ps1 -GamePath $game -Payload $payload
+    -Texconv ./.local/hd-ai-stability/texconv.exe -Output $pack
+./scripts/Deploy.ps1 -GamePath $game -HdPack $pack
 ```
 
-The local deployment receipt is `20261208-021459-9ca5814d`. To restore the preceding HD pack selection and remove the campaign-local copy, use `./scripts/Rollback.ps1 -GamePath $game -BackupId 20261208-021459-9ca5814d`. A new deployment prints its own rollback ID. The original archives remain in the remaster's `mods` directory.
+The campaign-local experiment used receipt `20261208-021459-9ca5814d`. The user then installed the byte-identical archive at `mods/thief2_hd.kpf` and updated the live campaign metadata. The old baseline is now `mods/thief2_hd_old.kpf` on this installation. Use that baseline path to rebuild from the original inputs.
+
+The Git LFS archive at the repository root has SHA-256 `ec50b8d967593feed101053b0616746a06ec585e12c91d2d8937d2ae3adadf71`. The default deployment installs that archive to `mods/thief2_hd.kpf` and selects it in the imported campaign's metadata. Use the rollback ID printed for that deployment to restore the previous archive and metadata together.
+
+V1 deployment checks used the real archive with a workspace fixture. A default installation updated the pack and metadata, the repeat install reported no changes, and rollback restored both files to their previous hashes. The fixture also verified custom campaign-only payloads and rollback of receipts created before HD pack support.
 
 ## Suspicious doors and objects
 

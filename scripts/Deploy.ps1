@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [ValidateNotNullOrEmpty()][string]$GamePath,
-    [string]$Payload = (Join-Path (Split-Path -Parent $PSScriptRoot) 'campaign')
+    [string]$Payload = (Join-Path (Split-Path -Parent $PSScriptRoot) 'campaign'),
+    [ValidateNotNullOrEmpty()][string]$HdPack = (Join-Path (Split-Path -Parent $PSScriptRoot) 'thief2_hd.kpf')
 )
 
 . (Join-Path $PSScriptRoot 'Deployment.Common.ps1')
@@ -11,7 +12,8 @@ if (!$PSBoundParameters.ContainsKey('GamePath')) {
     $GamePath = (Read-Host 'Thief Remastered installation folder').Trim().Trim('"')
     if (!$GamePath) { throw 'Enter the Thief Remastered installation folder.' }
 }
-$Campaign = (Resolve-GameInstallation -GamePath $GamePath).Campaign
+$installation = Resolve-GameInstallation -GamePath $GamePath
+$Campaign = $installation.Campaign
 
 $payloadRoot = [IO.Path]::GetFullPath($Payload)
 $relativePayload = [IO.Path]::GetRelativePath($Workspace, $payloadRoot)
@@ -27,28 +29,75 @@ $files = @(Get-ChildItem -LiteralPath $payloadRoot -Recurse -File -Force |
     Sort-Object { $_.Extension -eq '.dml' }, FullName)
 if (!$files.Count) { throw "Payload is empty: $payloadRoot" }
 
+$packPath = $null
+if (!$PSBoundParameters.ContainsKey('Payload') -or $PSBoundParameters.ContainsKey('HdPack')) {
+    $packPath = Resolve-ScopedPath $Workspace ([IO.Path]::GetRelativePath($Workspace, [IO.Path]::GetFullPath($HdPack)))
+    if (!(Test-Path -LiteralPath $packPath)) {
+        if ($PSBoundParameters.ContainsKey('HdPack')) { throw "HD pack file missing: $packPath" }
+        $packPath = $null
+    }
+}
+if ($packPath) {
+    try {
+        $archive = [IO.Compression.ZipFile]::OpenRead($packPath)
+        try {
+            if (!$archive.Entries.Count) { throw 'Empty archive.' }
+        } finally {
+            $archive.Dispose()
+        }
+    } catch {
+        throw "Cannot read HD pack as a KPF archive: $packPath. For a Git checkout, run 'git lfs pull'. $($_.Exception.Message)"
+    }
+}
+
 Write-Output "Deployment destination: $Campaign"
 $lock = Enter-DeploymentLock
+$metadataStage = $null
 try {
     $id = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
     $backup = Resolve-ScopedPath $BackupRoot $id
-    $entries = foreach ($file in $files) {
+    $plan = foreach ($file in $files) {
         $relative = [IO.Path]::GetRelativePath($payloadRoot, $file.FullName)
         $source = Resolve-ScopedPath $payloadRoot $relative
-        $target = Resolve-ScopedPath $Campaign $relative
+        [pscustomobject]@{ path = $relative; source = $source; scope = 'campaign' }
+    }
+    if ($packPath) {
+        $metadataPath = 'campaigninfo.json'
+        $metadataSource = Resolve-ScopedPath $Campaign $metadataPath
+        $plan = @($plan | Where-Object { $_.path -ine $metadataPath })
+        $payloadMetadata = Resolve-ScopedPath $payloadRoot $metadataPath
+        if (Test-Path -LiteralPath $payloadMetadata -PathType Leaf) { $metadataSource = $payloadMetadata }
+        $metadata = Get-Content -LiteralPath $metadataSource -Raw | ConvertFrom-Json -AsHashtable
+        if ($metadata -isnot [System.Collections.IDictionary]) {
+            throw "Campaign metadata must be a JSON object: $metadataSource"
+        }
+        if ($metadata['mod_hd'] -cne 'thief2_hd') {
+            $metadata['mod_hd'] = 'thief2_hd'
+            $null = [IO.Directory]::CreateDirectory($backup)
+            $metadataStage = Resolve-ScopedPath $backup 'campaigninfo.stage.json'
+            [IO.File]::WriteAllText($metadataStage, ($metadata | ConvertTo-Json -Depth 100))
+            $metadataSource = $metadataStage
+        }
+        $plan += [pscustomobject]@{ path = 'thief2_hd.kpf'; source = $packPath; scope = 'hd-pack' }
+        $plan += [pscustomobject]@{ path = $metadataPath; source = $metadataSource; scope = 'campaign' }
+    }
+
+    $entries = foreach ($file in $plan) {
+        $target = Resolve-DeploymentTarget $installation $file.path $file.scope
         $before = Get-FileState $target
-        $after = Get-FileState $source
+        $after = Get-FileState $file.source
+        if (!$after) { throw "Payload file missing: $($file.source)" }
         if ($before -ne $after) {
             if ($before) {
-                $original = Resolve-ScopedPath $backup (Join-Path 'original' $relative)
+                $original = Resolve-DeploymentBackupFile $backup 'original' $file.path $file.scope
                 Copy-FileAtomically $target $original
                 if ((Get-FileState $original) -ne $before) { throw "File changed during backup: $target" }
             }
-            $staged = Resolve-ScopedPath $backup (Join-Path 'deployed' $relative)
-            Copy-FileAtomically $source $staged
-            if ((Get-FileState $staged) -ne $after) { throw "Payload changed during backup: $source" }
+            $staged = Resolve-DeploymentBackupFile $backup 'deployed' $file.path $file.scope
+            Copy-FileAtomically $file.source $staged
+            if ((Get-FileState $staged) -ne $after) { throw "Payload changed during backup: $($file.source)" }
 
-            [pscustomobject]@{ path = $relative; before = $before; after = $after }
+            [pscustomobject]@{ path = $file.path; scope = $file.scope; before = $before; after = $after }
         }
     }
 
@@ -63,13 +112,17 @@ try {
     Write-Output "Backup ID $id"
 
     foreach ($entry in $entries) {
-        $target = Resolve-ScopedPath $Campaign $entry.path
+        $target = Resolve-DeploymentTarget $installation $entry.path $entry.scope
         if ((Get-FileState $target) -ne $entry.before) { throw "Campaign changed during deployment: $target" }
-        $staged = Resolve-ScopedPath $backup (Join-Path 'deployed' $entry.path)
+        $staged = Resolve-DeploymentBackupFile $backup 'deployed' $entry.path $entry.scope
         Copy-FileAtomically $staged $target
         if ((Get-FileState $target) -ne $entry.after) { throw "Could not verify deployment: $target" }
-        Write-Output "Deployed $($entry.path)"
+        Write-Output "Deployed $target"
     }
 } finally {
-    $lock.Dispose()
+    try {
+        if ($metadataStage) { [IO.File]::Delete($metadataStage) }
+    } finally {
+        $lock.Dispose()
+    }
 }

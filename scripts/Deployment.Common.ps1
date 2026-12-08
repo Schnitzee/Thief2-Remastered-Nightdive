@@ -72,6 +72,25 @@ function Get-FileState {
     return $null
 }
 
+function Resolve-DeploymentTarget {
+    param($Installation, [string]$Path, [string]$Scope)
+
+    if (!$Scope -or $Scope -eq 'campaign') {
+        return Resolve-ScopedPath $Installation.Campaign $Path
+    }
+    if ($Scope -eq 'hd-pack' -and $Path -ceq 'thief2_hd.kpf') {
+        return Resolve-ScopedPath $Installation.Game 'mods/thief2_hd.kpf'
+    }
+    throw "Unsupported deployment target: $Scope/$Path"
+}
+
+function Resolve-DeploymentBackupFile {
+    param([string]$Backup, [string]$Stage, [string]$Path, [string]$Scope)
+
+    if ($Scope -eq 'hd-pack') { $Stage += '-mods' }
+    return Resolve-ScopedPath $Backup (Join-Path $Stage $Path)
+}
+
 function Copy-FileAtomically {
     param([string]$Source, [string]$Target)
 
