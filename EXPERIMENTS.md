@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Soulforge blueprint objective and reveal
+
+- The original blueprint readers 891, 1765 and 1766 each survive on one difficulty and feed the same one-shot relay 897. That relay completes the plans objective via 898, reveals objectives 1 through 5 via receivers 892 through 896, and sends the original voice cue to 1013. The DML attaches the compatibility relay and quest setters while preserving book interaction, the difficulty flags, links, and the voice receiver.
+- The manifest validates the original reader inputs and all seven relay outputs. The headless scenario confirmed that the first input completes the plans objective, reveals all five follow-up objectives, and locks the relay against repeat activations (V1). Reading the plans and hearing the follow-up in the remaster remain open.
+
 ## Carried loot in Ambush, Trail of Blood and Kidnap
 
 - Original purses 254, 1568 and 858 in `miss5.mis`, `miss10.mis` and `miss15.mis` already request `LastMissionLoot` on all three difficulties. The shared Squirrel class uses those original assignments. The original module writes `total_loot` to the purse's gold field, zeros gems and art, and removes the purse when the total is zero. Trail of Blood's existing `FixLootGoal` separately reads the same total to adjust the bonus targets. [Original gen.osm loot script](https://thiefmissions.com/telliamed/scripts.html#LastMissionLoot)

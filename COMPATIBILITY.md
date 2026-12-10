@@ -91,3 +91,5 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 Precious Cargo's boarding, scripture and captain's log receivers and Kidnap's scripture, Cavador room and Lost City exit receivers passed the original-database attachment checks (V1). Group manual testing with the Precious Cargo to Kidnap transition. See [the progression relays](EXPERIMENTS.md#precious-cargo-and-kidnap-progression-relays).
 
 Framed's casualty tracker is implemented (V1). The original limits are five on Normal, two on Hard, and zero on Expert. The native victory script still handles mission failure. Check real knockout, kill attribution, finishing a knocked-out guard, and save/load in the remaster.
+
+Soulforge's blueprint circuit closes the plans objective and reveals the five follow-up goals through the authored one-shot relay (V1). Verify actual reading on each difficulty, the voice response, and rereads after loading a save.

@@ -32,6 +32,7 @@ doorSuspicion <- false;
 locked <- false;
 jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
 outputs <- [];
+blueprintTargets <- [];
 terrainChanges <- [];
 contacts <- [];
 visited <- [];
@@ -56,6 +57,7 @@ Physics <- {
 };
 questValues <- {};
 questExpressions <- {};
+trapFlags <- {};
 Quest <- {
     Get = function(name) { return questValues.rawin(name.tolower()) ? questValues[name.tolower()] : 0; },
     Set = function(name, value) { questValues[name.tolower()] <- value; },
@@ -87,7 +89,12 @@ AnimTexture <- {
 Link <- {
     BroadcastOnAllLinks = function(obj, event, relation) {
         if (relation == "ControlDevice")
+        {
             outputs.append(event);
+            if (obj == 897 && event == "TurnOn")
+                foreach (receiver in blueprintTargets)
+                    receiver.OnTurnOn();
+        }
     },
     GetAll = function(relation, obj, destination = null) {
         if (relation == "Route")
@@ -115,6 +122,8 @@ Property <- {
     Possessed = function(obj, prop) {
         if (prop == "Loot")
             return obj in lootProperties;
+        if (prop == "TrapFlags")
+            return obj in trapFlags;
         return prop == "SuspObj" || prop == "StTweqJoints" || prop == "DarkStat";
     },
     Add = function(obj, prop) {
@@ -122,6 +131,8 @@ Property <- {
         lootProperties[obj] <- { Gold = 0, Gems = 0, Art = 0, Special = 0 };
     },
     Get = function(obj, prop, field = null) {
+        if (prop == "TrapFlags")
+            return trapFlags[obj];
         if (prop == "StTweqJoints")
             return jointState[field];
         if (prop == "TerrRepOn")
@@ -147,6 +158,10 @@ Property <- {
             lootProperties[obj][field] = value;
         else
             throw "Unexpected property " + prop;
+    },
+    SetSimple = function(obj, prop, value) {
+        assert(obj == 897 && prop == "Locked");
+        locked = value;
     }
 };
 
@@ -159,6 +174,7 @@ dofile("campaign/sq_scripts/t2_gen_ai.nut");
 dofile("campaign/sq_scripts/t2_running_interference.nut");
 dofile("campaign/sq_scripts/t2_miss4.nut");
 dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
+dofile("campaign/sq_scripts/t2_gen.nut");
 
 local carryPurse = LastMissionLoot();
 carryPurse.self = 1568;
@@ -266,6 +282,32 @@ spiceGoal.self = 278;
 spiceGoal.OnTurnOn();
 spiceCounter.OnTurnOff();
 assert(Quest.Get("goal_state_3") == 1 && Quest.Get("spice_count") == 417);
+outputs.clear();
+
+local plans = T2TrapRelay();
+plans.self = 897;
+trapFlags[897] <- 1;
+Quest.Set("goal_visible_0", 1);
+Quest.Set("goal_state_0", 0);
+for (local goal = 1; goal <= 5; ++goal)
+{
+    local reader = T2SetQuestDigits();
+    reader.self = 891 + goal;
+    questExpressions[reader.self] <- "=1:goal_visible_" + goal;
+    Quest.Set("goal_visible_" + goal, 0);
+    blueprintTargets.append(reader);
+}
+local blueprintGoal = T2CompleteQuestGoal();
+blueprintGoal.self = 898;
+questExpressions[898] <- "=1:goal_state_0";
+blueprintTargets.append(blueprintGoal);
+plans.OnTurnOn();
+assert(Quest.Get("goal_state_0") == 1 && locked);
+for (local goal = 1; goal <= 5; ++goal)
+    assert(Quest.Get("goal_visible_" + goal) == 1);
+plans.OnTurnOn();
+assert(outputs.len() == 1, "Re-reading the plans must not replay the original one-shot outputs.");
+locked = false;
 outputs.clear();
 
 local door = SecurityDoor();
