@@ -1,10 +1,20 @@
-// Destruction reveals secrets only on objects marked hidden by the mission.
+function T2DiscoverHiddenObject(objectId)
+{
+    if (Property.Possessed(objectId, "DarkStat") && (Property.Get(objectId, "DarkStat") & 4) != 0)
+        DarkGame.FoundObject(objectId);
+}
+
 class SlayFind extends SqRootScript
 {
-    function OnSlain()
+    function OnSlain() { T2DiscoverHiddenObject(self); }
+}
+
+class FrobFind extends SqRootScript
+{
+    function OnFrobWorldEnd()
     {
-        if (Property.Possessed(self, "DarkStat") && (Property.Get(self, "DarkStat") & 4) != 0)
-            DarkGame.FoundObject(self);
+        if (!message().Abort)
+            T2DiscoverHiddenObject(self);
     }
 }
 

@@ -24,6 +24,7 @@ eTweqType <- { kTweqTypeJoints = 2 };
 eTweqDirection <- { kTweqDirForward = 0, kTweqDirReverse = 1 };
 eTweqOperation <- { kTweqOpHaltTweq = 2, kTweqOpFrameEvent = 5 };
 eTweqDo <- { kTweqDoForward = 6, kTweqDoReverse = 7 };
+ePhysScriptMsgType <- { kCollisionMsg = 1 };
 eAIScriptAlertLevel <- { kNoAlert = 0, kModerateAlert = 2, kHighAlert = 3 };
 eAIMode <- { kAIM_Dead = 5 };
 doorState <- eDoorStatus.kDoorClosed;
@@ -40,6 +41,17 @@ hitPoints <- 4;
 slays <- [];
 metaproperties <- {};
 signals <- [];
+posted <- [];
+sent <- [];
+physicsSubscriptions <- [];
+secretFlags <- 4;
+discoveries <- [];
+PostMessage <- function(obj, name) { posted.append([obj, name]); };
+SendMessage <- function(obj, name) { sent.append([obj, name]); };
+Physics <- {
+    SubscribeMsg = function(obj, kind) { physicsSubscriptions.append([obj, kind]); },
+    UnsubscribeMsg = function(obj, kind) { physicsSubscriptions.pop(); }
+};
 questValues <- {};
 questExpressions <- {};
 Quest <- {
@@ -82,7 +94,8 @@ Link <- {
 LinkDest <- function(link) { return link; };
 LinkTools <- { LinkGetData = function(link, field) { return link; } };
 DarkGame <- {
-    SetAutomapLocationVisited = function(page, room) { visited.append([page, room]); }
+    SetAutomapLocationVisited = function(page, room) { visited.append([page, room]); },
+    FoundObject = function(obj) { discoveries.append(obj); secretFlags = secretFlags & ~4; }
 };
 Object <- {
     InheritsFrom = function(obj, target) {
@@ -94,7 +107,7 @@ Object <- {
     HasMetaProperty = function(obj, name) { return name in metaproperties; }
 };
 Property <- {
-    Possessed = function(obj, prop) { return prop == "SuspObj" || prop == "StTweqJoints"; },
+    Possessed = function(obj, prop) { return prop == "SuspObj" || prop == "StTweqJoints" || prop == "DarkStat"; },
     Get = function(obj, prop, field = null) {
         if (prop == "StTweqJoints")
             return jointState[field];
@@ -108,6 +121,8 @@ Property <- {
             return hitPoints;
         if (prop == "TrapQVar")
             return questExpressions[obj];
+        if (prop == "DarkStat")
+            return secretFlags;
         throw "Unexpected property " + prop;
     },
     Set = function(obj, prop, field, value) {
@@ -126,6 +141,7 @@ dofile("campaign/sq_scripts/t2_double_button.nut");
 dofile("campaign/sq_scripts/t2_manufacturing.nut");
 dofile("campaign/sq_scripts/t2_miss15.nut");
 dofile("campaign/sq_scripts/t2_gen_ai.nut");
+dofile("campaign/sq_scripts/t2_running_interference.nut");
 
 // The live Expert save has the native count but never reached the goal receiver.
 questExpressions[163] <- ">7:DrSKnockout";
@@ -231,6 +247,55 @@ button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHa
 button.OnTweqComplete();
 assert(outputs.len() == 2 && outputs[1] == "TurnOn");
 
+local wallSwitch = T2RILightSwitchJoint();
+wallSwitch.self = 440;
+wallSwitch.OnBeginScript();
+assert(physicsSubscriptions.len() == 1);
+wallSwitch.input = { Abort = true };
+wallSwitch.OnFrobWorldEnd();
+assert(posted.len() == 0);
+wallSwitch.input.Abort = false;
+locked = true;
+wallSwitch.OnFrobWorldEnd();
+locked = false;
+assert(posted.len() == 0);
+wallSwitch.OnFrobWorldEnd();
+assert(posted.len() == 1 && posted[0][1] == "T2RIMirrorJoint");
+jointState.AnimS = 0;
+jointState.Joint1AnimS = 0;
+jointState.Joint2AnimS = 0;
+wallSwitch.OnT2RIMirrorJoint();
+assert(jointState.Joint1AnimS == 0, "A native lever that did not move must leave both joints alone.");
+jointState.AnimS = 1;
+jointState.Joint2AnimS = 1;
+wallSwitch.OnT2RIMirrorJoint();
+assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 1);
+jointState.AnimS = 3;
+jointState.Joint2AnimS = 3;
+wallSwitch.OnT2RIMirrorJoint();
+assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
+assert(outputs.len() == 2, "Only the native lever sends the light's ControlDevice message.");
+wallSwitch.input = { Submod = 4, collObj = 50 };
+wallSwitch.OnPhysCollision();
+wallSwitch.input = { Submod = 3, collObj = 51 };
+wallSwitch.OnPhysCollision();
+assert(sent.len() == 0);
+wallSwitch.input = { Submod = 4, collObj = 51 };
+wallSwitch.OnPhysCollision();
+assert(sent.len() == 1 && sent[0][1] == "Toggle");
+wallSwitch.OnEndScript();
+assert(physicsSubscriptions.len() == 0);
+
+local hiddenPickup = FrobFind();
+hiddenPickup.self = 364;
+hiddenPickup.input = { Abort = true };
+hiddenPickup.OnFrobWorldEnd();
+assert(discoveries.len() == 0);
+hiddenPickup.input.Abort = false;
+hiddenPickup.OnFrobWorldEnd();
+hiddenPickup.OnFrobWorldEnd();
+assert(discoveries.len() == 1 && discoveries[0] == 364);
+
 local texture = TrapTexture();
 texture.OnTurnOn();
 texture.OnTurnOff();
@@ -299,4 +364,4 @@ guard.input = { name = "RestoreBumpAlert" };
 guard.OnTimer();
 assert(alertFloor == 3, "Restoring the bump floor must preserve a later high-alert floor.");
 
-print("Passed headless knockout, spice, door, button, terrain, contact, automap, extraction and AI checks.\n");
+print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction and AI checks.\n");

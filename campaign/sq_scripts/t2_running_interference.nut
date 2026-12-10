@@ -256,6 +256,56 @@ class T2RIExtinguishRelay extends SqRootScript
     }
 }
 
+// The native lever drives primary joint 2 and sends the light's messages.
+class T2RILightSwitchJoint extends SqRootScript
+{
+    function OnBeginScript() { Physics.SubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+    function OnEndScript() { Physics.UnsubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+
+    function OnFrobWorldEnd()
+    {
+        if (!message().Abort)
+            QueueMirror();
+    }
+
+    function OnPhysCollision()
+    {
+        local other = message().collObj;
+        if (message().Submod == 4 && other && !Object.InheritsFrom(other, "Creature") &&
+            !Object.InheritsFrom(other, "Avatar"))
+            SendMessage(self, "Toggle");
+    }
+
+    function OnTurnOn() { QueueMirror(); }
+    function OnTurnOff() { QueueMirror(); }
+    function OnGoForward() { QueueMirror(); }
+    function OnGoBackward() { QueueMirror(); }
+    function OnToggle() { QueueMirror(); }
+    function OnToggleNoSE() { QueueMirror(); }
+    function OnSynchUp() { QueueMirror(); }
+
+    function QueueMirror()
+    {
+        // Read the new direction after all scripts have seen the input.
+        if (!Locked.IsLocked(self))
+            PostMessage(self, "T2RIMirrorJoint");
+    }
+
+    function OnT2RIMirrorJoint()
+    {
+        local state = Property.Get(self, "StTweqJoints", "AnimS");
+        if (!(state & 1))
+            return;
+
+        local primary = Property.Get(self, "StTweqJoints", "Joint2AnimS");
+        local follower = Property.Get(self, "StTweqJoints", "Joint1AnimS");
+        local mirrored = (follower & ~2) | ((primary & 2) ^ 2) | 1;
+        if (mirrored != follower)
+            Property.Set(self, "StTweqJoints", "Joint1AnimS", mirrored);
+        T2RITrace("bedroom switch primary=" + primary + " follower=" + mirrored);
+    }
+}
+
 class T2RIJenDoor extends SqRootScript
 {
     function OnDoorOpen()
