@@ -14,6 +14,30 @@ FINGERPRINT
     "Don't Inherit" TRUE
 }
 
++ObjProp 1038 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1036 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
+// The original six-recording requirement trap owns completion.
++ObjProp 1035 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
+// Reading the original scripture signals its separate objective receiver.
++ObjProp 73 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
 // Life of the Party - prevent fog washing out the night sky.
 
 TagBlock "SKYOBJVAR"

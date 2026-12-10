@@ -10,6 +10,15 @@
 - Shipping's original spice counter starts at 413 and increments through trap 282. Comparison 290 fires above 417 and completes Expert goal 3 on the fifth pickup. The port preserves the original pickup links and the existing counter display. The mock verified the first four counts, the fifth count, and the inverse arithmetic on `TurnOff`. Real pickups and the display need a grouped gameplay check. [Original quest arithmetic](https://thiefmissions.com/telliamed/qvars.html)
 - Casing's original secret thresholds are four on Hard and seven on Expert. Its Expert mapping goal needs 36 distinct automap locations. The original comparison properties and linked completion traps are preserved. The headless attachment tests verified the original directives and links. The remaster executable carries the native map-visit counter, and the first Casing-to-Masks verification used the Normal route. Test actual secret credit and map discovery on Expert.
 
+## Precious Cargo and Kidnap progression relays
+
+- Precious Cargo's original lever 158 reveals the boarding and captain's log objectives. Its captain's log 251 completes the reading objective, reveals the next three objectives, hides the boarding prompt and retires the earlier kidnapping objective. Scripture 328 has its own goal receiver. The V1 patch replaces the ten quest receivers and keeps the authored flags and inputs. The native book and lever interactions remain assigned.
+- Kidnap's Cavador room link now reaches the shared quest setter on 1844. Leaving the room clears the provisional kidnapping credit, while the separate native extraction objective still controls completion. Its three scripture copies retain one shared receiver. The original Lost City room trigger reveals the new exit objective and map page through two scoped setters. The V1 manifest verifies the original receiver properties and input links. Reading, carrying and extracting Cavador and crossing the original room boundary remain open.
+
+## Life of the Party quest receivers
+
+- The six original Victrolas reveal the recording goal through 1036. The existing quest comparison retires the original spying goal through 1038. The native requirement trap 872 still waits for the original six inputs before triggering 1035. The separate scripture reader 527 signals 73. The scoped V1 setters preserve all four directives and exact input links. Existing playback evidence covers one gramophone. A full pass through all six and the scripture remains open.
+
 ## Standalone release installer
 
 - V1 tested the extracted release ZIP in a workspace installation fixture. The installer read the original Thief II installation, copied all 15 original mission databases and 22 movies, installed the 34 tracked campaign files and the byte-identical HD pack, and selected the new pack in the campaign metadata. A repeat install through the Windows launcher accepted an installation path containing spaces and reported no changes. The test covered installation and left gameplay verification at its existing status.
@@ -57,6 +66,7 @@ V1 deployment checks used the real archive with a workspace fixture. A default i
 ## Dual-joint buttons and hatch controls
 
 - The same original two-joint switch donor is used by 65 objects across ten missions. The four Precious Cargo switches link to two original hatch doors. The port keeps joint 1 in the opposite direction from authored primary joint 2 and sends the output at joint completion. The original collision handler limits projectile input to submodel 4 and excludes creatures and avatars. Engine checks should cover both hatches, a locked switch, and other linked circuits. [Original DoubleButton and lever behavior](https://thiefmissions.com/telliamed/scripts.html#DoubleButton)
+- Running Interference switch 440 inherits that donor and controls native wall light 236. All 65 objects share the donor's joint settings with primary joint 2 and the same halt action. The previous Squirrel handler discarded completion when the direction field disagreed with the pending state. The V1 fix uses the native joint halt event and the state the switch requested. Headless tests cover frame events, a halt with the opposite direction, duplicate completion, locked switches and projectile input. The three other linked levers in Running Interference control the elevator, locker and display case. Check both positions with actual input before expanding the changes to their native lever scripts.
 
 ## Cauldron contact and Kidnap's map
 

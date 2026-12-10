@@ -17,6 +17,44 @@
       "trapQuest": "=1:goal_visible_3",
       "controlDevice": [1038],
       "comment": "Retire the original spying objective when the Victrolas reveal the replacement goal."
+    },
+    {
+      "id": 1038,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=2:goal_state_2",
+      "controlDeviceFrom": [1174]
+    },
+    {
+      "id": 1036,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=1:goal_visible_3",
+      "controlDeviceFrom": [446, 316, 1744, 447, 448, 974]
+    },
+    {
+      "id": 1035,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=1:goal_state_3",
+      "controlDeviceFrom": [872],
+      "comment": "The original six-recording requirement trap owns completion."
+    },
+    {
+      "id": 73,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=1:goal_state_5",
+      "controlDeviceFrom": [527],
+      "comment": "Reading the original scripture signals its separate objective receiver."
     }
   ]
 }

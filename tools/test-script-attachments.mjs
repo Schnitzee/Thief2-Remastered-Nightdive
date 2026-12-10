@@ -63,4 +63,13 @@ for (const mission of [12, 13]) {
   assert.equal(renderScriptPatch(campaign, library), libraryPatch.replaceAll("\r\n", "\n"));
 }
 
-console.log("Verified nine campaign attachment manifests and six rejection cases.");
+for (const [mission, name] of [[14, "cargo"], [15, "kidnap"]]) {
+  const spec = JSON.parse(readFileSync(new URL(`./attachments/miss${mission}-${name}-objectives.json`, import.meta.url), "utf8"));
+  const patch = readFileSync(new URL(`../campaign/miss${mission}.mis.dml`, import.meta.url), "utf8");
+  assert.equal(renderScriptPatch(campaign, spec), patch.replaceAll("\r\n", "\n"));
+  const otherReader = structuredClone(spec);
+  otherReader.slots[0].controlDeviceFrom = [1];
+  assert.throws(() => renderScriptPatch(campaign, otherReader), /ControlDevice sources mismatch/);
+}
+
+console.log("Verified eleven campaign attachment manifests and eight rejection cases.");

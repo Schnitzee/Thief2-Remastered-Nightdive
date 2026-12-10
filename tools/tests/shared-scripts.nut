@@ -22,6 +22,7 @@ class SqRootScript
 eDoorStatus <- { kDoorClosed = 0, kDoorOpen = 1, kDoorClosing = 2, kDoorOpening = 3 };
 eTweqType <- { kTweqTypeJoints = 2 };
 eTweqDirection <- { kTweqDirForward = 0, kTweqDirReverse = 1 };
+eTweqOperation <- { kTweqOpHaltTweq = 2, kTweqOpFrameEvent = 5 };
 eTweqDo <- { kTweqDoForward = 6, kTweqDoReverse = 7 };
 eAIScriptAlertLevel <- { kNoAlert = 0, kModerateAlert = 2, kHighAlert = 3 };
 eAIMode <- { kAIM_Dead = 5 };
@@ -206,7 +207,12 @@ button.input = { Abort = false };
 button.OnFrobWorldEnd();
 assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
 assert(outputs.len() == 0, "Button output must wait for the joints.");
-button.input = { Type = eTweqType.kTweqTypeJoints, Dir = eTweqDirection.kTweqDirReverse };
+button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpFrameEvent,
+    Dir = eTweqDirection.kTweqDirReverse };
+button.OnTweqComplete();
+assert(outputs.len() == 0, "Frame events must leave the light in its previous state.");
+button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq,
+    Dir = eTweqDirection.kTweqDirForward };
 button.OnTweqComplete();
 button.OnTweqComplete();
 assert(outputs.len() == 1 && outputs[0] == "TurnOff");
@@ -220,7 +226,8 @@ assert(jointState.AnimS == 3, "A locked button must stay in place.");
 locked = false;
 button.OnPhysCollision();
 assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 1);
-button.input = { Type = eTweqType.kTweqTypeJoints, Dir = eTweqDirection.kTweqDirForward };
+button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq,
+    Dir = eTweqDirection.kTweqDirForward };
 button.OnTweqComplete();
 assert(outputs.len() == 2 && outputs[1] == "TurnOn");
 

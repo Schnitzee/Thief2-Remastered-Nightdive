@@ -1,0 +1,19 @@
+{
+  "database": "miss14.mis",
+  "fingerprint": {
+    "quest": { "name": "T2origmis", "value": 1 },
+    "names": [{ "id": 327, "name": "LotusGuy" }, { "id": 1193, "name": "GarrettLotus" }]
+  },
+  "slots": [
+    { "id": 329, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_state_2", "controlDeviceFrom": [328], "comment": "Keep the scripture and the captain's log tied to their original readers." },
+    { "id": 334, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_state_6", "trapFlags": 8, "controlDeviceFrom": [251] },
+    { "id": 323, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_visible_7", "trapFlags": 8, "controlDeviceFrom": [251] },
+    { "id": 324, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=2:goal_state_0", "trapFlags": 8, "controlDeviceFrom": [251] },
+    { "id": 325, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_visible_8", "trapFlags": 8, "controlDeviceFrom": [251] },
+    { "id": 326, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_visible_10", "trapFlags": 8, "controlDeviceFrom": [251] },
+    { "id": 662, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=0:goal_visible_5", "trapFlags": 8, "controlDeviceFrom": [251] },
+    { "id": 437, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_visible_5", "trapFlags": 8, "controlDeviceFrom": [158], "comment": "Keep the boarding and log objectives tied to the original lever." },
+    { "id": 438, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_visible_6", "trapFlags": 8, "controlDeviceFrom": [158] },
+    { "id": 330, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=0:goal_visible_1", "trapFlags": 8, "controlDeviceFrom": [158] }
+  ]
+}
