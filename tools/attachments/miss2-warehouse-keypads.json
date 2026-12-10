@@ -18,6 +18,32 @@
   },
   "slots": [
     {
+      "id": 282,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "trapQuest": "+1:spice_count",
+      "suppressInherited": ["TrapSetQVar"],
+      "comment": "Count each original spice pickup towards the Expert objective."
+    },
+    {
+      "id": 290,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "trapQuest": ">417:spice_count",
+      "suppressInherited": ["TrigQVar"],
+      "controlDevice": [278]
+    },
+    {
+      "id": 278,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2CompleteQuestGoal",
+      "trapQuest": "=1:goal_state_3",
+      "suppressInherited": ["TrapSetQVar"]
+    },
+    {
       "id": 322,
       "slot": 0,
       "original": null,

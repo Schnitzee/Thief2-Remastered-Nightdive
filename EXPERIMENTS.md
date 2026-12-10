@@ -5,6 +5,11 @@
 - The player's quicksave has `drsknockout = 14` and `goal_state_6 = 0`. The original mission assigns `TrigQVar` to 163 with `>7:DrSKnockout` and links it to `TrapSetQVar` on 164 with `=1:goal_state_6`. The mission patch reuses the campaign quest matcher and attaches a receiver that completes only an open, visible goal. This retains the authored count, route and difficulty selection. The original game data and saved game were inspected read-only.
 - V1 tests exercise seven and eight knockouts, a simulation start with 14, duplicate updates, and an inactive lower-difficulty goal. A fresh Expert completion and loading a pre-patch save remain open. [Original gen.osm quest scripts](https://thiefmissions.com/telliamed/scripts.html#TrigQVar)
 
+## Shipping and Casing difficulty objectives
+
+- Shipping's original spice counter starts at 413 and increments through trap 282. Comparison 290 fires above 417 and completes Expert goal 3 on the fifth pickup. The port preserves the original pickup links and the existing counter display. The mock verified the first four counts, the fifth count, and the inverse arithmetic on `TurnOff`. Real pickups and the display need a grouped gameplay check. [Original quest arithmetic](https://thiefmissions.com/telliamed/qvars.html)
+- Casing's original secret thresholds are four on Hard and seven on Expert. Its Expert mapping goal needs 36 distinct automap locations. The original comparison properties and linked completion traps are preserved. The headless attachment tests verified the original directives and links. The remaster executable carries the native map-visit counter, and the first Casing-to-Masks verification used the Normal route. Test actual secret credit and map discovery on Expert.
+
 ## Standalone release installer
 
 - V1 tested the extracted release ZIP in a workspace installation fixture. The installer read the original Thief II installation, copied all 15 original mission databases and 22 movies, installed the 34 tracked campaign files and the byte-identical HD pack, and selected the new pack in the campaign metadata. A repeat install through the Windows launcher accepted an installation path containing spaces and reported no changes. The test covered installation and left gameplay verification at its existing status.

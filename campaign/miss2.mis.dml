@@ -7,6 +7,25 @@ FINGERPRINT
     NAME -2264 "CameraGrenade"
 }
 
+// Count each original spice pickup towards the Expert objective.
++ObjProp 282 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 290 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 278 "Scripts"
+{
+    "Script 0" "T2CompleteQuestGoal"
+    "Don't Inherit" TRUE
+}
+
 // Retain the mission's original keypad combinations and linked outputs.
 +ObjProp 322 "Scripts"
 {

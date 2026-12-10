@@ -20,3 +20,34 @@ FINGERPRINT
     "Script 0" "T2MatchQuestDigits"
     "Don't Inherit" TRUE
 }
+
++ObjProp 293 "Scripts"
+{
+    "Script 0" "T2CompleteQuestGoal"
+    "Don't Inherit" TRUE
+}
+
+// Keep the original Expert secrets and automap requirements.
++ObjProp 294 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 295 "Scripts"
+{
+    "Script 0" "T2CompleteQuestGoal"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 235 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 180 "Scripts"
+{
+    "Script 0" "T2CompleteQuestGoal"
+    "Don't Inherit" TRUE
+}

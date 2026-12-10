@@ -20,6 +20,8 @@ The optional custom HD texture pack passed a two-mission load and exit cycle on 
 
 ## Shared library and security ports
 
+Shipping's five-spice objective and Casing's Hard and Expert secret objectives and Expert automap objective use the authored thresholds and links through the V1 quest ports. Real pickups, secrets and map visits remain open. See [the difficulty objective checks](EXPERIMENTS.md#shipping-and-casing-difficulty-objectives).
+
 | Class or path | Evidence | Remaining gameplay checks |
 | --- | --- | --- |
 | `CameraAlert` | Normal engine alert and original `ControlDevice` dispatch in Framed, First City Bank and Trust, and Soulforge. A Soulforge reset sent `TurnOff` and restored the idle model. | Natural sighting and alert decay, disable and re-enable, destruction, save and load. |

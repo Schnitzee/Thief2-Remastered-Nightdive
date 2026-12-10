@@ -160,6 +160,29 @@ knockoutGoal.OnTurnOn();
 assert(Quest.Get("goal_state_6") == 1);
 outputs.clear();
 
+questExpressions[282] <- "+1:spice_count";
+questExpressions[290] <- ">417:spice_count";
+questExpressions[278] <- "=1:goal_state_3";
+Quest.Set("spice_count", 413);
+Quest.Set("goal_visible_3", 1);
+local spiceCounter = T2SetQuestDigits();
+spiceCounter.self = 282;
+local spiceTrigger = T2MatchQuestDigits();
+spiceTrigger.self = 290;
+for (local bag = 1; bag <= 5; ++bag)
+{
+    spiceCounter.OnTurnOn();
+    spiceTrigger.OnQuestChange();
+    assert(Quest.Get("spice_count") == 413 + bag);
+    assert(outputs.len() == (bag == 5 ? 1 : 0));
+}
+local spiceGoal = T2CompleteQuestGoal();
+spiceGoal.self = 278;
+spiceGoal.OnTurnOn();
+spiceCounter.OnTurnOff();
+assert(Quest.Get("goal_state_3") == 1 && Quest.Get("spice_count") == 417);
+outputs.clear();
+
 local door = SecurityDoor();
 door.input = { starting = true };
 door.OnSim();
@@ -269,4 +292,4 @@ guard.input = { name = "RestoreBumpAlert" };
 guard.OnTimer();
 assert(alertFloor == 3, "Restoring the bump floor must preserve a later high-alert floor.");
 
-print("Passed headless knockout goal, door, button, terrain, contact, automap, extraction and AI checks.\n");
+print("Passed headless knockout, spice, door, button, terrain, contact, automap, extraction and AI checks.\n");
