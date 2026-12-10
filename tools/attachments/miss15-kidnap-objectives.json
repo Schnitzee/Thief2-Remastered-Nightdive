@@ -1,0 +1,13 @@
+{
+  "database": "miss15.mis",
+  "fingerprint": {
+    "quest": { "name": "T2origmis", "value": 1 },
+    "names": [{ "id": 792, "name": "Cavador" }, { "id": 1588, "name": "VOLostCity" }]
+  },
+  "slots": [
+    { "id": 1844, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_state_0", "controlDeviceFrom": [792], "comment": "Keep Cavador's original extraction receiver reversible." },
+    { "id": 723, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_state_2", "controlDeviceFrom": [1773, 1624, 1335], "comment": "All three original copies of the scripture feed the same objective." },
+    { "id": 216, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_visible_3", "trapFlags": 8, "controlDeviceFrom": [1588], "comment": "Entering the original Lost City area reveals the exit objective and map." },
+    { "id": 50, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:map_max_page", "trapFlags": 8, "controlDeviceFrom": [1588] }
+  ]
+}

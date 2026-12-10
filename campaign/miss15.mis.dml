@@ -1,0 +1,35 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 792 "Cavador"
+    NAME 1588 "VOLostCity"
+}
+
+// Keep Cavador's original extraction receiver reversible.
++ObjProp 1844 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
+// All three original copies of the scripture feed the same objective.
++ObjProp 723 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
+// Entering the original Lost City area reveals the exit objective and map.
++ObjProp 216 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 50 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}

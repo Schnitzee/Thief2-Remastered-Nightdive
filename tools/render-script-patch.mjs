@@ -35,7 +35,8 @@ export function renderScriptPatch(campaign, spec) {
 
   const edits = [];
   const seen = new Set();
-  for (const { id, slot, original, replacement, suppressInherited, trapFlags, trapQuest, controlDevice, comment } of spec.slots) {
+  for (const { id, slot, original, replacement, suppressInherited, trapFlags, trapQuest,
+    controlDevice, controlDeviceFrom, comment } of spec.slots) {
     assert.ok(records.has(id) || parents.has(id) || names.has(id), "Unknown object " + id);
     assert.ok(Number.isInteger(slot) && slot >= 0 && slot < 4, "Script slot outside 0–3");
     assert.ok(!seen.has(id), "More than one patch block for object " + id);
@@ -57,6 +58,10 @@ export function renderScriptPatch(campaign, spec) {
     if (controlDevice) {
       const destinations = links.filter(({ source }) => source === id).map(({ destination }) => destination);
       assert.deepEqual(destinations, controlDevice, "ControlDevice targets mismatch for object " + id);
+    }
+    if (controlDeviceFrom) {
+      const sources = links.filter(({ destination }) => destination === id).map(({ source }) => source);
+      assert.deepEqual(sources, controlDeviceFrom, "ControlDevice sources mismatch for object " + id);
     }
     if (comment) edits.push(...comment.split("\n").map((line) => "// " + line));
     edits.push((record ? "" : "+") + 'ObjProp ' + id + ' "Scripts"', "{");
