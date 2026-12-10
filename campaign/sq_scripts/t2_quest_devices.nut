@@ -143,6 +143,8 @@ class T2SetQuestDigits extends T2QuestDeviceTrap
         }
         else if (setting.operator == '=')
             Quest.Set(setting.name, turnOn ? setting.value : 0);
+        else if (setting.operator == '+')
+            Quest.Set(setting.name, Quest.Get(setting.name) + (turnOn ? setting.value : -setting.value));
     }
 }
 

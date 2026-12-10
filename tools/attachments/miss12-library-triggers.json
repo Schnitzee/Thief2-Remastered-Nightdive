@@ -27,6 +27,51 @@
       "trapQuest": ">3:DrSSecrets",
       "controlDevice": [293],
       "comment": "Keep the original Hard secret requirement."
+    },
+    {
+      "id": 293,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2CompleteQuestGoal",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=1:goal_state_5",
+      "trapFlags": 8
+    },
+    {
+      "id": 294,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": ">6:DrSSecrets",
+      "controlDevice": [295],
+      "comment": "Keep the original Expert secrets and automap requirements."
+    },
+    {
+      "id": 295,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2CompleteQuestGoal",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=1:goal_state_6",
+      "trapFlags": 8
+    },
+    {
+      "id": 235,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": ">35:map_locs_visited",
+      "controlDevice": [180]
+    },
+    {
+      "id": 180,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2CompleteQuestGoal",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=1:goal_state_7"
     }
   ]
 }
