@@ -71,7 +71,7 @@ python -B tools/build-hd-object-textures.py --original $original --source $sourc
 
 ### Upscaled mesh textures
 
-The 81 supplied PNGs match original `mesh/txt16` entries by legacy name and extension. The campaign's imported originals also match `mesh.crf` byte for byte. Each image scales both axes by 4×. All 81 originals are opaque, so the mesh additions use ordinary BC7 DDS files with complete mip chains and the existing model UVs. The alpha-corrected object pack is the baseline, including its foliage mipmaps and its existing HD models. This build is a separate workspace KPF with V1 evidence.
+The 81 supplied PNGs match original `mesh/txt16` entries by legacy name and extension. The campaign's imported originals also match `mesh.crf` byte for byte. Each image scales both axes by 4×. All 81 originals are opaque, so the mesh additions use ordinary BC7 DDS files with complete mip chains and the existing model UVs. The alpha-corrected object pack is the baseline, including its foliage mipmaps and its existing HD models.
 
 The initial BC7 encode slightly lowered some solid alpha values. The builder now weights alpha during BC7 compression. Decoding the final 884 mesh mip levels verified alpha 255 throughout. All 9,039 baseline entries retained their sizes and CRCs. The archive SHA-256 is `507f1446d36ca32272e27e1fa0d6f88c07179ec6530f9b72b4891e4517553856`.
 
@@ -83,6 +83,8 @@ python -B tools/build-hd-object-textures.py --asset-group mesh `
     --baseline .local/hd-models/thief2_hd_expanded_objects_4x_alpha.kpf `
     --output .local/hd-models/thief2_hd_expanded_objects_mesh_4x.kpf
 ```
+
+The built archive was moved to `mods/thief2_hd_expanded_objects_mesh_4x.kpf` at the player's request. Thief II's `campaigninfo.json` selects it by stem. Use `scripts/Rollback.ps1` with metadata receipt `20261210-175950-41bde563` to restore the previous selection. The installed archive hash matches the verified workspace build (V1).
 
 ## Shipping and Casing difficulty objectives
 
