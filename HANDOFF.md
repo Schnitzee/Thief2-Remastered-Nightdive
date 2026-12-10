@@ -22,6 +22,8 @@ The V1 dual-joint switch follow-up waits for the authored halt and sends the pen
 
 The bedroom switch follow-up now uses native `StdLever` with a scoped adapter for its opposed joint. Running Interference's hidden speed potion also has native secret credit through the new `FrobFind` port (V1). Campaign-only receipt `20261210-042300-2198881f` deploys both changes. Check both manually. The shared HD model candidate list is recorded in [EXPERIMENTS.md](EXPERIMENTS.md#shared-hd-model-candidates).
 
+The optional `.local/hd-models/thief2_hd_expanded.kpf` contains the compatible pack plus the eligible model additions from both games, excluding humanoid enemy parts and the carry mesh. It is a local V1 archive and needs a grouped visual and mission-reload check. The manifest and rebuild command are in [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
+
 Campaign-only deployment `20261210-033411-4cf1adea` contains the eight checked files from the Expert objective and switch batch through `8c3fc7c`. All deployed hashes match the repository. The first grouped gameplay check should cover Running Interference's existing Expert quicksave and a fresh start, then Shipping's spice and Casing's secret and mapping goals. The JSON campaign audit now lists original goal fields, difficulty ranges, quest directives and their linked objects. Framed's module-specific casualty check remains a separate progression and failure-rules investigation.
 
 The campaign uses the verified Running Interference DML and Squirrel port, the shared object scripts, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`.

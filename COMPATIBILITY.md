@@ -2,6 +2,8 @@
 
 The optional custom HD texture pack passed a two-mission load and exit cycle on Vulkan (V3) with the 843 rebuilt terrain textures and stable sky resources. Original mission and script resources were preserved. See the [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) for scope and remaining verification.
 
+The separate expanded HD archive adds 745 models and their supporting files (V1). Visual fidelity, collision, animation and mission reloads need a grouped runtime check. See [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
+
 ## Running Interference
 
 | Feature | Evidence |

@@ -15,6 +15,18 @@
 - Compared paths in original Thief II object and mesh archives, the remaster's legacy model archive and Nightdive's `mods/thiefee.kpf`, then removed paths already present in `mods/thief2_hd.kpf`. Found 763 absent HD model paths. For 651 models, the original Thief II model matches the remaster's legacy model byte for byte. Of those, 336 have at least one authored placement. A further 76 placed models share a filename but differ in their original model data, so they need geometry, pivot and material comparison.
 - Start with the purse, sealed crate, table, barrel, scroll and common pipes. Test lighting behavior before adding the electric wall and hanging lights, and test animation and physical interaction for switches, doors, ropes, vines and spiders. The bedroom switch uses `vswitch1`, which has no same-name Nightdive HD model. The matching `swchupb` and `swchupc` control meshes are different switch models. The CSV in `.local/validation/Thief2-HD-model-overlap.csv` lists counts, model metadata and likely texture dependencies. The runtime log showed that both HD archives can be mounted during a Thief II run, so omission from the custom archive alone cannot establish what the renderer uses.
 
+### Expanded pack
+
+- `.local/hd-models/thief2_hd_expanded.kpf` keeps the contents of all 5,889 compatible-pack entries and adds 745 model entries and 1,662 supporting entries. It excludes 17 humanoid zombie parts and the carry mesh. The added skinned models are three spiders, a rope and a vine.
+- The builder copies Nightdive metadata, materials and textures, and follows material include and texture paths. The hidden door requests an ND-prefixed texture, so the output includes Nightdive's `GOLDMAN.dds` at that requested name. Original texture fallbacks remain external. Two shipped material passes for the pump and spotlight refer to specular maps absent from the installed Nightdive assets. The JSON manifest records remaining external references. File integrity and model selection are V1. The expanded pack still needs a grouped gameplay and mission-reload check, especially for same-name models whose original geometry differs. [Dark Engine model format discussion](https://www.ttlg.com/forums/showthread.php?t=129764)
+
+Run from the workspace with PowerShell after assigning the two game installation folders to `$original` and `$game`.
+
+```powershell
+python -B tools/build-hd-model-pack.py --original $original --remaster $game `
+    --baseline thief2_hd.kpf --output .local/hd-models/thief2_hd_expanded.kpf
+```
+
 ## Shipping and Casing difficulty objectives
 
 - Shipping's original spice counter starts at 413 and increments through trap 282. Comparison 290 fires above 417 and completes Expert goal 3 on the fifth pickup. The port preserves the original pickup links and the existing counter display. The mock verified the first four counts, the fifth count, and the inverse arithmetic on `TurnOff`. Real pickups and the display need a grouped gameplay check. [Original quest arithmetic](https://thiefmissions.com/telliamed/qvars.html)
