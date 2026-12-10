@@ -15,7 +15,8 @@ The optional custom HD texture pack passed a two-mission load and exit cycle on 
 | Extraction and mission completion | Verified on Normal by a cleared-route playtest. The remaster recorded three objectives complete, zero kills, and the unlock of Shipping… and Receiving. |
 | Garrett's remaster script | `NDPlayer.OnBeginScript` verified on Garrett in the completed Normal run. |
 | Basement torch conversation | Verified by the player in a fresh Normal run after dousing the lit torch with a water arrow. |
-| Training, fail cases, and difficulty variants | Pending gameplay verification. |
+| Expert knockout objective | The player's save recorded 14 knockouts with objective 6 still open. The V1 fix restores the original `>7:DrSKnockout` circuit and leaves inactive goals alone. Fresh Expert gameplay and an existing-save check remain open. |
+| Training, fail cases, and remaining difficulty variants | Pending gameplay verification. |
 
 ## Shared library and security ports
 

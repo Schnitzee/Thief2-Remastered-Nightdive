@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Running Interference Expert knockout objective
+
+- The player's quicksave has `drsknockout = 14` and `goal_state_6 = 0`. The original mission assigns `TrigQVar` to 163 with `>7:DrSKnockout` and links it to `TrapSetQVar` on 164 with `=1:goal_state_6`. The mission patch reuses the campaign quest matcher and attaches a receiver that completes only an open, visible goal. This retains the authored count, route and difficulty selection. The original game data and saved game were inspected read-only.
+- V1 tests exercise seven and eight knockouts, a simulation start with 14, duplicate updates, and an inactive lower-difficulty goal. A fresh Expert completion and loading a pre-patch save remain open. [Original gen.osm quest scripts](https://thiefmissions.com/telliamed/scripts.html#TrigQVar)
+
 ## Standalone release installer
 
 - V1 tested the extracted release ZIP in a workspace installation fixture. The installer read the original Thief II installation, copied all 15 original mission databases and 22 movies, installed the 34 tracked campaign files and the byte-identical HD pack, and selected the new pack in the campaign metadata. A repeat install through the Windows launcher accepted an installation path containing spaces and reported no changes. The test covered installation and left gameplay verification at its existing status.

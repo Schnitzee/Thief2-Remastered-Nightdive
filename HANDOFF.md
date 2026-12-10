@@ -12,6 +12,8 @@ Casing and Masks completed two directed Normal transitions (V2). Casing's origin
 
 Running Interference is complete on Normal in the remaster. The cleared-route playtest recorded all three objectives, zero kills, and five knockouts. The remaster unlocked Shipping… and Receiving as the next mission. The trace captured the whistle range, the original route, the door picking and conversation, and all three actors reaching extraction. The player also verified the restored basement guard conversation in a fresh run.
 
+Running Interference's Expert quicksave showed the birdcall, rescue and loot goals satisfied, 14 native knockouts and the knockout goal still open. The V1 patch reconnects the authored eight-knockout test and goal receiver. Test a fresh Expert game through extraction, and check whether a save created before the patch picks up the new attachments.
+
 The campaign uses the verified Running Interference DML and Squirrel port, the shared object scripts, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`.
 
 The first library batch adds the reusable camera and turret scripts and three general AI handlers. First City Bank and Trust uses its original guard summoners, lobby camera response, door messages, and difficulty selection. Soulforge uses its original bot stations and room speakers. Its one-shot intro relay has a fingerprinted slot replacement generated from `tools/attachments/miss16-camera-relay.json`.

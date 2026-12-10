@@ -446,13 +446,13 @@
   },
   "TrapSetQVar": {
     "status": "native-mismatch",
-    "verification": "Framed's native digit traps left the combination at zero. Scoped replacements restore digit entry and the Courier Expert objective's success and failure assignments. The original property strings and flags are preserved.",
-    "scopedPorts": [{"mission": 4, "object": 20, "replacement": "T2SetQuestDigits"}, {"mission": 4, "object": 340, "replacement": "T2SetQuestDigits"}, {"mission": 8, "object": 1305, "replacement": "T2SetQuestDigits"}, {"mission": 8, "object": 1342, "replacement": "T2SetQuestDigits"}]
+    "verification": "Framed's native digit traps left the combination at zero. Scoped replacements restore digit entry and the Courier Expert objective's success and failure assignments. Running Interference uses a one-way receiver for its Expert knockout goal (V1).",
+    "scopedPorts": [{"mission": 1, "object": 164, "replacement": "T2CompleteQuestGoal"}, {"mission": 4, "object": 20, "replacement": "T2SetQuestDigits"}, {"mission": 4, "object": 340, "replacement": "T2SetQuestDigits"}, {"mission": 8, "object": 1305, "replacement": "T2SetQuestDigits"}, {"mission": 8, "object": 1342, "replacement": "T2SetQuestDigits"}]
   },
   "TrigQVar": {
     "status": "native-mismatch",
-    "verification": "Framed and Shipping retain their four-digit suffix checks. The Courier Expert triggers use the same port for their original equality and less-than checks. Both branches passed TC-04.",
-    "scopedPorts": [{"mission": 2, "object": 1046, "replacement": "T2MatchQuestDigits"}, {"mission": 4, "object": 1065, "replacement": "T2MatchQuestDigits"}, {"mission": 8, "object": 1300, "replacement": "T2MatchQuestDigits"}, {"mission": 8, "object": 1346, "replacement": "T2MatchQuestDigits"}]
+    "verification": "Framed and Shipping retain their four-digit suffix checks. The Courier's equality and less-than checks passed TC-04. Running Interference reuses the same port for its original greater-than-seven knockout threshold (V1).",
+    "scopedPorts": [{"mission": 1, "object": 163, "replacement": "T2MatchQuestDigits"}, {"mission": 2, "object": 1046, "replacement": "T2MatchQuestDigits"}, {"mission": 4, "object": 1065, "replacement": "T2MatchQuestDigits"}, {"mission": 8, "object": 1300, "replacement": "T2MatchQuestDigits"}, {"mission": 8, "object": 1346, "replacement": "T2MatchQuestDigits"}]
   },
   "TrapRelay": {
     "status": "native-mismatch",

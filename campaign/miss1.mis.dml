@@ -6,6 +6,8 @@ FINGERPRINT
     NAME 75 "Basso"
     NAME 177 "Jenivere"
     NAME 103 "TheGrounds"
+    NAME 163 "KnockoutsTrigger"
+    NAME 164 "KnockoutsTrap"
 }
 
 #script "squirrel"
@@ -48,4 +50,15 @@ ObjProp 182 "Scripts"
 {
     "Script 0" "T2RIExtinguishRelay"
     "Don't Inherit" TRUE
+}
+
+// Keep the original >7:DrSKnockout test and its linked goal 6 receiver.
+ObjProp 163 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+}
+
+ObjProp 164 "Scripts"
+{
+    "Script 0" "T2CompleteQuestGoal"
 }

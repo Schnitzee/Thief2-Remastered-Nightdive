@@ -39,6 +39,13 @@ hitPoints <- 4;
 slays <- [];
 metaproperties <- {};
 signals <- [];
+questValues <- {};
+questExpressions <- {};
+Quest <- {
+    Get = function(name) { return questValues.rawin(name.tolower()) ? questValues[name.tolower()] : 0; },
+    Set = function(name, value) { questValues[name.tolower()] <- value; }
+};
+Engine <- { ConfigIsDefined = function(name) { return false; } };
 Door <- { GetDoorState = function(obj) { return doorState; } };
 Locked <- { IsLocked = function(obj) { return locked; } };
 Sound <- { PlayEnvSchema = function(...) {} };
@@ -98,6 +105,8 @@ Property <- {
             return alertFloor;
         if (prop == "HitPoints")
             return hitPoints;
+        if (prop == "TrapQVar")
+            return questExpressions[obj];
         throw "Unexpected property " + prop;
     },
     Set = function(obj, prop, field, value) {
@@ -116,6 +125,40 @@ dofile("campaign/sq_scripts/t2_double_button.nut");
 dofile("campaign/sq_scripts/t2_manufacturing.nut");
 dofile("campaign/sq_scripts/t2_miss15.nut");
 dofile("campaign/sq_scripts/t2_gen_ai.nut");
+
+// The live Expert save has the native count but never reached the goal receiver.
+questExpressions[163] <- ">7:DrSKnockout";
+questExpressions[164] <- "=1:goal_state_6";
+local knockouts = T2MatchQuestDigits();
+knockouts.self = 163;
+local knockoutGoal = T2CompleteQuestGoal();
+knockoutGoal.self = 164;
+knockouts.input = { starting = true };
+Quest.Set("drsknockout", 7);
+Quest.Set("goal_visible_6", 1);
+knockouts.OnSim();
+assert(outputs.len() == 0 && Quest.Get("goal_state_6") == 0);
+Quest.Set("drsknockout", 8);
+knockouts.OnQuestChange();
+knockouts.OnQuestChange();
+assert(outputs.len() == 1 && outputs[0] == "TurnOn");
+knockoutGoal.OnTurnOn();
+knockoutGoal.OnTurnOff();
+assert(Quest.Get("goal_state_6") == 1, "The eighth knockout must complete the Expert goal permanently.");
+
+Quest.Set("goal_visible_6", 0);
+Quest.Set("goal_state_6", 2);
+knockoutGoal.OnTurnOn();
+assert(Quest.Get("goal_state_6") == 2, "The inactive lower-difficulty goal must stay inactive.");
+Quest.Set("goal_visible_6", 1);
+Quest.Set("goal_state_6", 0);
+Quest.Set("drsknockout", 14);
+knockouts.ClearData("Matched");
+knockouts.OnSim();
+assert(outputs.len() == 2 && outputs[1] == "TurnOn", "Simulation start must evaluate the saved statistic.");
+knockoutGoal.OnTurnOn();
+assert(Quest.Get("goal_state_6") == 1);
+outputs.clear();
 
 local door = SecurityDoor();
 door.input = { starting = true };
@@ -226,4 +269,4 @@ guard.input = { name = "RestoreBumpAlert" };
 guard.OnTimer();
 assert(alertFloor == 3, "Restoring the bump floor must preserve a later high-alert floor.");
 
-print("Passed headless door, button, terrain, contact, automap, extraction and AI checks.\n");
+print("Passed headless knockout goal, door, button, terrain, contact, automap, extraction and AI checks.\n");
