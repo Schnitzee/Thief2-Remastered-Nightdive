@@ -46,6 +46,8 @@ sent <- [];
 physicsSubscriptions <- [];
 secretFlags <- 4;
 discoveries <- [];
+lootProperties <- {};
+destroyedObjects <- [];
 PostMessage <- function(obj, name) { posted.append([obj, name]); };
 SendMessage <- function(obj, name) { sent.append([obj, name]); };
 Physics <- {
@@ -104,12 +106,21 @@ Object <- {
         return (obj == 50 && target == "Creature") || (obj == 134 && target == 133);
     },
     Named = function(name) { return name == "Player" ? 55 : 0; },
+    Destroy = function(obj) { destroyedObjects.append(obj); },
     AddMetaProperty = function(obj, name) { metaproperties[name] <- true; },
     RemoveMetaProperty = function(obj, name) { metaproperties.rawdelete(name); },
     HasMetaProperty = function(obj, name) { return name in metaproperties; }
 };
 Property <- {
-    Possessed = function(obj, prop) { return prop == "SuspObj" || prop == "StTweqJoints" || prop == "DarkStat"; },
+    Possessed = function(obj, prop) {
+        if (prop == "Loot")
+            return obj in lootProperties;
+        return prop == "SuspObj" || prop == "StTweqJoints" || prop == "DarkStat";
+    },
+    Add = function(obj, prop) {
+        assert(prop == "Loot");
+        lootProperties[obj] <- { Gold = 0, Gems = 0, Art = 0, Special = 0 };
+    },
     Get = function(obj, prop, field = null) {
         if (prop == "StTweqJoints")
             return jointState[field];
@@ -132,6 +143,8 @@ Property <- {
             doorSuspicion = value;
         else if (prop == "StTweqJoints")
             jointState[field] = value;
+        else if (prop == "Loot")
+            lootProperties[obj][field] = value;
         else
             throw "Unexpected property " + prop;
     }
@@ -145,6 +158,24 @@ dofile("campaign/sq_scripts/t2_miss15.nut");
 dofile("campaign/sq_scripts/t2_gen_ai.nut");
 dofile("campaign/sq_scripts/t2_running_interference.nut");
 dofile("campaign/sq_scripts/t2_miss4.nut");
+dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
+
+local carryPurse = LastMissionLoot();
+carryPurse.self = 1568;
+Quest.Set("total_loot", 450);
+carryPurse.OnDifficulty();
+assert(lootProperties[1568].Gold == 450 && lootProperties[1568].Gems == 0 && lootProperties[1568].Art == 0);
+lootProperties[1568].Gems = 12;
+lootProperties[1568].Art = 17;
+lootProperties[1568].Special = 1;
+carryPurse.OnDifficulty();
+assert(lootProperties[1568].Gold == 450 && lootProperties[1568].Gems == 0 &&
+    lootProperties[1568].Art == 0 && lootProperties[1568].Special == 1);
+assert(Quest.Get("total_loot") == 450, "Trail of Blood's goal adjustment still needs the carried total.");
+Quest.Set("total_loot", 0);
+carryPurse.self = 858;
+carryPurse.OnDifficulty();
+assert(destroyedObjects.len() == 1 && destroyedObjects[0] == 858 && !(858 in lootProperties));
 
 // The live Expert save has the native count but never reached the goal receiver.
 questExpressions[163] <- ">7:DrSKnockout";

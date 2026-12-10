@@ -1,3 +1,23 @@
+// The original mission asks the loadout purse to take the previous loot total.
+class LastMissionLoot extends SqRootScript
+{
+    function OnDifficulty()
+    {
+        local total = Quest.Get("total_loot");
+        if (total == 0)
+        {
+            Object.Destroy(self);
+            return;
+        }
+
+        if (!Property.Possessed(self, "Loot"))
+            Property.Add(self, "Loot");
+        Property.Set(self, "Loot", "Gold", total);
+        Property.Set(self, "Loot", "Gems", 0);
+        Property.Set(self, "Loot", "Art", 0);
+    }
+}
+
 // The original starting-point scripts share the CarryInv campaign variables.
 class PlayerTally extends SqRootScript
 {

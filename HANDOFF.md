@@ -6,6 +6,8 @@ Continue on `codex/development` with progression-critical fixes and atomic pushe
 
 Framed's start marker retains native victory handling and now has a scoped casualty tracker (V1). Verify real knockouts, attributed kills, a kill after a knockout, and save/load on the authored difficulty variants.
 
+Ambush!, Trail of Blood, and Kidnap have the shared `LastMissionLoot` implementation (V1). Check the three original purses after real transitions, including an empty carryover and Trail of Blood's separate bonus goal adjustment.
+
 The local campaign now selects the compatible archive at `mods/thief2_hd.kpf`, installed manually by the user. It retains 843 custom terrain textures and the stable sky resources. Running Interference → title → Ambush! → title → quit passed on Vulkan (V3) with the byte-identical campaign-local copy. The tested binary is published as `thief2_hd.kpf` through Git LFS with redistribution permission. The [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) records the original access violation, reproducible build and rollback.
 
 `tools/Build-Release.ps1` packages the current Git commit's campaign payload and installer with the full HD pack. Players extract the ZIP and run `Install-Thief2.cmd`. Setup uses the existing original-game importer and deployment receipt scripts, and repeat installations retain the existing campaign.

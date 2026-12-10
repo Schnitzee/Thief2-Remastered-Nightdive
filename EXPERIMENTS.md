@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Carried loot in Ambush, Trail of Blood and Kidnap
+
+- Original purses 254, 1568 and 858 in `miss5.mis`, `miss10.mis` and `miss15.mis` already request `LastMissionLoot` on all three difficulties. The shared Squirrel class uses those original assignments. The original module writes `total_loot` to the purse's gold field, zeros gems and art, and removes the purse when the total is zero. Trail of Blood's existing `FixLootGoal` separately reads the same total to adjust the bonus targets. [Original gen.osm loot script](https://thiefmissions.com/telliamed/scripts.html#LastMissionLoot)
+- Headless cases covered a purse without a concrete loot property, repeated difficulty callbacks, an empty carryover, and preservation of the quest variable (V1). Verify that the remaster supplies the total across real mission transitions and that the authored pickups award the expected amount.
+
 ## Framed casualty limits
 
 - The original Framed start marker 720 has `VictoryCheck` in slot 0 and its mission-specific `SpecialGoals` in slot 1, with no remaster class candidate for the latter. The original module adds `DrSKnockout` to a persistent count incremented by `J'Accuse` from actors without `M-WasKnockedOut`, then compares the sum with the mission's casualty limits. The Squirrel replacement updates only the active casualty goal and leaves native victory and extraction in place. [Thief II mission script reference](https://thiefmissions.com/telliamed/scripts2.html#SpecialGoals)
