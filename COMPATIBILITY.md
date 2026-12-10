@@ -4,7 +4,7 @@ The optional custom HD texture pack passed a two-mission load and exit cycle on 
 
 The separate expanded HD archive adds 745 models and their supporting files (V1). The table fit in Running Interference was checked visually in a fresh mission (V2). Other model placements, collision, animation and mission reloads still need a grouped runtime check. See [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
 
-The optional object-texture pack keeps the fitted archive and adds 648 originals upscaled 4×, with 94 palette cutouts restored. The French door in Running Interference displayed its original alignment and transparent panes during a directed visual check (V2). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).
+The optional object-texture pack keeps the fitted archive and adds 648 originals upscaled 4×. Running Interference's wall ivy showed solid near foliage with direct object texture loading (V2). The player observed a distance fade. Its follow-up rebuilds all 94 cutouts with binary mip alpha (V1). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).
 
 ## Running Interference
 
