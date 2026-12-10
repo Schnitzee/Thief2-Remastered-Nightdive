@@ -83,13 +83,13 @@ class DoubleButton extends SqRootScript
 
     function OnTweqComplete()
     {
-        if (message().Type != eTweqType.kTweqTypeJoints || !IsDataSet("PendingOutput"))
+        if (message().Type != eTweqType.kTweqTypeJoints ||
+            message().Op != eTweqOperation.kTweqOpHaltTweq || !IsDataSet("PendingOutput"))
             return;
 
+        // The primary joint halts the pair. The joints travel in opposite
+        // directions, so the linked device follows the requested switch state.
         local forward = GetData("PendingOutput") != 0;
-        if (forward != (message().Dir == eTweqDirection.kTweqDirForward))
-            return;
-
         ClearData("PendingOutput");
         Link.BroadcastOnAllLinks(self, forward ? "TurnOn" : "TurnOff", "ControlDevice");
     }

@@ -18,6 +18,8 @@ The V1 difficulty batch also restores Shipping's fifth-spice objective and Casin
 
 Precious Cargo and Kidnap now use the shared quest setter on their original reading and progression circuits (V1). Test both missions in order on Expert. Include the captain's log objective change, Cavador's room entry and exit, and the original Lost City escape.
 
+The V1 dual-joint switch follow-up waits for the authored halt and sends the pending state on the original link. In Running Interference, switch 440 controls electric light 236. Include it, the elevator switch pair, the locker lever and the display-case lever in the next physical input check.
+
 The campaign uses the verified Running Interference DML and Squirrel port, the shared object scripts, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`.
 
 The first library batch adds the reusable camera and turret scripts and three general AI handlers. First City Bank and Trust uses its original guard summoners, lobby camera response, door messages, and difficulty selection. Soulforge uses its original bot stations and room speakers. Its one-shot intro relay has a fingerprinted slot replacement generated from `tools/attachments/miss16-camera-relay.json`.
