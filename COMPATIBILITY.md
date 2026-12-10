@@ -6,7 +6,7 @@ The separate expanded HD archive adds 745 models and their supporting files (V1)
 
 The optional object-texture pack keeps the fitted archive and adds 648 originals upscaled 4×. Running Interference's wall ivy showed solid near foliage with direct object texture loading (V2). The player observed a distance fade. Its follow-up rebuilds all 94 cutouts with binary mip alpha (V1). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).
 
-The combined mesh and object pack preserves the alpha-corrected object archive and adds 81 opaque `mesh/txt16` replacements at 4× with native model UVs (V1). See [the mesh pack notes](EXPERIMENTS.md#upscaled-mesh-textures).
+The combined mesh and object build adds 81 checked `mesh/txt16` replacements at 4× (V1). The combined pack and its alpha-corrected object baseline both crashed during Running Interference load with an unsupported DDS error (V2). See [the mesh pack notes](EXPERIMENTS.md#upscaled-mesh-textures).
 
 ## Running Interference
 

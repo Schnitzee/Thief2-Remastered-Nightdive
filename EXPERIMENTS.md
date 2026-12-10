@@ -84,7 +84,9 @@ python -B tools/build-hd-object-textures.py --asset-group mesh `
     --output .local/hd-models/thief2_hd_expanded_objects_mesh_4x.kpf
 ```
 
-The built archive was moved to `mods/thief2_hd_expanded_objects_mesh_4x.kpf` at the player's request. Thief II's `campaigninfo.json` selects it by stem. Use `scripts/Rollback.ps1` with metadata receipt `20261210-175950-41bde563` to restore the previous selection. The installed archive hash matches the verified workspace build (V1).
+The built archive was moved to `mods/thief2_hd_expanded_objects_mesh_4x.kpf` at the player's request under deployment receipt `20261210-175950-41bde563`. The installed archive hash matched the workspace build (V1), but the player hit a crash while entering Running Interference. `ResDdsReadImage` logged `unsupported DDS format` just before a null read at `0x1405439A9` in remaster 1.1.7314.
+
+Two follow-up runs reproduced the same crash. The first encoded all 81 mesh additions as legacy DXT1. The second used the alpha-corrected object baseline by itself, with zero mesh additions. The object-only test shows that the combined pack inherited a startup incompatibility. The failing resource name and the behavior of the mesh additions on a working baseline remain unknown. The original failing combined KPF and the captured logs are under `.local/hd-models/mesh-dds-crash/`.
 
 ## Shipping and Casing difficulty objectives
 
