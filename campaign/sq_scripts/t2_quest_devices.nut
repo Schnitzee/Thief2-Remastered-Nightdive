@@ -146,6 +146,26 @@ class T2SetQuestDigits extends T2QuestDeviceTrap
     }
 }
 
+// Use for authored one-way success traps on goals active only at some difficulties.
+class T2CompleteQuestGoal extends T2QuestDeviceTrap
+{
+    function Activate(turnOn)
+    {
+        if (!turnOn)
+            return;
+
+        local setting = T2ReadQuestDigits(self);
+        local prefix = "goal_state_";
+        if (setting == null || setting.operator != '=' || setting.value != 1 ||
+            setting.name.find(prefix) != 0 || Quest.Get(setting.name) != 0)
+            return;
+
+        local goal = setting.name.slice(prefix.len());
+        if (Quest.Get("goal_visible_" + goal))
+            Quest.Set(setting.name, 1);
+    }
+}
+
 class NumberButton extends SqRootScript
 {
     function OnFrobWorldEnd()
