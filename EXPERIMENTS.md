@@ -44,11 +44,15 @@
 - The expanded pack now adds a fingerprinted DML patch when it supplies the HD folding table. It gives that placement a vertical scale of 0.9885, putting the visible surface at Z 1.500. The patch retains the original props and its scope is one table in Running Interference. The pack manifest records the DML member.
 - A fresh Normal start (V2) showed the entire metal plate and goblet foot above the tabletop. The runtime trace read scale `1, 1, 0.9885` and the original collision size `5, 3, 3`. Evidence is in `.local/hd-models/fitted-profile/`. Clean campaign-only deployment `20261210-045704-e2d51fcd` backs up the prior pack selection and can be reversed with `scripts/Rollback.ps1`. The temporary diagnostic payload was rolled back.
 
-Run from the workspace with PowerShell after assigning the two game installation folders to `$original` and `$game`.
+The repository's current `thief2_hd.kpf` is the fitted expansion. To rebuild it, retrieve the compatible baseline from `ba31b46` and run the builder from the workspace using PowerShell 7.4 or newer. Set `$original` and `$game` to the game installation folders.
 
 ```powershell
+$baseline = '.local/hd-models/thief2_hd_compatible_baseline.kpf'
+New-Item -ItemType Directory -Path (Split-Path -Parent $baseline) -Force | Out-Null
+git lfs fetch --include="thief2_hd.kpf" origin ba31b46
+git cat-file blob ba31b46:thief2_hd.kpf | git lfs smudge thief2_hd.kpf > $baseline
 python -B tools/build-hd-model-pack.py --original $original --remaster $game `
-    --baseline thief2_hd.kpf --output .local/hd-models/thief2_hd_expanded_fitted.kpf
+    --baseline $baseline --output .local/hd-models/thief2_hd_expanded_rebuilt.kpf
 ```
 
 ## Shipping and Casing difficulty objectives

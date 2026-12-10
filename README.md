@@ -18,6 +18,8 @@ The release ZIP contains the full HD pack and requires no Git or Git LFS on the 
 
 ## Compatible HD pack
 
+The current `thief2_hd.kpf` includes 745 additional compatible HD models and the verified tabletop fit in Running Interference. The expansion excludes humanoid enemy models.
+
 The repository's `thief2_hd.kpf` is stored with Git LFS. In a Git checkout, run `git lfs install` and `git lfs pull` before deploying. By default, `Deploy.ps1` installs that pack at `mods/thief2_hd.kpf` and sets `mod_hd` to `thief2_hd` in `fms/Thief2/campaigninfo.json`. For deployments with a custom `-Payload`, pass `-HdPack` to include a KPF from the workspace. A source tree without the archive applies the campaign payload only.
 
 Deployment records the previous pack and campaign metadata in its backup receipt. To restore both, run `./scripts/Rollback.ps1 -GamePath $game -BackupId $backupId` with your installation folder and the ID printed during deployment.
