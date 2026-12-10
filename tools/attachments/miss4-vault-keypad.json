@@ -22,6 +22,20 @@
   },
   "slots": [
     {
+      "id": 985,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2FailQuestGoal",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=3:goal_state_0",
+      "controlDeviceFrom": [
+        775
+      ],
+      "comment": "Preserve Framed's alarm failure on the active Hard or Expert objective."
+    },
+    {
       "id": 720,
       "slot": 1,
       "original": "SpecialGoals",

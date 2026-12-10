@@ -148,9 +148,11 @@ class T2SetQuestDigits extends T2QuestDeviceTrap
     }
 }
 
-// Use for authored one-way success traps on goals active only at some difficulties.
-class T2CompleteQuestGoal extends T2QuestDeviceTrap
+// Use for authored one-way goal outcomes on active objectives.
+class T2FinalizeQuestGoal extends T2QuestDeviceTrap
 {
+    outcome = 1;
+
     function Activate(turnOn)
     {
         if (!turnOn)
@@ -158,13 +160,30 @@ class T2CompleteQuestGoal extends T2QuestDeviceTrap
 
         local setting = T2ReadQuestDigits(self);
         local prefix = "goal_state_";
-        if (setting == null || setting.operator != '=' || setting.value != 1 ||
-            setting.name.find(prefix) != 0 || Quest.Get(setting.name) != 0)
+        if (setting == null || setting.operator != '=' || setting.value != outcome ||
+            setting.name.tolower().find(prefix) != 0 || Quest.Get(setting.name) != 0)
             return;
 
         local goal = setting.name.slice(prefix.len());
-        if (Quest.Get("goal_visible_" + goal))
-            Quest.Set(setting.name, 1);
+        if (IsActive(goal))
+            Quest.Set(setting.name, outcome);
+    }
+
+    function IsActive(goal) { return Quest.Get("goal_visible_" + goal) != 0; }
+}
+
+class T2CompleteQuestGoal extends T2FinalizeQuestGoal {}
+
+class T2FailQuestGoal extends T2FinalizeQuestGoal
+{
+    outcome = 3;
+
+    function IsActive(goal)
+    {
+        local difficulty = Quest.Get("difficulty");
+        local maxDifficulty = "goal_max_diff_" + goal;
+        return base.IsActive(goal) && difficulty >= Quest.Get("goal_min_diff_" + goal) &&
+            (!Quest.Exists(maxDifficulty) || difficulty <= Quest.Get(maxDifficulty));
     }
 }
 

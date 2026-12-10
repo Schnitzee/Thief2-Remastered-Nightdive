@@ -6,6 +6,8 @@ Continue on `codex/development` with progression-critical fixes and atomic pushe
 
 Framed's start marker retains native victory handling and now has a scoped casualty tracker (V1). Verify real knockouts, attributed kills, a kill after a knockout, and save/load on the authored difficulty variants.
 
+The same batch restores the authored alarm failure on Hard and Expert in Framed and the Hard innocent casualty rules in Trace the Courier and Masks (V1). Include inactive difficulty controls in the grouped runtime check.
+
 Ambush!, Trail of Blood, and Kidnap have the shared `LastMissionLoot` implementation (V1). Check the three original purses after real transitions, including an empty carryover and Trail of Blood's separate bonus goal adjustment.
 
 Soulforge's three original blueprint readers retain their inputs and difficulty assignments. Relay 897 now uses the checked compatibility handlers to complete the plans goal and reveal objectives 1 through 5 (V1). Group physical reading, the original voice reply, and the opening manufacturing chain in one runtime test.

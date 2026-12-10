@@ -34,6 +34,33 @@
   },
   "slots": [
     {
+      "id": 737,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "trapQuest": ">0:DrSInnocent",
+      "controlDevice": [
+        738
+      ],
+      "comment": "Track the original Hard restriction on killing an innocent."
+    },
+    {
+      "id": 738,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2FailQuestGoal",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=3:goal_state_4",
+      "controlDeviceFrom": [
+        737
+      ]
+    },
+    {
       "id": 735,
       "slot": 0,
       "original": "GoalScroll",

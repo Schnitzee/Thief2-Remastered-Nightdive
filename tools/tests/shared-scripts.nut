@@ -60,6 +60,7 @@ questExpressions <- {};
 trapFlags <- {};
 Quest <- {
     Get = function(name) { return questValues.rawin(name.tolower()) ? questValues[name.tolower()] : 0; },
+    Exists = function(name) { return questValues.rawin(name.tolower()); },
     Set = function(name, value) { questValues[name.tolower()] <- value; },
     SubscribeMsg = function(obj, name) {},
     UnsubscribeMsg = function(obj, name) {}
@@ -259,6 +260,45 @@ local resumedFramed = T2FramedCasualties();
 resumedFramed.input = { starting = true };
 resumedFramed.OnSim();
 assert(Quest.Get("goal_state_3") == 3, "Simulation start must check existing knockouts.");
+questValues.clear();
+
+questExpressions[737] <- ">0:DrSInnocent";
+questExpressions[738] <- "=3:goal_state_4";
+questExpressions[1337] <- "=3:Goal_State_9";
+questExpressions[985] <- "=3:goal_state_0";
+local innocentTrigger = T2MatchQuestDigits();
+innocentTrigger.self = 737;
+innocentTrigger.OnQuestChange();
+assert(outputs.len() == 0);
+Quest.Set("DrSInnocent", 1);
+innocentTrigger.OnQuestChange();
+assert(outputs.len() == 1 && outputs[0] == "TurnOn");
+outputs.clear();
+
+foreach (target in [[738, 4, 1], [1337, 9, 1], [985, 0, 2]])
+{
+    local failure = T2FailQuestGoal();
+    failure.self = target[0];
+    local goal = target[1];
+    local state = "goal_state_" + goal;
+    Quest.Set("goal_visible_" + goal, 1);
+    Quest.Set("goal_min_diff_" + goal, 1);
+    if (target[2] == 1)
+        Quest.Set("goal_max_diff_" + goal, 1);
+    for (local difficulty = 0; difficulty <= 2; ++difficulty)
+    {
+        Quest.Set("difficulty", difficulty);
+        Quest.Set(state, 0);
+        failure.OnTurnOn();
+        failure.OnTurnOff();
+        assert(Quest.Get(state) == (difficulty >= 1 && difficulty <= target[2] ? 3 : 0));
+    }
+    Quest.Set("difficulty", 1);
+    Quest.Set("goal_visible_" + goal, 0);
+    Quest.Set(state, 0);
+    failure.OnTurnOn();
+    assert(Quest.Get(state) == 0);
+}
 questValues.clear();
 
 questExpressions[282] <- "+1:spice_count";

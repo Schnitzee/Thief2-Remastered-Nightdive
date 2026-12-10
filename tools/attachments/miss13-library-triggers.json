@@ -9,6 +9,33 @@
   },
   "slots": [
     {
+      "id": 1338,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": [
+        "TrigQVar"
+      ],
+      "trapQuest": ">0:DrSInnocent",
+      "controlDevice": [
+        1337
+      ],
+      "comment": "Keep the separate Hard mission restriction on killing an innocent."
+    },
+    {
+      "id": 1337,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2FailQuestGoal",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=3:Goal_State_9",
+      "controlDeviceFrom": [
+        1338
+      ]
+    },
+    {
       "id": 932,
       "slot": 0,
       "original": null,

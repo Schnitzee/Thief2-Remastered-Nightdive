@@ -15,6 +15,11 @@
 - The original Framed start marker 720 has `VictoryCheck` in slot 0 and its mission-specific `SpecialGoals` in slot 1, with no remaster class candidate for the latter. The original module adds `DrSKnockout` to a persistent count incremented by `J'Accuse` from actors without `M-WasKnockedOut`, then compares the sum with the mission's casualty limits. The Squirrel replacement updates only the active casualty goal and leaves native victory and extraction in place. [Thief II mission script reference](https://thiefmissions.com/telliamed/scripts2.html#SpecialGoals)
 - Headless cases cover each limit, native knockout changes, the distinction between an attributed kill and a previously counted knockout, and an existing count on simulation start (V1). Real message delivery, the remaster's knockout marker, and save/load remain runtime checks.
 
+## Difficulty-specific mission failure relays
+
+- Framed's existing alarm relay 775 leads to failure receiver 985 on Hard and Expert. Trace the Courier and Masks each have a Hard-only innocent casualty rule. Their original quest triggers monitor `DrSInnocent`, a statistic present in the remaster, and fail goals 4 and 9 through receivers 738 and 1337.
+- The shared quest failure receiver reads the authored target and difficulty range, requires an active and open goal, and makes failure one-way. The original links and comparison thresholds are validated against the imported mission databases. Headless checks exercised each difficulty, a hidden goal, both letter cases used in the map data, and `TurnOff` after failure (V1). Natural alarms and innocent casualty attribution still need runtime checks.
+
 ## Running Interference Expert knockout objective
 
 - The player's quicksave has `drsknockout = 14` and `goal_state_6 = 0`. The original mission assigns `TrigQVar` to 163 with `>7:DrSKnockout` and links it to `TrapSetQVar` on 164 with `=1:goal_state_6`. The mission patch reuses the campaign quest matcher and attaches a receiver that completes only an open, visible goal. This retains the authored count, route and difficulty selection. The original game data and saved game were inspected read-only.

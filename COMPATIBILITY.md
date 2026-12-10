@@ -92,4 +92,6 @@ Precious Cargo's boarding, scripture and captain's log receivers and Kidnap's sc
 
 Framed's casualty tracker is implemented (V1). The original limits are five on Normal, two on Hard, and zero on Expert. The native victory script still handles mission failure. Check real knockout, kill attribution, finishing a knocked-out guard, and save/load in the remaster.
 
+Framed's Hard and Expert alarm restriction and the Hard innocent casualty restrictions in Trace the Courier and Masks use their original alarm and statistic links through the shared failure receiver (V1). Natural alarms, kill attribution, and save/load remain open.
+
 Soulforge's blueprint circuit closes the plans objective and reveals the five follow-up goals through the authored one-shot relay (V1). Verify actual reading on each difficulty, the voice response, and rereads after loading a save.
