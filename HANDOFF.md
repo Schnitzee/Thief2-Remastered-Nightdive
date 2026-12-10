@@ -34,6 +34,8 @@ The bedroom switch uses native `StdLever` with a scoped adapter for its opposed 
 
 The selected local pack is `.local/hd-models/thief2_hd_expanded_fitted.kpf`. Campaign-only deployment `20261210-045704-e2d51fcd` selects the campaign-local copy, which includes the expanded model set and the Running Interference folding table fit confirmed in-engine (V2). The other added models still need a grouped visual and mission-reload check. The manifest and rebuild command are in [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
 
+The new standalone object-texture candidate is `.local/hd-models/thief2_hd_expanded_objects_4x.kpf`. It was built from the fitted archive and the user's 648 PNGs. The archive and the adjacent CSV remain local. Running Interference's French door passed a directed scaling and transparency check. The build recipe is in [EXPERIMENTS.md](EXPERIMENTS.md#upscaled-object-textures).
+
 Campaign-only deployment `20261210-033411-4cf1adea` contains the eight checked files from the Expert objective and switch batch through `8c3fc7c`. The first grouped gameplay check should cover Running Interference's existing Expert quicksave and a fresh start, then Shipping's spice and Casing's secret and mapping goals. The JSON campaign audit lists original goal fields, difficulty ranges, quest directives and their linked objects.
 
 The campaign uses the verified Running Interference DML and Squirrel port, the shared object scripts, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`.

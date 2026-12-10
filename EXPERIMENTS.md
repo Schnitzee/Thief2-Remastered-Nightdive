@@ -55,6 +55,20 @@ python -B tools/build-hd-model-pack.py --original $original --remaster $game `
     --baseline $baseline --output .local/hd-models/thief2_hd_expanded_rebuilt.kpf
 ```
 
+### Upscaled object textures
+
+- The supplied object images match 62 original `obj/txt` textures and 586 original `obj/txt16` textures by folder, filename, and legacy extension. Each image is 4× the original in both dimensions. The builder leaves the original logical texture paths and model UVs in place and samples the upscaled DDS files through separate shaded material passes. The fitted pack's 8,297 existing members passed the unchanged-member and CRC checks.
+- The original GIF and PCX files use palette index zero in 94 images. The supplied PNGs are RGB. The builder derives the masks from palette indices, restores their original boundaries at 4×, and uses alpha-keyed material passes and alpha-coverage mipmaps. All 94 decoded top-level DDS masks match the originals at the alpha-test threshold. [Dark Engine indexed transparency](https://www.ttlg.com/forums/showthread.php?page=2&t=140097) [DirectXTex mipmap alpha coverage](https://github.com/microsoft/DirectXTex/wiki/Texconv)
+- A directed Vulkan playtest in Running Interference (V2) showed the original French door's wood, window bars, and handle aligned to its model and the room visible through the panes. The door exercises the opaque rectangular texture and a keyed insert. Other object placements and mission transitions still need sampling.
+
+The local archive and per-texture report are under `.local/hd-models/thief2_hd_expanded_objects_4x` with `.kpf` and `.csv` extensions. Rebuild with Python 3.10 or newer, Pillow, and DirectXTex Texconv. Set `$original`, `$source`, and `$texconv` to the original installation, the supplied PNG folder, and the Texconv binary.
+
+```powershell
+python -B tools/build-hd-object-textures.py --original $original --source $source `
+    --baseline .local/hd-models/thief2_hd_expanded_fitted.kpf --texconv $texconv `
+    --output .local/hd-models/thief2_hd_expanded_objects_4x.kpf
+```
+
 ## Shipping and Casing difficulty objectives
 
 - Shipping's original spice counter starts at 413 and increments through trap 282. Comparison 290 fires above 417 and completes Expert goal 3 on the fifth pickup. The port preserves the original pickup links and the existing counter display. The mock verified the first four counts, the fifth count, and the inverse arithmetic on `TurnOff`. Real pickups and the display need a grouped gameplay check. [Original quest arithmetic](https://thiefmissions.com/telliamed/qvars.html)
