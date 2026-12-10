@@ -1,4 +1,4 @@
-"""Add upscaled Thief II object textures to a fitted KPF."""
+"""Add upscaled Thief II object or mesh textures to a fitted KPF."""
 
 import argparse
 import csv
@@ -39,18 +39,18 @@ def mask_for(original):
     return original.convert("RGBA").getchannel("A")
 
 
-def prepare(source, original_assets, source_members, stage):
+def prepare(source, original_assets, source_members, stage, asset_group):
     textures = {}
     for folder in ("txt", "txt16"):
-        directory = source / "obj" / folder
+        directory = source / asset_group / folder
         for file in sorted(directory.glob("*.png")):
             original_name = f"{folder}/{file.name[:-4]}".lower()
             if original_name not in source_members:
-                raise ValueError(f"{file} does not match an original object texture")
+                raise ValueError(f"{file} does not match an original {asset_group} texture")
             stem = Path(original_name).stem
             if not stem.isascii() or any(char.isspace() for char in stem):
                 raise ValueError(f"Cannot use unquoted material path for {file}")
-            texture = f"obj/{folder}/{stem}.dds"
+            texture = f"{asset_group}/{folder}/{stem}.dds"
             if texture in textures:
                 raise ValueError(f"Multiple sources target the same game texture: {texture}")
 
@@ -69,10 +69,12 @@ def prepare(source, original_assets, source_members, stage):
                     rgba = upscale.convert("RGBA")
                     if cutout:
                         rgba.putalpha(alpha.resize(upscale.size, Image.Resampling.NEAREST))
+                    else:
+                        rgba.putalpha(255)
                     rgba.save(staged_png, compress_level=1)
                     textures[texture] = {
                         "input": str(file.relative_to(source)),
-                        "original": f"obj/{source_members[original_name].filename}",
+                        "original": f"{asset_group}/{source_members[original_name].filename}",
                         "original_size": f"{original.width}x{original.height}",
                         "upscaled_size": f"{upscale.width}x{upscale.height}",
                         "mask": kind,
@@ -81,7 +83,7 @@ def prepare(source, original_assets, source_members, stage):
                         "staged": staged_png,
                     }
     if not textures:
-        raise ValueError("No original-name PNGs found under obj/txt or obj/txt16")
+        raise ValueError(f"No original-name PNGs found under {asset_group}/txt or {asset_group}/txt16")
     return textures
 
 
@@ -134,6 +136,9 @@ def convert(textures, converter, stage):
                        "-o", ".", "--file-list", listing.name]
             if kind == "cutout":
                 options += ["--keep-coverage", "0.5"]
+            else:
+                # Keep BC7 from trading opaque alpha endpoints for color accuracy.
+                options += ["--alpha-weight", "1000"]
             result = subprocess.run([str(converter), *options], cwd=directory,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                     creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
@@ -156,9 +161,11 @@ def convert(textures, converter, stage):
                     unpack_from("<I", header, 128)[0] != (BC3_UNORM if cutout else BC7_UNORM) or
                     unpack_from("<I", header, 28)[0] != mip_levels or image.size != expected.size):
                 raise ValueError(f"Unexpected DDS format, dimensions or mip count: {dds}")
-            alpha = image.convert("RGBA").getchannel("A").point(ALPHA_TEST)
-            if ImageChops.difference(alpha, expected.getchannel("A").point(ALPHA_TEST)).getbbox():
+            alpha = image.convert("RGBA").getchannel("A")
+            if cutout and ImageChops.difference(alpha, expected.getchannel("A").point(ALPHA_TEST)).getbbox():
                 raise ValueError(f"Compression changed the level-zero cutout: {dds}")
+            if not cutout and alpha.getextrema() != (255, 255):
+                raise ValueError(f"Compression changed the level-zero opacity: {dds}")
         row["staged"] = dds
         row["mip_levels"] = mip_levels
 
@@ -199,6 +206,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("original", "source", "baseline", "texconv", "output"):
         parser.add_argument("--" + flag, type=Path, required=True)
+    parser.add_argument("--asset-group", choices=("obj", "mesh"), default="obj",
+                        help="Original resource archive and texture directory (default: obj)")
     args = parser.parse_args()
     output = args.output.resolve()
     workspace = Path(__file__).resolve().parents[1]
@@ -208,10 +217,10 @@ def main():
     if output.exists() or manifest.exists():
         parser.error("Output or manifest already exists")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=output.parent, prefix="build-objects-") as temporary:
+    with TemporaryDirectory(dir=output.parent, prefix=f"build-{args.asset_group}-") as temporary:
         stage = Path(temporary)
-        with ZipFile(args.original / "RES" / "obj.crf") as archive:
-            textures = prepare(args.source, archive, archive_members(archive), stage)
+        with ZipFile(args.original / "RES" / f"{args.asset_group}.crf") as archive:
+            textures = prepare(args.source, archive, archive_members(archive), stage, args.asset_group)
         convert(textures, args.texconv.resolve(strict=True), stage)
         assemble(args.baseline, textures, output, stage)
         rows = [{key: value for key, value in row.items() if key != "staged"}

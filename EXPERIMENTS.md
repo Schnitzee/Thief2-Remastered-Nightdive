@@ -69,6 +69,21 @@ python -B tools/build-hd-object-textures.py --original $original --source $sourc
     --output .local/hd-models/thief2_hd_expanded_objects_4x_alpha.kpf
 ```
 
+### Upscaled mesh textures
+
+The 81 supplied PNGs match original `mesh/txt16` entries by legacy name and extension. The campaign's imported originals also match `mesh.crf` byte for byte. Each image scales both axes by 4×. All 81 originals are opaque, so the mesh additions use ordinary BC7 DDS files with complete mip chains and the existing model UVs. The alpha-corrected object pack is the baseline, including its foliage mipmaps and its existing HD models. This build is a separate workspace KPF with V1 evidence.
+
+The initial BC7 encode slightly lowered some solid alpha values. The builder now weights alpha during BC7 compression. Decoding the final 884 mesh mip levels verified alpha 255 throughout. All 9,039 baseline entries retained their sizes and CRCs. The archive SHA-256 is `507f1446d36ca32272e27e1fa0d6f88c07179ec6530f9b72b4891e4517553856`.
+
+Set `$source` to the mesh upscale folder that contains `mesh/txt16` and reuse the original installation and Texconv parameters above.
+
+```powershell
+python -B tools/build-hd-object-textures.py --asset-group mesh `
+    --original $original --source $source --texconv $texconv `
+    --baseline .local/hd-models/thief2_hd_expanded_objects_4x_alpha.kpf `
+    --output .local/hd-models/thief2_hd_expanded_objects_mesh_4x.kpf
+```
+
 ## Shipping and Casing difficulty objectives
 
 - Shipping's original spice counter starts at 413 and increments through trap 282. Comparison 290 fires above 417 and completes Expert goal 3 on the fifth pickup. The port preserves the original pickup links and the existing counter display. The mock verified the first four counts, the fifth count, and the inverse arithmetic on `TurnOff`. Real pickups and the display need a grouped gameplay check. [Original quest arithmetic](https://thiefmissions.com/telliamed/qvars.html)

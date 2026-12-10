@@ -36,6 +36,8 @@ The previous local pack, `.local/hd-models/thief2_hd_expanded_fitted.kpf`, conta
 
 Thief II now selects the campaign-local `hd-models/thief2_hd_expanded_objects_4x_alpha.kpf` through clean deployment `20261210-175026-b9401787`. The installed archive matches the workspace build by SHA-256. That receipt restores the prior `mods/thief2_hd_expanded_objects_4x.kpf` selection. The close-up courtyard ivy check used the direct-path test pack (V2). All 94 rebuilt alpha chains passed the static check (V1). Recheck the courtyard ivy while moving away. The archive, adjacent CSV and [build recipe](EXPERIMENTS.md#upscaled-object-textures) record the 648 replacements.
 
+The separate `.local/hd-models/thief2_hd_expanded_objects_mesh_4x.kpf` adds 81 supplied legacy mesh texture upscales to that alpha-corrected baseline (V1). Its CSV and [build recipe](EXPERIMENTS.md#upscaled-mesh-textures) record the dimensions and asset paths. The pack is available for a campaign-local visual check.
+
 Campaign-only deployment `20261210-033411-4cf1adea` contains the eight checked files from the Expert objective and switch batch through `8c3fc7c`. The first grouped gameplay check should cover Running Interference's existing Expert quicksave and a fresh start, then Shipping's spice and Casing's secret and mapping goals. The JSON campaign audit lists original goal fields, difficulty ranges, quest directives and their linked objects.
 
 The campaign uses the verified Running Interference DML and Squirrel port, the shared object scripts, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`.
