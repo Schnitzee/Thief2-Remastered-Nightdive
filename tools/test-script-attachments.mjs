@@ -54,8 +54,9 @@ const courierPatch = readFileSync(new URL("../campaign/miss8.mis.dml", import.me
 assert.equal(renderScriptPatch(campaign, courier), courierPatch.replaceAll("\r\n", "\n"));
 
 const recordings = JSON.parse(readFileSync(new URL("./attachments/miss11-recording-goal.json", import.meta.url), "utf8"));
-const recordingPatch = readFileSync(new URL("../campaign/miss11.mis.dml", import.meta.url), "utf8");
-assert.equal(renderScriptPatch(campaign, recordings), recordingPatch.replaceAll("\r\n", "\n"));
+const recordingPatch = readFileSync(new URL("../campaign/miss11.mis.dml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
+assert.ok(recordingPatch.startsWith(renderScriptPatch(campaign, recordings) + "\n"),
+  "The complete generated recording and scripture patch must precede the sky settings");
 
 for (const mission of [12, 13]) {
   const library = JSON.parse(readFileSync(new URL(`./attachments/miss${mission}-library-triggers.json`, import.meta.url), "utf8"));
