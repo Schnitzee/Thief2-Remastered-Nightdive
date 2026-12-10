@@ -120,6 +120,47 @@ function patchSlots(files, mission, names, objects) {
   return result;
 }
 
+function objectiveCircuits(database, objects, attachments) {
+  const goals = new Map();
+  for (const [name, value] of readQuest(database)) {
+    const match = /^goal_(.+)_(\d+)$/i.exec(name);
+    if (!match) continue;
+    const [, field, id] = match;
+    if (!goals.has(id)) goals.set(id, {});
+    goals.get(id)[field.toLowerCase()] = value;
+  }
+
+  const byId = new Map(objects.map((object) => [object.id, object]));
+  const questScript = /^(TrigQVar|TrapSetQVar)$/i;
+  const patches = new Map(attachments.filter(({ original, suppressed }) =>
+    questScript.test(original ?? "") || suppressed?.some(({ name }) => questScript.test(name)))
+    .map((entry) => [entry.id, entry]));
+  const questDevices = [];
+  for (const [id, bytes] of readProperties(database.get("P$TrapQVar"))) {
+    const object = byId.get(id);
+    if (!object || bytes.length < 5 || bytes.at(-1) !== 0 || bytes.readUInt32LE() !== bytes.length - 4) continue;
+    const directive = bytes.toString("latin1", 4, bytes.length - 1);
+    const match = /^.(-?\d+):(.+)$/.exec(directive);
+    if (!match) continue;
+    const original = object.slots.map(({ name }) => name).filter((name) => questScript.test(name));
+    if (!original.length) continue;
+    questDevices.push({
+      id, name: object.name, directive, variable: match[2].toLowerCase(), original,
+      replacement: patches.get(id)?.replacement ?? null,
+      links: (object.links ?? []).filter(({ relation }) => relation === "ControlDevice"),
+    });
+  }
+
+  return {
+    goals: [...goals].sort(([a], [b]) => Number(a) - Number(b)).map(([id, fields]) => ({
+      id: Number(id), fields,
+      difficulties: ["Normal", "Hard", "Expert"].filter((_, difficulty) =>
+        difficulty >= (fields.min_diff ?? 0) && difficulty <= (fields.max_diff ?? 2)),
+    })),
+    questDevices,
+  };
+}
+
 function audit({ campaign, remaster, original }) {
   const ports = registrations();
   const campaignFiles = readdirSync(campaign).sort(compareText);
@@ -167,9 +208,11 @@ function audit({ campaign, remaster, original }) {
       for (const name of new Set(slots.map(({ name }) => name.toLowerCase()))) append(instances, name, id);
     }
     for (const [key, ids] of instances) byClass.get(key).references.push({ mission, objects: ids });
-    attachments.push(...patchSlots(patches.filter((name) => name === file + ".dml"), mission, names, objects));
+    const missionAttachments = patchSlots(patches.filter((name) => name === file + ".dml"), mission, names, objects);
+    attachments.push(...missionAttachments);
     missions.push({
       mission, file, flags, modules, objects,
+      objectives: objectiveCircuits(chunks, objects, missionAttachments),
       originalMarker: readQuest(chunks).get("T2origmis") ?? null,
       classes: [...instances.keys()].map((key) => byClass.get(key).name).sort(compareText),
       imported: modules.filter((id) => campaignFiles.some((name) => name.toLowerCase() === id + ".osm")),
