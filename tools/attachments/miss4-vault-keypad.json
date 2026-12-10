@@ -13,10 +13,21 @@
       {
         "id": 993,
         "name": "crime scene"
+      },
+      {
+        "id": 720,
+        "name": "StartingPoint"
       }
     ]
   },
   "slots": [
+    {
+      "id": 720,
+      "slot": 1,
+      "original": "SpecialGoals",
+      "replacement": "T2FramedCasualties",
+      "comment": "Restore the difficulty-specific casualty goal on the original victory object."
+    },
     {
       "id": 340,
       "slot": 0,

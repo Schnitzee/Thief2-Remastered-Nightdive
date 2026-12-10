@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Framed casualty limits
+
+- The original Framed start marker 720 has `VictoryCheck` in slot 0 and its mission-specific `SpecialGoals` in slot 1, with no remaster class candidate for the latter. The original module adds `DrSKnockout` to a persistent count incremented by `J'Accuse` from actors without `M-WasKnockedOut`, then compares the sum with the mission's casualty limits. The Squirrel replacement updates only the active casualty goal and leaves native victory and extraction in place. [Thief II mission script reference](https://thiefmissions.com/telliamed/scripts2.html#SpecialGoals)
+- Headless cases cover each limit, native knockout changes, the distinction between an attributed kill and a previously counted knockout, and an existing count on simulation start (V1). Real message delivery, the remaster's knockout marker, and save/load remain runtime checks.
+
 ## Running Interference Expert knockout objective
 
 - The player's quicksave has `drsknockout = 14` and `goal_state_6 = 0`. The original mission assigns `TrigQVar` to 163 with `>7:DrSKnockout` and links it to `TrapSetQVar` on 164 with `=1:goal_state_6`. The mission patch reuses the campaign quest matcher and attaches a receiver that completes only an open, visible goal. This retains the authored count, route and difficulty selection. The original game data and saved game were inspected read-only.

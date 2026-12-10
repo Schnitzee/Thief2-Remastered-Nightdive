@@ -56,7 +56,9 @@ questValues <- {};
 questExpressions <- {};
 Quest <- {
     Get = function(name) { return questValues.rawin(name.tolower()) ? questValues[name.tolower()] : 0; },
-    Set = function(name, value) { questValues[name.tolower()] <- value; }
+    Set = function(name, value) { questValues[name.tolower()] <- value; },
+    SubscribeMsg = function(obj, name) {},
+    UnsubscribeMsg = function(obj, name) {}
 };
 Engine <- { ConfigIsDefined = function(name) { return false; } };
 Door <- { GetDoorState = function(obj) { return doorState; } };
@@ -142,6 +144,7 @@ dofile("campaign/sq_scripts/t2_manufacturing.nut");
 dofile("campaign/sq_scripts/t2_miss15.nut");
 dofile("campaign/sq_scripts/t2_gen_ai.nut");
 dofile("campaign/sq_scripts/t2_running_interference.nut");
+dofile("campaign/sq_scripts/t2_miss4.nut");
 
 // The live Expert save has the native count but never reached the goal receiver.
 questExpressions[163] <- ">7:DrSKnockout";
@@ -176,6 +179,40 @@ assert(outputs.len() == 2 && outputs[1] == "TurnOn", "Simulation start must eval
 knockoutGoal.OnTurnOn();
 assert(Quest.Get("goal_state_6") == 1);
 outputs.clear();
+
+foreach (difficulty, limit in [5, 2, 0])
+{
+    local casualties = T2FramedCasualties();
+    casualties.self = 720;
+    Quest.Set("difficulty", difficulty);
+    Quest.Set("casualty_limit_" + difficulty, limit);
+    for (local goal = 1; goal <= 3; ++goal)
+    {
+        Quest.Set("goal_visible_" + goal, goal == difficulty + 1 ? 1 : 0);
+        Quest.Set("goal_state_" + goal, goal == difficulty + 1 ? 0 : 2);
+    }
+    local activeGoal = "goal_state_" + (difficulty + 1);
+    Quest.Set("DrSKnockout", limit);
+    casualties.OnQuestChange();
+    assert(Quest.Get(activeGoal) == 0);
+    casualties.input = { message = "J'Accuse", from = 81 };
+    metaproperties["M-WasKnockedOut"] <- true;
+    casualties.OnMessage();
+    assert(Quest.Get(activeGoal) == 0, "Finishing an already-counted target must not add another casualty.");
+    metaproperties.rawdelete("M-WasKnockedOut");
+    casualties.OnMessage();
+    assert(Quest.Get(activeGoal) == 3);
+    for (local goal = 1; goal <= 3; ++goal)
+        assert(Quest.Get("goal_state_" + goal) == (goal == difficulty + 1 ? 3 : 2));
+}
+
+Quest.Set("goal_state_3", 0);
+Quest.Set("DrSKnockout", 1);
+local resumedFramed = T2FramedCasualties();
+resumedFramed.input = { starting = true };
+resumedFramed.OnSim();
+assert(Quest.Get("goal_state_3") == 3, "Simulation start must check existing knockouts.");
+questValues.clear();
 
 questExpressions[282] <- "+1:spice_count";
 questExpressions[290] <- ">417:spice_count";
