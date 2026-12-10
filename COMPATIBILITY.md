@@ -2,7 +2,7 @@
 
 The optional custom HD texture pack passed a two-mission load and exit cycle on Vulkan (V3) with the 843 rebuilt terrain textures and stable sky resources. Original mission and script resources were preserved. See the [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) for scope and remaining verification.
 
-The separate expanded HD archive adds 745 models and their supporting files (V1). Visual fidelity, collision, animation and mission reloads need a grouped runtime check. See [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
+The separate expanded HD archive adds 745 models and their supporting files (V1). The table fit in Running Interference was checked visually in a fresh mission (V2). Other model placements, collision, animation and mission reloads still need a grouped runtime check. See [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
 
 ## Running Interference
 
@@ -17,9 +17,9 @@ The separate expanded HD archive adds 745 models and their supporting files (V1)
 | Extraction and mission completion | Verified on Normal by a cleared-route playtest. The remaster recorded three objectives complete, zero kills, and the unlock of Shipping… and Receiving. |
 | Garrett's remaster script | `NDPlayer.OnBeginScript` verified on Garrett in the completed Normal run. |
 | Basement torch conversation | Verified by the player in a fresh Normal run after dousing the lit torch with a water arrow. |
-| Wall light switch and other controls | The player confirmed that bedroom switch highlighting worked but neither joint nor light moved after the previous patch. V1 restores native `StdLever` on that switch, with a Squirrel adapter that mirrors the second moving part. Manual frobs and visible lighting changes remain open. |
+| Wall light switch and other controls | Directed `Toggle` messages on the bedroom switch moved the native lever and changed the linked lamp state in both directions (V2). Physical use and visible lighting changes remain open. |
 | Hidden speed potion | V1 restores the missing `FrobFind` behavior on potion 364, using native secret credit on a successful world frob. Real pickup and stats still need checking. |
-| Expert knockout objective | The player's save recorded 14 knockouts with objective 6 still open. The V1 fix restores the original `>7:DrSKnockout` circuit and leaves inactive goals alone. Fresh Expert gameplay and an existing-save check remain open. |
+| Expert knockout objective | The restored `>7:DrSKnockout` circuit kept goal 6 open at seven and completed it at eight in the engine (V2). The player's Expert mission result records six completed objectives and 13 knockouts. Pre-patch save compatibility remains open. |
 | Training, fail cases, and remaining difficulty variants | Pending gameplay verification. |
 
 ## Shared library and security ports

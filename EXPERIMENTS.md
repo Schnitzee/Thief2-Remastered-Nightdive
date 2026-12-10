@@ -3,12 +3,13 @@
 ## Running Interference Expert knockout objective
 
 - The player's quicksave has `drsknockout = 14` and `goal_state_6 = 0`. The original mission assigns `TrigQVar` to 163 with `>7:DrSKnockout` and links it to `TrapSetQVar` on 164 with `=1:goal_state_6`. The mission patch reuses the campaign quest matcher and attaches a receiver that completes only an open, visible goal. This retains the authored count, route and difficulty selection. The original game data and saved game were inspected read-only.
-- V1 tests exercise seven and eight knockouts, a simulation start with 14, duplicate updates, and an inactive lower-difficulty goal. A fresh Expert completion and loading a pre-patch save remain open. [Original gen.osm quest scripts](https://thiefmissions.com/telliamed/scripts.html#TrigQVar)
+- V1 tests exercise seven and eight knockouts, a simulation start with 14, duplicate updates, and an inactive lower-difficulty goal. An isolated Expert run (V2) set the native knockout counter and observed goal 6 stay open at seven and complete at eight. The player's Expert mission result records six completed objectives, 13 knockouts and zero kills. Existing pre-patch saves still need checking. [Original gen.osm quest scripts](https://thiefmissions.com/telliamed/scripts.html#TrigQVar)
 
 ## Running Interference switch and interaction follow-up
 
 - The player reported that the bedroom switch highlighted but the handle and light both stayed put. The previous patch changed how the shared Squirrel switch handles animation completion. Switch 440 keeps its original `ControlDevice` link to native `AnimLight` 236 and now uses native `StdLever` for input, primary joint 2, and the completion message. A scoped adapter follows that direction on joint 1 and retains the original collision filter. Headless cases cover both directions, locked and aborted input, failed native movement, and duplicate light-output prevention. Physical frob and visible light changes are pending. [Original switch behavior](https://thiefmissions.com/telliamed/scripts.html#DoubleButton)
 - Object 364 is the only authored `FrobFind` assignment. The script was absent from the installed native modules. The port reuses the native secret discovery service already used by `SlayFind`. The headless test covers abort, credit and repeated use. The known Trail of Blood ruby consumption failure remains open. Static follow-up targets include `GasLight` on 140 objects in ten missions, with no native class candidate, and four `ResetLockbox` controls in First City Bank and Trust. The only stock `ResetLockbox` candidate is in a module outside the bank's authored script list.
+- Directed runtime messages (V2) moved switch 440's primary joint and changed lamp 236's animation mode from 4 to 5 and back to 4. The follower changed its resting position on the return. Physical use and visible light changes still need checking. The switch and knockout traces are in `.local/hd-models/tablefit-profile/darkscript.log`.
 
 ## Shared HD model candidates
 
@@ -19,12 +20,15 @@
 
 - `.local/hd-models/thief2_hd_expanded.kpf` keeps the contents of all 5,889 compatible-pack entries and adds 745 model entries and 1,662 supporting entries. It excludes 17 humanoid zombie parts and the carry mesh. The added skinned models are three spiders, a rope and a vine.
 - The builder copies Nightdive metadata, materials and textures, and follows material include and texture paths. The hidden door requests an ND-prefixed texture, so the output includes Nightdive's `GOLDMAN.dds` at that requested name. Original texture fallbacks remain external. Two shipped material passes for the pump and spotlight refer to specular maps absent from the installed Nightdive assets. The JSON manifest records remaining external references. File integrity and model selection are V1. The expanded pack still needs a grouped gameplay and mission-reload check, especially for same-name models whose original geometry differs. [Dark Engine model format discussion](https://www.ttlg.com/forums/showthread.php?t=129764)
+- In Running Interference, the original table 765 (`tablfan2`) supports the original metal plate 768, wooden goblet 769 and sugar jar 770. The expanded pack renders all four with Nightdive meshes. The HD tabletop is at model-space Z 1.517 and the original table's collision box tops out at Z 1.500. The overlap with the thin HD plate hid its center. A directed run reproduced the clipping after a collision-dimension patch had parsed, and the live collision properties still read as the original values.
+- The expanded pack now adds a fingerprinted DML patch when it supplies the HD folding table. It gives that placement a vertical scale of 0.9885, putting the visible surface at Z 1.500. The patch retains the original props and its scope is one table in Running Interference. The pack manifest records the DML member.
+- A fresh Normal start (V2) showed the entire metal plate and goblet foot above the tabletop. The runtime trace read scale `1, 1, 0.9885` and the original collision size `5, 3, 3`. Evidence is in `.local/hd-models/fitted-profile/`. Clean campaign-only deployment `20261210-045704-e2d51fcd` backs up the prior pack selection and can be reversed with `scripts/Rollback.ps1`. The temporary diagnostic payload was rolled back.
 
 Run from the workspace with PowerShell after assigning the two game installation folders to `$original` and `$game`.
 
 ```powershell
 python -B tools/build-hd-model-pack.py --original $original --remaster $game `
-    --baseline thief2_hd.kpf --output .local/hd-models/thief2_hd_expanded.kpf
+    --baseline thief2_hd.kpf --output .local/hd-models/thief2_hd_expanded_fitted.kpf
 ```
 
 ## Shipping and Casing difficulty objectives

@@ -156,6 +156,12 @@ def build(original, baseline_path, remaster, output):
             if path not in base and path not in new_files:
                 new_files[path] = source[original]
         added = sorted(new_files)
+        patches = {}
+        if "obj/tablfan2.bin" in models:
+            file = Path(__file__).with_name("hd-model-patches") / "miss1.mis.dml"
+            if file.name in base:
+                raise ValueError(f"Baseline already supplies a patch for the table: {file.name}")
+            patches[file.name] = file.read_bytes()
         output.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(dir=output.parent, prefix=output.name, suffix=".part", delete=False) as temp:
             temporary = Path(temp.name)
@@ -167,14 +173,20 @@ def build(original, baseline_path, remaster, output):
                         member = ZipInfo(name, entry.date_time)
                         compression = ZIP_STORED if path.endswith(".dds") else ZIP_DEFLATED
                         result.writestr(member, archive.read(entry), compress_type=compression, compresslevel=1)
+                for name, data in patches.items():
+                    result.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
             with ZipFile(temporary) as result:
                 actual = index(result)
-                if set(actual) != base.keys() | set(added) or result.testzip() is not None:
+                if set(actual) != base.keys() | set(added) | patches.keys() or result.testzip() is not None:
                     raise ValueError("Output archive failed member and CRC checks")
-                for path, entry in actual.items():
+                for path in base.keys() | new_files.keys():
+                    entry = actual[path]
                     expected = base[path] if path in base else new_files[path]
                     if (entry.CRC, entry.file_size) != (expected.CRC, expected.file_size):
                         raise ValueError(f"Output changed the contents of {path}")
+                for name, data in patches.items():
+                    if result.read(actual[name]) != data:
+                        raise ValueError(f"Output changed the contents of {name}")
             temporary.rename(output)
         finally:
             temporary.unlink(missing_ok=True)
@@ -190,6 +202,7 @@ def build(original, baseline_path, remaster, output):
         "support_added": sorted(set(added) - set(models)),
         "models_excluded": exclusions,
         "texture_aliases": aliases,
+        "campaign_patches": sorted(patches),
         "unresolved_resource_names": {key: sorted(paths) for key, paths in sorted(missing_resources.items())},
     }
 

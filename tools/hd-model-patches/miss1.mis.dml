@@ -1,0 +1,13 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 75 "Basso"
+    NAME 177 "Jenivere"
+    NAME -3574 "LeavedTable"
+}
+
+// Fit the HD tabletop to the original collision surface and prop placement.
+// Its model-space height is 1.517 and the collision surface is at 1.500.
++ObjProp 765 "Scale" = 1.0, 1.0, 0.9885

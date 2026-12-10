@@ -12,7 +12,7 @@ Casing and Masks completed two directed Normal transitions (V2). Casing's origin
 
 Running Interference is complete on Normal in the remaster. The cleared-route playtest recorded all three objectives, zero kills, and five knockouts. The remaster unlocked Shipping… and Receiving as the next mission. The trace captured the whistle range, the original route, the door picking and conversation, and all three actors reaching extraction. The player also verified the restored basement guard conversation in a fresh run.
 
-Running Interference's Expert quicksave showed the birdcall, rescue and loot goals satisfied, 14 native knockouts and the knockout goal still open. The V1 patch reconnects the authored eight-knockout test and goal receiver. Test a fresh Expert game through extraction, and check whether a save created before the patch picks up the new attachments.
+Running Interference's authored knockout objective stayed open at seven and completed at eight during a directed Expert run (V2). The player's Expert mission record now reports six completed objectives, 13 knockouts and zero kills. Check whether a save created before the patch picks up the new attachments.
 
 The V1 difficulty batch also restores Shipping's fifth-spice objective and Casing's Hard and Expert secret totals and Expert automap objective. Group those checks with the existing mission routes before raising their verification status.
 
@@ -20,9 +20,9 @@ Precious Cargo and Kidnap now use the shared quest setter on their original read
 
 The V1 dual-joint switch follow-up waits for the authored halt and sends the pending state on the original link. In Running Interference, switch 440 controls electric light 236. Include it, the elevator switch pair, the locker lever and the display-case lever in the next physical input check.
 
-The bedroom switch follow-up now uses native `StdLever` with a scoped adapter for its opposed joint. Running Interference's hidden speed potion also has native secret credit through the new `FrobFind` port (V1). Campaign-only receipt `20261210-042300-2198881f` deploys both changes. Check both manually. The shared HD model candidate list is recorded in [EXPERIMENTS.md](EXPERIMENTS.md#shared-hd-model-candidates).
+The bedroom switch uses native `StdLever` with a scoped adapter for its opposed joint. Directed toggles verified native movement and a linked light state change in both directions (V2). Running Interference's hidden speed potion also has native secret credit through the new `FrobFind` port (V1). Campaign-only receipt `20261210-042300-2198881f` deploys both changes. Check both manually. The shared HD model candidate list is recorded in [EXPERIMENTS.md](EXPERIMENTS.md#shared-hd-model-candidates).
 
-The optional `.local/hd-models/thief2_hd_expanded.kpf` contains the compatible pack plus the eligible model additions from both games, excluding humanoid enemy parts and the carry mesh. It is a local V1 archive and needs a grouped visual and mission-reload check. The manifest and rebuild command are in [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
+The selected local pack is `.local/hd-models/thief2_hd_expanded_fitted.kpf`. Campaign-only deployment `20261210-045704-e2d51fcd` selects the campaign-local copy, which includes the expanded model set and the Running Interference folding table fit confirmed in-engine (V2). The other added models still need a grouped visual and mission-reload check. The manifest and rebuild command are in [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
 
 Campaign-only deployment `20261210-033411-4cf1adea` contains the eight checked files from the Expert objective and switch batch through `8c3fc7c`. All deployed hashes match the repository. The first grouped gameplay check should cover Running Interference's existing Expert quicksave and a fresh start, then Shipping's spice and Casing's secret and mapping goals. The JSON campaign audit now lists original goal fields, difficulty ranges, quest directives and their linked objects. Framed's module-specific casualty check remains a separate progression and failure-rules investigation.
 
