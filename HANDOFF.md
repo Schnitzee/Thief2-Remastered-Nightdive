@@ -12,6 +12,8 @@ Ambush!, Trail of Blood, and Kidnap have the shared `LastMissionLoot` implementa
 
 Soulforge's three original blueprint readers retain their inputs and difficulty assignments. Relay 897 now uses the checked compatibility handlers to complete the plans goal and reveal objectives 1 through 5 (V1). Group physical reading, the original voice reply, and the opening manufacturing chain in one runtime test.
 
+Campaign-only deployment `20261210-052743-e3f8e5ba` applies the seven files through `6d5f94f` from `.local/objective-circuits-6d5f94f`. All installed hashes match the checked sources. The deployment retained the active HD pack selection and used no diagnostic payload. Runtime verification of this batch remains pending.
+
 The local campaign now selects the compatible archive at `mods/thief2_hd.kpf`, installed manually by the user. It retains 843 custom terrain textures and the stable sky resources. Running Interference → title → Ambush! → title → quit passed on Vulkan (V3) with the byte-identical campaign-local copy. The tested binary is published as `thief2_hd.kpf` through Git LFS with redistribution permission. The [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) records the original access violation, reproducible build and rollback.
 
 `tools/Build-Release.ps1` packages the current Git commit's campaign payload and installer with the full HD pack. Players extract the ZIP and run `Install-Thief2.cmd`. Setup uses the existing original-game importer and deployment receipt scripts, and repeat installations retain the existing campaign.
