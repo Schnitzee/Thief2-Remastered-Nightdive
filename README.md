@@ -21,7 +21,3 @@ The release ZIP contains the full HD pack and requires no Git or Git LFS on the 
 The repository's `thief2_hd.kpf` is stored with Git LFS. In a Git checkout, run `git lfs install` and `git lfs pull` before deploying. By default, `Deploy.ps1` installs that pack at `mods/thief2_hd.kpf` and sets `mod_hd` to `thief2_hd` in `fms/Thief2/campaigninfo.json`. For deployments with a custom `-Payload`, pass `-HdPack` to include a KPF from the workspace. A source tree without the archive applies the campaign payload only.
 
 Deployment records the previous pack and campaign metadata in its backup receipt. To restore both, run `./scripts/Rollback.ps1 -GamePath $game -BackupId $backupId` with your installation folder and the ID printed during deployment.
-
-## Build a release ZIP
-
-From a Git checkout with the full HD pack, run `./tools/Build-Release.ps1 -Version preview-1`. It packages the current commit's installer, compatibility fixes, and HD pack and writes a ZIP and its SHA-256 file under `.local/releases/`. Upload both files as assets on a GitHub release.
