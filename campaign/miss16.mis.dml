@@ -15,3 +15,48 @@ FINGERPRINT
     "Script 0" "T2TrapRelay"
     "Don't Inherit" TRUE
 }
+
+// All three difficulty-specific plans lead to the original one-shot relay.
+// Keep the existing voice response and objective links.
++ObjProp 897 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 892 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 893 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 894 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 895 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 896 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
+// Complete the original learn-the-plans objective when the blueprint relay fires.
+ObjProp 898 "Scripts"
+{
+    "Script 0" "T2CompleteQuestGoal"
+    "Don't Inherit" TRUE
+}

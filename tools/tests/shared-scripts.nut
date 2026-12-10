@@ -24,6 +24,7 @@ eTweqType <- { kTweqTypeJoints = 2 };
 eTweqDirection <- { kTweqDirForward = 0, kTweqDirReverse = 1 };
 eTweqOperation <- { kTweqOpHaltTweq = 2, kTweqOpFrameEvent = 5 };
 eTweqDo <- { kTweqDoForward = 6, kTweqDoReverse = 7 };
+ePhysScriptMsgType <- { kCollisionMsg = 1 };
 eAIScriptAlertLevel <- { kNoAlert = 0, kModerateAlert = 2, kHighAlert = 3 };
 eAIMode <- { kAIM_Dead = 5 };
 doorState <- eDoorStatus.kDoorClosed;
@@ -31,6 +32,7 @@ doorSuspicion <- false;
 locked <- false;
 jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
 outputs <- [];
+blueprintTargets <- [];
 terrainChanges <- [];
 contacts <- [];
 visited <- [];
@@ -40,11 +42,28 @@ hitPoints <- 4;
 slays <- [];
 metaproperties <- {};
 signals <- [];
+posted <- [];
+sent <- [];
+physicsSubscriptions <- [];
+secretFlags <- 4;
+discoveries <- [];
+lootProperties <- {};
+destroyedObjects <- [];
+PostMessage <- function(obj, name) { posted.append([obj, name]); };
+SendMessage <- function(obj, name) { sent.append([obj, name]); };
+Physics <- {
+    SubscribeMsg = function(obj, kind) { physicsSubscriptions.append([obj, kind]); },
+    UnsubscribeMsg = function(obj, kind) { physicsSubscriptions.pop(); }
+};
 questValues <- {};
 questExpressions <- {};
+trapFlags <- {};
 Quest <- {
     Get = function(name) { return questValues.rawin(name.tolower()) ? questValues[name.tolower()] : 0; },
-    Set = function(name, value) { questValues[name.tolower()] <- value; }
+    Exists = function(name) { return questValues.rawin(name.tolower()); },
+    Set = function(name, value) { questValues[name.tolower()] <- value; },
+    SubscribeMsg = function(obj, name) {},
+    UnsubscribeMsg = function(obj, name) {}
 };
 Engine <- { ConfigIsDefined = function(name) { return false; } };
 Door <- { GetDoorState = function(obj) { return doorState; } };
@@ -71,7 +90,12 @@ AnimTexture <- {
 Link <- {
     BroadcastOnAllLinks = function(obj, event, relation) {
         if (relation == "ControlDevice")
+        {
             outputs.append(event);
+            if (obj == 897 && event == "TurnOn")
+                foreach (receiver in blueprintTargets)
+                    receiver.OnTurnOn();
+        }
     },
     GetAll = function(relation, obj, destination = null) {
         if (relation == "Route")
@@ -82,20 +106,34 @@ Link <- {
 LinkDest <- function(link) { return link; };
 LinkTools <- { LinkGetData = function(link, field) { return link; } };
 DarkGame <- {
-    SetAutomapLocationVisited = function(page, room) { visited.append([page, room]); }
+    SetAutomapLocationVisited = function(page, room) { visited.append([page, room]); },
+    FoundObject = function(obj) { discoveries.append(obj); secretFlags = secretFlags & ~4; }
 };
 Object <- {
     InheritsFrom = function(obj, target) {
         return (obj == 50 && target == "Creature") || (obj == 134 && target == 133);
     },
     Named = function(name) { return name == "Player" ? 55 : 0; },
+    Destroy = function(obj) { destroyedObjects.append(obj); },
     AddMetaProperty = function(obj, name) { metaproperties[name] <- true; },
     RemoveMetaProperty = function(obj, name) { metaproperties.rawdelete(name); },
     HasMetaProperty = function(obj, name) { return name in metaproperties; }
 };
 Property <- {
-    Possessed = function(obj, prop) { return prop == "SuspObj" || prop == "StTweqJoints"; },
+    Possessed = function(obj, prop) {
+        if (prop == "Loot")
+            return obj in lootProperties;
+        if (prop == "TrapFlags")
+            return obj in trapFlags;
+        return prop == "SuspObj" || prop == "StTweqJoints" || prop == "DarkStat";
+    },
+    Add = function(obj, prop) {
+        assert(prop == "Loot");
+        lootProperties[obj] <- { Gold = 0, Gems = 0, Art = 0, Special = 0 };
+    },
     Get = function(obj, prop, field = null) {
+        if (prop == "TrapFlags")
+            return trapFlags[obj];
         if (prop == "StTweqJoints")
             return jointState[field];
         if (prop == "TerrRepOn")
@@ -108,6 +146,8 @@ Property <- {
             return hitPoints;
         if (prop == "TrapQVar")
             return questExpressions[obj];
+        if (prop == "DarkStat")
+            return secretFlags;
         throw "Unexpected property " + prop;
     },
     Set = function(obj, prop, field, value) {
@@ -115,8 +155,14 @@ Property <- {
             doorSuspicion = value;
         else if (prop == "StTweqJoints")
             jointState[field] = value;
+        else if (prop == "Loot")
+            lootProperties[obj][field] = value;
         else
             throw "Unexpected property " + prop;
+    },
+    SetSimple = function(obj, prop, value) {
+        assert(obj == 897 && prop == "Locked");
+        locked = value;
     }
 };
 
@@ -126,6 +172,27 @@ dofile("campaign/sq_scripts/t2_double_button.nut");
 dofile("campaign/sq_scripts/t2_manufacturing.nut");
 dofile("campaign/sq_scripts/t2_miss15.nut");
 dofile("campaign/sq_scripts/t2_gen_ai.nut");
+dofile("campaign/sq_scripts/t2_running_interference.nut");
+dofile("campaign/sq_scripts/t2_miss4.nut");
+dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
+dofile("campaign/sq_scripts/t2_gen.nut");
+
+local carryPurse = LastMissionLoot();
+carryPurse.self = 1568;
+Quest.Set("total_loot", 450);
+carryPurse.OnDifficulty();
+assert(lootProperties[1568].Gold == 450 && lootProperties[1568].Gems == 0 && lootProperties[1568].Art == 0);
+lootProperties[1568].Gems = 12;
+lootProperties[1568].Art = 17;
+lootProperties[1568].Special = 1;
+carryPurse.OnDifficulty();
+assert(lootProperties[1568].Gold == 450 && lootProperties[1568].Gems == 0 &&
+    lootProperties[1568].Art == 0 && lootProperties[1568].Special == 1);
+assert(Quest.Get("total_loot") == 450, "Trail of Blood's goal adjustment still needs the carried total.");
+Quest.Set("total_loot", 0);
+carryPurse.self = 858;
+carryPurse.OnDifficulty();
+assert(destroyedObjects.len() == 1 && destroyedObjects[0] == 858 && !(858 in lootProperties));
 
 // The live Expert save has the native count but never reached the goal receiver.
 questExpressions[163] <- ">7:DrSKnockout";
@@ -161,6 +228,79 @@ knockoutGoal.OnTurnOn();
 assert(Quest.Get("goal_state_6") == 1);
 outputs.clear();
 
+foreach (difficulty, limit in [5, 2, 0])
+{
+    local casualties = T2FramedCasualties();
+    casualties.self = 720;
+    Quest.Set("difficulty", difficulty);
+    Quest.Set("casualty_limit_" + difficulty, limit);
+    for (local goal = 1; goal <= 3; ++goal)
+    {
+        Quest.Set("goal_visible_" + goal, goal == difficulty + 1 ? 1 : 0);
+        Quest.Set("goal_state_" + goal, goal == difficulty + 1 ? 0 : 2);
+    }
+    local activeGoal = "goal_state_" + (difficulty + 1);
+    Quest.Set("DrSKnockout", limit);
+    casualties.OnQuestChange();
+    assert(Quest.Get(activeGoal) == 0);
+    casualties.input = { message = "J'Accuse", from = 81 };
+    metaproperties["M-WasKnockedOut"] <- true;
+    casualties.OnMessage();
+    assert(Quest.Get(activeGoal) == 0, "Finishing an already-counted target must not add another casualty.");
+    metaproperties.rawdelete("M-WasKnockedOut");
+    casualties.OnMessage();
+    assert(Quest.Get(activeGoal) == 3);
+    for (local goal = 1; goal <= 3; ++goal)
+        assert(Quest.Get("goal_state_" + goal) == (goal == difficulty + 1 ? 3 : 2));
+}
+
+Quest.Set("goal_state_3", 0);
+Quest.Set("DrSKnockout", 1);
+local resumedFramed = T2FramedCasualties();
+resumedFramed.input = { starting = true };
+resumedFramed.OnSim();
+assert(Quest.Get("goal_state_3") == 3, "Simulation start must check existing knockouts.");
+questValues.clear();
+
+questExpressions[737] <- ">0:DrSInnocent";
+questExpressions[738] <- "=3:goal_state_4";
+questExpressions[1337] <- "=3:Goal_State_9";
+questExpressions[985] <- "=3:goal_state_0";
+local innocentTrigger = T2MatchQuestDigits();
+innocentTrigger.self = 737;
+innocentTrigger.OnQuestChange();
+assert(outputs.len() == 0);
+Quest.Set("DrSInnocent", 1);
+innocentTrigger.OnQuestChange();
+assert(outputs.len() == 1 && outputs[0] == "TurnOn");
+outputs.clear();
+
+foreach (target in [[738, 4, 1], [1337, 9, 1], [985, 0, 2]])
+{
+    local failure = T2FailQuestGoal();
+    failure.self = target[0];
+    local goal = target[1];
+    local state = "goal_state_" + goal;
+    Quest.Set("goal_visible_" + goal, 1);
+    Quest.Set("goal_min_diff_" + goal, 1);
+    if (target[2] == 1)
+        Quest.Set("goal_max_diff_" + goal, 1);
+    for (local difficulty = 0; difficulty <= 2; ++difficulty)
+    {
+        Quest.Set("difficulty", difficulty);
+        Quest.Set(state, 0);
+        failure.OnTurnOn();
+        failure.OnTurnOff();
+        assert(Quest.Get(state) == (difficulty >= 1 && difficulty <= target[2] ? 3 : 0));
+    }
+    Quest.Set("difficulty", 1);
+    Quest.Set("goal_visible_" + goal, 0);
+    Quest.Set(state, 0);
+    failure.OnTurnOn();
+    assert(Quest.Get(state) == 0);
+}
+questValues.clear();
+
 questExpressions[282] <- "+1:spice_count";
 questExpressions[290] <- ">417:spice_count";
 questExpressions[278] <- "=1:goal_state_3";
@@ -182,6 +322,32 @@ spiceGoal.self = 278;
 spiceGoal.OnTurnOn();
 spiceCounter.OnTurnOff();
 assert(Quest.Get("goal_state_3") == 1 && Quest.Get("spice_count") == 417);
+outputs.clear();
+
+local plans = T2TrapRelay();
+plans.self = 897;
+trapFlags[897] <- 1;
+Quest.Set("goal_visible_0", 1);
+Quest.Set("goal_state_0", 0);
+for (local goal = 1; goal <= 5; ++goal)
+{
+    local reader = T2SetQuestDigits();
+    reader.self = 891 + goal;
+    questExpressions[reader.self] <- "=1:goal_visible_" + goal;
+    Quest.Set("goal_visible_" + goal, 0);
+    blueprintTargets.append(reader);
+}
+local blueprintGoal = T2CompleteQuestGoal();
+blueprintGoal.self = 898;
+questExpressions[898] <- "=1:goal_state_0";
+blueprintTargets.append(blueprintGoal);
+plans.OnTurnOn();
+assert(Quest.Get("goal_state_0") == 1 && locked);
+for (local goal = 1; goal <= 5; ++goal)
+    assert(Quest.Get("goal_visible_" + goal) == 1);
+plans.OnTurnOn();
+assert(outputs.len() == 1, "Re-reading the plans must not replay the original one-shot outputs.");
+locked = false;
 outputs.clear();
 
 local door = SecurityDoor();
@@ -230,6 +396,55 @@ button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHa
     Dir = eTweqDirection.kTweqDirForward };
 button.OnTweqComplete();
 assert(outputs.len() == 2 && outputs[1] == "TurnOn");
+
+local wallSwitch = T2RILightSwitchJoint();
+wallSwitch.self = 440;
+wallSwitch.OnBeginScript();
+assert(physicsSubscriptions.len() == 1);
+wallSwitch.input = { Abort = true };
+wallSwitch.OnFrobWorldEnd();
+assert(posted.len() == 0);
+wallSwitch.input.Abort = false;
+locked = true;
+wallSwitch.OnFrobWorldEnd();
+locked = false;
+assert(posted.len() == 0);
+wallSwitch.OnFrobWorldEnd();
+assert(posted.len() == 1 && posted[0][1] == "T2RIMirrorJoint");
+jointState.AnimS = 0;
+jointState.Joint1AnimS = 0;
+jointState.Joint2AnimS = 0;
+wallSwitch.OnT2RIMirrorJoint();
+assert(jointState.Joint1AnimS == 0, "A native lever that did not move must leave both joints alone.");
+jointState.AnimS = 1;
+jointState.Joint2AnimS = 1;
+wallSwitch.OnT2RIMirrorJoint();
+assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 1);
+jointState.AnimS = 3;
+jointState.Joint2AnimS = 3;
+wallSwitch.OnT2RIMirrorJoint();
+assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
+assert(outputs.len() == 2, "Only the native lever sends the light's ControlDevice message.");
+wallSwitch.input = { Submod = 4, collObj = 50 };
+wallSwitch.OnPhysCollision();
+wallSwitch.input = { Submod = 3, collObj = 51 };
+wallSwitch.OnPhysCollision();
+assert(sent.len() == 0);
+wallSwitch.input = { Submod = 4, collObj = 51 };
+wallSwitch.OnPhysCollision();
+assert(sent.len() == 1 && sent[0][1] == "Toggle");
+wallSwitch.OnEndScript();
+assert(physicsSubscriptions.len() == 0);
+
+local hiddenPickup = FrobFind();
+hiddenPickup.self = 364;
+hiddenPickup.input = { Abort = true };
+hiddenPickup.OnFrobWorldEnd();
+assert(discoveries.len() == 0);
+hiddenPickup.input.Abort = false;
+hiddenPickup.OnFrobWorldEnd();
+hiddenPickup.OnFrobWorldEnd();
+assert(discoveries.len() == 1 && discoveries[0] == 364);
 
 local texture = TrapTexture();
 texture.OnTurnOn();
@@ -299,4 +514,4 @@ guard.input = { name = "RestoreBumpAlert" };
 guard.OnTimer();
 assert(alertFloor == 3, "Restoring the bump floor must preserve a later high-alert floor.");
 
-print("Passed headless knockout, spice, door, button, terrain, contact, automap, extraction and AI checks.\n");
+print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction and AI checks.\n");

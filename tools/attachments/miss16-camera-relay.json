@@ -18,6 +18,111 @@
       "trapFlags": 1,
       "controlDevice": [1678],
       "comment": "The intro relay has the original Once flag. Stop inheriting the native\nrelay, which forwards again after the intro has already started."
+    },
+    {
+      "id": 897,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2TrapRelay",
+      "suppressInherited": [
+        "TrapRelay"
+      ],
+      "trapFlags": 1,
+      "controlDevice": [
+        896,
+        895,
+        894,
+        893,
+        892,
+        898,
+        1013
+      ],
+      "controlDeviceFrom": [
+        891,
+        1765,
+        1766
+      ],
+      "comment": "All three difficulty-specific plans lead to the original one-shot relay.\nKeep the existing voice response and objective links."
+    },
+    {
+      "id": 892,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=1:goal_visible_1",
+      "controlDeviceFrom": [
+        897
+      ]
+    },
+    {
+      "id": 893,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=1:goal_visible_2",
+      "controlDeviceFrom": [
+        897
+      ]
+    },
+    {
+      "id": 894,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=1:goal_visible_3",
+      "controlDeviceFrom": [
+        897
+      ]
+    },
+    {
+      "id": 895,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=1:goal_visible_4",
+      "controlDeviceFrom": [
+        897
+      ]
+    },
+    {
+      "id": 896,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=1:goal_visible_5",
+      "controlDeviceFrom": [
+        897
+      ]
+    },
+    {
+      "id": 898,
+      "slot": 0,
+      "original": "TrapRelay",
+      "replacement": "T2CompleteQuestGoal",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=1:goal_state_0",
+      "controlDeviceFrom": [
+        897
+      ],
+      "controlDevice": [],
+      "comment": "Complete the original learn-the-plans objective when the blueprint relay fires."
     }
   ]
 }

@@ -7,6 +7,19 @@ FINGERPRINT
     NAME 865 "LibSecretRoom"
 }
 
+// Keep the separate Hard mission restriction on killing an innocent.
++ObjProp 1338 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1337 "Scripts"
+{
+    "Script 0" "T2FailQuestGoal"
+    "Don't Inherit" TRUE
+}
+
 // Use the shared comparison for the Masks library reward.
 +ObjProp 932 "Scripts"
 {

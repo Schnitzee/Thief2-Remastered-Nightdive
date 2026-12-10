@@ -5,6 +5,20 @@ FINGERPRINT
     QVAR T2origmis == 1
     NAME 813 "V_Door"
     NAME 993 "crime scene"
+    NAME 720 "StartingPoint"
+}
+
+// Preserve Framed's alarm failure on the active Hard or Expert objective.
++ObjProp 985 "Scripts"
+{
+    "Script 0" "T2FailQuestGoal"
+    "Don't Inherit" TRUE
+}
+
+// Restore the difficulty-specific casualty goal on the original victory object.
+ObjProp 720 "Scripts"
+{
+    "Script 1" "T2FramedCasualties"
 }
 
 // Keep the vault's original reset and decimal-digit operations.

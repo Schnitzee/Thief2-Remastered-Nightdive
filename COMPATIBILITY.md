@@ -2,6 +2,8 @@
 
 The optional custom HD texture pack passed a two-mission load and exit cycle on Vulkan (V3) with the 843 rebuilt terrain textures and stable sky resources. Original mission and script resources were preserved. See the [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) for scope and remaining verification.
 
+The separate expanded HD archive adds 745 models and their supporting files (V1). The table fit in Running Interference was checked visually in a fresh mission (V2). Other model placements, collision, animation and mission reloads still need a grouped runtime check. See [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
+
 ## Running Interference
 
 | Feature | Evidence |
@@ -15,8 +17,9 @@ The optional custom HD texture pack passed a two-mission load and exit cycle on 
 | Extraction and mission completion | Verified on Normal by a cleared-route playtest. The remaster recorded three objectives complete, zero kills, and the unlock of Shipping… and Receiving. |
 | Garrett's remaster script | `NDPlayer.OnBeginScript` verified on Garrett in the completed Normal run. |
 | Basement torch conversation | Verified by the player in a fresh Normal run after dousing the lit torch with a water arrow. |
-| Wall light switch and other controls | The authored wall switch now sends its pending state on joint halt (V1). The elevator, locker and display-case controls retain their original native levers and links. Manual frobs and visible lighting changes remain open. |
-| Expert knockout objective | The player's save recorded 14 knockouts with objective 6 still open. The V1 fix restores the original `>7:DrSKnockout` circuit and leaves inactive goals alone. Fresh Expert gameplay and an existing-save check remain open. |
+| Wall light switch and other controls | Directed `Toggle` messages on the bedroom switch moved the native lever and changed the linked lamp state in both directions (V2). Physical use and visible lighting changes remain open. |
+| Hidden speed potion | V1 restores the missing `FrobFind` behavior on potion 364, using native secret credit on a successful world frob. Real pickup and stats still need checking. |
+| Expert knockout objective | The restored `>7:DrSKnockout` circuit kept goal 6 open at seven and completed it at eight in the engine (V2). The player's Expert mission result records six completed objectives and 13 knockouts. Pre-patch save compatibility remains open. |
 | Training, fail cases, and remaining difficulty variants | Pending gameplay verification. |
 
 ## Shared library and security ports
@@ -39,6 +42,7 @@ Shipping's five-spice objective and Casing's Hard and Expert secret objectives a
 | `TrapFindSecret` | Normal Framed test opened the cave door through its original sconce, awarded one secret credit, cleared the hidden flag, and locked the one-shot trap. Closing the door preserved the credit. | The second Framed secret and save and load. |
 | `SlayFind` | V1 port uses the same engine secret service when an authored hidden object is destroyed. | Destruction, duplicate events, and carryover into Masks. |
 | `PlayerTally` and `Loadup` | V1 ports preserve the original inventory handoff for Trace the Courier → Trail of Blood and Precious Cargo → Kidnap. | Real transitions, stack counts, save and load. |
+| `LastMissionLoot` | V1 port restores the original purse logic in Ambush!, Trail of Blood, and Kidnap. | Nonzero and empty carryover through native mission transitions, pickup and loot credit, and Trail of Blood's bonus totals. |
 | `SubDoorJoints` | Two Precious Cargo hatches on Normal opened with reversed joints and closed with forward joints through their original native door handlers. | Manual hatch use, the other hatch variants, and submarine boarding. |
 | `SecurityDoor` and `InstantiateSuspicious` | V1 ports restore per-object suspicious flags using the original assignments and native door state messages. | Both starting orientations, normal door use, guard response, and save/load. |
 | `DoubleButton` | V1 port covers 65 original dual-joint switches, including the four Precious Cargo hatch controls. | Player and projectile input, both joint positions, linked outputs, and save/load. |
@@ -85,3 +89,9 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 | Sabotage at Soulforge | `miss16.mis` | Karras's four opening clips played once in a fresh Normal run and matched the game audio capture (V3). Directed Normal tests (V2) verified the beacon recipes and installation, the five-antenna threshold and reversal, HIPStage0 refill and cap, both voice delays, sermon donor assignment, and the five flame controls. The original conveyor fed a physical ingredient into the bellows and the recipe produced HIPStage1. Other machine slots, natural refills and installation, other difficulties, and extraction remain open. |
 
 Precious Cargo's boarding, scripture and captain's log receivers and Kidnap's scripture, Cavador room and Lost City exit receivers passed the original-database attachment checks (V1). Group manual testing with the Precious Cargo to Kidnap transition. See [the progression relays](EXPERIMENTS.md#precious-cargo-and-kidnap-progression-relays).
+
+Framed's casualty tracker is implemented (V1). The original limits are five on Normal, two on Hard, and zero on Expert. The native victory script still handles mission failure. Check real knockout, kill attribution, finishing a knocked-out guard, and save/load in the remaster.
+
+Framed's Hard and Expert alarm restriction and the Hard innocent casualty restrictions in Trace the Courier and Masks use their original alarm and statistic links through the shared failure receiver (V1). Natural alarms, kill attribution, and save/load remain open.
+
+Soulforge's blueprint circuit closes the plans objective and reveals the five follow-up goals through the authored one-shot relay (V1). Verify actual reading on each difficulty, the voice response, and rereads after loading a save.

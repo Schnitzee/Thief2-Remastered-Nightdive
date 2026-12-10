@@ -38,6 +38,8 @@ FINGERPRINT
 {
     "Script 0" "T2SetQuestDigits"
     "Don't Inherit" TRUE
+}
+
 // Life of the Party - prevent fog washing out the night sky.
 
 TagBlock "SKYOBJVAR"

@@ -1,4 +1,12 @@
 {
+  "LastMissionLoot": {
+    "status": "port-implemented",
+    "verification": "V1. Original purses 254, 1568 and 858 receive the carried total on Difficulty in Ambush!, Trail of Blood and Kidnap. Empty carryover removes the original purse. Real campaign transitions remain open."
+  },
+  "SpecialGoals": {
+    "status": "port-implemented",
+    "verification": "V1 for Framed only. The scoped replacement on start marker 720 combines DrSKnockout with attributed deaths that have no prior knockout marker and fails the active casualty goal beyond its authored limit. Casing uses a different script of the same name."
+  },
   "PickPocketGoalScript": {
     "status": "port-verified",
     "verification": "TC-04 V2. The port kept the original Expert goal open at five staged native successes, completed it at six, and failed it when too few eligible pockets remained. Manual pickpocketing and the full mission remain open."

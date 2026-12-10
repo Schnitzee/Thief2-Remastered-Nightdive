@@ -4,6 +4,16 @@
 
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
+Framed's start marker retains native victory handling and now has a scoped casualty tracker (V1). Verify real knockouts, attributed kills, a kill after a knockout, and save/load on the authored difficulty variants.
+
+The same batch restores the authored alarm failure on Hard and Expert in Framed and the Hard innocent casualty rules in Trace the Courier and Masks (V1). Include inactive difficulty controls in the grouped runtime check.
+
+Ambush!, Trail of Blood, and Kidnap have the shared `LastMissionLoot` implementation (V1). Check the three original purses after real transitions, including an empty carryover and Trail of Blood's separate bonus goal adjustment.
+
+Soulforge's three original blueprint readers retain their inputs and difficulty assignments. Relay 897 now uses the checked compatibility handlers to complete the plans goal and reveal objectives 1 through 5 (V1). Group physical reading, the original voice reply, and the opening manufacturing chain in one runtime test.
+
+Campaign-only deployment `20261210-052743-e3f8e5ba` applies the seven files through `6d5f94f` from `.local/objective-circuits-6d5f94f`. All installed hashes match the checked sources. The deployment retained the active HD pack selection and used no diagnostic payload. Runtime verification of this batch remains pending.
+
 The local campaign now selects the compatible archive at `mods/thief2_hd.kpf`, installed manually by the user. It retains 843 custom terrain textures and the stable sky resources. Running Interference → title → Ambush! → title → quit passed on Vulkan (V3) with the byte-identical campaign-local copy. The tested binary is published as `thief2_hd.kpf` through Git LFS with redistribution permission. The [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) records the original access violation, reproducible build and rollback.
 
 `tools/Build-Release.ps1` packages the current Git commit's campaign payload and installer with the full HD pack. Players extract the ZIP and run `Install-Thief2.cmd`. Setup uses the existing original-game importer and deployment receipt scripts, and repeat installations retain the existing campaign.
@@ -12,7 +22,7 @@ Casing and Masks completed two directed Normal transitions (V2). Casing's origin
 
 Running Interference is complete on Normal in the remaster. The cleared-route playtest recorded all three objectives, zero kills, and five knockouts. The remaster unlocked Shipping… and Receiving as the next mission. The trace captured the whistle range, the original route, the door picking and conversation, and all three actors reaching extraction. The player also verified the restored basement guard conversation in a fresh run.
 
-Running Interference's Expert quicksave showed the birdcall, rescue and loot goals satisfied, 14 native knockouts and the knockout goal still open. The V1 patch reconnects the authored eight-knockout test and goal receiver. Test a fresh Expert game through extraction, and check whether a save created before the patch picks up the new attachments.
+Running Interference's authored knockout objective stayed open at seven and completed at eight during a directed Expert run (V2). The player's Expert mission record now reports six completed objectives, 13 knockouts and zero kills. Check whether a save created before the patch picks up the new attachments.
 
 The V1 difficulty batch also restores Shipping's fifth-spice objective and Casing's Hard and Expert secret totals and Expert automap objective. Group those checks with the existing mission routes before raising their verification status.
 
@@ -20,7 +30,11 @@ Precious Cargo and Kidnap now use the shared quest setter on their original read
 
 The V1 dual-joint switch follow-up waits for the authored halt and sends the pending state on the original link. In Running Interference, switch 440 controls electric light 236. Include it, the elevator switch pair, the locker lever and the display-case lever in the next physical input check.
 
-Campaign-only deployment `20261210-033411-4cf1adea` contains the eight checked files from the Expert objective and switch batch through `8c3fc7c`. All deployed hashes match the repository. The first grouped gameplay check should cover Running Interference's existing Expert quicksave and a fresh start, then Shipping's spice and Casing's secret and mapping goals. The JSON campaign audit now lists original goal fields, difficulty ranges, quest directives and their linked objects. Framed's module-specific casualty check remains a separate progression and failure-rules investigation.
+The bedroom switch uses native `StdLever` with a scoped adapter for its opposed joint. Directed toggles verified native movement and a linked light state change in both directions (V2). Running Interference's hidden speed potion also has native secret credit through the new `FrobFind` port (V1). Campaign-only receipt `20261210-042300-2198881f` deploys both changes. Check both manually. The shared HD model candidate list is recorded in [EXPERIMENTS.md](EXPERIMENTS.md#shared-hd-model-candidates).
+
+The selected local pack is `.local/hd-models/thief2_hd_expanded_fitted.kpf`. Campaign-only deployment `20261210-045704-e2d51fcd` selects the campaign-local copy, which includes the expanded model set and the Running Interference folding table fit confirmed in-engine (V2). The other added models still need a grouped visual and mission-reload check. The manifest and rebuild command are in [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
+
+Campaign-only deployment `20261210-033411-4cf1adea` contains the eight checked files from the Expert objective and switch batch through `8c3fc7c`. The first grouped gameplay check should cover Running Interference's existing Expert quicksave and a fresh start, then Shipping's spice and Casing's secret and mapping goals. The JSON campaign audit lists original goal fields, difficulty ranges, quest directives and their linked objects.
 
 The campaign uses the verified Running Interference DML and Squirrel port, the shared object scripts, and `gamesys.dml`. The gamesys DML moves Garrett's fourth script to a donor so the remaster can attach `NDPlayer`.
 

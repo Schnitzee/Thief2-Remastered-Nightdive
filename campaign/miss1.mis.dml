@@ -8,6 +8,7 @@ FINGERPRINT
     NAME 103 "TheGrounds"
     NAME 163 "KnockoutsTrigger"
     NAME 164 "KnockoutsTrap"
+    NAME -2214 "VicLightSwitch"
 }
 
 #script "squirrel"
@@ -61,4 +62,12 @@ ObjProp 163 "Scripts"
 ObjProp 164 "Scripts"
 {
     "Script 0" "T2CompleteQuestGoal"
+}
+
+// The bedroom light switch uses the native primary joint and original light link.
++ObjProp 440 "Scripts"
+{
+    "Script 0" "StdLever"
+    "Script 1" "T2RILightSwitchJoint"
+    "Don't Inherit" TRUE
 }

@@ -11,6 +11,19 @@ FINGERPRINT
     NAME 1346 "QVTrigPocketsToBePicked"
 }
 
+// Track the original Hard restriction on killing an innocent.
++ObjProp 737 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 738 "Scripts"
+{
+    "Script 0" "T2FailQuestGoal"
+    "Don't Inherit" TRUE
+}
+
 // Restore the letter's inventory use, placement and tracking.
 ObjProp 735 "Scripts"
 {

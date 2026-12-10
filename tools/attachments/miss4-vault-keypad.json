@@ -13,10 +13,35 @@
       {
         "id": 993,
         "name": "crime scene"
+      },
+      {
+        "id": 720,
+        "name": "StartingPoint"
       }
     ]
   },
   "slots": [
+    {
+      "id": 985,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2FailQuestGoal",
+      "suppressInherited": [
+        "TrapSetQVar"
+      ],
+      "trapQuest": "=3:goal_state_0",
+      "controlDeviceFrom": [
+        775
+      ],
+      "comment": "Preserve Framed's alarm failure on the active Hard or Expert objective."
+    },
+    {
+      "id": 720,
+      "slot": 1,
+      "original": "SpecialGoals",
+      "replacement": "T2FramedCasualties",
+      "comment": "Restore the difficulty-specific casualty goal on the original victory object."
+    },
     {
       "id": 340,
       "slot": 0,
