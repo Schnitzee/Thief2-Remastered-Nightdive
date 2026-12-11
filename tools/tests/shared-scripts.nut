@@ -34,6 +34,7 @@ lockedCultivatorGoal <- false;
 jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
 outputs <- [];
 blueprintTargets <- [];
+antennaLinks <- [];
 terrainChanges <- [];
 contacts <- [];
 visited <- [];
@@ -101,6 +102,8 @@ Link <- {
     GetAll = function(relation, obj, destination = null) {
         if (relation == "Route")
             return [133];
+        if (relation == "~ControlDevice")
+            return antennaLinks;
         return relation == "ScriptParams" && obj == destination ? ["1:0", "1:11", "1:x"] : [];
     }
 };
@@ -331,29 +334,66 @@ spiceCounter.OnTurnOff();
 assert(Quest.Get("goal_state_3") == 1 && Quest.Get("spice_count") == 417);
 outputs.clear();
 
-local plans = T2TrapRelay();
-plans.self = 897;
+dofile("campaign/sq_scripts/t2_miss16.nut");
+local antenna = AntennaManager();
+antenna.input = { starting = true };
 trapFlags[897] <- 1;
-Quest.Set("goal_visible_0", 1);
-Quest.Set("goal_state_0", 0);
+Quest.Set("num_antenna_norm", 5);
+Quest.Set("num_antenna_hard", 6);
+Quest.Set("num_antenna_exp", 7);
 for (local goal = 1; goal <= 5; ++goal)
 {
-    local reader = T2SetQuestDigits();
+    local reader = goal < 3 ? T2SetQuestDigits() : T2RevealQuestGoal();
     reader.self = 891 + goal;
     questExpressions[reader.self] <- "=1:goal_visible_" + goal;
-    Quest.Set("goal_visible_" + goal, 0);
     blueprintTargets.append(reader);
+    if (goal >= 3)
+    {
+        Quest.Set("goal_min_diff_" + goal, goal - 3);
+        Quest.Set("goal_max_diff_" + goal, goal - 3);
+    }
 }
 local blueprintGoal = T2CompleteQuestGoal();
 blueprintGoal.self = 898;
 questExpressions[898] <- "=1:goal_state_0";
 blueprintTargets.append(blueprintGoal);
-plans.OnTurnOn();
-assert(Quest.Get("goal_state_0") == 1 && locked);
-for (local goal = 1; goal <= 5; ++goal)
-    assert(Quest.Get("goal_visible_" + goal) == 1);
-plans.OnTurnOn();
-assert(outputs.len() == 1, "Re-reading the plans must not replay the original one-shot outputs.");
+for (local difficulty = 0; difficulty <= 2; ++difficulty)
+{
+    local current = 3 + difficulty;
+    Quest.Set("difficulty", difficulty);
+    Quest.Set("goal_visible_0", 1);
+    Quest.Set("goal_state_0", 0);
+    for (local goal = 1; goal <= 5; ++goal)
+    {
+        Quest.Set("goal_visible_" + goal, 0);
+        Quest.Set("goal_state_" + goal, goal >= 3 && goal != current ? 1 : 0);
+    }
+    antenna.OnSim();
+    locked = false;
+    outputs.clear();
+    local plans = T2TrapRelay();
+    plans.self = 897;
+    plans.OnTurnOn();
+    assert(Quest.Get("goal_state_0") == 1 && locked);
+    for (local goal = 1; goal <= 5; ++goal)
+        assert(Quest.Get("goal_visible_" + goal) == (goal <= 2 || goal == current ? 1 : 0));
+    plans.OnTurnOn();
+    assert(outputs.len() == 1, "Re-reading the plans must not replay the original one-shot outputs.");
+
+    jointState.AnimS = 0;
+    antennaLinks.resize(4 + difficulty, 765);
+    antenna.OnTurnOn();
+    assert(Quest.Get("goal_state_" + current) == 0);
+    antennaLinks.append(766);
+    antenna.OnTurnOn();
+    assert(Quest.Get("goal_state_" + current) == 1);
+    antennaLinks.pop();
+    antenna.OnTurnOff();
+    assert(Quest.Get("goal_state_" + current) == 0);
+    for (local goal = 3; goal <= 5; ++goal)
+        if (goal != current)
+            assert(Quest.Get("goal_state_" + goal) == 2, "Other antenna variants must stay disabled.");
+}
 locked = false;
 outputs.clear();
 

@@ -98,4 +98,4 @@ Framed's casualty tracker is implemented (V1). The original limits are five on N
 
 Framed's Hard and Expert alarm restriction and the Hard innocent casualty restrictions in Trace the Courier and Masks use their original alarm and statistic links through the shared failure receiver (V1). Natural alarms, kill attribution, and save/load remain open.
 
-Soulforge's blueprint circuit closes the plans objective and reveals the five follow-up goals through the authored one-shot relay (V1). Verify actual reading on each difficulty, the voice response, and rereads after loading a save.
+Soulforge's blueprint circuit closes the plans objective and reveals manufacturing, installation, and only the selected difficulty's antenna goal through the authored one-shot relay (V1). The headless tests verify five, six and seven active switches and the switch-off reversal. Verify physical reading, lever use, the voice response, and save/load.

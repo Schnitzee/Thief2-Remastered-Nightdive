@@ -14,7 +14,7 @@ The same batch restores the authored alarm failure on Hard and Expert in Framed 
 
 Ambush!, Trail of Blood, and Kidnap have the shared `LastMissionLoot` implementation (V1). Check the three original purses after real transitions, including an empty carryover and Trail of Blood's separate bonus goal adjustment.
 
-Soulforge's three original blueprint readers retain their inputs and difficulty assignments. Relay 897 now uses the checked compatibility handlers to complete the plans goal and reveal objectives 1 through 5 (V1). Group physical reading, the original voice reply, and the opening manufacturing chain in one runtime test.
+Soulforge's three original blueprint readers retain their inputs and difficulty assignments. Clean deployment `20261211-081839-c2a4f201` restricts the reveal and switch tracking to the authored antenna goal for the selected difficulty (V1). The mocks exercise Normal, Hard and Expert through the original five-, six- and seven-switch thresholds. Group physical reading, the original voice reply, the opening manufacturing chain, and save/load while switches are active in the runtime check.
 
 Campaign-only deployment `20261210-052743-e3f8e5ba` applies the seven files through `6d5f94f` from `.local/objective-circuits-6d5f94f`. All installed hashes match the checked sources. The deployment retained the active HD pack selection and used no diagnostic payload. Runtime verification of this batch remains pending.
 

@@ -74,7 +74,7 @@
       "id": 894,
       "slot": 0,
       "original": null,
-      "replacement": "T2SetQuestDigits",
+      "replacement": "T2RevealQuestGoal",
       "suppressInherited": [
         "TrapSetQVar"
       ],
@@ -87,7 +87,7 @@
       "id": 895,
       "slot": 0,
       "original": null,
-      "replacement": "T2SetQuestDigits",
+      "replacement": "T2RevealQuestGoal",
       "suppressInherited": [
         "TrapSetQVar"
       ],
@@ -100,7 +100,7 @@
       "id": 896,
       "slot": 0,
       "original": null,
-      "replacement": "T2SetQuestDigits",
+      "replacement": "T2RevealQuestGoal",
       "suppressInherited": [
         "TrapSetQVar"
       ],
