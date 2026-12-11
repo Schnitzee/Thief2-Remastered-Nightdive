@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { readDatabase, readLinks, readProperties, readScriptHierarchy } from "./dark-db.mjs";
 import { renderScriptPatch } from "./render-script-patch.mjs";
 
 const campaign = process.argv[2];
@@ -57,6 +59,32 @@ const courier = JSON.parse(readFileSync(new URL("./attachments/miss8-courier-not
 const courierPatch = readFileSync(new URL("../campaign/miss8.mis.dml", import.meta.url), "utf8");
 assert.equal(renderScriptPatch(campaign, courier), courierPatch.replaceAll("\r\n", "\n"));
 
+const rubies = JSON.parse(readFileSync(new URL("./attachments/miss10-ruby-eyes.json", import.meta.url), "utf8"));
+const trailPatch = readFileSync(new URL("../campaign/miss10.mis.dml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
+assert.ok(trailPatch.startsWith(renderScriptPatch(campaign, rubies) + "\n"));
+const trail = readDatabase(join(campaign, rubies.database));
+const trailGamesys = readDatabase(join(campaign, "dark.gam"));
+const rubyDonor = rubies.fingerprint.names.find(({ name }) => name === "RubyEye").id;
+const trailScripts = readScriptHierarchy(trail, trailGamesys);
+const rubyKeys = [...readProperties(trail.get("P$KeySrc"))].filter(([id]) => trailScripts.parents.get(id)?.includes(rubyDonor));
+assert.deepEqual(rubies.slots.map(({ id }) => id), rubyKeys.map(([id]) => id).sort((a, b) => a - b));
+for (const { id } of rubies.slots)
+  assert.deepEqual(trailScripts.trace(id).map(({ name }) => name), ["StdKey"]);
+const removedByDifficulty = new Map(readProperties(trail.get("P$DiffDestr")));
+for (const [difficulty, expected] of [[0, [487, 696]], [1, [868, 894]], [2, [937, 938]]]) {
+  const active = rubyKeys.filter(([id]) => !(removedByDifficulty.get(id).readUInt32LE() & (1 << difficulty)));
+  assert.deepEqual(active.map(([id]) => id).sort((a, b) => a - b), expected);
+  assert.deepEqual(active.map(([, key]) => [...key.subarray(0, 5)]), [[1, 1, 0, 0, 0], [1, 1, 0, 0, 0]]);
+}
+const sockets = [...readProperties(trail.get("P$KeyDst"))];
+assert.deepEqual(sockets.map(([id]) => id).sort((a, b) => a - b), [364, 365]);
+for (const [id, key] of sockets) {
+  assert.deepEqual([...key], [0, 1, 0, 0, 0, 1]);
+  assert.equal(trailScripts.trace(id)[0].name, "TransformLock");
+  assert.deepEqual(readLinks(trail, "Lock").filter(({ destination }) => destination === id)
+    .map(({ source }) => source).sort((a, b) => a - b), [103, 719]);
+}
+
 const recordings = JSON.parse(readFileSync(new URL("./attachments/miss11-recording-goal.json", import.meta.url), "utf8"));
 const recordingPatch = readFileSync(new URL("../campaign/miss11.mis.dml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
 assert.ok(recordingPatch.startsWith(renderScriptPatch(campaign, recordings) + "\n"),
@@ -77,4 +105,4 @@ for (const [mission, name] of [[14, "cargo"], [15, "kidnap"]]) {
   assert.throws(() => renderScriptPatch(campaign, otherReader), /ControlDevice sources mismatch/);
 }
 
-console.log("Verified eleven campaign attachment manifests and nine rejection cases.");
+console.log("Verified twelve campaign attachment manifests, Trail of Blood difficulty fixtures, and nine rejection cases.");

@@ -4,6 +4,8 @@
 
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
+Track campaign parity cases in [THIEF2-PARITY-BACKLOG.md](THIEF2-PARITY-BACKLOG.md). Trail of Blood's six original ruby placements preserve `StdKey` and now consume only the held stone used to unlock an empty eye. The first Normal socket and its save/reload passed a staged check (V2). Clean deployment `20261211-090912-cf04489a` contains the two production files. Verify the second insertion and transit, then test Hard and Expert and old checkpoints. See the [ruby evidence](EXPERIMENTS.md#trail-of-blood-phantoms-and-skull-portal).
+
 Masks now has its original goal text at the remaster's language-neutral path and a startup fallback that fills the missing Cultivator discovery state. The text-only deployment `20261211-080644-b6eddfd1` restored the first briefing objective (V2). Campaign deployment `20261211-081233-50bce861` adds the headlessly tested state and reveal changes (V1). Retest the full briefing and in-game list, including the letter read and unread paths and an existing Masks save. [Masks objective evidence](EXPERIMENTS.md#masks-objective-display-and-initialization)
 
 Eavesdropping deployment `20261211-081626-e542badb` adds the native `VictoryCheck` handler alongside `ListenClosely` on the original `PlayerFactory` start (V1). Batch a runtime check of its authored loot, wax, key, and exit objectives. [Eavesdropping victory handler](EXPERIMENTS.md#eavesdropping-victory-handler)
@@ -196,7 +198,7 @@ Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Use th
 
 - Prioritize progression-critical interactions in [COMPATIBILITY.md](COMPATIBILITY.md), including the unfinished Soulforge chain and courier handoff. Then verify scouting orb recovery and a second throw, positive damage return, the activation flash, and save and restore of the camera state.
 - Verify the full Eavesdropping audio sequence, alternate listening room, other location variants, manual wax tools, and save/load. In Life of the Party, confirm the remaining five recordings and the final objective transition.
-- Revisit used ruby removal in Trail of Blood separately. Inspect the remaster's frob event delivery and which native key behaviors can be reused before replacing any shared key handling.
+- Finish the ruby checks on Normal, Hard and Expert, including both insertion orders and checkpoints made before the new attachment. Leave the original socket locks and native reusable keys in place.
 - Verify Running Interference on Hard and Expert. Check tutorial cues and save and restore during the escort.
 - Check the scope of the base achievement patch. The Garrett script-slot adjustment was verified in the completed Normal run.
 - Verify manual keypad and gear use in Shipping… and Receiving and manual keypad and key use in Framed. Check natural Framed and bank security response on fresh runs. Preserve campaign order for mission completion and difficulty checks.

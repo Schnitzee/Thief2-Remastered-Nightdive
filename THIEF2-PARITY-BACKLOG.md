@@ -1,0 +1,285 @@
+# Thief II Remastered — original-game parity backlog
+
+**Reviewed baseline:** `Schnitzee/Thief2-Remastered-Nightdive`, `main` at `2d45cc8d77d28e47e3ca7dd9e06508649c3f4e89` (merge PR #21, December 11, 2026). `codex/development` was at `1a029e0182f5651c073bdd0fe61af6fafc2f60ff` at review time. Refresh these refs before starting; do not reset newer work.
+
+**Objective:** every original Thief II mission, difficulty, interaction, conversation, AI behavior, item, objective, and campaign transition should function as in the original game, while retaining compatible remastered rendering. This is a living validation backlog, not a claim that every listed feature is currently broken. The original installed game and original mission/gamesys resources are the behavioral oracle. Items labeled as additional parity audits are proposed coverage, not diagnosed defects.
+
+## 0. Operating instructions for Codex
+
+- Follow `AGENTS.md`. Work under `F:\Thief2-Remastered-Compatibility`; keep diagnostics, extracted proprietary resources, test profiles and evidence under `.local/`. Use the original game and Remastered installs as read-only inputs except for approved, backed-up deployment targets. Do not change the ordinary player profile or unrelated campaigns. Reconcile the existing HD deployment path with the project's documented backup/rollback policy.
+- Continue on `codex/development`, sync with current `main` without losing outstanding work, make small coherent commits, and push checked batches. Keep `HANDOFF.md`, `EXPERIMENTS.md`, `COMPATIBILITY.md` and `tools/script-dispositions.json` aligned. Do not publish diagnostic payloads, original mission/media files or other proprietary resources without authorization.
+- Preserve original mission databases, AI routes, difficulty and quest semantics; prefer narrowly scoped campaign-local DML and Squirrel ports. A matching native class name is not proof of equivalent behavior. Do not add shortcut completion triggers, force quest flags, remove guards or change routes in production to work around a broken interaction. Do not replace art or gameplay to hide a defect.
+- Evidence grades (existing project convention): V1 static/headless; V2 directed engine checks; V3 natural player/AI interactions; V4 complete playthrough. A diagnostic completion is not a natural playthrough. Keep negative/edge cases and save/load results separate. Use the weakest applicable grade until the required evidence exists.
+- For each item record ID, original reference (mission, difficulty, object IDs, original class and link data), expected behavior, actual behavior, evidence paths, branch/commit, test environment, status, and remaining variants. Mark `not started`, `blocked`, `failed`, `V1`, `V2`, `V3`, or `V4` as appropriate. Do not declare parity from silence in logs or a successful mission load. If manual input cannot be performed, produce a precise player checklist and leave that item pending.
+- Priorities: **P0** progression blockers and crashes; **P1** difficulty, shared systems, fidelity of mission events; **P2** presentation, noncritical interactions, and expanded regression. Test dependencies in batches, but do not combine unrelated fixes without being able to isolate regressions.
+
+## 1. Establish and expand the verification infrastructure
+
+- [ ] **INF-01 (P0)** Capture source commit, installed original and remaster versions, original mission/gamesys hashes, active KPF hash, renderer, settings, save provenance, and actual deployed DML/script hashes. Compare each with the intended build. Start from fresh missions as well as preserved workspace saves.
+- [ ] **INF-02 (P0)** Re-run the existing static campaign audit against both installed games. Enumerate script modules/classes, effective inherited slots, metaproperties, object IDs, link directions/data, timing, flags and difficulty. Reconcile with `tools/script-dispositions.json`, including classes missing from that registry. Inventory mission-local same-name classes separately (e.g. `SpecialGoals`).
+- [ ] **INF-03 (P0)** Build a machine-readable original objective matrix for all 15 missions and three difficulties: goal text, visibility, initial/active/reversed/optional/bonus status, prerequisite and retirement links, thresholds, failure rules, victory and extraction. Compare against remaster data and runtime journal; do not infer goals from walkthroughs when original data is available.
+- [ ] **INF-04 (P1)** Inventory every authored conversation, ambient/one-shot schema, Victrola, read-aloud line, room/OBB trigger, key, lock, secret, quest device, and script-controlled interactable. Give each a test ID, difficulty scope and expected result. Inspect runtime-only object creation as well as static placements.
+- [ ] **INF-05 (P1)** Run the checked-in Squirrel compiler/headless tests, attachment checks and applicable trace assertions. Expand assertions for inheritance, flag combinations, duplicate messages, timer cancellation, persistence and negative cases. Use real original fixtures for object IDs and values. A mocked service call does not prove the engine service works.
+- [ ] **INF-06 (P1)** Compare original vs remaster using matching difficulty, equivalent inventory, equivalent trigger sequence and deterministic random choice where possible. Record natural random branches too. Capture audio, state before/after, screenshots or video, and engine logs. Keep temporary probes out of clean installs.
+- [ ] **INF-07 (P0)** Establish a smoke suite for clean import, updated import, rollback, startup, restart, quit, two or more different missions in one process, campaign switching, save/reload and crash-log timestamps. Run after each substantive batch.
+
+Existing commands (from `HANDOFF.md`; run in PowerShell 7 at the repo root):
+
+```powershell
+$game = 'F:\Steam\steamapps\common\Thief The Dark Project Remastered'
+$original = 'F:\Steam\steamapps\common\thief_2'
+$fm = Join-Path $game 'fms\Thief2'
+New-Item -ItemType Directory -Path .local/validation -Force | Out-Null
+node tools/audit-campaign.mjs $fm $game --original $original --json |
+    Set-Content -LiteralPath .local/validation/campaign-inventory.json
+node tools/test-script-attachments.mjs $fm
+./tools/Test-SquirrelCompat.ps1 -Compiler ./.local/squirrel/build/sq.exe
+./scripts/Start-Playtest.ps1 -GamePath $game -Trace
+```
+
+Check script arguments against current source before using. Reuse `tools/render-script-patch.mjs`, `tools/dark-db.mjs`, `tools/scenarios/`, `tools/attachments/`, `tools/test-compat-results.mjs`, and `tools/test-security-traces.mjs` rather than creating parallel test systems. The existing trace checker expects the appropriate recorded log inputs; it is not a universal gameplay checker.
+
+## 2. P0 progression blockers and newest unverified fixes
+
+These are the first engineering batches to execute, then close the detailed mission cases in section 4.
+
+- [ ] **CORE-01 — Trace the Courier → Trail of Blood:** prove Mosley's complete original route, letter release, Pagan pickup, cemetery pause and ambush, retreat/fade and actual portal transition without forcing the success path. The current letter chain is an unverified draft; prior staged attempts failed on detection. Check both failure and success paths.
+- [ ] **CORE-02 — Trail of Blood ruby consumption:** used rubies remain in inventory despite unlocking sockets. Trace actual native tool frob and key event delivery; compare original consumption semantics. Keep the already-working socket model transitions and two-ruby lock, block duplicate use, and avoid altering every key globally. Test zero/one/two rubies, both insertion orders and save/load.
+  - **V2, first Normal socket and reload.** The original difficulty pairs are 487/696, 868/894, and 937/938. The mission patch attaches a consumption observer to those objects and leaves `StdKey`, `TransformLock`, and the original `Lock` links to 103 and 719 in charge. Actual use input after staging consumed 487 and unlocked 364 while 696 stayed held and the portal stayed locked. Resaving after a fresh process loaded the one-ruby checkpoint preserved the inventory and both socket states. All six attachments passed V1 checks. Clean deployment receipt `20261211-090912-cf04489a`. See [Trail of Blood evidence](EXPERIMENTS.md#trail-of-blood-phantoms-and-skull-portal).
+- [ ] **CORE-03 — Soulforge complete manufacturing and exit:** prove all five original beacon stages through physical input/conveyor/contact, not just directed messages; include gauge/node, rolling/sealing pairs, fusing and correct socket, original replenish behavior, active antenna threshold for each difficulty, reversal and final extraction.
+- [ ] **CORE-04 — Masks startup and progression:** latest V1 initialization and difficulty fixes plus V2 text fix must survive fresh starts and old saves. Verify all briefing and in-game goals, letter read/unread, Cultivator discovery/reveal, authored mask requirements, pickup and extraction. Compare Casing carryover.
+- [ ] **CORE-05 — Eavesdropping victory:** latest V1 restoration of native `VictoryCheck` alongside `ListenClosely`; play a full natural mission through loot, genuine wax, key return, and original exit; test reversed objectives and decoy wax.
+- [ ] **CORE-06 — Bank Hall of Records:** newest V1 completion/retirement receivers; exercise both book/recording orders and independent vault, cylinder and exit objectives. Do not let an optional clue gate victory incorrectly.
+- [ ] **CORE-07 — Precious Cargo → Kidnap:** newly restored V1 reading, boarding, Cavador and extraction receivers; complete actual submarine boarding, transition, carryover, Cavador abduction and Lost City escape.
+- [ ] **CORE-08 — Failure and victory circuits:** validate Framed casualties (5/2/0 by difficulty), Hard/Expert alarm failure, Trace the Courier and Masks Hard innocent-casualty failure, Running Interference Expert knockout threshold, Shipping fifth spice, Casing secret/map goals, and Soulforge 5/6/7 antenna selection. Test inactive variants do not fail or prematurely complete missions.
+- [ ] **CORE-09 — Render stability:** reproduce the original shutdown/next-mission test and expand to all missions with current combined PNG object/mesh pack. Preserve the stable sky baseline; diagnose crashes before expanding assets. Prior DDS reader crashes and sky-replacement crash experiments are documented, not presumed solved on all machines.
+
+## 3. Shared engine and script-library parity
+
+### Player, inventory, tools, damage and physics
+
+- [ ] **SH-01 (P1)** Audit original carry/throw/drop/frob of bodies and props: conscious vs knocked-out vs dead, pickup limitations, collision, hiding bodies, placement on slopes/stairs, water, save/load while carrying; compare original AI discovery/reactions.
+- [ ] **SH-02 (P1)** Native weapon/tool inventory, blackjack directional/alert restrictions, sword damage, bow draw and arrow types; original ammo stack use, recoverability, water-arrow torch behavior, fire/rope/vine/moss/noisemaker/gas and other available tool effects. Audit source behavior rather than assuming every item is identical across games.
+- [ ] **SH-03 (P1)** Noisemaker and suspicious object responses; projectile stimuli, AI investigation/return, alarm interactions; compare timings and range. Test rope/vine attachments, climbing and retrieval where authored.
+- [ ] **SH-04 (P1)** Timed potions and powerups (speed, invisibility, breath and healing where present), activation, duration, stacking, expiry, audiovisual cues and save/load. Check player death, drowning and damage states.
+- [ ] **SH-05 (P1)** Scouting orb: already verified throw/settle/view/Attack return in directed testing; finish activation flash, moving vs settled speed gate, damage-triggered camera return, pickup/rethrow, inaccessible orb, multiple orbs and saved camera state. Mechanical eye zoom is player-verified; compare controls and limits with original.
+- [ ] **SH-06 (P1)** `PhysARContact`: Shipping cauldron and both Soulforge cauldrons deliver/remove correct stimuli on real contact and separation. Check repeated contacts and save/load.
+- [ ] **SH-07 (P1)** `NoticesPlayerBumps`: 32 authored AI across seven missions; natural repeated collisions, original one-second moderate alert floor, preservation of externally changed alert floors, restoration and persistence.
+- [ ] **SH-08 (P1)** Stats and rewards: loot credit, pickpockets, knockouts, kills, innocents, secrets, discovered map areas and mission results. Compare attribution of indirect kills, finishing unconscious AI and failed/aborted missions with original.
+- [ ] **SH-09 (P1)** `PlayerTally`, `Loadup`, `LastMissionLoot`, `FixLootGoal`: real Courier→Trail, Cargo→Kidnap and preceding Ambush transition; empty/nonempty inventories and loot, CombineType and stack counts, purse pickup/credit and Trail bonus goals; no duplicate loadout or loot on reload/restart. Verify read/unused mission carry variables persist only where authored.
+
+### Security and AI lifecycle
+
+- [ ] **SEC-01 (P1)** `CameraAlert`, `CameraAlert2`, `LobbyCamera`, `CameraKiller`: natural player sighting/occlusion, idle/alert models, output links, alert decay, disable/re-enable, destruction, timed alarm reset, different difficulties and saved alert state. Test real camera links in Framed, Bank, Soulforge and all other authored assignments.
+- [ ] **SEC-02 (P1)** `TurretAlert`: actual targeting and shots, sleep/wake, multiple cameras with overlapping alerts, delayed shutdown, loss of sight and save/load. Ensure alarm disable affects only linked devices.
+- [ ] **SEC-03 (P1)** `GuardSummoner`, `SummonableGuard`: real dispatch, arrival, routes, return to patrol, cleanup, cooldown and repeated alarms. `AIKillerWork`, `AIKillerLong`, `AIKillerHX`, `CameraKiller`: verify difficulty-specific randomized selection and linked cleanup without respawning on reload.
+- [ ] **SEC-04 (P1)** `BotStationManager`/`BotStationBot`: door opening, robot departure, arrival at authored markers, patrol handoff, alert release, obstruction, dead/missing bots and saved state.
+- [ ] **SEC-05 (P1)** `WorkerRobot`: both original search signals, 17-second search interval, high-alert camera deployment/interruption, recovery. `RobotSlayScript`: native slay on dead mode with positive HP, destruction effects and no repeated events. Compare combat, damage vulnerabilities and death behavior for original servants/combat bots and other robot variants.
+- [ ] **SEC-06 (P1)** `CleanUpAttack`, `NoPingBack`, `SlayHaltSpeech`, `Karras`: death/knockout, attack abort, correct donor/relay use, speech interruption, no stale or repeated links. Test actual actor-driven priest relay separately from camera-driven intercom.
+- [ ] **SEC-07 (P1, additional audit)** Original guard/civilian/creature patrol and alert semantics, sound/light perception, pursuit, investigation, combat, retreat, unconscious/dead body discovery, door suspicion, flee/help calls and conversations. Compare representative archetypes and each unique AI script assigned by the audit; include nonhuman enemies and mission-specific scripted overrides.
+
+### Locks, triggers, switches and objective devices
+
+- [ ] **DEV-01 (P1)** `StdDoor`, `StdKey`, `TransformLock`, `TrapDoorLock`, `DiffBasedKeyDst`, `DoorTranslator`: every distinct lock/door flag pattern, correct/wrong key or pick, locked state, transform and region masks, reusable vs consumed key, sound, persistence. Keep Ruby fix scoped.
+- [ ] **DEV-02 (P1)** `SecurityDoor`/`InstantiateSuspicious`: both starting orientations, native state messages, per-instance flags, guard reactions and save/load.
+- [ ] **DEV-03 (P1)** `DoubleButton` (65 authored instances), `StdLever`, scoped rotate/lever adapters: physical player frob and projectile input where authored, opposed joints, halt/end state, simultaneous input, linked results, both directions and save/load. Cover elevators, hatches, lights, lockers and case switches.
+- [ ] **DEV-04 (P1)** `NumberButton`, `Odometer`, `TrapRevert`: real frobs/projectiles, leading zeros, valid/invalid codes, digit roll, reset timing, feedback audio, authored targets and save/load. Include Soulforge's odometer as well as Shipping and Framed.
+- [ ] **DEV-05 (P1)** `TrapRelay`, `TrapSetQVar`, `TrigQVar`: enumerate every original flag/operator combination; prove inversion, once, reset, delay, lock, off/on, initialization, inactive difficulty and reversal as authored. Some native same-name implementations are known mismatches. Test scoped ports against unchanged original cases.
+- [ ] **DEV-06 (P1)** `TrigRoomObject`, `TrigRoomDeposit`, `TrigOBBPlayer`, `TrapTeleporter`: real room/bounds entry/exit, carried vs dropped objects, multiple occupants, locking conditions, destination/orientation and one-shot/retrigger behavior; ensure saved occupancy is correct.
+- [ ] **DEV-07 (P1)** `TrapFindSecret`, `SlayFind`, `FrobFind`, `TrackHid`: all authored discovery routes, duplicate prevention, negative cases, native secret count/hidden flag and Casing→Masks carryover. `SlayFind` assignments span ten missions.
+- [ ] **DEV-08 (P1)** `TrapTexture`: all 16 authored bank and mansion switches; on/off material paths, radius, polarity, lock/once state and persistence. `Instrument`: original environmental sounds on world/inventory frobs across five mission databases.
+- [ ] **DEV-09 (P1)** `VisitDecal` and native automap: Kidnap marker 786's 12 page-1 links, Casing Expert mapping, visited flags and persistence; compare original map notes, compass and location display.
+- [ ] **DEV-10 (P1)** `TrapNonFinalComplete`, `SpecialGoals`, `PickPocketGoalScript` and shared goal setters: real original thresholds, reverse/inactive/optional/bonus semantics, failure and victory precedence, no duplicate callbacks. Resolve remaining same-name mission-local behavior independently.
+- [ ] **DEV-11 (P2)** Investigate `TrolRoutePrinter` (Shipping patrol marker, unmatched class in documented experiment); determine whether it is debug-only or affects gameplay before implementing anything. `AICheatScript` is marked unused for ordinary play; keep excluded unless original behavior audit proves a production dependency.
+
+### Audio and narrative
+
+- [ ] **AUD-01 (P1)** Compare all original conversation trigger conditions, speaker positions, ordering, duration, subtitles/text where applicable, interruption, repeat eligibility and distance audibility. Inventory every conversation rather than only progression-critical ones. No forced playback that changes authored triggering.
+- [ ] **AUD-02 (P1)** `BroadcastSchemaListNoRep`, `LoudspeakerRelay`: complete no-repeat cycle, original ramble timer, attack and opening suppression, moving between speakers, simultaneous alarms and mid-clip save/load. Preserve already verified four-part Soulforge opening audio.
+- [ ] **AUD-03 (P1)** `TheRecording`, `Victrola`, `SoundGuy`, `ListenClosely`, `ConvJukebox`, voice-delay and letter handlers: natural world/inventory use, full untruncated playback, correct location/variant, callbacks, objective linkage, interruptions and save/load.
+- [ ] **AUD-04 (P2, additional audit)** Compare ambient room audio, footsteps on terrain, impact/frob sounds, alarm and machinery loops, music, speech propagation/occlusion and underwater audio. Track silent or incorrect schemas back to original sound data and native API semantics.
+
+## 4. Mission-by-mission acceptance checklist (original campaign order)
+
+All missions require fresh Normal, Hard and Expert completion in original order, original briefing/loadout/objectives and failure rules, loot/secret/stat accounting, original extraction and next mission unlock. Complete natural play (V4) separately from directed scenario tests. At least one mid-progression save/reload per mission plus each high-risk state; test difficulty-specific and random branches individually. Where an objective or event below is uncertain, verify against original source data first.
+
+### 01 — Running Interference (`miss1.mis`)
+Baseline: Normal completed; Expert result recorded with six goals/13 knockouts, threshold directed-tested. Preserve verified rescue and basement torch conversation.
+
+- [ ] **RI-01** Birdcall inventory activation, original sound and 75-unit range, out-of-range rejection, Basso inbound markers, lock-picking Jenivere's door, conversation, outbound escort and all required actors reaching extraction alive. Compare wrong-order inputs and blocked route; save before signal, at the door and during escort.
+- [ ] **RI-02** Tutorial cues and original basement water-arrow extinguish/guard conversation; no duplicate or premature speech. Real light switch and linked lamp, elevator switch pair, locker/display-case controls; both directions and physical activation.
+- [ ] **RI-03** Hidden speed potion 364 gives exactly one secret on pickup, stats persist; check all other authored secrets and difficulty goals. Expert knockout goal remains incomplete at seven and completes at eight naturally; compare collateral deaths and old-save handling.
+- [ ] **RI-04** Full natural Hard and Expert route and failure variants, then complete Normal regression.
+
+### 02 — Shipping… and Receiving (`miss2.mis`)
+Baseline: Expert label swap player-verified; gearbox, keypad and leading-zero circuit directed-tested on Normal.
+
+- [ ] **SR-01** Physical warehouse keypads, all authored codes including leading zero, incorrect entries, resets, doors, odometer wheel movement, sound and tutorial prompts. Verify other keypad instances, not only tested bay.
+- [ ] **SR-02** Metal gear pickup/use, gearbox model and gate, wrong item and repeated use; label swap and destination on Hard/Expert; label goal inactive on Normal as authored.
+- [ ] **SR-03** Fifth spice requirement, real pickup counts, all cargo/loot/mission goals, cauldron contact and scouting orb behavior; manual extraction across difficulties.
+
+### 03 — Framed (`miss4.mis`)
+Baseline: Normal directed evidence/keypad/key tests, cave sconce manually verified, first secret credit directed-verified. Latest casualty and alarm ports V1.
+
+- [ ] **FR-01** Both evidence deposits in exact original rooms, held vs dropped behavior, removing/replacing evidence reverses/restores goals, actual Mosley key pickup, records-room unlock and return to desk; wrong room/key and save/load.
+- [ ] **FR-02** Physical vault keypad (valid/invalid suffix, display, reset), vault door and camera disable/re-enable polarity; original alarm/camera/turret response during natural play.
+- [ ] **FR-03** Every torch sconce secret door, both directions and second secret credit, no duplicate awards. Original TimeToGo voice cue only when authored nonfinal goals satisfied; reversal if supported.
+- [ ] **FR-04** Casualties limit 5 Normal/2 Hard/0 Expert as original; actual kills/knockouts, attribution and kill after knockout; Hard/Expert alarm restriction, inactive Normal condition; failure and exit via native victory logic.
+
+### 04 — Ambush! (`miss5.mis`)
+Baseline: directed Normal route completed, not full natural coverage.
+
+- [ ] **AM-01** Original apartment discovery and objective reveals, physical coat-hook lever and hidden exit, Shalebridge key and gate, wrong key and locked gate behavior.
+- [ ] **AM-02** Real transition from Framed with zero/nonzero carried loot, purse credit, authored guard pursuit/conversations and extraction through original exit. Hard/Expert variants and original failure conditions.
+
+### 05 — Eavesdropping (`miss6.mis`)
+Baseline: bell/conversation player-verified, wax/key return directed; native victory restoration V1 on latest main.
+
+- [ ] **ED-01** Bell and full Karras/Truart conversation, alternate listening room, authored position/range and completion conditions, all random key location variants and audio cues.
+- [ ] **ED-02** Manual wax cube, genuine vs decoy key, putty knife, cutout, naming/containment/removal, delayed wax deletion; return genuine key to original room, reject wrong room/held key and verify reversal.
+- [ ] **ED-03** Native victory with all required loot/wax/key/exit conditions in all difficulties; save/load mid-conversation and during wax/key sequence.
+
+### 06 — First City Bank and Trust (`miss7.mis`)
+Baseline: directed Normal camera/startup/vault/recording checks; Hall of Records receiver latest V1.
+
+- [ ] **BK-01** Random difficulty-specific camera, worker-bot and patrol omission; real lobby camera destruction/reset, turret/security and guard arrival/recovery. Test original selection counts and dependencies.
+- [ ] **BK-02** Physical six-knob combinations (both valid patterns, mixed invalid), stable relay timing/cancellation, locking bar, actual vault/door/key use and save/load in both positions.
+- [ ] **BK-03** Genuine wax cylinder pickup and inventory recording, playback callback and simultaneous-use prevention; Hall of Records book/recording in both orders and objective retirement; original deposit box and loot/exit chain.
+- [ ] **BK-04** Original 60-frob and eight-hour fallback (`FrobTracker`/`IveBeenFrobbed`), timing and reset without changing production timers; `TrapTexture` assignments and natural mission completion on all difficulties.
+
+### 07 — Blackmail (`miss9.mis`)
+Baseline: directed Normal room and evidence sequence V2.
+
+- [ ] **BL-01** Manual discovery room, original guard conversation, retire confrontation goal and reveal evidence; bedroom entry and genuine evidence pickup through natural controls.
+- [ ] **BL-02** Original loadout recording, loot/other difficulty objectives, independent extraction and save/reload before/after discovery. Check premature pickup/reversed order against original rather than forcing expected story state.
+
+### 08 — Trace the Courier (`miss8.mis`)
+Baseline: staged detection failure and Expert pickpocket threshold verified; successful original handoff remains unverified.
+
+- [ ] **TC-01** Follow Mosley naturally from start to original stakeout/route traps; lookback, distance, detection before and after release, correct failure timing and quest state.
+- [ ] **TC-02** Letter drop/protection, Pagan pickup, wrong/premature pickup and reading, original ambush, pause-marker watch, retreat, cemetery and portal fade/transition; test save/load before drop, after pickup and during pursuit.
+- [ ] **TC-03** Six real Expert pickpockets, five vs six and impossible target failure; Hard innocent casualty restriction; natural inventory/loot handoff to Trail of Blood with no duplicate supplies.
+
+### 09 — Trail of Blood (`miss10.mis`)
+Baseline: phantoms, socket insertion and two-ruby portal player-verified; rubies remain unconsumed.
+
+- [ ] **TB-01** All six phantom conversations, correct visibility/50% fade where authored, actor restoration, room triggers, audio and one-shot behavior. Test all original ghost encounters and Maw eyeball plants.
+- [ ] **TB-02** Both ruby sockets, model/lock change, actual consumed rubies, original 0/1/2-ruby portal gate and destination; save/load between insertions and after transit.
+  - Follow CORE-02 for consumption evidence. The original native teleporter reached the Maw in prior V2 testing after both sockets unlocked. The latest Normal consumption candidate must repeat the second insertion and transit before this case is closed.
+- [ ] **TB-03** Dewdrop original three-attacker threshold, nearby condition, summoning once, audible line, flash and natural enemy blindness, fade/removal, repeat and save/load; below threshold and distant negative cases.
+- [ ] **TB-04** Courier carryover, carried loot purse and all three bonus loot adjustments (goals 3–5); original goals and mission ending on each difficulty. Check cave/portal liquid and fog presentation without altering gameplay.
+
+### 10 — Life of the Party (`miss11.mis`)
+Baseline: first Angelwatch recording player-heard, native callback verified; six files and authored links present.
+
+- [ ] **LP-01** All six Karras recordings: physical activation, full audio, callback, completion at correct count, repeats/out-of-order use, and scripture reading through its separate receiver. Verify the current authored objective requirements per difficulty.
+- [ ] **LP-02** Rooftop and Angelwatch conversations, elevators, alarms, security door, archer behavior, native AI/robot reactions, authored triggers/loot and exit. Validate all remaining authored interactions.
+- [ ] **LP-03** Night sky, fog, rooftop visibility and traversal in classic and HD modes; original stealth/light exposure and fall/rope behavior. Do not globally disable fog or change mission visuals to mask another issue.
+
+### 11 — Precious Cargo (`miss14.mis`)
+Baseline: two hatch animations directed-verified; boarding and reading relays V1.
+
+- [ ] **PC-01** All hatch variants and four dual-joint controls, physical open/close, reversed/forward joints, lock and transform behavior; save/load on submarine.
+- [ ] **PC-02** Lotus original dialogue and dying request, scripture, captain's log, cargo manifest, exact objective reveals and reading flags; natural boarding, transition and inventory/loot tally into Kidnap.
+- [ ] **PC-03** Original submarine/cargo route and water/underwater movement, stealth and difficulty conditions; no premature extraction or duplicate carryover.
+
+### 12 — Kidnap (`miss15.mis`)
+Baseline: route 2/sensor/casualty response directed-tested, other routes and progression relays remain open.
+
+- [ ] **KD-01** All three Cavador patrol branches, original gates and linked guards, natural arrival/departure and cancellation on return; original four-minute sensor timer (diagnostic used eight seconds), locked doors and interruption/reload.
+- [ ] **KD-02** Original Cavador knockout, guard watch removal, death fails survival goal; real carrying, room entry/exit, objective response, drop/re-pickup and original Lost City extraction. Check premature exit and missing/dead Cavador.
+- [ ] **KD-03** Cargo carryover/loadout and purse, scripture, map marker's 12 linked locations, other goals and difficulty variants; save/load during patrol and while carrying target.
+
+### 13 — Casing the Joint (`miss12.mis`)
+Baseline: directed Normal clock/staircase, letter/secret carryover and exit; confrontation port V1 draft.
+
+- [ ] **CJ-01** Manual cuckoo key, both clock hands, locked adjustment, original one-minute timing, opening/closing staircase and secret credit; save/load before and after opening.
+- [ ] **CJ-02** All library book/whisper states and natural ghost jukebox bounds entry; original positioning, audio and one-shot link removal; compare repeated visits and saves.
+- [ ] **CJ-03** Karras letter read/unread paths, original voice line, inventory and discovery state; natural secret discovery and carryover into Masks, no duplicate secret total.
+- [ ] **CJ-04** Hard/Expert secret goals, Expert map objective, original confrontation failure (`AICatchPlayer`) on actual detection/knockout; native exit and transition in all difficulties.
+
+### 14 — Masks (`miss13.mis`)
+Baseline: directed Normal objectives/carryover; first briefing goal text fixed V2; initialization, collection reveal, inactive guards V1 on latest main.
+
+- [ ] **MK-01** Full original briefing and in-game objective texts for all difficulties, startup with and without Casing letter discovery and legacy save, original Cultivator cue/discovery/collection and visibility gates.
+- [ ] **MK-02** Real pickups of original masks and Cultivator, first/wooden/three-mask states where authored, security and traps, mansion terrain switches, all five clocks; no premature completion, duplicate pickup or lost progress.
+- [ ] **MK-03** Real secret carryover and correct adjusted count, local Karras letter as first discovery, Hard innocent casualty restriction, original extraction and difficulty goals.
+
+### 15 — Sabotage at Soulforge (`miss16.mis`)
+Baseline: four opening clips natural/audio verified V3, many manufacturing and antenna directed checks V2; blueprint/difficulty reveal latest V1.
+
+- [ ] **SF-01** Preserve four original opening clips (77.348 seconds recorded in prior experiment), one playback each; natural camera activation, moving between speakers, interruption/save/load, ramble, attack and no-repeat sequence.
+- [ ] **SF-02** Read correct difficulty's blueprint; only authored active antenna objective revealed, correct voice cue and manufacturing goals. Original 5/6/7 antenna threshold by difficulty; physical switches, toggle-off reversal, mixed order, repeated use and persistence.
+- [ ] **SF-03** Real original conveyor and machine contacts: bellows HIPStage0→HIPStage1, rolling to HIPStage2, linking gauge/node→RegRound, sealing to HIPStage3, fusing to Guiding Beacon; actual inputs, both supported orders, missing/wrong parts, rejected inputs, output pickup, slot contact loss, jams and repeated use. Verify other belts and machine slots, not merely bellows.
+- [ ] **SF-04** Renewable fixtures (including original 180-second fallback), count cap, natural pickups, replacement after consumption, all variants; optional AmalgMachine component/mine recipes, failure/recovery and save/load.
+- [ ] **SF-05** Real Guiding Beacon socket installation, correct/incorrect object, physical fit/lock/goal and duplicate prevention; original antenna and manufacturing requirements gate finale exactly as authored.
+- [ ] **SF-06** Five flame controls (render and heat donor), cauldron stimuli, five-/twenty-second independent voice delays, opposite inputs/cancellation, sermon donor and actual downstream actor behavior. Check bot station routes, worker robot search, death and combat in natural gameplay.
+- [ ] **SF-07** Original escape/extraction, difficulty-specific goals, mission results, ending cinematic/credits and return to menu; complete full campaign with no debug shortcuts.
+
+## 5. Graphics, resource integrity and original art direction
+
+The currently published pack is not the original 4,203-entry HD pack. Repository documentation records a compatible 843-custom-terrain baseline, an expanded 745-model pack, and 648 object plus 81 mesh replacements. The combined PNG archive is identified in `EXPERIMENTS.md` as SHA-256 `8d6ae01c6bcd154e59d23f4af4157cc1f606835f318d6b9da76c78ace8e3b0f6`. Verify the actual LFS object and installed hash before relying on that identifier. No full archive inspection or in-game execution was performed by the reviewer.
+
+- [ ] **GFX-01 (P0)** Run original/classic, compatible baseline HD, and current expanded HD as separately identifiable test configurations. Compare renderer crashes with both supported rendering backends where available. Repeat mission load→menu→different mission, restart, quickload, death/retry, campaign switch and quit cycles; track device-loss/crash logs and memory trends.
+- [ ] **GFX-02 (P0)** Regression for custom sky issue: preserve stable sky resources, exclude the 201 problematic custom sky pairs unless a separately proven fix exists. Check cloud movement, sky color, fog, stars, water/lava animation and under-water rendering throughout relevant missions. Terrain BC7 success is not evidence of DDS object compatibility; retain tested PNG object/mesh pipeline unless new format is independently validated.
+- [ ] **GFX-03 (P1)** Verify every custom terrain material resolves to the intended source family/path, not a basename collision. Check virtual terrain size, aspect ratio, texture UV orientation, offsets, animation, tiled seams and distant mip behavior; compare original appearance and material mapping. Prior scaling/misplacement problems warrant systematic checks rather than isolated screenshots.
+- [ ] **GFX-04 (P1)** Audit all expanded model replacements against original pivot, scale, bounding boxes, collision, material names, joints, attachments and animation. Prioritize doors, tables/chairs, lights, pipes, switches, ropes/vines, moving equipment, creatures and robots. Current V2 table placement is only a sample. Check interaction reach, movement, obstruction, climbing and AI pathfinding; revert incompatible individual replacements to original models.
+- [ ] **GFX-05 (P1)** Verify 648 PNG object replacements retain original UVs, exact 4× dimensions, correct `txt`/`txt16` identity, and texture priority even with stock `thiefee.kpf` mounted. Test every distinct cutout type; 94 binary masks use `force_alpha_key 1` and `no_mipmap 1`. Preserve holes, silhouettes, signs, labels and digits; test close/far/moving viewing, not only ivy. Check opaque vs cutout classification against original palette and material behavior.
+- [ ] **GFX-06 (P1)** Review all 81 opaque mesh textures on their actual animated meshes, not merely flat images. Check faces, hands, clothing, joints, seams, silhouettes, original colors and readability in motion. Basso V2 verifies one resolution/lookup path, not all characters. **User preference:** keep humanoid enemy replacements out of the preferred release unless explicitly approved; current repo documents that 81 mesh replacements are included, so establish exact affected actors and offer a separate/opt-in build rather than silently shipping unwanted changes. Preserve already approved mechanical/prop/player assets; use original model/texture fallback when uncertain.
+- [ ] **GFX-07 (P1)** Audit texture/model assets against both fitted and stock HD archives, including aliases, material includes, runtime overrides and case-insensitive path collisions. Re-run Codex's prior asset inventory with current pack hash instead of assuming its older coverage numbers still apply. Keep uncovered humanoids/utility/sprites/cutouts/animated art separate for review; do not upscale all remaining assets blindly.
+- [ ] **GFX-08 (P1)** Preserve original gameplay visibility: compare ambient/point lighting, lightgem response, dynamic lights, torch extinguish, darkness, transparency, stealth occlusion and shadows; verify both graphics settings. Visual improvements must not change AI detection or obstruct playable paths.
+- [ ] **GFX-09 (P2)** Compare artistic fidelity for AI replacements against original and compatible Nightdive assets: restrained painted shading, geometry, texture palette and consistent surface detail; examine tiled surfaces and in-engine render at gameplay distance. Reject excessive photorealism, invented lettering/detail and distorted symbols. Prefer targeted fallback over global quality reductions.
+- [ ] **GFX-10 (P2)** Compare original animated effects, bitmap sprites, sky/liquid frames, particles, water/fire, decals and UI art; preserve frame order/timing and palette transparency. No generic image upscaling for special assets unless verified. Preserve original cinematics/audio; any future enhancement is optional and must retain original timing, aspect ratio and synchronization.
+
+## 6. Campaign presentation, saves, and installation (additional parity coverage)
+
+- [ ] **SYS-01 (P0)** Test save/load at startup, in active dialogue, after partial goals, during timed traps, while carrying NPCs, amid alarms, in manufacturing and during multi-mission carryover. Cover quicksave/quickload, named slots, reload after process restart and saves made before a patch. Explicitly document unsupported old saves; never mark them compatible without evidence.
+- [ ] **SYS-02 (P0)** Clean install from locally owned original game, update an existing imported campaign, repeat deployment, interrupted/failed installation and rollback. Ensure original files match source hashes, no base-game or player-profile changes, no unexpected overwrite, no duplicated campaign entry, accurate backup receipt and expected HD selection. Check path quoting/spaces, actual Steam/GOG editions where accessible, and missing source/LFS handling. Do not claim support for untested editions or platforms.
+- [ ] **SYS-03 (P1)** Verify all 15 mission names/order, briefing videos, difficulty selection, loadout/shop availability and prices, original goal text and transitions, automap, books/scrolls and localization files. Compare soundtrack/voice cues, cinematic aspect and audio timing; fix missing resources by copying from user's installation where permitted. Check ending and credits.
+- [ ] **SYS-04 (P1)** Verify mission results, campaign unlocks, statistics, restart/difficulty changes and achievements behavior; audit Garrett's `NDPlayer` script-slot adjustment and donor so Thief I achievement or campaign behavior is not unintentionally triggered by shared classes. Distinguish original gameplay parity from remaster-specific UI conventions.
+- [ ] **SYS-05 (P1)** Compare current source vs previous deployed receipts, document tested release hash, rollback steps and known limitations. Check release creation and local installer with actual LFS object or a local build; avoid distributing original/derivative game assets without appropriate rights. Maintain a compatibility-only distribution path that reconstructs resources from local installations.
+- [ ] **SYS-06 (P2)** Compare input controls, inventory selection, subtitles/accessibility and common graphics settings against the intended remaster functionality without changing original mechanics. Test supported display configurations and representative hardware where accessible; report scope honestly.
+
+## 7. Campaign-wide completion matrix
+
+Maintain a separate live matrix with all 45 mission/difficulty cells. Each cell links to natural-completion evidence, objective comparison, required scripted-event coverage, negative tests and save/load checks. A V4 cell requires a genuine start-to-extraction run without artificial completion. The original campaign order below is deliberately not the numerical mission filename order.
+
+| Mission | MIS | Normal | Hard | Expert |
+|---|---|---|---|---|
+| Running Interference | 1 | Completed (documented); regress current build | Open | Expert completion recorded; route/old-save coverage open |
+| Shipping… and Receiving | 2 | Directed | Open | Label swap verified; full run open |
+| Framed | 4 | Partial natural + directed | Open | Open |
+| Ambush! | 5 | Directed completion | Open | Open |
+| Eavesdropping | 6 | Partial natural + directed; new victory fix | Open | Open |
+| First City Bank and Trust | 7 | Directed | Open | Open |
+| Blackmail | 9 | Directed | Open | Open |
+| Trace the Courier | 8 | Success chain open | Open | Directed pickpocket check |
+| Trail of Blood | 10 | Partial natural + directed; ruby consumption open | Open | Open |
+| Life of the Party | 11 | Partial recording evidence; verify difficulty in logs | Open | Open |
+| Precious Cargo | 14 | Directed hatch tests | Open | Open |
+| Kidnap | 15 | Directed | Open | Open |
+| Casing the Joint | 12 | Directed transition | Incomplete diagnostic | Open |
+| Masks | 13 | Directed + briefing fix | Open | Open |
+| Sabotage at Soulforge | 16 | Natural intro + directed manufacturing | Open | Open |
+
+These cells summarize repository evidence, not a fresh runtime assessment. Grade and update from actual logs; do not upgrade based on this table alone. If a natural full run was completed outside Git, import the evidence and scope it to its exact build.
+
+## 8. Execution order and release gates
+
+1. Refresh source and deploy reproducibly; establish baseline smoke tests. Run the newest V1 objective fixes through focused engine and natural tests (Masks, Eavesdropping, Bank, Soulforge) before moving on. Resolve Courier handoff, ruby consumption, Soulforge physical chain and Cargo/Kidnap transitions as the highest progression risks.
+2. Run shared security, locks/switches, inventory/carryover, statistics and AI batches. Enumerate all original class assignments, not just currently patched instances; investigate mismatch before broadening patches.
+3. Complete all mission-specific checklists in campaign order and all difficulty branches. Compare optional events, dialogue, secrets and failure conditions to original. Do not allow a successful completion to substitute for optional-event coverage.
+4. Run classic and HD graphics regression, model/texture review, long sessions and repeated mission switches. Keep visual changes independently reversible.
+5. Finish the 45-cell matrix and the clean-install/update/rollback matrix; record all unresolved limitations. A release candidate should have no known progression-blocking bugs, no reproducible crashes within tested configurations, no silently bypassed authored objectives, and no unauthorized proprietary assets in distribution. If anything remains untested, state it explicitly instead of claiming full compatibility.
+
+## Reviewed repository sources (pinned)
+
+- [Baseline commit / PR #21 merge](https://github.com/Schnitzee/Thief2-Remastered-Nightdive/commit/2d45cc8d77d28e47e3ca7dd9e06508649c3f4e89)
+- [AGENTS.md](https://github.com/Schnitzee/Thief2-Remastered-Nightdive/blob/2d45cc8d77d28e47e3ca7dd9e06508649c3f4e89/AGENTS.md)
+- [COMPATIBILITY.md](https://github.com/Schnitzee/Thief2-Remastered-Nightdive/blob/2d45cc8d77d28e47e3ca7dd9e06508649c3f4e89/COMPATIBILITY.md)
+- [HANDOFF.md](https://github.com/Schnitzee/Thief2-Remastered-Nightdive/blob/2d45cc8d77d28e47e3ca7dd9e06508649c3f4e89/HANDOFF.md)
+- [EXPERIMENTS.md](https://github.com/Schnitzee/Thief2-Remastered-Nightdive/blob/2d45cc8d77d28e47e3ca7dd9e06508649c3f4e89/EXPERIMENTS.md)
+- [Script disposition registry](https://github.com/Schnitzee/Thief2-Remastered-Nightdive/blob/2d45cc8d77d28e47e3ca7dd9e06508649c3f4e89/tools/script-dispositions.json)
+- [README and installer guidance](https://github.com/Schnitzee/Thief2-Remastered-Nightdive/blob/2d45cc8d77d28e47e3ca7dd9e06508649c3f4e89/README.md)
+
+The review read repository tree, README, AGENTS, compatibility and handoff records, disposition registry, and relevant experimental sections. It did not independently execute the game, inspect the binary LFS payload, or perform a line-by-line audit of every Squirrel/DML implementation. This checklist directs Codex to close those evidence gaps using its local workspace and both installed games.

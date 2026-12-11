@@ -1,3 +1,41 @@
+// Leave key matching and the lock transition to the inherited native StdKey.
+class T2RubyEyeConsumption extends SqRootScript
+{
+    function OnFrobToolBegin()
+    {
+        ClearData("PendingEye");
+        local frob = message();
+        local socket = frob.DstObjId;
+        if (!frob.Abort && frob.SrcObjId == self && socket &&
+            (Object.InheritsFrom(socket, "LEyeNoRuby") || Object.InheritsFrom(socket, "REyeNoRuby")) &&
+            Locked.IsLocked(socket) && Link.AnyExist("Contains", frob.Frobber, self))
+            SetData("PendingEye", socket);
+    }
+
+    function OnFrobToolEnd()
+    {
+        if (!IsDataSet("PendingEye"))
+            return;
+        local socket = GetData("PendingEye");
+        ClearData("PendingEye");
+        local frob = message();
+        if (!frob.Abort && frob.SrcObjId == self && frob.DstObjId == socket)
+            PostMessage(self, "T2CheckRubyInsertion", socket, frob.Frobber);
+    }
+
+    function OnT2CheckRubyInsertion()
+    {
+        local socket = message().data;
+        local frobber = message().data2;
+        if (Object.Exists(socket) && !Locked.IsLocked(socket) && Link.AnyExist("Contains", frobber, self))
+        {
+            if (Engine.ConfigIsDefined("t2compat_trace"))
+                print("[T2Compat miss10] Consuming ruby " + self + " after socket " + socket + " unlocked");
+            Damage.Slay(self, frobber);
+        }
+    }
+}
+
 class FixLootGoal extends SqRootScript
 {
     function OnDifficulty()

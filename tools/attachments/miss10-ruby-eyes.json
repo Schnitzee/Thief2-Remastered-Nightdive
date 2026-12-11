@@ -1,0 +1,62 @@
+{
+  "database": "miss10.mis",
+  "fingerprint": {
+    "quest": {
+      "name": "T2origmis",
+      "value": 1
+    },
+    "names": [
+      {
+        "id": -2369,
+        "name": "RubyEye"
+      },
+      {
+        "id": 269,
+        "name": "ConvDoll"
+      },
+      {
+        "id": 719,
+        "name": "PaganHeadLock"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": 487,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RubyEyeConsumption",
+      "comment": "Observe the six placed rubies while retaining their inherited StdKey."
+    },
+    {
+      "id": 696,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RubyEyeConsumption"
+    },
+    {
+      "id": 868,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RubyEyeConsumption"
+    },
+    {
+      "id": 894,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RubyEyeConsumption"
+    },
+    {
+      "id": 937,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RubyEyeConsumption"
+    },
+    {
+      "id": 938,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2RubyEyeConsumption"
+    }
+  ]
+}

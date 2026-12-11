@@ -16,7 +16,11 @@ try {
         & $compilerPath -c -o $bytecode $script.FullName
     }
     Write-Output "Compiled $($scripts.Count) campaign scripts."
-    & $compilerPath 'tools/tests/shared-scripts.nut'
+    $results = & $compilerPath 'tools/tests/shared-scripts.nut'
+    Write-Output $results
+    if (-not ($results -match '^Passed headless ')) {
+        throw 'The Squirrel assertions did not reach the completion marker.'
+    }
 } finally {
     if (Test-Path -LiteralPath $bytecode) {
         Remove-Item -LiteralPath $bytecode
