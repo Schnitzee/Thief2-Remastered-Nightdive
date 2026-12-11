@@ -36,7 +36,7 @@ export function renderScriptPatch(campaign, spec) {
   const edits = [];
   const seen = new Set();
   for (const { id, slot, original, replacement, suppressInherited, trapFlags, trapQuest,
-    controlDevice, controlDeviceFrom, comment } of spec.slots) {
+    controlDevice, controlDeviceFrom, playerFactoryTarget, comment } of spec.slots) {
     assert.ok(records.has(id) || parents.has(id) || names.has(id), "Unknown object " + id);
     assert.ok(Number.isInteger(slot) && slot >= 0 && slot < 4, "Script slot outside 0–3");
     assert.ok(!seen.has(id), "More than one patch block for object " + id);
@@ -63,6 +63,11 @@ export function renderScriptPatch(campaign, spec) {
       const sources = links.filter(({ destination }) => destination === id).map(({ source }) => source);
       assert.deepEqual(sources, controlDeviceFrom, "ControlDevice sources mismatch for object " + id);
     }
+    if (playerFactoryTarget !== undefined) {
+      const targets = readLinks(database, "PlayerFactory").filter(({ source }) => source === id)
+        .map(({ destination }) => destination);
+      assert.deepEqual(targets, [playerFactoryTarget], "PlayerFactory target mismatch for object " + id);
+    }
     if (comment) edits.push(...comment.split("\n").map((line) => "// " + line));
     edits.push((record ? "" : "+") + 'ObjProp ' + id + ' "Scripts"', "{");
     edits.push('    "Script ' + slot + '" ' + quote(replacement));
@@ -70,7 +75,9 @@ export function renderScriptPatch(campaign, spec) {
     edits.push("}", "");
   }
   assert.ok(edits.length, "The patch needs at least one script edit");
-  return ["DML1", "", "FINGERPRINT", "{", ...identity, "}", "", ...edits].join("\n");
+  const modules = (spec.requiredModules ?? []).map((name) => "#script " + quote(name));
+  if (modules.length) modules.push("");
+  return ["DML1", "", "FINGERPRINT", "{", ...identity, "}", "", ...modules, ...edits].join("\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

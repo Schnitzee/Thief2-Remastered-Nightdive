@@ -6,7 +6,10 @@ FINGERPRINT
     NAME 157 "Conversation2"
     NAME 732 "ListenAtDoor"
     NAME 1021 "KeySpeech"
+    NAME 890 "StartingPoint"
 }
+
+#script "convict"
 
 // Forward player room transitions to ListenClosely and keep the original VO trigger.
 ObjProp 157 "Scripts"
@@ -17,4 +20,10 @@ ObjProp 157 "Scripts"
 ObjProp 732 "Scripts"
 {
     "Script 1" "T2EavesListeningRoom"
+}
+
+// Restore the native victory handler inherited by the original ListenClosely.
+ObjProp 890 "Scripts"
+{
+    "Script 1" "VictoryCheck"
 }

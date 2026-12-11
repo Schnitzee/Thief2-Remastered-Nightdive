@@ -239,6 +239,10 @@ function audit({ campaign, remaster, original }) {
       mission, file, flags, modules, objects,
       objectives: objectiveCircuits(chunks, objects, missionAttachments,
         join(interfaceRoot, interfaceFolders.get(`miss${mission}`) ?? `miss${mission}`)),
+      playerStarts: readLinks(chunks, "PlayerFactory").map(({ source, destination }) => ({
+        id: source, archetype: destination, authoredScripts: objects.find(({ id }) => id === source)?.slots ?? [],
+        patchedSlots: missionAttachments.filter(({ id }) => id === source),
+      })),
       originalMarker: readQuest(chunks).get("T2origmis") ?? null,
       classes: [...instances.keys()].map((key) => byClass.get(key).name).sort(compareText),
       imported: modules.filter((id) => campaignFiles.some((name) => name.toLowerCase() === id + ".osm")),

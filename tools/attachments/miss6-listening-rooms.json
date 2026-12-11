@@ -1,11 +1,13 @@
 {
   "database": "miss6.mis",
+  "requiredModules": ["convict"],
   "fingerprint": {
     "quest": { "name": "T2origmis", "value": 1 },
     "names": [
       { "id": 157, "name": "Conversation2" },
       { "id": 732, "name": "ListenAtDoor" },
-      { "id": 1021, "name": "KeySpeech" }
+      { "id": 1021, "name": "KeySpeech" },
+      { "id": 890, "name": "StartingPoint" }
     ]
   },
   "slots": [
@@ -21,6 +23,14 @@
       "slot": 1,
       "original": null,
       "replacement": "T2EavesListeningRoom"
+    },
+    {
+      "id": 890,
+      "slot": 1,
+      "original": null,
+      "replacement": "VictoryCheck",
+      "playerFactoryTarget": -2099,
+      "comment": "Restore the native victory handler inherited by the original ListenClosely."
     }
   ]
 }

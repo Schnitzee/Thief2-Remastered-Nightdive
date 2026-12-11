@@ -33,6 +33,10 @@ const occupiedRoomSlot = structuredClone(listeningRooms);
 occupiedRoomSlot.slots[1].slot = 0;
 assert.throws(() => renderScriptPatch(campaign, occupiedRoomSlot), /Original script slot mismatch/);
 
+const wrongPlayerFactory = structuredClone(listeningRooms);
+wrongPlayerFactory.slots.find(({ replacement }) => replacement === "VictoryCheck").playerFactoryTarget = -1;
+assert.throws(() => renderScriptPatch(campaign, wrongPlayerFactory), /PlayerFactory target mismatch/);
+
 const keypad = JSON.parse(readFileSync(new URL("./attachments/miss4-vault-keypad.json", import.meta.url), "utf8"));
 const keypadPatch = readFileSync(new URL("../campaign/miss4.mis.dml", import.meta.url), "utf8");
 assert.equal(renderScriptPatch(campaign, keypad), keypadPatch.replaceAll("\r\n", "\n"));
@@ -73,4 +77,4 @@ for (const [mission, name] of [[14, "cargo"], [15, "kidnap"]]) {
   assert.throws(() => renderScriptPatch(campaign, otherReader), /ControlDevice sources mismatch/);
 }
 
-console.log("Verified eleven campaign attachment manifests and eight rejection cases.");
+console.log("Verified eleven campaign attachment manifests and nine rejection cases.");
