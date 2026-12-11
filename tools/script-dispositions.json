@@ -410,7 +410,7 @@
   },
   "StdKey": {
     "status": "native-mismatch",
-    "verification": "Trail of Blood Normal ruby tool frobs opened both sockets. The native handler kept the rubies in inventory. A Squirrel observer did not fix consumption and was removed."
+    "verification": "Native key handling unlocks the original sockets. A scoped T2RubyEyeConsumption observer on six concrete ruby placements consumes the actual key after success. A staged Normal frob consumed ruby 487 and left the second ruby and the portal lock intact. Other keys still use the existing native handler."
   },
   "SummonableGuard": {
     "status": "port-implemented",

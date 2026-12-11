@@ -607,4 +607,63 @@ showCultivator.OnTurnOn();
 showCultivator.OnTurnOff();
 assert(Quest.Get("goal_visible_4") == 1, "Picking up the Cultivator before reading the letter must reveal its completed goal.");
 
-print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction and AI checks.\n");
+dofile("campaign/sq_scripts/t2_miss10.nut");
+local socketLocks = { [364] = true, [365] = true };
+local carriedRubies = { [487] = true, [696] = true };
+local checks = [];
+Locked.IsLocked = function(id) { return socketLocks[id]; };
+Link.AnyExist <- function(relation, owner, id) {
+    return relation == "Contains" && owner == 55 && carriedRubies.rawin(id);
+};
+Object.InheritsFrom = function(id, archetype) {
+    return (id == 364 && archetype == "LEyeNoRuby") || (id == 365 && archetype == "REyeNoRuby");
+};
+Object.Exists <- function(id) { return socketLocks.rawin(id) || carriedRubies.rawin(id); };
+Damage.Slay = function(id, culprit) { assert(culprit == 55); carriedRubies.rawdelete(id); };
+PostMessage = function(id, name, socket, frobber) {
+    assert(name == "T2CheckRubyInsertion");
+    checks.append({ data = socket, data2 = frobber });
+};
+
+local ruby = T2RubyEyeConsumption();
+ruby.self = 696;
+ruby.input = { SrcObjId = 696, DstObjId = 365, Frobber = 55, Abort = false };
+ruby.OnFrobToolBegin();
+ruby.input.Abort = true;
+ruby.OnFrobToolEnd();
+assert(checks.len() == 0 && carriedRubies.len() == 2, "Canceling a frob must keep both rubies.");
+ruby.input.Abort = false;
+ruby.input.DstObjId = 719;
+ruby.OnFrobToolBegin();
+ruby.OnFrobToolEnd();
+assert(checks.len() == 0 && carriedRubies.len() == 2, "Only the eye sockets can consume a ruby.");
+ruby.input.DstObjId = 365;
+ruby.OnFrobToolBegin();
+ruby.OnFrobToolEnd();
+ruby.input = checks.pop();
+ruby.OnT2CheckRubyInsertion();
+assert(socketLocks[365] && carriedRubies.len() == 2, "Rejected keys must stay in inventory.");
+
+ruby.input = { SrcObjId = 696, DstObjId = 365, Frobber = 55, Abort = false };
+ruby.OnFrobToolBegin();
+socketLocks[365] = false;
+ruby.OnFrobToolEnd();
+ruby.input = checks.pop();
+ruby.OnT2CheckRubyInsertion();
+ruby.OnT2CheckRubyInsertion();
+assert(!socketLocks[365] && socketLocks[364] && !carriedRubies.rawin(696) && carriedRubies.rawin(487));
+
+ruby.self = 487;
+ruby.input = { SrcObjId = 487, DstObjId = 365, Frobber = 55, Abort = false };
+ruby.OnFrobToolBegin();
+ruby.OnFrobToolEnd();
+assert(carriedRubies.rawin(487) && checks.len() == 0, "The filled eye must keep the unused ruby.");
+ruby.input.DstObjId = 364;
+ruby.OnFrobToolBegin();
+ruby.OnFrobToolEnd();
+socketLocks[364] = false;
+ruby.input = checks.pop();
+ruby.OnT2CheckRubyInsertion();
+assert(!socketLocks[364] && carriedRubies.len() == 0);
+
+print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction, AI and ruby checks.\n");

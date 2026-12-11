@@ -3,8 +3,40 @@ DML1
 FINGERPRINT
 {
     QVAR T2origmis == 1
-    NAME 342 "EyeballPlants"
-    NAME 78 "Flow Group 1"
+    NAME -2369 "RubyEye"
+    NAME 269 "ConvDoll"
+    NAME 719 "PaganHeadLock"
+}
+
+// Observe the six placed rubies while retaining their inherited StdKey.
++ObjProp 487 "Scripts"
+{
+    "Script 0" "T2RubyEyeConsumption"
+}
+
++ObjProp 696 "Scripts"
+{
+    "Script 0" "T2RubyEyeConsumption"
+}
+
++ObjProp 868 "Scripts"
+{
+    "Script 0" "T2RubyEyeConsumption"
+}
+
++ObjProp 894 "Scripts"
+{
+    "Script 0" "T2RubyEyeConsumption"
+}
+
++ObjProp 937 "Scripts"
+{
+    "Script 0" "T2RubyEyeConsumption"
+}
+
++ObjProp 938 "Scripts"
+{
+    "Script 0" "T2RubyEyeConsumption"
 }
 
 // Strengthen the ordinary water surface while preserving the authored colors

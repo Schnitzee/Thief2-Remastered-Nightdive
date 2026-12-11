@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import {
   readDatabase, readLinks, readModules, readNames, readProperties, readQuest,
   readScripts, readScriptHierarchy, scriptAssignments,
@@ -11,17 +12,20 @@ const sourceDir = fileURLToPath(new URL("../campaign/", import.meta.url));
 const dispositions = JSON.parse(readFileSync(new URL("./script-dispositions.json", import.meta.url), "utf8"));
 const compareText = (a, b) => a.localeCompare(b, "en");
 const ordered = (map) => [...map.values()].sort((a, b) => compareText(a.name, b.name));
-const usage = "Usage: node tools/audit-campaign.mjs <Thief2 campaign path> <remaster path> [--original <Thief II path>] [--json]";
+const usage = "Usage: node tools/audit-campaign.mjs <Thief2 campaign path> <remaster path> " +
+  "[--original <Thief II path> [--original-resources <extracted strings and intrface root>]] [--json]";
 
 function readOptions([campaign, remaster, ...options]) {
   if (!campaign || !remaster) throw new Error(usage);
-  const args = { campaign, remaster, original: null, json: false };
+  const args = { campaign, remaster, original: null, originalResources: null, json: false };
   while (options.length) {
     const option = options.shift();
     if (option === "--json") args.json = true;
     else if (option === "--original" && options.length) args.original = options.shift();
+    else if (option === "--original-resources" && options.length) args.originalResources = options.shift();
     else throw new Error(usage);
   }
+  if (args.originalResources && !args.original) throw new Error(usage);
   return args;
 }
 
@@ -120,7 +124,7 @@ function patchSlots(files, mission, names, objects) {
   return result;
 }
 
-function objectiveText(directory, goals) {
+function goalTables(directory) {
   const paths = [directory, join(directory, "english")];
   return paths.flatMap((folder, index) => {
     if (!existsSync(folder)) return [];
@@ -129,13 +133,19 @@ function objectiveText(directory, goals) {
     const content = readFileSync(join(folder, filename), "latin1");
     const entries = new Map([...content.matchAll(/^\s*(fiction|text)_(\d+)\s*:\s*"((?:\\[\s\S]|[^"\\])*)"/gim)]
       .map(([, kind, id, value]) => [`${kind.toLowerCase()}_${id}`, value.trim()]));
-    const missing = goals.flatMap(({ id }) => ["fiction", "text"].map((kind) => `${kind}_${id}`))
-      .filter((key) => !entries.get(key) || entries.get(key) === "$" + key);
-    return [{ locale: index ? "english" : "neutral", entries: entries.size, missing }];
+    return [{ locale: index ? "english" : "neutral", entries }];
   });
 }
 
-function objectiveCircuits(database, objects, attachments, interfaceDirectory) {
+function objectiveText(tables, goals) {
+  return tables.map(({ locale, entries }) => {
+    const missing = goals.flatMap(({ id }) => ["fiction", "text"].map((kind) => `${kind}_${id}`))
+      .filter((key) => !entries.get(key) || entries.get(key) === "$" + key);
+    return { locale, entries: entries.size, missing };
+  });
+}
+
+function objectiveCircuits(database, objects, attachments, tables) {
   const goals = new Map();
   for (const [name, value] of readQuest(database)) {
     const match = /^goal_(.+)_(\d+)$/i.exec(name);
@@ -162,6 +172,7 @@ function objectiveCircuits(database, objects, attachments, interfaceDirectory) {
     questDevices.push({
       id, name: object.name, directive, variable: match[2].toLowerCase(), original,
       replacement: patches.get(id)?.replacement ?? null,
+      ...(object.difficulty && { difficulty: object.difficulty }),
       links: (object.links ?? []).filter(({ relation }) => relation === "ControlDevice"),
     });
   }
@@ -178,12 +189,57 @@ function objectiveCircuits(database, objects, attachments, interfaceDirectory) {
       difficulty, records.filter((goal) => goal.fields.visible && goal.fields.state !== 2 &&
         goal.difficulties.includes(difficulty)).map(({ id }) => id),
     ])),
-    text: objectiveText(interfaceDirectory, records),
+    text: objectiveText(tables, records),
     questDevices,
   };
 }
 
-function audit({ campaign, remaster, original }) {
+function goalResources(root) {
+  const folder = join(root, "intrface");
+  const directories = new Map((existsSync(folder) ? readdirSync(folder) : [])
+    .map((name) => [name.toLowerCase(), name]));
+  return (mission) => goalTables(join(folder, directories.get(`miss${mission}`) ?? `miss${mission}`));
+}
+
+function compareOriginalObjectives(original, originalResources, campaign, missions) {
+  const startOrder = missionOrder(originalResources);
+  const originalGamesys = readDatabase(join(original, "dark.gam"));
+  const originalTables = goalResources(originalResources);
+  const importedTables = goalResources(campaign);
+  const byMission = new Map(missions.map((mission) => [mission.mission, mission.objectives]));
+  const cells = [];
+  const files = startOrder.map(({ mission, flags }) => {
+    const file = `miss${mission}.mis`;
+    const database = readDatabase(join(original, file));
+    const { objects } = missionObjects(database, originalGamesys);
+    const tables = originalTables(mission);
+    const originalGoals = objectiveCircuits(database, objects, [], tables);
+    const importedGoals = byMission.get(mission);
+    const entries = tables.find(({ locale }) => locale === "english")?.entries ?? new Map();
+    const importedEntries = importedTables(mission).find(({ locale }) => locale === "english")?.entries ?? new Map();
+    for (const [difficulty, visible] of Object.entries(originalGoals.visibleAtStart)) {
+      cells.push({ mission, file, difficulty, level: "V1", visible,
+        importedVisible: importedGoals?.visibleAtStart[difficulty] ?? null });
+    }
+    const textDifferences = [...new Set([...entries.keys(), ...importedEntries.keys()])]
+      .filter((key) => entries.get(key) !== importedEntries.get(key));
+    return {
+      mission, file, flags,
+      goals: originalGoals.goals.map((goal) => ({ ...goal, text: entries.get(`text_${goal.id}`) ?? null,
+        fiction: entries.get(`fiction_${goal.id}`) ?? null })),
+      missingInitialStates: originalGoals.missingInitialStates,
+      originalQuestDevices: originalGoals.questDevices,
+      goalFieldsMatch: isDeepStrictEqual(originalGoals.goals, importedGoals?.goals),
+      hasOriginalEnglishTable: entries.size > 0,
+      hasImportedEnglishTable: importedEntries.size > 0,
+      textDifferences,
+    };
+  });
+  return { level: "V1", orderAndFlagsMatch: isDeepStrictEqual(startOrder,
+    missions.map(({ mission, flags }) => ({ mission, flags }))), cells, files };
+}
+
+function audit({ campaign, remaster, original, originalResources }) {
   const ports = registrations();
   const campaignFiles = readdirSync(campaign).sort(compareText);
   const target = readdirSync(remaster).filter((name) => /-windows-\w+\.dll$/i.test(name))
@@ -216,9 +272,7 @@ function audit({ campaign, remaster, original }) {
   const gamesysNames = readNames(gamesys);
   const initialObjects = gamesysScripts.map((record) => ({ id: record.id, slots: scriptAssignments(record) }));
   const attachments = patchSlots(patches.filter((name) => name === "gamesys.dml"), null, gamesysNames, initialObjects);
-  const interfaceRoot = join(campaign, "intrface");
-  const interfaceFolders = new Map((existsSync(interfaceRoot) ? readdirSync(interfaceRoot) : [])
-    .map((name) => [name.toLowerCase(), name]));
+  const importedTables = goalResources(campaign);
   const missions = [];
   for (const { mission, flags } of missionOrder(campaign)) {
     const file = "miss" + mission + ".mis";
@@ -237,8 +291,7 @@ function audit({ campaign, remaster, original }) {
     attachments.push(...missionAttachments);
     missions.push({
       mission, file, flags, modules, objects,
-      objectives: objectiveCircuits(chunks, objects, missionAttachments,
-        join(interfaceRoot, interfaceFolders.get(`miss${mission}`) ?? `miss${mission}`)),
+      objectives: objectiveCircuits(chunks, objects, missionAttachments, importedTables(mission)),
       playerStarts: readLinks(chunks, "PlayerFactory").map(({ source, destination }) => ({
         id: source, archetype: destination, authoredScripts: objects.find(({ id }) => id === source)?.slots ?? [],
         patchedSlots: missionAttachments.filter(({ id }) => id === source),
@@ -274,6 +327,7 @@ function audit({ campaign, remaster, original }) {
     attachments,
     missions,
     classes: ordered(byClass),
+    ...(originalResources && { objectiveMatrix: compareOriginalObjectives(original, originalResources, campaign, missions) }),
   };
 }
 
@@ -294,6 +348,12 @@ function printSummary(report) {
   if (report.optionalModules.length)
     console.log("Separate OSM/ add-ons: " + report.optionalModules.map(({ file }) => file).join(", "));
   console.log("Descriptors, donor chains, candidate native names and Squirrel declarations are static evidence.");
+  if (report.objectiveMatrix) {
+    const matrix = report.objectiveMatrix;
+    const matchingFields = matrix.files.filter(({ goalFieldsMatch }) => goalFieldsMatch).length;
+    console.log(`${matrix.cells.length} objective difficulty cells (V1), ${matchingFields}/${matrix.files.length} match authored fields.`);
+    console.log(`Original campaign order and flags ${matrix.orderAndFlagsMatch ? "match" : "differ"}.`);
+  }
   for (const { file, modules, classes, objects, exactNativeModules, paddedNativeModules } of report.missions) {
     console.log(file + " " + classes.length + " classes on " + objects.length + " objects; requests " + modules.join(", "));
     console.log("  Exact DLLs " + exactNativeModules.join(", ") + (paddedNativeModules.length
