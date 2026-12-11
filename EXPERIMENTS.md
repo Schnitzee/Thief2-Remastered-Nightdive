@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Original campaign objective baseline
+
+- The installed original archives and databases supplied the reference order, flags, English text and 141 authored goal records. All 45 baseline difficulty lists and the 15 imported English text tables match. Only Masks lacks an authored initial state at goal 3. Identical circuit IDs can have different semantics in the mansion missions. Casing's hidden goal 9 describes a different task from the active Hard innocent-casualty restriction in Masks, so the Masks receiver stays scoped to that mission. See [the baseline matrix](PARITY-MATRIX.md).
+- The deployment snapshot for `745170a` confirms that the 15 mission files and `dark.gam` match the original by SHA-256. All 37 tracked campaign files match in text content. Of those, 24 had byte differences from line endings or trailing whitespace. The active campaign-local pack is `thief2_hd_expanded_objects_mesh_4x_png` with SHA-256 `8d6ae01c6bcd154e59d23f4af4157cc1f606835f318d6b9da76c78ace8e3b0f6`. The runtime renderer was Vulkan. The original executable reports version `1.0.0.0` and the remaster reports `1.1.7314.0`. Executable hashes, settings hashes and ruby checkpoint hashes are in `.local/validation/parity-deployment-baseline.json`.
+
 ## Masks objective display and initialization
 
 - The installed Thief I archive supplies a language-neutral `intrface/MISS13/goals.str` at the same mission number. In the remastered assets it contains eight localization-token pairs. The imported Masks mission supplies twelve authored pairs under `intrface/miss13/english`. Deploying a campaign-local language-neutral alias from that import restored the first Normal objective in the briefing (V2). The player still reported the objective absent during play with the alias alone.

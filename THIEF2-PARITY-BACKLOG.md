@@ -16,10 +16,14 @@
 ## 1. Establish and expand the verification infrastructure
 
 - [ ] **INF-01 (P0)** Capture source commit, installed original and remaster versions, original mission/gamesys hashes, active KPF hash, renderer, settings, save provenance, and actual deployed DML/script hashes. Compare each with the intended build. Start from fresh missions as well as preserved workspace saves.
+  - **Recorded for `745170a`.** `.local/validation/parity-deployment-baseline.json` contains the two executable versions and hashes, Vulkan settings and checkpoint hashes, active HD hash and source/deployed file hashes. All 16 databases match byte for byte. The 37 tracked campaign files match after accounting for line endings and trailing whitespace. Repeat capture for subsequent runtime profiles and deployments.
 - [ ] **INF-02 (P0)** Re-run the existing static campaign audit against both installed games. Enumerate script modules/classes, effective inherited slots, metaproperties, object IDs, link directions/data, timing, flags and difficulty. Reconcile with `tools/script-dispositions.json`, including classes missing from that registry. Inventory mission-local same-name classes separately (e.g. `SpecialGoals`).
+  - **V1 baseline refreshed.** `.local/validation/parity-campaign-audit.json` reports 231 referenced classes, of which 45 are marked uninvestigated. `SpecialGoals` in Framed and Casing represents separate original implementations. `Lugged` merits comparison with the remaster's existing `Corpsed` before adding another carry handler. Per-instance timing and link data coverage is incomplete. [Original carry scripts](https://thiefmissions.com/telliamed/scripts.html#Lugged)
 - [ ] **INF-03 (P0)** Build a machine-readable original objective matrix for all 15 missions and three difficulties: goal text, visibility, initial/active/reversed/optional/bonus status, prerequisite and retirement links, thresholds, failure rules, victory and extraction. Compare against remaster data and runtime journal; do not infer goals from walkthroughs when original data is available.
+  - **V1 baseline implemented.** The original order and flags, 141 objective records, 45 visible-goal lists and 15 English tables match the imported data. The [matrix](PARITY-MATRIX.md) and local JSON distinguish masks' authored missing state from startup behavior. Dynamic prerequisites, victory/failure sequencing and journals need engine checks.
 - [ ] **INF-04 (P1)** Inventory every authored conversation, ambient/one-shot schema, Victrola, read-aloud line, room/OBB trigger, key, lock, secret, quest device, and script-controlled interactable. Give each a test ID, difficulty scope and expected result. Inspect runtime-only object creation as well as static placements.
 - [ ] **INF-05 (P1)** Run the checked-in Squirrel compiler/headless tests, attachment checks and applicable trace assertions. Expand assertions for inheritance, flag combinations, duplicate messages, timer cancellation, persistence and negative cases. Use real original fixtures for object IDs and values. A mocked service call does not prove the engine service works.
+  - **V1 ruby cases passed.** The runner requires its completion marker because the standalone interpreter can return zero after a script assertion error. Attachment checks exercise all six actual ruby IDs and both authored lock links against the original and installed campaign databases.
 - [ ] **INF-06 (P1)** Compare original vs remaster using matching difficulty, equivalent inventory, equivalent trigger sequence and deterministic random choice where possible. Record natural random branches too. Capture audio, state before/after, screenshots or video, and engine logs. Keep temporary probes out of clean installs.
 - [ ] **INF-07 (P0)** Establish a smoke suite for clean import, updated import, rollback, startup, restart, quit, two or more different missions in one process, campaign switching, save/reload and crash-log timestamps. Run after each substantive batch.
 
@@ -242,7 +246,7 @@ The currently published pack is not the original 4,203-entry HD pack. Repository
 
 ## 7. Campaign-wide completion matrix
 
-Maintain a separate live matrix with all 45 mission/difficulty cells. Each cell links to natural-completion evidence, objective comparison, required scripted-event coverage, negative tests and save/load checks. A V4 cell requires a genuine start-to-extraction run without artificial completion. The original campaign order below is deliberately not the numerical mission filename order.
+The [objective baseline](PARITY-MATRIX.md) covers all 45 mission/difficulty cells at V1. Track gameplay evidence below and link it to objective comparisons, required scripted events, negative cases, and save/load results as checks land. A V4 cell requires actual start-to-extraction play. This table follows the original campaign order.
 
 | Mission | MIS | Normal | Hard | Expert |
 |---|---|---|---|---|
@@ -254,7 +258,7 @@ Maintain a separate live matrix with all 45 mission/difficulty cells. Each cell 
 | First City Bank and Trust | 7 | Directed | Open | Open |
 | Blackmail | 9 | Directed | Open | Open |
 | Trace the Courier | 8 | Success chain open | Open | Directed pickpocket check |
-| Trail of Blood | 10 | Partial natural + directed; ruby consumption open | Open | Open |
+| Trail of Blood | 10 | Partial natural and directed. First ruby consumption and checkpoint reload V2. Second insertion pending. | Open | Open |
 | Life of the Party | 11 | Partial recording evidence; verify difficulty in logs | Open | Open |
 | Precious Cargo | 14 | Directed hatch tests | Open | Open |
 | Kidnap | 15 | Directed | Open | Open |

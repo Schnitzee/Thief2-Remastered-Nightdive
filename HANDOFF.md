@@ -194,6 +194,27 @@ For the recorded security experiment, the workspace-only stimulus raised camera 
 
 Use `tools/dark-db.mjs` to locate the assigned script, object, and links. Use the original module and mission data to establish messages, state, timing, and services. Translate shared classes first and retain already equivalent native implementations. Use `tools/render-script-patch.mjs $fm <manifest.json>` for a narrowly scoped DML replacement. The manifest checks the fingerprint, original slot, inherited scripts, and any relevant properties and links before generating the patch. Review a generated block alongside existing DML before applying it to a live campaign. Verify actual gameplay in a fresh mission and record the result in [COMPATIBILITY.md](COMPATIBILITY.md).
 
+### Comparing original objectives
+
+Run these commands after setting `$game`, `$original`, and `$fm` above. Extract only the campaign order and original English goal tables. Keep the extracted resources and JSON under `.local/`.
+
+```powershell
+$reference = '.local/references/original-objectives'
+New-Item -ItemType Directory -Path "$reference/intrface", "$reference/strings" -Force | Out-Null
+$interfaceArchive = Join-Path $original 'RES/intrface.crf'
+$tables = @(tar -tf $interfaceArchive | Where-Object { $_ -match '^miss[0-9]+/english/goals\.str$' })
+if ($tables.Count -ne 15) { throw 'Expected fifteen original English goal tables.' }
+tar -xf (Join-Path $original 'RES/strings.crf') -C "$reference/strings" MISSFLAG.STR
+tar -xf $interfaceArchive -C "$reference/intrface" @tables
+$auditJson = node tools/audit-campaign.mjs $fm $game --original $original --original-resources $reference --json
+if ($LASTEXITCODE) { throw 'Campaign objective audit failed.' }
+$auditJson | Set-Content -LiteralPath .local/validation/parity-campaign-audit.json
+($auditJson | ConvertFrom-Json).objectiveMatrix | ConvertTo-Json -Depth 30 |
+    Set-Content -LiteralPath .local/validation/parity-objective-matrix.json
+```
+
+The [objective baseline](PARITY-MATRIX.md) records all 45 initial lists. The JSON also records original text, objective flags and thresholds, and recognized quest-device links. Compare runtime objective reveals, retirement, failure, and extraction separately.
+
 ## Remaining work
 
 - Prioritize progression-critical interactions in [COMPATIBILITY.md](COMPATIBILITY.md), including the unfinished Soulforge chain and courier handoff. Then verify scouting orb recovery and a second throw, positive damage return, the activation flash, and save and restore of the camera state.
