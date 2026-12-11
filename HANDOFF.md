@@ -4,6 +4,8 @@
 
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
+Masks now has its original goal text at the remaster's language-neutral path and a startup fallback that fills the missing Cultivator discovery state. The text-only deployment `20261211-080644-b6eddfd1` restored the first briefing objective (V2). Campaign deployment `20261211-081233-50bce861` adds the headlessly tested state and reveal changes (V1). Retest the full briefing and in-game list, including the letter read and unread paths and an existing Masks save. [Masks objective evidence](EXPERIMENTS.md#masks-objective-display-and-initialization)
+
 Framed's start marker retains native victory handling and now has a scoped casualty tracker (V1). Verify real knockouts, attributed kills, a kill after a knockout, and save/load on the authored difficulty variants.
 
 The same batch restores the authored alarm failure on Hard and Expert in Framed and the Hard innocent casualty rules in Trace the Courier and Masks (V1). Include inactive difficulty controls in the grouped runtime check.

@@ -52,6 +52,15 @@ try {
         $source = Resolve-ScopedPath $payloadRoot $relative
         [pscustomobject]@{ path = $relative; source = $source; scope = 'campaign' }
     }
+    if ($relativePayload -ieq 'campaign') {
+        # The remaster also has a language-neutral Thief I goals table at mission 13.
+        $masksGoals = Resolve-ScopedPath $Campaign 'intrface/miss13/english/goals.str'
+        if (Test-Path -LiteralPath $masksGoals -PathType Leaf) {
+            $plan += [pscustomobject]@{
+                path = 'intrface/miss13/goals.str'; source = $masksGoals; scope = 'campaign'
+            }
+        }
+    }
     if ($packPath) {
         $metadataPath = 'campaigninfo.json'
         $metadataSource = Resolve-ScopedPath $Campaign $metadataPath

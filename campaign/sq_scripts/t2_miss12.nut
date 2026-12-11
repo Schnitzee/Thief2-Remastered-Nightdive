@@ -154,13 +154,33 @@ class KarrasLetter12 extends BarkLetter
 
 class M13Goals extends SqRootScript
 {
+    function OnBeginScript() { InitializeCultivatorGoals(); }
+    function OnDifficulty() { InitializeCultivatorGoals(); }
+
     function OnSim()
     {
-        if (message().starting && self == Object.Named("Player") && Quest.Get("T2CasingReadLetter"))
+        if (message().starting)
+            InitializeCultivatorGoals();
+    }
+
+    function InitializeCultivatorGoals()
+    {
+        // The authored Masks database omits state 3. The goal scan stops at a gap.
+        if (!Quest.Exists("goal_state_3"))
+            Quest.Set("goal_state_3", 0);
+        if (!Quest.Exists("goal_visible_4"))
+            Quest.Set("goal_visible_4", 0);
+        if (Quest.Get("T2CasingReadLetter"))
         {
-            Quest.Set("goal_state_3", 1);
+            CompleteOpenGoal("goal_state_3");
             Quest.Set("goal_visible_4", 1);
         }
+    }
+
+    function CompleteOpenGoal(name)
+    {
+        if (Quest.Get(name) == 0)
+            Quest.Set(name, 1);
     }
 
     function OnContainer()
@@ -172,15 +192,15 @@ class M13Goals extends SqRootScript
         local item = message().containee;
         if (item == Quest.Get("goal_target_4"))
         {
-            Quest.Set("goal_state_3", 1);
-            Quest.Set("goal_state_4", 1);
+            CompleteOpenGoal("goal_state_3");
+            CompleteOpenGoal("goal_state_4");
         }
         else if (Property.Possessed(item, "CombineType"))
         {
             local kind = Property.Get(item, "CombineType");
             if (kind == "LCMaskSpecial")
             {
-                Quest.Set("goal_state_1", 1);
+                CompleteOpenGoal("goal_state_1");
                 PostMessage(self, "T2CombineSpecialMask", item);
             }
             else if (kind == "LCMask")
@@ -198,6 +218,7 @@ class M13Goals extends SqRootScript
             Property.SetSimple(item, "CombineType", "LCMask");
             Container.Remove(item, self);
             Container.Add(item, self, slot, 1);
+            PostMessage(self, "T2CountMasks");
         }
     }
 
@@ -211,9 +232,9 @@ class M13Goals extends SqRootScript
                 count += Property.Possessed(item, "StackCount") ? Property.Get(item, "StackCount") : 1;
         }
         if (count > 0)
-            Quest.Set("goal_state_0", 1);
+            CompleteOpenGoal("goal_state_0");
         if (count >= 3)
-            Quest.Set("goal_state_2", 1);
+            CompleteOpenGoal("goal_state_2");
     }
 }
 

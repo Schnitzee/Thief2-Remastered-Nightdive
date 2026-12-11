@@ -30,6 +30,7 @@ eAIMode <- { kAIM_Dead = 5 };
 doorState <- eDoorStatus.kDoorClosed;
 doorSuspicion <- false;
 locked <- false;
+lockedCultivatorGoal <- false;
 jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
 outputs <- [];
 blueprintTargets <- [];
@@ -67,7 +68,7 @@ Quest <- {
 };
 Engine <- { ConfigIsDefined = function(name) { return false; } };
 Door <- { GetDoorState = function(obj) { return doorState; } };
-Locked <- { IsLocked = function(obj) { return locked; } };
+Locked <- { IsLocked = function(obj) { return obj == 161 ? lockedCultivatorGoal : locked; } };
 Sound <- { PlayEnvSchema = function(...) {} };
 AI <- {
     GetAlertLevel = function(obj) { return alertLevel; },
@@ -161,8 +162,14 @@ Property <- {
             throw "Unexpected property " + prop;
     },
     SetSimple = function(obj, prop, value) {
-        assert(obj == 897 && prop == "Locked");
-        locked = value;
+        assert(prop == "Locked");
+        if (obj == 161)
+            lockedCultivatorGoal = value;
+        else
+        {
+            assert(obj == 897);
+            locked = value;
+        }
     }
 };
 
@@ -513,5 +520,51 @@ alertFloor = 3;
 guard.input = { name = "RestoreBumpAlert" };
 guard.OnTimer();
 assert(alertFloor == 3, "Restoring the bump floor must preserve a later high-alert floor.");
+
+dofile("campaign/sq_scripts/t2_miss12.nut");
+local masks = M13Goals();
+questValues.rawdelete("goal_state_3");
+questValues.rawdelete("goal_visible_4");
+Quest.Set("T2CasingReadLetter", 0);
+masks.OnDifficulty();
+assert(Quest.Exists("goal_state_3") && Quest.Get("goal_state_3") == 0,
+    "A standalone Masks start needs an open discovery goal before the goal scan.");
+assert(Quest.Exists("goal_visible_4") && Quest.Get("goal_visible_4") == 0);
+Quest.Set("T2CasingReadLetter", 1);
+masks.OnDifficulty();
+assert(Quest.Get("goal_state_3") == 1 && Quest.Get("goal_visible_4") == 1,
+    "Casing's read letter must complete discovery and reveal collection.");
+Quest.Set("goal_state_3", 1);
+Quest.Set("goal_state_1", 2);
+Quest.Set("goal_state_2", 2);
+masks.CompleteOpenGoal("goal_state_1");
+masks.CompleteOpenGoal("goal_state_2");
+assert(Quest.Get("goal_state_1") == 2 && Quest.Get("goal_state_2") == 2,
+    "Picking up masks must preserve disabled difficulty variants.");
+Quest.Set("T2CasingReadLetter", 0);
+Quest.Set("goal_state_4", 1);
+masks.input = { starting = true };
+masks.OnSim();
+assert(Quest.Get("goal_state_3") == 1 && Quest.Get("goal_visible_4") == 1 && Quest.Get("goal_state_4") == 1,
+    "Starting after load must preserve objective progress and visibility.");
+
+questExpressions[930] <- "=1:goal_state_4";
+questExpressions[161] <- "=1:goal_visible_4";
+trapFlags[161] <- 9;
+local cultivatorCollected = T2MatchQuestDigits();
+cultivatorCollected.self = 930;
+local showCultivator = T2SetQuestDigits();
+showCultivator.self = 161;
+Quest.Set("goal_visible_4", 0);
+Quest.Set("goal_state_4", 0);
+outputs.clear();
+cultivatorCollected.OnQuestChange();
+assert(outputs.len() == 0);
+Quest.Set("goal_state_4", 1);
+cultivatorCollected.OnQuestChange();
+assert(outputs.len() == 1 && outputs[0] == "TurnOn");
+showCultivator.OnTurnOn();
+showCultivator.OnTurnOff();
+assert(Quest.Get("goal_visible_4") == 1, "Picking up the Cultivator before reading the letter must reveal its completed goal.");
 
 print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction and AI checks.\n");
