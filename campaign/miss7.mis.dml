@@ -44,3 +44,17 @@ ObjProp 1498 "Scripts"
 {
     "Script 0" "T2TrapRelay"
 }
+
+// The original Hall of Records book awards its optional objective when read.
++ObjProp 1171 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
+// Taking the recording first can retire the clue through the original link.
++ObjProp 1437 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}

@@ -120,7 +120,22 @@ function patchSlots(files, mission, names, objects) {
   return result;
 }
 
-function objectiveCircuits(database, objects, attachments) {
+function objectiveText(directory, goals) {
+  const paths = [directory, join(directory, "english")];
+  return paths.flatMap((folder, index) => {
+    if (!existsSync(folder)) return [];
+    const filename = readdirSync(folder).find((name) => name.toLowerCase() === "goals.str");
+    if (!filename) return [];
+    const content = readFileSync(join(folder, filename), "latin1");
+    const entries = new Map([...content.matchAll(/^\s*(fiction|text)_(\d+)\s*:\s*"((?:\\[\s\S]|[^"\\])*)"/gim)]
+      .map(([, kind, id, value]) => [`${kind.toLowerCase()}_${id}`, value.trim()]));
+    const missing = goals.flatMap(({ id }) => ["fiction", "text"].map((kind) => `${kind}_${id}`))
+      .filter((key) => !entries.get(key) || entries.get(key) === "$" + key);
+    return [{ locale: index ? "english" : "neutral", entries: entries.size, missing }];
+  });
+}
+
+function objectiveCircuits(database, objects, attachments, interfaceDirectory) {
   const goals = new Map();
   for (const [name, value] of readQuest(database)) {
     const match = /^goal_(.+)_(\d+)$/i.exec(name);
@@ -151,12 +166,19 @@ function objectiveCircuits(database, objects, attachments) {
     });
   }
 
-  return {
-    goals: [...goals].sort(([a], [b]) => Number(a) - Number(b)).map(([id, fields]) => ({
+  const records = [...goals].sort(([a], [b]) => Number(a) - Number(b)).map(([id, fields]) => ({
       id: Number(id), fields,
       difficulties: ["Normal", "Hard", "Expert"].filter((_, difficulty) =>
         difficulty >= (fields.min_diff ?? 0) && difficulty <= (fields.max_diff ?? 2)),
-    })),
+    }));
+  return {
+    goals: records,
+    missingInitialStates: records.filter(({ fields }) => fields.state === undefined).map(({ id }) => id),
+    visibleAtStart: Object.fromEntries(["Normal", "Hard", "Expert"].map((difficulty) => [
+      difficulty, records.filter((goal) => goal.fields.visible && goal.fields.state !== 2 &&
+        goal.difficulties.includes(difficulty)).map(({ id }) => id),
+    ])),
+    text: objectiveText(interfaceDirectory, records),
     questDevices,
   };
 }
@@ -194,6 +216,9 @@ function audit({ campaign, remaster, original }) {
   const gamesysNames = readNames(gamesys);
   const initialObjects = gamesysScripts.map((record) => ({ id: record.id, slots: scriptAssignments(record) }));
   const attachments = patchSlots(patches.filter((name) => name === "gamesys.dml"), null, gamesysNames, initialObjects);
+  const interfaceRoot = join(campaign, "intrface");
+  const interfaceFolders = new Map((existsSync(interfaceRoot) ? readdirSync(interfaceRoot) : [])
+    .map((name) => [name.toLowerCase(), name]));
   const missions = [];
   for (const { mission, flags } of missionOrder(campaign)) {
     const file = "miss" + mission + ".mis";
@@ -212,7 +237,12 @@ function audit({ campaign, remaster, original }) {
     attachments.push(...missionAttachments);
     missions.push({
       mission, file, flags, modules, objects,
-      objectives: objectiveCircuits(chunks, objects, missionAttachments),
+      objectives: objectiveCircuits(chunks, objects, missionAttachments,
+        join(interfaceRoot, interfaceFolders.get(`miss${mission}`) ?? `miss${mission}`)),
+      playerStarts: readLinks(chunks, "PlayerFactory").map(({ source, destination }) => ({
+        id: source, archetype: destination, authoredScripts: objects.find(({ id }) => id === source)?.slots ?? [],
+        patchedSlots: missionAttachments.filter(({ id }) => id === source),
+      })),
       originalMarker: readQuest(chunks).get("T2origmis") ?? null,
       classes: [...instances.keys()].map((key) => byClass.get(key).name).sort(compareText),
       imported: modules.filter((id) => campaignFiles.some((name) => name.toLowerCase() === id + ".osm")),

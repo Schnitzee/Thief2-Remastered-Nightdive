@@ -38,19 +38,19 @@ FINGERPRINT
 
 +ObjProp 894 "Scripts"
 {
-    "Script 0" "T2SetQuestDigits"
+    "Script 0" "T2RevealQuestGoal"
     "Don't Inherit" TRUE
 }
 
 +ObjProp 895 "Scripts"
 {
-    "Script 0" "T2SetQuestDigits"
+    "Script 0" "T2RevealQuestGoal"
     "Don't Inherit" TRUE
 }
 
 +ObjProp 896 "Scripts"
 {
-    "Script 0" "T2SetQuestDigits"
+    "Script 0" "T2RevealQuestGoal"
     "Don't Inherit" TRUE
 }
 

@@ -1,9 +1,23 @@
 # Experiments and findings
 
+## Masks objective display and initialization
+
+- The installed Thief I archive supplies a language-neutral `intrface/MISS13/goals.str` at the same mission number. In the remastered assets it contains eight localization-token pairs. The imported Masks mission supplies twelve authored pairs under `intrface/miss13/english`. Deploying a campaign-local language-neutral alias from that import restored the first Normal objective in the briefing (V2). The player still reported the objective absent during play with the alias alone.
+- Masks has the campaign's only gap in authored goal state numbering. The mission ships goal 3's visibility and target, while campaign setup normally supplies its state. The briefing stopped listing goals at that gap. The compatibility script fills the missing discovery state and collection visibility on initialization, reapplies the earlier letter knowledge when present, and preserves completed, disabled, or failed states. The two authored Cultivator collection-reveal links now use the shared quest handlers. Headless tests cover standalone and carryover starts, resume, inactive mask variants, and the one-shot reveal on collection (V1). Verify the complete list in the briefing and in-game objectives on a fresh start and a reload. [Original Masks scripts](https://thiefmissions.com/telliamed/scripts2.html#SetupCampaignQVars)
+- The static audit compared the imported goal fields with the original data for all fifteen missions and checked English text for all initially visible Normal, Hard and Expert goals. Every visible goal has both briefing and in-game text. A few dormant or dynamically managed goals have intentionally empty entries in the original. The report records each mission's initial visibility, missing state indices, and text table coverage without embedding original game text.
+
 ## Soulforge blueprint objective and reveal
 
 - The original blueprint readers 891, 1765 and 1766 each survive on one difficulty and feed the same one-shot relay 897. That relay completes the plans objective via 898, reveals objectives 1 through 5 via receivers 892 through 896, and sends the original voice cue to 1013. The DML attaches the compatibility relay and quest setters while preserving book interaction, the difficulty flags, links, and the voice receiver.
-- The manifest validates the original reader inputs and all seven relay outputs. The headless scenario confirmed that the first input completes the plans objective, reveals all five follow-up objectives, and locks the relay against repeat activations (V1). Reading the plans and hearing the follow-up in the remaster remain open.
+- The manifest validates the original reader inputs and all seven relay outputs. The headless scenario confirms that the first input completes the plans objective, reveals manufacturing and installation, shows the antenna goal for the selected difficulty, and locks the relay against repeat activations (V1). The antenna manager also keeps the other two variants disabled, including when starting from an older save. The tests cover the original five, six and seven switch thresholds, plus progress clearing after a switch is turned off. Reading the plans and hearing the follow-up in the remaster remain open.
+
+## Eavesdropping victory handler
+
+- The player start is object 890 and its original `PlayerFactory` link targets Garrett. `ListenClosely` is its only authored script and inherits `VictoryCheck` in Thief II. The Squirrel listening port handles dialogue and quest events but derives from `SqRootScript`. The DML requests the remaster's native `convict` module and attaches `VictoryCheck` in the original start's empty slot 1. The generated patch checks the start object, free slot, and `PlayerFactory` target (V1). Test loot, the wax and key objectives, and mission completion at the authored exit. [Original ListenClosely inheritance](https://thiefmissions.com/telliamed/scripts2.html#ListenClosely)
+
+## Bank Hall of Records objective
+
+- The audit found two original quest setters for the optional clue. Inventory frob on book 1081 feeds receiver 1171 to complete the objective and the original destroy trap to remove the retirement receiver. The recording otherwise feeds receiver 1437 to retire the clue. Both receivers now use the shared quest assignment handler. The attachment test checks their original links and assignments (V1). Reading first and retrieving the recording first both need a runtime check.
 
 ## Carried loot in Ambush, Trail of Blood and Kidnap
 

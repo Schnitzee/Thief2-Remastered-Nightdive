@@ -46,6 +46,26 @@
       "comment": "Use the shared comparison for the Masks library reward."
     },
     {
+      "id": 930,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2MatchQuestDigits",
+      "suppressInherited": ["TrigQVar"],
+      "trapQuest": "=1:goal_state_4",
+      "controlDevice": [161],
+      "comment": "Show the collection goal when the Cultivator is found before the letter is read."
+    },
+    {
+      "id": 161,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=1:goal_visible_4",
+      "trapFlags": 9,
+      "controlDeviceFrom": [930]
+    },
+    {
       "id": 2240,
       "slot": 0,
       "original": null,

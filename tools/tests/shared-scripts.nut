@@ -30,9 +30,11 @@ eAIMode <- { kAIM_Dead = 5 };
 doorState <- eDoorStatus.kDoorClosed;
 doorSuspicion <- false;
 locked <- false;
+lockedCultivatorGoal <- false;
 jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
 outputs <- [];
 blueprintTargets <- [];
+antennaLinks <- [];
 terrainChanges <- [];
 contacts <- [];
 visited <- [];
@@ -67,7 +69,7 @@ Quest <- {
 };
 Engine <- { ConfigIsDefined = function(name) { return false; } };
 Door <- { GetDoorState = function(obj) { return doorState; } };
-Locked <- { IsLocked = function(obj) { return locked; } };
+Locked <- { IsLocked = function(obj) { return obj == 161 ? lockedCultivatorGoal : locked; } };
 Sound <- { PlayEnvSchema = function(...) {} };
 AI <- {
     GetAlertLevel = function(obj) { return alertLevel; },
@@ -100,6 +102,8 @@ Link <- {
     GetAll = function(relation, obj, destination = null) {
         if (relation == "Route")
             return [133];
+        if (relation == "~ControlDevice")
+            return antennaLinks;
         return relation == "ScriptParams" && obj == destination ? ["1:0", "1:11", "1:x"] : [];
     }
 };
@@ -161,8 +165,14 @@ Property <- {
             throw "Unexpected property " + prop;
     },
     SetSimple = function(obj, prop, value) {
-        assert(obj == 897 && prop == "Locked");
-        locked = value;
+        assert(prop == "Locked");
+        if (obj == 161)
+            lockedCultivatorGoal = value;
+        else
+        {
+            assert(obj == 897);
+            locked = value;
+        }
     }
 };
 
@@ -324,29 +334,66 @@ spiceCounter.OnTurnOff();
 assert(Quest.Get("goal_state_3") == 1 && Quest.Get("spice_count") == 417);
 outputs.clear();
 
-local plans = T2TrapRelay();
-plans.self = 897;
+dofile("campaign/sq_scripts/t2_miss16.nut");
+local antenna = AntennaManager();
+antenna.input = { starting = true };
 trapFlags[897] <- 1;
-Quest.Set("goal_visible_0", 1);
-Quest.Set("goal_state_0", 0);
+Quest.Set("num_antenna_norm", 5);
+Quest.Set("num_antenna_hard", 6);
+Quest.Set("num_antenna_exp", 7);
 for (local goal = 1; goal <= 5; ++goal)
 {
-    local reader = T2SetQuestDigits();
+    local reader = goal < 3 ? T2SetQuestDigits() : T2RevealQuestGoal();
     reader.self = 891 + goal;
     questExpressions[reader.self] <- "=1:goal_visible_" + goal;
-    Quest.Set("goal_visible_" + goal, 0);
     blueprintTargets.append(reader);
+    if (goal >= 3)
+    {
+        Quest.Set("goal_min_diff_" + goal, goal - 3);
+        Quest.Set("goal_max_diff_" + goal, goal - 3);
+    }
 }
 local blueprintGoal = T2CompleteQuestGoal();
 blueprintGoal.self = 898;
 questExpressions[898] <- "=1:goal_state_0";
 blueprintTargets.append(blueprintGoal);
-plans.OnTurnOn();
-assert(Quest.Get("goal_state_0") == 1 && locked);
-for (local goal = 1; goal <= 5; ++goal)
-    assert(Quest.Get("goal_visible_" + goal) == 1);
-plans.OnTurnOn();
-assert(outputs.len() == 1, "Re-reading the plans must not replay the original one-shot outputs.");
+for (local difficulty = 0; difficulty <= 2; ++difficulty)
+{
+    local current = 3 + difficulty;
+    Quest.Set("difficulty", difficulty);
+    Quest.Set("goal_visible_0", 1);
+    Quest.Set("goal_state_0", 0);
+    for (local goal = 1; goal <= 5; ++goal)
+    {
+        Quest.Set("goal_visible_" + goal, 0);
+        Quest.Set("goal_state_" + goal, goal >= 3 && goal != current ? 1 : 0);
+    }
+    antenna.OnSim();
+    locked = false;
+    outputs.clear();
+    local plans = T2TrapRelay();
+    plans.self = 897;
+    plans.OnTurnOn();
+    assert(Quest.Get("goal_state_0") == 1 && locked);
+    for (local goal = 1; goal <= 5; ++goal)
+        assert(Quest.Get("goal_visible_" + goal) == (goal <= 2 || goal == current ? 1 : 0));
+    plans.OnTurnOn();
+    assert(outputs.len() == 1, "Re-reading the plans must not replay the original one-shot outputs.");
+
+    jointState.AnimS = 0;
+    antennaLinks.resize(4 + difficulty, 765);
+    antenna.OnTurnOn();
+    assert(Quest.Get("goal_state_" + current) == 0);
+    antennaLinks.append(766);
+    antenna.OnTurnOn();
+    assert(Quest.Get("goal_state_" + current) == 1);
+    antennaLinks.pop();
+    antenna.OnTurnOff();
+    assert(Quest.Get("goal_state_" + current) == 0);
+    for (local goal = 3; goal <= 5; ++goal)
+        if (goal != current)
+            assert(Quest.Get("goal_state_" + goal) == 2, "Other antenna variants must stay disabled.");
+}
 locked = false;
 outputs.clear();
 
@@ -513,5 +560,51 @@ alertFloor = 3;
 guard.input = { name = "RestoreBumpAlert" };
 guard.OnTimer();
 assert(alertFloor == 3, "Restoring the bump floor must preserve a later high-alert floor.");
+
+dofile("campaign/sq_scripts/t2_miss12.nut");
+local masks = M13Goals();
+questValues.rawdelete("goal_state_3");
+questValues.rawdelete("goal_visible_4");
+Quest.Set("T2CasingReadLetter", 0);
+masks.OnDifficulty();
+assert(Quest.Exists("goal_state_3") && Quest.Get("goal_state_3") == 0,
+    "A standalone Masks start needs an open discovery goal before the goal scan.");
+assert(Quest.Exists("goal_visible_4") && Quest.Get("goal_visible_4") == 0);
+Quest.Set("T2CasingReadLetter", 1);
+masks.OnDifficulty();
+assert(Quest.Get("goal_state_3") == 1 && Quest.Get("goal_visible_4") == 1,
+    "Casing's read letter must complete discovery and reveal collection.");
+Quest.Set("goal_state_3", 1);
+Quest.Set("goal_state_1", 2);
+Quest.Set("goal_state_2", 2);
+masks.CompleteOpenGoal("goal_state_1");
+masks.CompleteOpenGoal("goal_state_2");
+assert(Quest.Get("goal_state_1") == 2 && Quest.Get("goal_state_2") == 2,
+    "Picking up masks must preserve disabled difficulty variants.");
+Quest.Set("T2CasingReadLetter", 0);
+Quest.Set("goal_state_4", 1);
+masks.input = { starting = true };
+masks.OnSim();
+assert(Quest.Get("goal_state_3") == 1 && Quest.Get("goal_visible_4") == 1 && Quest.Get("goal_state_4") == 1,
+    "Starting after load must preserve objective progress and visibility.");
+
+questExpressions[930] <- "=1:goal_state_4";
+questExpressions[161] <- "=1:goal_visible_4";
+trapFlags[161] <- 9;
+local cultivatorCollected = T2MatchQuestDigits();
+cultivatorCollected.self = 930;
+local showCultivator = T2SetQuestDigits();
+showCultivator.self = 161;
+Quest.Set("goal_visible_4", 0);
+Quest.Set("goal_state_4", 0);
+outputs.clear();
+cultivatorCollected.OnQuestChange();
+assert(outputs.len() == 0);
+Quest.Set("goal_state_4", 1);
+cultivatorCollected.OnQuestChange();
+assert(outputs.len() == 1 && outputs[0] == "TurnOn");
+showCultivator.OnTurnOn();
+showCultivator.OnTurnOff();
+assert(Quest.Get("goal_visible_4") == 1, "Picking up the Cultivator before reading the letter must reveal its completed goal.");
 
 print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction and AI checks.\n");

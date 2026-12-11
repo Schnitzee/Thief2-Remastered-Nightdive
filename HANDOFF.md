@@ -4,13 +4,19 @@
 
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
+Masks now has its original goal text at the remaster's language-neutral path and a startup fallback that fills the missing Cultivator discovery state. The text-only deployment `20261211-080644-b6eddfd1` restored the first briefing objective (V2). Campaign deployment `20261211-081233-50bce861` adds the headlessly tested state and reveal changes (V1). Retest the full briefing and in-game list, including the letter read and unread paths and an existing Masks save. [Masks objective evidence](EXPERIMENTS.md#masks-objective-display-and-initialization)
+
+Eavesdropping deployment `20261211-081626-e542badb` adds the native `VictoryCheck` handler alongside `ListenClosely` on the original `PlayerFactory` start (V1). Batch a runtime check of its authored loot, wax, key, and exit objectives. [Eavesdropping victory handler](EXPERIMENTS.md#eavesdropping-victory-handler)
+
+The Bank's optional Hall of Records clue uses the shared quest setters through its original book and recording links (V1, deployment `20261211-081928-fcf9d090`). Verify both pickup orders when checking the Bank's objective progression. [Bank Hall of Records objective](EXPERIMENTS.md#bank-hall-of-records-objective)
+
 Framed's start marker retains native victory handling and now has a scoped casualty tracker (V1). Verify real knockouts, attributed kills, a kill after a knockout, and save/load on the authored difficulty variants.
 
 The same batch restores the authored alarm failure on Hard and Expert in Framed and the Hard innocent casualty rules in Trace the Courier and Masks (V1). Include inactive difficulty controls in the grouped runtime check.
 
 Ambush!, Trail of Blood, and Kidnap have the shared `LastMissionLoot` implementation (V1). Check the three original purses after real transitions, including an empty carryover and Trail of Blood's separate bonus goal adjustment.
 
-Soulforge's three original blueprint readers retain their inputs and difficulty assignments. Relay 897 now uses the checked compatibility handlers to complete the plans goal and reveal objectives 1 through 5 (V1). Group physical reading, the original voice reply, and the opening manufacturing chain in one runtime test.
+Soulforge's three original blueprint readers retain their inputs and difficulty assignments. Clean deployment `20261211-081839-c2a4f201` restricts the reveal and switch tracking to the authored antenna goal for the selected difficulty (V1). The mocks exercise Normal, Hard and Expert through the original five-, six- and seven-switch thresholds. Group physical reading, the original voice reply, the opening manufacturing chain, and save/load while switches are active in the runtime check.
 
 Campaign-only deployment `20261210-052743-e3f8e5ba` applies the seven files through `6d5f94f` from `.local/objective-circuits-6d5f94f`. All installed hashes match the checked sources. The deployment retained the active HD pack selection and used no diagnostic payload. Runtime verification of this batch remains pending.
 

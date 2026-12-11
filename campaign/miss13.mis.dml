@@ -27,6 +27,19 @@ FINGERPRINT
     "Don't Inherit" TRUE
 }
 
+// Show the collection goal when the Cultivator is found before the letter is read.
++ObjProp 930 "Scripts"
+{
+    "Script 0" "T2MatchQuestDigits"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 161 "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+    "Don't Inherit" TRUE
+}
+
 // Retire the original library hint after the first clue.
 +ObjProp 2240 "Scripts"
 {

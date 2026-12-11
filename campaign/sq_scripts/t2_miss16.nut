@@ -49,6 +49,20 @@ class OnOffFlame extends SqRootScript
 
 class AntennaManager extends SqRootScript
 {
+    function OnSim()
+    {
+        if (!message().starting)
+            return;
+
+        // Old saves may retain the previously revealed objectives for other difficulties.
+        for (local goal = 3; goal <= 5; ++goal)
+            if (!T2GoalAppliesToDifficulty(goal))
+            {
+                Quest.Set("goal_visible_" + goal, 0);
+                Quest.Set("goal_state_" + goal, 2);
+            }
+    }
+
     function OnTurnOn() { CheckAntennas(); }
     function OnTurnOff() { CheckAntennas(); }
 
@@ -72,7 +86,11 @@ class AntennaManager extends SqRootScript
 
         local state = active >= required ? 1 : 0;
         for (local goal = 3; goal <= 5; ++goal)
-            Quest.Set("goal_state_" + goal, state);
+        {
+            local name = "goal_state_" + goal;
+            if (T2GoalAppliesToDifficulty(goal) && Quest.Get(name) <= 1)
+                Quest.Set(name, state);
+        }
 
         local voice = Object.Named("AntVORelay");
         if (voice)
