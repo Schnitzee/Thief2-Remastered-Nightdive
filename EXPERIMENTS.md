@@ -57,36 +57,25 @@ python -B tools/build-hd-model-pack.py --original $original --remaster $game `
 
 ### Upscaled object textures
 
-- The supplied object images match 62 original `obj/txt` textures and 586 original `obj/txt16` textures by folder, filename, and legacy extension. Every image is 4× the original on both axes. A directed French door check passed in the first pack, but player screenshots revealed furniture sorting and foliage translucency issues. That pack used separate material passes, whose default blend mode is alpha blending per the original installation's `DOC/material-format.txt`. The revision puts the DDS files on the original texture paths and uses base-surface rendering with original UVs. All 8,297 fitted members pass the unchanged-member and CRC checks.
-- The original GIF and PCX files use palette index zero in 94 images. The supplied PNGs are RGB. The builder maps the original indexed cutouts to 4× masks. It uses BC3 for those cutouts so the alpha blocks can be made binary at every mip after coverage-preserving reduction. The affected ivy's previous first two reduced mips had zero fully opaque texels despite 39% coverage at the 50% alpha threshold. The 554 opaque textures keep their existing BC7 encoding. [Dark Engine indexed transparency](https://www.ttlg.com/forums/showthread.php?page=2&t=140097) [DirectXTex mipmap alpha coverage](https://github.com/microsoft/DirectXTex/wiki/Texconv)
-- A directed Running Interference test of the native paths reached the same courtyard ivy and showed solid leaves up close. The player reproduced fading when moving away. After rebuilding, an independent archive check decoded every mip of all 94 cutouts and confirmed binary alpha throughout. The ivy had 39% fully opaque coverage at 1024², 512² and 256². The 554 opaque texture CRCs matched the direct-path build. The follow-up still needs the same distance test in-game.
-
-The local archive and per-texture report are under `.local/hd-models/thief2_hd_expanded_objects_4x_alpha` with `.kpf` and `.csv` extensions. Rebuild with Python 3.10 or newer, Pillow, and DirectXTex Texconv. Set `$original`, `$source`, and `$texconv` to the original installation, the supplied PNG folder, and the Texconv binary.
-
-```powershell
-python -B tools/build-hd-object-textures.py --original $original --source $source `
-    --baseline .local/hd-models/thief2_hd_expanded_fitted.kpf --texconv $texconv `
-    --output .local/hd-models/thief2_hd_expanded_objects_4x_alpha.kpf
-```
+- The 648 supplied object images match 62 original `obj/txt` textures and 586 original `obj/txt16` textures. Each upscales both axes by 4×. The initial pack rendered textures through extra alpha-blended passes. Moving the replacements to the native texture paths restored solid leaves up close, while distant ivy still faded. In that build the first two reduced ivy levels had 39% threshold coverage and zero fully opaque texels. [Dark Engine indexed transparency](https://www.ttlg.com/forums/showthread.php?page=2&t=140097) [DirectXTex mipmap alpha coverage](https://github.com/microsoft/DirectXTex/wiki/Texconv)
+- The combined PNG build uses the supplied RGB pixels on the native paths. It reconstructs the binary alpha mask for 94 original GIF and PCX cutouts and keeps the original model UVs. Their materials use `force_alpha_key 1` and `no_mipmap 1`, both documented in the original installation's `DOC/material-format.txt`. The other 635 object and mesh replacements use opaque RGB and default filtering. The fitted baseline retains all 8,297 entries by size and CRC.
+- In Running Interference at 1280×720 on Vulkan, a directed check of the original `vindec3` wall ivy from 4 and 20 world units showed solid leaves and branches with the wall visible through the gaps (V2). Near, far and return positions were recorded under `.local/hd-models/mesh-png-distance-evidence/`. The PNG mask has 39% fully opaque coverage (V1).
 
 ### Upscaled mesh textures
 
-The 81 supplied PNGs match original `mesh/txt16` entries by legacy name and extension. The campaign's imported originals also match `mesh.crf` byte for byte. Each image scales both axes by 4×. All 81 originals are opaque, so the mesh additions use ordinary BC7 DDS files with complete mip chains and the existing model UVs. The alpha-corrected object pack is the baseline, including its foliage mipmaps and its existing HD models.
+- The 81 supplied upscales match original `mesh/txt16` entries by legacy name and extension. All 81 original images are opaque. An independent check decoded all 729 final replacements, compared RGB pixels with the supplied images and checked exact 4× dimensions, original cutout alpha and archive integrity (V1).
+- After the original combined DDS build crashed at `0x1405439A9` with `ResDdsReadImage` reporting `unsupported DDS format`, the same crash reproduced with DXT1 mesh textures and with the DDS object baseline alone. Uncompressed BGRA DDS proceeded past that error and crashed while converting pixel channels inside the same reader. The crash evidence is under `.local/hd-models/mesh-dds-crash/` and `.local/hd-models/bgra-crash-evidence/`. [DirectXTex DDS header formats](https://github.com/microsoft/DirectXTex/wiki/DDS-I-O-Functions)
+- The combined PNG pack reached Running Interference Game Mode in three Vulkan runs. A temporary side-by-side comparison pointed both models at a marked GIF fallback. The control displayed the mark, while Basso displayed the supplied 1024×1024 PNG with his face and clothes aligned to the original model (V2). This checks the resolved texture by giving the fallback a visible identifier. The diagnostic payloads and marked GIF were rolled back before clean deployment.
 
-The initial BC7 encode slightly lowered some solid alpha values. The builder now weights alpha during BC7 compression. Decoding the final 884 mesh mip levels verified alpha 255 throughout. All 9,039 baseline entries retained their sizes and CRCs. The archive SHA-256 is `507f1446d36ca32272e27e1fa0d6f88c07179ec6530f9b72b4891e4517553856`.
-
-Set `$source` to the mesh upscale folder that contains `mesh/txt16` and reuse the original installation and Texconv parameters above.
+Rebuild with Python 3.10 or newer and Pillow 10 or newer. Set `$original` to the original installation, `$objects` to the source folder containing `obj/txt` and `obj/txt16`, and `$meshes` to the source folder containing `mesh/txt16`.
 
 ```powershell
-python -B tools/build-hd-object-textures.py --asset-group mesh `
-    --original $original --source $source --texconv $texconv `
-    --baseline .local/hd-models/thief2_hd_expanded_objects_4x_alpha.kpf `
-    --output .local/hd-models/thief2_hd_expanded_objects_mesh_4x.kpf
+python -B tools/build-hd-object-textures.py --original $original --source $objects --mesh-source $meshes `
+    --baseline .local/hd-models/thief2_hd_expanded_fitted.kpf `
+    --output .local/hd-models/thief2_hd_expanded_objects_mesh_4x_png.kpf
 ```
 
-The built archive was moved to `mods/thief2_hd_expanded_objects_mesh_4x.kpf` at the player's request under deployment receipt `20261210-175950-41bde563`. The installed archive hash matched the workspace build (V1), but the player hit a crash while entering Running Interference. `ResDdsReadImage` logged `unsupported DDS format` just before a null read at `0x1405439A9` in remaster 1.1.7314.
-
-Two follow-up runs reproduced the same crash. The first encoded all 81 mesh additions as legacy DXT1. The second used the alpha-corrected object baseline by itself, with zero mesh additions. The object-only test shows that the combined pack inherited a startup incompatibility. The failing resource name and the behavior of the mesh additions on a working baseline remain unknown. The original failing combined KPF and the captured logs are under `.local/hd-models/mesh-dds-crash/`.
+The build produces a CSV beside the KPF. SHA-256 `8d6ae01c6bcd154e59d23f4af4157cc1f606835f318d6b9da76c78ace8e3b0f6` identifies the verified pack. The repository publishes that same file as `thief2_hd.kpf` via Git LFS for the existing installer. Local campaign deployment receipt `20261210-215001-9513a66b` restores the previous selection.
 
 ## Shipping and Casing difficulty objectives
 

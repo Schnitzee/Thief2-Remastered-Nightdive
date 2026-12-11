@@ -14,7 +14,7 @@ Soulforge's three original blueprint readers retain their inputs and difficulty 
 
 Campaign-only deployment `20261210-052743-e3f8e5ba` applies the seven files through `6d5f94f` from `.local/objective-circuits-6d5f94f`. All installed hashes match the checked sources. The deployment retained the active HD pack selection and used no diagnostic payload. Runtime verification of this batch remains pending.
 
-The compatible pack used as the expansion's baseline retains 843 custom terrain textures and the stable sky resources. Running Interference → title → Ambush! → title → quit passed on Vulkan (V3) with that pack. The fitted expansion is published as `thief2_hd.kpf` through Git LFS. The [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) records the original access violation, the baseline build and rollback.
+The compatible pack used as the expansion's baseline retains 843 custom terrain textures and the stable sky resources. Running Interference → title → Ambush! → title → quit passed on Vulkan (V3) with that pack. The [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) records the original access violation, the baseline build and rollback.
 
 `tools/Build-Release.ps1` packages the current Git commit's campaign payload and installer with the full HD pack. Players extract the ZIP and run `Install-Thief2.cmd`. Setup uses the existing original-game importer and deployment receipt scripts, and repeat installations retain the existing campaign.
 
@@ -34,9 +34,7 @@ The bedroom switch uses native `StdLever` with a scoped adapter for its opposed 
 
 The previous local pack, `.local/hd-models/thief2_hd_expanded_fitted.kpf`, contains the expanded model set and the Running Interference folding table fit confirmed in-engine (V2). It remains available through the campaign-local deployment `20261210-045704-e2d51fcd`. The manifest and rebuild command are in [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
 
-Thief II now selects the campaign-local `hd-models/thief2_hd_expanded_objects_4x_native.kpf` through recovery deployment `20261210-180807-bdec83a5`. This matches the earlier pack that loaded Running Interference and showed solid close-up ivy (V2). The player also reported distance fading with that build. The alpha-corrected follow-up passed its static texture checks but crashed on mission load (V2). The [build notes](EXPERIMENTS.md#upscaled-object-textures) record the 648 replacements.
-
-The combined BC7 and DXT1 mesh variants are inactive. The alpha-corrected object pack alone also reproduced the unsupported DDS crash, so use the working direct-path pack to isolate mesh compatibility before revisiting the foliage mip fix. The workspace CSV and [build notes](EXPERIMENTS.md#upscaled-mesh-textures) record all 81 additions and the comparative crash evidence.
+Thief II selects the campaign-local `hd-models/thief2_hd_expanded_objects_mesh_4x_png.kpf` under clean deployment `20261210-215001-9513a66b`. The same verified archive is published as `thief2_hd.kpf` for the GitHub installer. The 648 object and 81 mesh upscales preserve original texture proportions (V1). Running Interference reached Game Mode on Vulkan, the wall ivy stayed solid near and far, and Basso used the supplied PNG during a marked fallback comparison (V2). See [the build notes](EXPERIMENTS.md#upscaled-object-textures) for the CSV, rebuild recipe and DDS crash evidence.
 
 Campaign-only deployment `20261210-033411-4cf1adea` contains the eight checked files from the Expert objective and switch batch through `8c3fc7c`. The first grouped gameplay check should cover Running Interference's existing Expert quicksave and a fresh start, then Shipping's spice and Casing's secret and mapping goals. The JSON campaign audit lists original goal fields, difficulty ranges, quest directives and their linked objects.
 
