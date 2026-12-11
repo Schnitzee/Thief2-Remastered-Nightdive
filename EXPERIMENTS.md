@@ -55,6 +55,39 @@ python -B tools/build-hd-model-pack.py --original $original --remaster $game `
     --baseline $baseline --output .local/hd-models/thief2_hd_expanded_rebuilt.kpf
 ```
 
+### Upscaled object textures
+
+- The supplied object images match 62 original `obj/txt` textures and 586 original `obj/txt16` textures by folder, filename, and legacy extension. Every image is 4× the original on both axes. A directed French door check passed in the first pack, but player screenshots revealed furniture sorting and foliage translucency issues. That pack used separate material passes, whose default blend mode is alpha blending per the original installation's `DOC/material-format.txt`. The revision puts the DDS files on the original texture paths and uses base-surface rendering with original UVs. All 8,297 fitted members pass the unchanged-member and CRC checks.
+- The original GIF and PCX files use palette index zero in 94 images. The supplied PNGs are RGB. The builder maps the original indexed cutouts to 4× masks. It uses BC3 for those cutouts so the alpha blocks can be made binary at every mip after coverage-preserving reduction. The affected ivy's previous first two reduced mips had zero fully opaque texels despite 39% coverage at the 50% alpha threshold. The 554 opaque textures keep their existing BC7 encoding. [Dark Engine indexed transparency](https://www.ttlg.com/forums/showthread.php?page=2&t=140097) [DirectXTex mipmap alpha coverage](https://github.com/microsoft/DirectXTex/wiki/Texconv)
+- A directed Running Interference test of the native paths reached the same courtyard ivy and showed solid leaves up close. The player reproduced fading when moving away. After rebuilding, an independent archive check decoded every mip of all 94 cutouts and confirmed binary alpha throughout. The ivy had 39% fully opaque coverage at 1024², 512² and 256². The 554 opaque texture CRCs matched the direct-path build. The follow-up still needs the same distance test in-game.
+
+The local archive and per-texture report are under `.local/hd-models/thief2_hd_expanded_objects_4x_alpha` with `.kpf` and `.csv` extensions. Rebuild with Python 3.10 or newer, Pillow, and DirectXTex Texconv. Set `$original`, `$source`, and `$texconv` to the original installation, the supplied PNG folder, and the Texconv binary.
+
+```powershell
+python -B tools/build-hd-object-textures.py --original $original --source $source `
+    --baseline .local/hd-models/thief2_hd_expanded_fitted.kpf --texconv $texconv `
+    --output .local/hd-models/thief2_hd_expanded_objects_4x_alpha.kpf
+```
+
+### Upscaled mesh textures
+
+The 81 supplied PNGs match original `mesh/txt16` entries by legacy name and extension. The campaign's imported originals also match `mesh.crf` byte for byte. Each image scales both axes by 4×. All 81 originals are opaque, so the mesh additions use ordinary BC7 DDS files with complete mip chains and the existing model UVs. The alpha-corrected object pack is the baseline, including its foliage mipmaps and its existing HD models.
+
+The initial BC7 encode slightly lowered some solid alpha values. The builder now weights alpha during BC7 compression. Decoding the final 884 mesh mip levels verified alpha 255 throughout. All 9,039 baseline entries retained their sizes and CRCs. The archive SHA-256 is `507f1446d36ca32272e27e1fa0d6f88c07179ec6530f9b72b4891e4517553856`.
+
+Set `$source` to the mesh upscale folder that contains `mesh/txt16` and reuse the original installation and Texconv parameters above.
+
+```powershell
+python -B tools/build-hd-object-textures.py --asset-group mesh `
+    --original $original --source $source --texconv $texconv `
+    --baseline .local/hd-models/thief2_hd_expanded_objects_4x_alpha.kpf `
+    --output .local/hd-models/thief2_hd_expanded_objects_mesh_4x.kpf
+```
+
+The built archive was moved to `mods/thief2_hd_expanded_objects_mesh_4x.kpf` at the player's request under deployment receipt `20261210-175950-41bde563`. The installed archive hash matched the workspace build (V1), but the player hit a crash while entering Running Interference. `ResDdsReadImage` logged `unsupported DDS format` just before a null read at `0x1405439A9` in remaster 1.1.7314.
+
+Two follow-up runs reproduced the same crash. The first encoded all 81 mesh additions as legacy DXT1. The second used the alpha-corrected object baseline by itself, with zero mesh additions. The object-only test shows that the combined pack inherited a startup incompatibility. The failing resource name and the behavior of the mesh additions on a working baseline remain unknown. The original failing combined KPF and the captured logs are under `.local/hd-models/mesh-dds-crash/`.
+
 ## Shipping and Casing difficulty objectives
 
 - Shipping's original spice counter starts at 413 and increments through trap 282. Comparison 290 fires above 417 and completes Expert goal 3 on the fifth pickup. The port preserves the original pickup links and the existing counter display. The mock verified the first four counts, the fifth count, and the inverse arithmetic on `TurnOff`. Real pickups and the display need a grouped gameplay check. [Original quest arithmetic](https://thiefmissions.com/telliamed/qvars.html)
