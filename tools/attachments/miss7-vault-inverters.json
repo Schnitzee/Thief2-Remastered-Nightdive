@@ -91,6 +91,26 @@
       "controlDevice": [
         1457
       ]
+    },
+    {
+      "id": 1171,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=1:goal_state_1",
+      "controlDeviceFrom": [1081],
+      "comment": "The original Hall of Records book awards its optional objective when read."
+    },
+    {
+      "id": 1437,
+      "slot": 0,
+      "original": null,
+      "replacement": "T2SetQuestDigits",
+      "suppressInherited": ["TrapSetQVar"],
+      "trapQuest": "=2:goal_state_1",
+      "controlDeviceFrom": [119, 149],
+      "comment": "Taking the recording first can retire the clue through the original link."
     }
   ]
 }

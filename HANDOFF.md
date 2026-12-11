@@ -8,6 +8,8 @@ Masks now has its original goal text at the remaster's language-neutral path and
 
 Eavesdropping deployment `20261211-081626-e542badb` adds the native `VictoryCheck` handler alongside `ListenClosely` on the original `PlayerFactory` start (V1). Batch a runtime check of its authored loot, wax, key, and exit objectives. [Eavesdropping victory handler](EXPERIMENTS.md#eavesdropping-victory-handler)
 
+The Bank's optional Hall of Records clue uses the shared quest setters through its original book and recording links (V1, deployment `20261211-081928-fcf9d090`). Verify both pickup orders when checking the Bank's objective progression. [Bank Hall of Records objective](EXPERIMENTS.md#bank-hall-of-records-objective)
+
 Framed's start marker retains native victory handling and now has a scoped casualty tracker (V1). Verify real knockouts, attributed kills, a kill after a knockout, and save/load on the authored difficulty variants.
 
 The same batch restores the authored alarm failure on Hard and Expert in Framed and the Hard innocent casualty rules in Trace the Courier and Masks (V1). Include inactive difficulty controls in the grouped runtime check.

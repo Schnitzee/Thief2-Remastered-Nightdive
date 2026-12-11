@@ -15,6 +15,10 @@
 
 - The player start is object 890 and its original `PlayerFactory` link targets Garrett. `ListenClosely` is its only authored script and inherits `VictoryCheck` in Thief II. The Squirrel listening port handles dialogue and quest events but derives from `SqRootScript`. The DML requests the remaster's native `convict` module and attaches `VictoryCheck` in the original start's empty slot 1. The generated patch checks the start object, free slot, and `PlayerFactory` target (V1). Test loot, the wax and key objectives, and mission completion at the authored exit. [Original ListenClosely inheritance](https://thiefmissions.com/telliamed/scripts2.html#ListenClosely)
 
+## Bank Hall of Records objective
+
+- The audit found two original quest setters for the optional clue. Inventory frob on book 1081 feeds receiver 1171 to complete the objective and the original destroy trap to remove the retirement receiver. The recording otherwise feeds receiver 1437 to retire the clue. Both receivers now use the shared quest assignment handler. The attachment test checks their original links and assignments (V1). Reading first and retrieving the recording first both need a runtime check.
+
 ## Carried loot in Ambush, Trail of Blood and Kidnap
 
 - Original purses 254, 1568 and 858 in `miss5.mis`, `miss10.mis` and `miss15.mis` already request `LastMissionLoot` on all three difficulties. The shared Squirrel class uses those original assignments. The original module writes `total_loot` to the purse's gold field, zeros gems and art, and removes the purse when the total is zero. Trail of Blood's existing `FixLootGoal` separately reads the same total to adjust the bonus targets. [Original gen.osm loot script](https://thiefmissions.com/telliamed/scripts.html#LastMissionLoot)
