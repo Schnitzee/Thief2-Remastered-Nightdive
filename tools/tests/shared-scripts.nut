@@ -33,6 +33,7 @@ locked <- false;
 lockedCultivatorGoal <- false;
 jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
 fixturePosition <- -0.06;
+followerPosition <- -0.065;
 outputs <- [];
 blueprintTargets <- [];
 antennaLinks <- [];
@@ -152,6 +153,8 @@ Property <- {
             return jointState[field];
         if (obj == 684 && prop == "JointPos" && field == "Joint 2")
             return fixturePosition;
+        if (obj == 684 && prop == "JointPos" && field == "Joint 1")
+            return followerPosition;
         if (obj == 684 && prop == "CfgTweqJoints")
         {
             if (field == "Primary Joint")
@@ -180,6 +183,8 @@ Property <- {
             doorSuspicion = value;
         else if (prop == "StTweqJoints")
             jointState[field] = value;
+        else if (obj == 684 && prop == "JointPos" && field == "Joint 1")
+            followerPosition = value;
         else if (prop == "Loot")
             lootProperties[obj][field] = value;
         else
@@ -524,7 +529,7 @@ jointState.AnimS = 0;
 jointState.Joint2AnimS = 0;
 button.input = { Abort = false };
 button.OnFrobWorldEnd();
-assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
+assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 3);
 assert(outputs.len() == 0, "Button output must wait for the joints.");
 button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpFrameEvent,
     Dir = eTweqDirection.kTweqDirReverse };
@@ -546,7 +551,7 @@ button.OnPhysCollision();
 assert(jointState.AnimS == 2, "A locked button must stay in place.");
 locked = false;
 button.OnPhysCollision();
-assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 1);
+assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 1);
 button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq,
     Dir = eTweqDirection.kTweqDirForward };
 jointState.AnimS = 0;
@@ -557,11 +562,14 @@ outputs.clear();
 jointState.AnimS = 0;
 local framedLight = DoubleButton();
 framedLight.self = 684;
+framedLight.OnBeginScript();
+assert(followerPosition == fixturePosition && outputs.len() == 0, "An old pose can be aligned without toggling the lamp.");
 foreach (forward in [true, false, true, false])
 {
     framedLight.input = { Abort = false };
     framedLight.OnFrobWorldEnd();
     assert(jointState.AnimS == (forward ? 1 : 3));
+    assert(jointState.Joint1AnimS == jointState.Joint2AnimS);
     fixturePosition = forward ? 0.0 : -0.065;
     // The captured remaster state after a halt has the opposite direction bit.
     jointState.AnimS = forward ? 2 : 0;
@@ -570,6 +578,7 @@ foreach (forward in [true, false, true, false])
     assert(outputs.top() == (forward ? "TurnOn" : "TurnOff"));
 }
 assert(outputs.len() == 4);
+framedLight.OnEndScript();
 outputs.clear();
 
 local wallSwitch = T2RILightSwitchJoint();
@@ -594,11 +603,11 @@ assert(jointState.Joint1AnimS == 0, "A native lever that did not move must leave
 jointState.AnimS = 1;
 jointState.Joint2AnimS = 1;
 wallSwitch.OnT2RIMirrorJoint();
-assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 1);
+assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 1);
 jointState.AnimS = 3;
 jointState.Joint2AnimS = 3;
 wallSwitch.OnT2RIMirrorJoint();
-assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
+assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 3);
 assert(outputs.len() == 0, "Only the native lever sends the light's ControlDevice message.");
 wallSwitch.input = { Submod = 4, collObj = 50 };
 wallSwitch.OnPhysCollision();

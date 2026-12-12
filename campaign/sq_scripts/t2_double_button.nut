@@ -1,3 +1,23 @@
+// The two axes in vswitch1 point in opposite directions. Equal joint
+// coordinates give one pressed button and one released button.
+function T2PairedSwitchFollower(obj, forward)
+{
+    local old = Property.Get(obj, "StTweqJoints", "Joint1AnimS");
+    local flags = (old & ~2) | (forward ? 1 : 3);
+    if (flags != old)
+        Property.Set(obj, "StTweqJoints", "Joint1AnimS", flags);
+    return flags;
+}
+
+function T2AlignPairedSwitchPose(obj)
+{
+    if (!Property.Possessed(obj, "JointPos") || (Property.Get(obj, "StTweqJoints", "AnimS") & 1) != 0)
+        return;
+    local primary = Property.Get(obj, "JointPos", "Joint 2");
+    if (Property.Get(obj, "JointPos", "Joint 1") != primary)
+        Property.Set(obj, "JointPos", "Joint 1", primary);
+}
+
 // Thief II controllers keep physical travel separate from the outgoing signal.
 class T2FixtureLever extends SqRootScript
 {
@@ -184,6 +204,7 @@ class DoubleButton extends T2FixtureLever
     function OnBeginScript()
     {
         base.OnBeginScript();
+        T2AlignPairedSwitchPose(self);
         Physics.SubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg);
     }
 
@@ -199,8 +220,7 @@ class DoubleButton extends T2FixtureLever
 
     function AfterMotionStarts(forward)
     {
-        local follower = Property.Get(self, "StTweqJoints", "Joint1AnimS");
-        Property.Set(self, "StTweqJoints", "Joint1AnimS", (follower & ~2) | (forward ? 3 : 1));
+        T2PairedSwitchFollower(self, forward);
     }
 }
 

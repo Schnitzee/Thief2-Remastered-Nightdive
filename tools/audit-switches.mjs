@@ -1,10 +1,11 @@
+import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { readDatabase, readLinks, readNames, readProperties, readScriptHierarchy } from "./dark-db.mjs";
 
 const [root, mode] = process.argv.slice(2);
-if (!root || (mode && mode !== "--json")) {
-  throw new Error("Usage: node tools/audit-switches.mjs <Thief II installation or campaign> [--json]");
+if (!root || (mode && mode !== "--json" && mode !== "--verify-paired")) {
+  throw new Error("Usage: node tools/audit-switches.mjs <Thief II installation or campaign> [--json|--verify-paired]");
 }
 
 const gamesys = readDatabase(join(root, "dark.gam"));
@@ -12,7 +13,7 @@ const gamesysNames = readNames(gamesys);
 const switchClasses = new Set([
   "doublebutton", "jumperswitch", "stdlever", "levernochain", "stdbutton", "numberbutton",
 ]);
-const propertyNames = ["TrapFlags", "StTweqJoi", "CfgTweqJo", "StTweqRot", "CfgTweqRo", "FrobInfo", "ModelName"];
+const propertyNames = ["TrapFlags", "StTweqJoi", "CfgTweqJo", "StTweqRot", "CfgTweqRo", "JointPos", "FrobInfo", "ModelName"];
 const fixtures = [];
 const missions = readdirSync(root).filter((name) => /^miss\d+\.mis$/i.test(name))
   .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
@@ -61,7 +62,22 @@ for (const mission of missions) {
   }
 }
 
-if (mode === "--json") {
+if (mode === "--verify-paired") {
+  const paired = fixtures.filter(({ controllers }) => controllers.some(({ name }) => name === "DoubleButton"));
+  assert.equal(paired.length, 65, "Original paired switch count differs");
+  for (const { mission, id, controllers, properties } of paired) {
+    const label = `${mission}/${id}`;
+    assert.ok(controllers.some(({ name, donor }) => name === "DoubleButton" && donor === -2214), label);
+    assert.equal(Buffer.from(properties.ModelName.bytes, "hex").toString("latin1").split("\0", 1)[0], "vswitch1", label);
+    const config = Buffer.from(properties.CfgTweqJo.bytes, "hex");
+    assert.equal(properties.CfgTweqJo.donor, -2214, label);
+    assert.equal(config.readUInt32LE(config.length - 4), 2, label);
+    const positions = Buffer.from(properties.JointPos.bytes, "hex");
+    assert.equal(positions.readFloatLE(0), positions.readFloatLE(4), `${label} authored unequal button coordinates`);
+  }
+  assert.ok(paired.some(({ mission, id }) => mission === "miss1.mis" && id === 440));
+  console.log("Verified model, primary joint and matched authored coordinates for all 65 paired switches.");
+} else if (mode === "--json") {
   console.log(JSON.stringify(fixtures, null, 2));
 } else {
   const totals = new Map();
