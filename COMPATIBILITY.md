@@ -30,6 +30,8 @@ Casing the Joint's sixteen confrontation guards now handle the native alert noti
 
 Casing's library clue bits now persist to Masks in their original campaign quest scope (V1). [Library carryover evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
 
+Kidnap's Cavador clears the original incoming escort watches when the native AI enters Dead mode, as it does on a knockout (V1). The original failure remains tied to `Slain`. [Kidnap evidence](EXPERIMENTS.md#kidnap-patrol-and-excavation-sensors)
+
 Combat bots recover the original steam flicker rates and particle output at each alert level (V1). [Steam evidence](EXPERIMENTS.md#combat-bot-steam-pulses)
 
 The combined pack uses PNG for 648 object replacements upscaled 4×. The 94 cutout masks stay binary and use alpha keying with mipmaps disabled (V1). Running Interference's original wall ivy retained solid leaves and transparent gaps at the near and far test positions (V2). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).

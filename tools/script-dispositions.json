@@ -527,9 +527,9 @@
     ]
   },
   "MrCavador": {
-    "status": "port-verified",
-    "verification": "Kidnap Normal diagnostic knockout removed incoming guard watch links without failing Cavador's survival goal. The slain message failed it. Physical knockout and extraction remain pending.",
-    "services": ["AIWatchObj", "Quest", "Knockout", "Slain"]
+    "status": "port-implemented",
+    "verification": "V1 current dispatch. The original miss15 script clears incoming guard watches when entering Dead AI mode and fails the survival objective separately on Slain. Tests cover the native message fields, repeated Dead and separate failure. Natural knockout and extraction remain pending.",
+    "services": ["AIWatchObj", "Quest", "AIModeChange", "Slain"]
   },
   "RandPatrolPt": {
     "status": "port-verified",

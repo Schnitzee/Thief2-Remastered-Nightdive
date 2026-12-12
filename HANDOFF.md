@@ -2,7 +2,11 @@
 
 ## Current state
 
+Kidnap's Cavador now uses the original AI-mode notification for escort-watch cleanup (V1). Verify a natural knockout, guard behavior, carrying through the Lost City entrance and extraction in the grouped Kidnap test. [Kidnap evidence](EXPERIMENTS.md#kidnap-patrol-and-excavation-sensors)
+
 Soulforge banks loose ingredients by type at the original physical inputs. Normal staged drops and directed controls produced two regulating rounds, a flux spheroid and a mine bulb (V2). The bellows conveyor again made the first beacon stage. Group the remaining physical slots, optional outputs, manual controls, installation, extraction and save/load. [Manufacturing evidence](EXPERIMENTS.md#soulforge-ingredient-stock-and-physical-contacts)
+
+Clean campaign-only receipt `20261212-172748-882ed49a` applies these two scripts. The installed mission list matches the original archive.
 
 The blood trail and six general stain donors use the original geometry and palette-keyed textures through campaign-local aliases (V1). Deployment `20261212-172346-661c98aa` applies the fix. Check the reported Trail of Blood location and actor stains with HD graphics enabled. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)
 

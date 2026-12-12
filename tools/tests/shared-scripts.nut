@@ -1042,6 +1042,35 @@ cavador.input = { FromObjId = 134, ToObjId = 135 };
 cavador.OnObjRoomTransit();
 assert(outputs.len() == 2 && outputs[1] == "TurnOff", "Leaving the linked zone must clear the output.");
 
+local cavadorScript = MrCavador();
+cavadorScript.self = 792;
+local guardWatches = [564, 943];
+local originalLinkGetAll = Link.GetAll;
+local originalLinkDestroy = Link.Destroy;
+Link.GetAll = function(relation, obj) {
+    assert(relation == "~AIWatchObj" && obj == 792);
+    return guardWatches;
+};
+Link.Destroy = function(link) {
+    local index = guardWatches.find(link);
+    assert(index != null);
+    guardWatches.remove(index);
+};
+Quest.Set("goal_state_1", 0);
+cavadorScript.input = { mode = 2, previous_mode = 1 };
+cavadorScript.OnAIModeChange();
+cavadorScript.input = { mode = eAIMode.kAIM_Dead, previous_mode = eAIMode.kAIM_Dead };
+cavadorScript.OnAIModeChange();
+assert(guardWatches.len() == 2);
+cavadorScript.input.previous_mode = 2;
+cavadorScript.OnAIModeChange();
+assert(guardWatches.len() == 0 && Quest.Get("goal_state_1") == 0);
+cavadorScript.OnSlain();
+assert(Quest.Get("goal_state_1") == 3);
+Quest.Set("goal_state_1", 0);
+Link.GetAll = originalLinkGetAll;
+Link.Destroy = originalLinkDestroy;
+
 local worker = WorkerRobot();
 worker.OnDoISearch_();
 assert(worker.reply == 1);
