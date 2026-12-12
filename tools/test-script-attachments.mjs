@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { readDatabase, readLinks, readNames, readProperties, readScriptHierarchy } from "./dark-db.mjs";
+import { readDatabase, readLinks, readNames, readProperties, readQuest, readScriptHierarchy } from "./dark-db.mjs";
 import { renderScriptPatch } from "./render-script-patch.mjs";
 
 const campaign = process.argv[2];
@@ -130,9 +130,14 @@ const trailGamesys = readDatabase(join(campaign, "dark.gam"));
 const rubyDonor = rubies.fingerprint.names.find(({ name }) => name === "RubyEye").id;
 const trailScripts = readScriptHierarchy(trail, trailGamesys);
 const rubyKeys = [...readProperties(trail.get("P$KeySrc"))].filter(([id]) => trailScripts.parents.get(id)?.includes(rubyDonor));
-assert.deepEqual(rubies.slots.map(({ id }) => id), rubyKeys.map(([id]) => id).sort((a, b) => a - b));
-for (const { id } of rubies.slots)
+const rubySlots = rubies.slots.filter(({ replacement }) => replacement === "T2RubyEyeConsumption");
+assert.deepEqual(rubySlots.map(({ id }) => id), rubyKeys.map(([id]) => id).sort((a, b) => a - b));
+for (const { id } of rubySlots)
   assert.deepEqual(trailScripts.trace(id).map(({ name }) => name), ["StdKey"]);
+assert.deepEqual(trailScripts.trace(430).map(({ name }) => name), ["MapSupplement", "StdButton", "StdScroll"]);
+assert.equal(readQuest(trail).get("goal_target_1"), 430);
+assert.equal(readQuest(trail).get("goal_type_1"), 1);
+assert.equal(new Map(readProperties(trail.get("P$Automap"))).get(430).readInt32LE(), 3);
 const removedByDifficulty = new Map(readProperties(trail.get("P$DiffDestr")));
 for (const [difficulty, expected] of [[0, [487, 696]], [1, [868, 894]], [2, [937, 938]]]) {
   const active = rubyKeys.filter(([id]) => !(removedByDifficulty.get(id).readUInt32LE() & (1 << difficulty)));

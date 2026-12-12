@@ -39,6 +39,12 @@ FINGERPRINT
     "Script 0" "T2RubyEyeConsumption"
 }
 
+// Credit the original village map on acquisition, keeping its native map behavior.
+ObjProp 430 "Scripts"
+{
+    "Script 2" "T2TrailVillageMap"
+}
+
 // Strengthen the ordinary water surface while preserving the authored colors
 // and the separately indexed toxic-red flow.
 TagBlock "WATERBANKS"

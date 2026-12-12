@@ -14,6 +14,8 @@ Invisibility and slowfall reached their original effect states and expired on th
 
 Running Interference and Framed use their original adaptive song definitions and trigger markers. Deployment isolates their original silence sample from the base game's shorter sample (V1). Music playback timing still needs a natural comparison. [Music evidence](EXPERIMENTS.md#adaptive-mission-music)
 
+Eight environmental music schemas use buffered playback (26 authored markers). The original Trail of Blood village cue lost its first roughly 16 seconds in streamed playback. Directed tests heard the full clip when buffered (V2). The other seven cues retain their authored timing and still need audible runtime checks. [Ambient cue evidence](EXPERIMENTS.md#environmental-music-and-streamed-cues)
+
 The shared library now handles the original healing and recharge cycle at four Blackmail and Soulforge fonts and the weather-dependent audio at 18 Precious Cargo and Masks rain emitters (V1). [Font and rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)
 
 Noisemaker arrows supply their original source ID to the sound system. A staged Soulforge collision verified the sender (V2). The original AI receivers across all 15 missions are covered headlessly (V1). Actual bow use and NPC audibility still need checks. [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
@@ -99,6 +101,7 @@ The player accepted the scouting orb for now and verified that Garrett's mechani
 
 | Interaction | Evidence |
 | --- | --- |
+| Village map | V2. On Normal, actual pickup after staging near the authored map ticked optional goal 1 in the pause journal. Old held-item saves passed headlessly. Check map-page display, save/load and the other difficulty variants. |
 | Pagan phantoms | Player verified the appearances in a Normal workspace playtest. The trace shows the original conversations fading actors in to 50% opacity and hiding the doll actors again at the end. The mission defines six phantom conversations. |
 | Ruby insertion | Both original sockets accepted a ruby. The existing `TransformLock` changed each socket's model and made the socket unavailable for further key use. |
 | Skull portal | Player verified transit to the Maw after inserting both rubies. A follow-up blocked an actual bounds entry with zero rubies, verified the lock stayed closed with one ruby, and reached the Maw through the original teleporter after both sockets unlocked. |

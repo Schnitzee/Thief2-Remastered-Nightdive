@@ -1206,6 +1206,32 @@ showCultivator.OnTurnOff();
 assert(Quest.Get("goal_visible_4") == 1, "Picking up the Cultivator before reading the letter must reveal its completed goal.");
 
 dofile("campaign/sq_scripts/t2_miss10.nut");
+dofile("campaign/sq_scripts/t2_ambience.nut");
+
+local ambientNames = { m10sad = -6417, m04tones = -6420, m02orchestra = -6421 };
+local ambientFlags = { [-6417] = 0x37f20, [-6420] = 0x37f28, [-6421] = 8 };
+local normalNamed = Object.Named;
+local normalGet = Property.Get;
+local normalSet = Property.Set;
+Object.Named = function(name) { return ambientNames.rawin(name) ? ambientNames[name] : 0; };
+Property.Get = function(obj, prop, field) {
+    assert(prop == "SchPlayParams" && field == "Flags");
+    return ambientFlags[obj];
+};
+local ambientWrites = 0;
+Property.Set = function(obj, prop, field, flags) {
+    assert(prop == "SchPlayParams" && field == "Flags");
+    ambientFlags[obj] = flags;
+    ambientWrites++;
+};
+local bufferedAmbience = T2BufferedAmbience();
+bufferedAmbience.OnBeginScript();
+bufferedAmbience.OnBeginScript();
+assert(ambientFlags[-6417] == 0x37f00 && ambientFlags[-6420] == 0x37f08);
+assert(ambientFlags[-6421] == 8 && ambientWrites == 2);
+Object.Named = normalNamed;
+Property.Get = normalGet;
+Property.Set = normalSet;
 local socketLocks = { [364] = true, [365] = true };
 local carriedRubies = { [487] = true, [696] = true };
 local checks = [];
@@ -1213,6 +1239,31 @@ Locked.IsLocked = function(id) { return socketLocks[id]; };
 Link.AnyExist <- function(relation, owner, id) {
     return relation == "Contains" && owner == 55 && carriedRubies.rawin(id);
 };
+eContainsEvent <- { kContainAdd = 0, kContainRemove = 1 };
+local villageMap = T2TrailVillageMap();
+villageMap.self = 430;
+Quest.Set("goal_type_1", 1);
+Quest.Set("goal_target_1", 430);
+Quest.Set("goal_visible_1", 1);
+Quest.Set("goal_state_1", 0);
+villageMap.input = { event = eContainsEvent.kContainAdd, container = 70 };
+villageMap.OnContained();
+assert(Quest.Get("goal_state_1") == 0);
+villageMap.input.container = 55;
+villageMap.OnContained();
+assert(Quest.Get("goal_state_1") == 1);
+villageMap.input.event = eContainsEvent.kContainRemove;
+villageMap.OnContained();
+assert(Quest.Get("goal_state_1") == 1);
+Quest.Set("goal_state_1", 0);
+villageMap.input = { starting = true };
+villageMap.OnSim();
+assert(Quest.Get("goal_state_1") == 0);
+carriedRubies[430] <- true;
+villageMap.OnSim();
+assert(Quest.Get("goal_state_1") == 1);
+carriedRubies.rawdelete(430);
+
 Object.InheritsFrom = function(id, archetype) {
     return (id == 364 && archetype == "LEyeNoRuby") || (id == 365 && archetype == "REyeNoRuby");
 };
