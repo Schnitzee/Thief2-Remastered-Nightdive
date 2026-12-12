@@ -14,6 +14,7 @@ FINGERPRINT
     NAME -1823 "QuestVarTrap"
     NAME -129 "noise"
     NAME -3122 "MechAntennaSwitch"
+    NAME -5988 "KnobButton"
 }
 
 #script "squirrel"
@@ -93,6 +94,13 @@ ObjProp "noise" "Scripts"
 
 // All eight Soulforge antenna handles signal after their primary joint settles.
 +ObjProp "MechAntennaSwitch" "Scripts"
+{
+    "Script 0" "T2FixtureLever"
+    "Don't Inherit" TRUE
+}
+
+// All six bank vault knobs retain their own poll and frob-count scripts.
++ObjProp "KnobButton" "Scripts"
 {
     "Script 0" "T2FixtureLever"
     "Don't Inherit" TRUE

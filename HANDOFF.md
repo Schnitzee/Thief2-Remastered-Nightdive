@@ -12,6 +12,8 @@ Soulforge's eight antenna handles use the shared reversible lever. In a directed
 
 The Bank lobby conversation now hands guard 326 back to patrol and restores the four authored watch links. Its two-part lobby voice prompt uses the original six-second delay and the loot cue listens for native containment (V1). Batch the lobby route, loot pickup, and alarm response in one run. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 
+The Bank vault's six knobs now use the shared reversible motion and report their original settled positions to both combinations (V1). Check both physical patterns, a mixed pattern, the locking bar and save/load. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
+
 Casing's original sixteen confrontation guards now respond to native high alert and positive-HP dead mode (V1). Test real detection and a knockout with the original reversed goal before progressing to Masks. [Confrontation evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
 
 Casing's library clue bits now use the original campaign quest scope. The migration runs when leaving a Casing save that used mission scope (V1). Verify a partial set of clues carries over and the remaining books still advance the original reward and ghost audio. [Library carryover evidence](EXPERIMENTS.md#casing-the-joint-to-masks)

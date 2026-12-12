@@ -20,6 +20,8 @@ Soulforge's antenna manager counts settled handle positions across all eight swi
 
 The Bank's lobby patrol handoff, delayed second lobby voice cue, and loot voice handler are restored on their original objects (V1). [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 
+The Bank's six vault knobs drive the original two requirement circuits from their physical positions (V1). [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
+
 Casing the Joint's sixteen confrontation guards now handle the native alert notification and distinguish a knockout from a kill in their original failure logic (V1). [Confrontation evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
 
 Casing's library clue bits now persist to Masks in their original campaign quest scope (V1). [Library carryover evidence](EXPERIMENTS.md#casing-the-joint-to-masks)

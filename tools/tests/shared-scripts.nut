@@ -436,6 +436,34 @@ bankLoot.OnContainer();
 assert(lootVoiceCount == 1);
 Sound = bankSounds;
 
+local knob = NaggingLever();
+knob.self = 77;
+local knobProperty = Property;
+local knobObject = Object;
+local knobPosition = 0.0;
+local knobFlags = 0;
+Property = {
+    Possessed = function(obj, field) { return obj == 77; },
+    Get = function(obj, prop, field) {
+        if (prop == "StTweqJoints") return knobFlags;
+        if (prop == "JointPos") return knobPosition;
+        if (field == "Primary Joint") return 1;
+        return { x = 0.09, y = 0.0, z = 0.45 };
+    }
+};
+Object = { Named = function(name) { return 0; } };
+knob.input = { name = "LeverState" };
+knob.OnTimer();
+assert(outputs.pop() == "TurnOff");
+knobPosition = 0.45;
+knob.OnTimer();
+assert(outputs.pop() == "TurnOn" && knob.timers[knob.GetData("Poll")][1] == 10.0);
+knobFlags = 1;
+knob.OnTimer();
+assert(outputs.pop() == "TurnOff");
+Property = knobProperty;
+Object = knobObject;
+
 local bot = RoboSteam();
 local steamProperty = Property;
 local steamObject = Object;

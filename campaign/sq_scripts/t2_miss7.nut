@@ -270,7 +270,9 @@ class NaggingLever extends SqRootScript
             return;
 
         local state = Property.Get(self, "StTweqJoints", "AnimS");
-        Link.BroadcastOnAllLinks(self, (state & 2) != 0 ? "TurnOn" : "TurnOff", "ControlDevice");
+        local endpoint = (state & 1) == 0 ? T2ReadFixtureJointEndpoint(self) : null;
+        local on = endpoint != null ? endpoint : (state & 2) != 0;
+        Link.BroadcastOnAllLinks(self, on ? "TurnOn" : "TurnOff", "ControlDevice");
         local player = Object.Named("Player");
         local near = player && (Object.Position(player) - Object.Position(self)).Length() <= 50.0;
         SetData("Poll", SetOneShotTimer("LeverState", near ? 0.01 : 10.0));
