@@ -81,6 +81,7 @@ Damage <- { Slay = function(victim, culprit) { slays.append(victim); } };
 ActReact <- {
     React = function(reaction, intensity, obj, source, type, action) {
         jointState.AnimS = action == eTweqDo.kTweqDoForward ? 1 : 3;
+        jointState.Joint2AnimS = jointState.AnimS;
     },
     BeginContact = function(source, target) { contacts.append(["begin", source, target]); },
     EndContact = function(source, target) { contacts.append(["end", source, target]); }
@@ -132,7 +133,7 @@ Property <- {
             return obj in lootProperties;
         if (prop == "TrapFlags")
             return obj in trapFlags;
-        return prop == "SuspObj" || prop == "StTweqJoints" || prop == "DarkStat";
+        return prop == "SuspObj" || prop == "StTweqJoints" || (obj == 364 && prop == "DarkStat");
     },
     Add = function(obj, prop) {
         assert(prop == "Loot");
@@ -199,16 +200,26 @@ dofile("campaign/sq_scripts/t2_rotate_lever.nut");
 local bookSwitch = T2BookLever();
 bookSwitch.self = 1144;
 trapFlags[1144] <- 2;
-jointState.AnimS = 2;
+jointState.AnimS = 0;
+bookSwitch.OnTarget_();
+assert(!bookSwitch.reply);
 bookSwitch.OnTurnOff();
-assert(outputs.len() == 0 && (jointState.AnimS & 2) == 0);
+assert(outputs.len() == 0 && jointState.AnimS == 3);
 bookSwitch.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq };
+bookSwitch.OnTweqComplete();
+assert(outputs.len() == 0);
+jointState.AnimS = 2;
 bookSwitch.OnTweqComplete();
 bookSwitch.OnTweqComplete();
 assert(outputs.len() == 1 && outputs[0] == "TurnOn");
+bookSwitch.OnTarget_();
+assert(bookSwitch.reply);
 bookSwitch.OnTurnOn();
-assert((jointState.AnimS & 2) != 0);
-bookSwitch.OnTweqComplete();
+assert(jointState.AnimS == 1);
+bookSwitch.OnBeginScript();
+jointState.AnimS = 0;
+bookSwitch.input = { name = "T2FixtureCompletion" };
+bookSwitch.OnTimer();
 assert(outputs.len() == 2 && outputs[1] == "TurnOff");
 outputs.clear();
 jointState.AnimS = 0;
@@ -472,6 +483,8 @@ door.OnDoorOpen();
 assert(!doorSuspicion, "Reopening the door must clear its suspicious flag.");
 
 local button = DoubleButton();
+jointState.AnimS = 0;
+jointState.Joint2AnimS = 0;
 button.input = { Abort = false };
 button.OnFrobWorldEnd();
 assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
@@ -483,20 +496,23 @@ assert(outputs.len() == 0, "Frame events must leave the light in its previous st
 button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq,
     Dir = eTweqDirection.kTweqDirForward };
 button.OnTweqComplete();
+assert(outputs.len() == 0, "A halted follower must leave the target alone while the primary moves.");
+jointState.AnimS = 2;
 button.OnTweqComplete();
 assert(outputs.len() == 1 && outputs[0] == "TurnOff");
 button.input = { Submod = 4, collObj = 50 };
 button.OnPhysCollision();
-assert(jointState.AnimS == 3, "A creature must not activate the button.");
+assert(jointState.AnimS == 2, "A creature must not activate the button.");
 button.input = { Submod = 4, collObj = 51 };
 locked = true;
 button.OnPhysCollision();
-assert(jointState.AnimS == 3, "A locked button must stay in place.");
+assert(jointState.AnimS == 2, "A locked button must stay in place.");
 locked = false;
 button.OnPhysCollision();
 assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 1);
 button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq,
     Dir = eTweqDirection.kTweqDirForward };
+jointState.AnimS = 0;
 button.OnTweqComplete();
 assert(outputs.len() == 2 && outputs[1] == "TurnOn");
 

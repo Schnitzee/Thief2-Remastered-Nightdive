@@ -291,7 +291,7 @@
   },
   "DoubleButton": {
     "status": "port-implemented",
-    "verification": "All 65 original switches use the same two-joint donor with joint 2 as the primary. Four operate linked hatches in Precious Cargo. Check manual and projectile use, paired joint motion, locked input and linked devices.",
+    "verification": "V1. All 65 original switches share the paired-joint controller. It mirrors authored joint 2 state and waits for travel to finish before dispatch. Four switches operate linked hatches in Precious Cargo. Natural input, movement, save/load and linked receivers remain open.",
     "services": ["FrobWorldEnd", "PhysCollision", "StTweqJoints", "TweqComplete", "ControlDevice"]
   },
   "VisitDecal": {
