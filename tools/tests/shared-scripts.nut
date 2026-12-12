@@ -52,7 +52,7 @@ discoveries <- [];
 lootProperties <- {};
 destroyedObjects <- [];
 patrolStates <- {};
-PostMessage <- function(obj, name) { posted.append([obj, name]); };
+PostMessage <- function(obj, name, data = null) { posted.append([obj, name, data]); };
 SendMessage <- function(obj, name) { sent.append([obj, name]); };
 Physics <- {
     SubscribeMsg = function(obj, kind) { physicsSubscriptions.append([obj, kind]); },
@@ -333,27 +333,43 @@ foreach (target in [[738, 4, 1], [1337, 9, 1], [985, 0, 2]])
 }
 questValues.clear();
 
-questExpressions[282] <- "+1:spice_count";
+dofile("campaign/sq_scripts/t2_shipping.nut");
 questExpressions[290] <- ">417:spice_count";
 questExpressions[278] <- "=1:goal_state_3";
 Quest.Set("spice_count", 413);
 Quest.Set("goal_visible_3", 1);
-local spiceCounter = T2SetQuestDigits();
+local spiceCounter = T2ShippingSpiceCounter();
 spiceCounter.self = 282;
 local spiceTrigger = T2MatchQuestDigits();
 spiceTrigger.self = 290;
-for (local bag = 1; bag <= 5; ++bag)
+local spicePickup = T2ShippingSpicePickup();
+spicePickup.self = 283;
+spicePickup.input = { Abort = false, Frobber = 99 };
+spicePickup.OnFrobWorldEnd();
+assert(posted.len() == 0);
+spicePickup.input = { Abort = true, Frobber = 55 };
+spicePickup.OnFrobWorldEnd();
+assert(posted.len() == 0);
+spicePickup.input.Abort = false;
+spicePickup.OnFrobWorldEnd();
+assert(posted[0][0] == 282 && posted[0][1] == "SpiceCollected" && posted[0][2] == 283);
+posted.clear();
+spiceCounter.input = { data = 1950 };
+spiceCounter.OnSpiceCollected();
+assert(Quest.Get("spice_count") == 413);
+foreach (index, bag in [283, 287, 284, 285, 280])
 {
-    spiceCounter.OnTurnOn();
+    spiceCounter.input = { data = bag };
+    spiceCounter.OnSpiceCollected();
+    spiceCounter.OnSpiceCollected();
     spiceTrigger.OnQuestChange();
-    assert(Quest.Get("spice_count") == 413 + bag);
-    assert(outputs.len() == (bag == 5 ? 1 : 0));
+    assert(Quest.Get("spice_count") == 414 + index);
+    assert(outputs.len() == (index == 4 ? 1 : 0));
 }
 local spiceGoal = T2CompleteQuestGoal();
 spiceGoal.self = 278;
 spiceGoal.OnTurnOn();
-spiceCounter.OnTurnOff();
-assert(Quest.Get("goal_state_3") == 1 && Quest.Get("spice_count") == 417);
+assert(Quest.Get("goal_state_3") == 1 && Quest.Get("spice_count") == 418);
 outputs.clear();
 
 dofile("campaign/sq_scripts/t2_miss16.nut");

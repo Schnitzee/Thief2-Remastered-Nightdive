@@ -121,6 +121,7 @@ Baseline: Expert label swap player-verified; gearbox, keypad and leading-zero ci
 - [ ] **SR-01** Physical warehouse keypads, all authored codes including leading zero, incorrect entries, resets, doors, odometer wheel movement, sound and tutorial prompts. Verify other keypad instances, not only tested bay.
 - [ ] **SR-02** Metal gear pickup/use, gearbox model and gate, wrong item and repeated use; label swap and destination on Hard/Expert; label goal inactive on Normal as authored.
 - [ ] **SR-03** Fifth spice requirement, real pickup counts, all cargo/loot/mission goals, cauldron contact and scouting orb behavior; manual extraction across difficulties.
+  - **V1.** A reported checkpoint contained nine counter increments across seven authored bags. The counter now credits distinct player pickups and forwards the original fifth-bag threshold. Check a fresh Expert route and the guard's carried bag. [Spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting)
 
 ### 03 — Framed (`miss4.mis`)
 Baseline: Normal directed evidence/keypad/key tests, cave sconce manually verified, first secret credit directed-verified. Latest casualty and alarm ports V1.

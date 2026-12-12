@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Shipping spice pickup accounting
+
+- The reported Shipping checkpoint records `spice_count=422` and completed goal 3. The original baseline is 413, and the seventh and last authored pickup can reach only 420. The original seven bags are 280, 283–288. Bag 283 uses relay 1950 and bag 287 also has a separate secret link.
+- The seven bags now report successful player world frobs to the original counter object once per bag. The counter ignores the old generic pulses from buttons and the relay, including pulses from projectile contacts. The other authored outputs, loot, threshold, and Expert goal receiver still use the existing paths. Headless tests reject aborted and non-player frobs, replay the same pickup without credit, and verify the fifth distinct bag crosses 417 (V1). Test real pickups, including the guard's pocket, on a fresh Expert start. Saves that already contain the inflated count are pending.
+
 ## Linked street and excavation patrols
 
 - The original Trace the Courier database uses the same Thief II `TrapPatrol` class for 14 linked switches. Four already used `T2LinkedPatrolTrap`. Ten still resolved to the unscoped class, including the route triggers for the market, tenements and side streets. Kidnap has another three linked traps for actor 791 and excavation actors 1070 and 1931. The Thief Gold variant acts on its own object. The Thief II variant sets patrol on the `ControlDevice` targets. [Original TrapPatrol behavior](https://thiefmissions.com/telliamed/scripts.html#TrapPatrol)
