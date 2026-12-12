@@ -60,3 +60,11 @@ ObjProp 898 "Scripts"
     "Script 0" "T2CompleteQuestGoal"
     "Don't Inherit" TRUE
 }
+
+// Keep one relay and the authored capacitor interval on the manufacturing selector.
+ObjProp 587 "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+    "Script 1" "T2TrapCapacitor"
+    "Don't Inherit" TRUE
+}

@@ -77,6 +77,42 @@ assert.ok(!shippingHierarchy.records.has(bookDonor));
 assert.deepEqual(shippingHierarchy.trace(bookDonor).map(({ name }) => name), ["StdLever"]);
 assert.equal(new Map(readProperties(shippingGamesys.get("P$TrapFlags"))).get(bookDonor).readUInt32LE(), 2);
 assert.match(campaignGamesysPatch, /\+ObjProp "CamoButton-Book" "Scripts"\s*\{\s*"Script 0" "T2BookLever"\s*"Don't Inherit" TRUE\s*\}/);
+for (const [id, name] of [[-1704, "RelayTrap"], [-2120, "Inverter"]]) {
+  assert.equal(readNames(shippingGamesys).get(id), name);
+  assert.deepEqual(shippingHierarchy.records.get(id).slots, ["TrapRelay", "", "", ""]);
+  assert.match(campaignGamesysPatch, new RegExp(`ObjProp "${name}" "Scripts"\\s*\\{\\s*"Script 0" "T2TrapRelay"\\s*\\}`));
+}
+const running = readDatabase(join(campaign, "miss1.mis"));
+assert.deepEqual(readScriptHierarchy(running, shippingGamesys).records.get(400).slots, ["VOSounds", "TrapRelay", "", ""]);
+assert.equal(new Map(readProperties(running.get("P$TrapFlags"))).get(400).readUInt32LE(), 9);
+const runningPatch = readFileSync(new URL("../campaign/miss1.mis.dml", import.meta.url), "utf8");
+assert.match(runningPatch, /ObjProp 400 "Scripts"\s*\{\s*"Script 1" "T2TrapRelay"\s*\}/);
+assert.equal(readNames(shippingGamesys).get(-3090), "TorchLever");
+assert.deepEqual(shippingHierarchy.trace(-3090).map(({ name }) => name), ["StdLever"]);
+assert.match(campaignGamesysPatch, /\+ObjProp "TorchLever" "Scripts"\s*\{\s*"Script 0" "T2RotateLever"\s*"Don't Inherit" TRUE\s*\}/);
+assert.equal(readNames(shippingGamesys).get(-5389), "Capacitor");
+assert.deepEqual(shippingHierarchy.records.get(-5389).slots, ["TrapCapacitor", "", "", ""]);
+assert.match(campaignGamesysPatch, /ObjProp "Capacitor" "Scripts"\s*\{\s*"Script 0" "T2TrapCapacitor"\s*\}/);
+const forge = readDatabase(join(campaign, "miss16.mis"));
+assert.equal(new Map(readProperties(forge.get("P$ScriptTim"))).get(587).readUInt32LE(), 120);
+const bankDb = readDatabase(join(campaign, "miss7.mis"));
+const bankTiming = new Map(readProperties(bankDb.get("P$ScriptTim")));
+assert.equal(bankTiming.get(298).readUInt32LE(), 30);
+const selfTiming = readLinks(bankDb, "ScriptParams").find(({ source, destination }) => source === 273 && destination === 273);
+assert.equal(selfTiming.data.toString("latin1").split("\0", 1)[0], "15");
+assert.equal(readNames(shippingGamesys).get(-449), "Sliding On/Off");
+assert.equal(new Map(readProperties(shippingGamesys.get("P$ModelName"))).get(-449).toString("latin1").split("\0", 1)[0], "swchup");
+assert.match(campaignGamesysPatch, /ObjProp "Sliding On\/Off" "ModelName" = "t2swchup"/);
+const blackmail = readDatabase(join(campaign, "miss9.mis"));
+assert.deepEqual(readScriptHierarchy(blackmail, shippingGamesys).trace(329).map(({ name }) => name), ["StdButton"]);
+assert.equal(new Map(readProperties(blackmail.get("P$TrapFlags"))).get(329).readUInt32LE(), 1);
+assert.deepEqual(readLinks(blackmail, "ControlDevice").filter(({ source }) => source === 329)
+  .map(({ destination }) => destination), [365, 368]);
+const blackmailPatch = readFileSync(new URL("../campaign/miss9.mis.dml", import.meta.url), "utf8");
+assert.match(blackmailPatch, /\+ObjProp 329 "Scripts"\s*\{\s*"Script 0" "T2OnceButton"\s*"Don't Inherit" TRUE\s*\}/);
+assert.equal(readNames(shippingGamesys).get(-1823), "QuestVarTrap");
+assert.deepEqual(shippingHierarchy.records.get(-1823).slots, ["TrapSetQVar", "", "", ""]);
+assert.match(campaignGamesysPatch, /ObjProp "QuestVarTrap" "Scripts"\s*\{\s*"Script 0" "T2SetQuestDigits"\s*\}/);
 
 const bank = JSON.parse(readFileSync(new URL("./attachments/miss7-vault-inverters.json", import.meta.url), "utf8"));
 const bankPatch = readFileSync(new URL("../campaign/miss7.mis.dml", import.meta.url), "utf8");
@@ -130,6 +166,12 @@ for (const [mission, name] of [[14, "cargo"], [15, "kidnap"]]) {
   const otherReader = structuredClone(spec);
   otherReader.slots[0].controlDeviceFrom = [1];
   assert.throws(() => renderScriptPatch(campaign, otherReader), /ControlDevice sources mismatch/);
+  if (mission === 15) {
+    const kidnap = readDatabase(join(campaign, spec.database));
+    const { records } = readScriptHierarchy(kidnap, shippingGamesys);
+    assert.deepEqual(records.get(508).slots, ["StdScroll", "TrigInvFrob", "", ""]);
+    assert.equal(new Map(readProperties(kidnap.get("P$Book"))).get(508).toString("latin1", 4, 8), "m15b");
+  }
 }
 
 console.log("Verified twelve campaign attachment manifests, Trail of Blood difficulty fixtures, and nine rejection cases.");

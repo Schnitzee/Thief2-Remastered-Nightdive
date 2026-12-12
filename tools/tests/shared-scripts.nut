@@ -23,7 +23,7 @@ eDoorStatus <- { kDoorClosed = 0, kDoorOpen = 1, kDoorClosing = 2, kDoorOpening 
 eTweqType <- { kTweqTypeJoints = 2 };
 eTweqDirection <- { kTweqDirForward = 0, kTweqDirReverse = 1 };
 eTweqOperation <- { kTweqOpHaltTweq = 2, kTweqOpFrameEvent = 5 };
-eTweqDo <- { kTweqDoForward = 6, kTweqDoReverse = 7 };
+eTweqDo <- { kTweqDoActivate = 0, kTweqDoForward = 6, kTweqDoReverse = 7 };
 ePhysScriptMsgType <- { kCollisionMsg = 1 };
 eAIScriptAlertLevel <- { kNoAlert = 0, kModerateAlert = 2, kHighAlert = 3 };
 eAIMode <- { kAIM_Dead = 5 };
@@ -32,10 +32,15 @@ doorSuspicion <- false;
 locked <- false;
 lockedCultivatorGoal <- false;
 jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
+fixturePosition <- -0.06;
+followerPosition <- -0.065;
 outputs <- [];
 blueprintTargets <- [];
 antennaLinks <- [];
 terrainChanges <- [];
+requirementInputs <- [738, 508];
+requirementActive <- {};
+capacitorIntervals <- { [587] = 120, [273] = 80 };
 contacts <- [];
 visited <- [];
 alertFloor <- 0;
@@ -61,6 +66,7 @@ Physics <- {
 questValues <- {};
 questExpressions <- {};
 trapFlags <- {};
+routeNote <- "m15b";
 Quest <- {
     Get = function(name) { return questValues.rawin(name.tolower()) ? questValues[name.tolower()] : 0; },
     Exists = function(name) { return questValues.rawin(name.tolower()); },
@@ -107,9 +113,18 @@ Link <- {
         if (relation == "Route")
             return [133];
         if (relation == "~ControlDevice")
-            return antennaLinks;
+            return obj == 731 ? requirementInputs : antennaLinks;
         return relation == "ScriptParams" && obj == destination ? ["1:0", "1:11", "1:x"] : [];
-    }
+    },
+    GetOne = function(relation, source, dest = null) {
+        if (relation == "ScriptParams" && source == 731)
+            return dest in requirementActive ? dest : 0;
+        if (relation == "ScriptParams" && source == 273 && dest == 273)
+            return "15";
+        return 0;
+    },
+    Create = function(relation, source, dest) { requirementActive[dest] <- true; return dest; },
+    Destroy = function(link) { requirementActive.rawdelete(link); }
 };
 LinkDest <- function(link) { return link; };
 LinkTools <- { LinkGetData = function(link, field) { return link; } };
@@ -133,6 +148,12 @@ Property <- {
             return obj in lootProperties;
         if (prop == "TrapFlags")
             return obj in trapFlags;
+        if (prop == "ScriptTiming")
+            return obj in capacitorIntervals;
+        if (obj == 508 && (prop == "Book" || prop == "TrapQVar"))
+            return true;
+        if (obj == 684 && (prop == "JointPos" || prop == "CfgTweqJoints"))
+            return true;
         return prop == "SuspObj" || prop == "StTweqJoints" || (obj == 364 && prop == "DarkStat");
     },
     Add = function(obj, prop) {
@@ -142,8 +163,21 @@ Property <- {
     Get = function(obj, prop, field = null) {
         if (prop == "TrapFlags")
             return trapFlags[obj];
+        if (prop == "ScriptTiming")
+            return capacitorIntervals[obj];
         if (prop == "StTweqJoints")
             return jointState[field];
+        if (obj == 684 && prop == "JointPos" && field == "Joint 2")
+            return fixturePosition;
+        if (obj == 684 && prop == "JointPos" && field == "Joint 1")
+            return followerPosition;
+        if (obj == 684 && prop == "CfgTweqJoints")
+        {
+            if (field == "Primary Joint")
+                return 2;
+            assert(field == "    rate-low-high2");
+            return { x = 0.02, y = -0.065, z = 0.0 };
+        }
         if (prop == "TerrRepOn")
             return "fam\\test\\on";
         if (prop == "TerrRepOff")
@@ -154,6 +188,8 @@ Property <- {
             return hitPoints;
         if (prop == "TrapQVar")
             return questExpressions[obj];
+        if (obj == 508 && prop == "Book")
+            return routeNote;
         if (prop == "DarkStat")
             return secretFlags;
         throw "Unexpected property " + prop;
@@ -163,12 +199,19 @@ Property <- {
             doorSuspicion = value;
         else if (prop == "StTweqJoints")
             jointState[field] = value;
+        else if (obj == 684 && prop == "JointPos" && field == "Joint 1")
+            followerPosition = value;
         else if (prop == "Loot")
             lootProperties[obj][field] = value;
         else
             throw "Unexpected property " + prop;
     },
     SetSimple = function(obj, prop, value) {
+        if (obj == 508 && prop == "Book")
+        {
+            routeNote = value;
+            return;
+        }
         if (prop == "AI_Patrol")
         {
             patrolStates[obj] <- value;
@@ -179,7 +222,7 @@ Property <- {
             lockedCultivatorGoal = value;
         else
         {
-            assert(obj == 897);
+            assert(obj == 897 || obj == 329);
             locked = value;
         }
     }
@@ -196,6 +239,79 @@ dofile("campaign/sq_scripts/t2_miss4.nut");
 dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
 dofile("campaign/sq_scripts/t2_gen.nut");
 dofile("campaign/sq_scripts/t2_rotate_lever.nut");
+
+local patrolNote = T2QuestBookVariant();
+patrolNote.self = 508;
+questExpressions[508] <- "cav_patrol";
+patrolNote.OnBeginScript();
+assert(routeNote == "m15b00");
+foreach (route in [1, 2, 3])
+{
+    Quest.Set("cav_patrol", route);
+    patrolNote.OnQuestChange();
+    assert(routeNote == "m15b0" + route);
+}
+patrolNote.OnEndScript();
+patrolNote.OnBeginScript();
+assert(routeNote == "m15b03", "Resuming must reuse the authored book prefix.");
+
+foreach (obj, delay in { [587] = 120, [273] = 15, [463] = 30 })
+{
+    local capacitor = T2TrapCapacitor();
+    capacitor.self = obj;
+    capacitor.OnTurnOff();
+    capacitor.OnTurnOn();
+    capacitor.OnTurnOn();
+    capacitor.OnTurnOff();
+    assert(outputs.len() == 2 && outputs[0] == "TurnOff" && outputs[1] == "TurnOn");
+    assert(capacitor.timers[1][1] == delay);
+    capacitor.input = { name = "Decharge" };
+    capacitor.OnTimer();
+    assert(outputs.len() == 3 && outputs[2] == "TurnOff");
+    capacitor.OnTimer();
+    assert(outputs.len() == 3);
+    outputs.clear();
+}
+
+local patrolGate = T2TrapRequireAll();
+patrolGate.self = 731;
+trapFlags[731] <- 8;
+patrolGate.input = { from = 738 };
+patrolGate.OnTurnOn();
+patrolGate.OnTurnOff();
+assert(outputs.len() == 0 && 738 in requirementActive);
+patrolGate.input.from = 999;
+patrolGate.OnTurnOn();
+assert(outputs.len() == 0, "An unrelated source cannot satisfy either required input.");
+patrolGate.input.from = 508;
+patrolGate.OnTurnOn();
+patrolGate.OnTurnOn();
+patrolGate.OnTurnOff();
+assert(outputs.len() == 2 && outputs[0] == "TurnOn" && outputs[1] == "TurnOn" && 508 in requirementActive);
+trapFlags[731] = 0;
+patrolGate.OnTurnOff();
+assert(outputs.len() == 3 && outputs[2] == "TurnOff" && !(508 in requirementActive));
+outputs.clear();
+
+local bookLatch = T2SetQuestDigits();
+bookLatch.self = 834;
+trapFlags[834] <- 8;
+questExpressions[834] <- "!8:LibBooks";
+Quest.Set("LibBooks", 4);
+bookLatch.OnTurnOn();
+bookLatch.OnTurnOff();
+assert(Quest.Get("LibBooks") == 12, "Leaving an authored NoOff reader preserves its bit.");
+trapFlags[834] = 0;
+bookLatch.OnTurnOff();
+assert(Quest.Get("LibBooks") == 4, "Off clears only this receiver's bits.");
+local pickpocketFix = T2SetQuestDigits();
+pickpocketFix.self = 1438;
+questExpressions[1438] <- "-1:DrSPocketCnt";
+Quest.Set("DrSPocketCnt", 3);
+pickpocketFix.OnTurnOn();
+assert(Quest.Get("DrSPocketCnt") == 2);
+pickpocketFix.OnTurnOff();
+assert(Quest.Get("DrSPocketCnt") == 3);
 
 local bookSwitch = T2BookLever();
 bookSwitch.self = 1144;
@@ -487,7 +603,7 @@ jointState.AnimS = 0;
 jointState.Joint2AnimS = 0;
 button.input = { Abort = false };
 button.OnFrobWorldEnd();
-assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
+assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 3);
 assert(outputs.len() == 0, "Button output must wait for the joints.");
 button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpFrameEvent,
     Dir = eTweqDirection.kTweqDirReverse };
@@ -509,12 +625,52 @@ button.OnPhysCollision();
 assert(jointState.AnimS == 2, "A locked button must stay in place.");
 locked = false;
 button.OnPhysCollision();
-assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 1);
+assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 1);
 button.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq,
     Dir = eTweqDirection.kTweqDirForward };
 jointState.AnimS = 0;
 button.OnTweqComplete();
 assert(outputs.len() == 2 && outputs[1] == "TurnOn");
+
+outputs.clear();
+jointState.AnimS = 0;
+local framedLight = DoubleButton();
+framedLight.self = 684;
+framedLight.OnBeginScript();
+assert(followerPosition == fixturePosition && outputs.len() == 0, "An old pose can be aligned without toggling the lamp.");
+foreach (forward in [true, false, true, false])
+{
+    framedLight.input = { Abort = false };
+    framedLight.OnFrobWorldEnd();
+    assert(jointState.AnimS == (forward ? 1 : 3));
+    assert(jointState.Joint1AnimS == jointState.Joint2AnimS);
+    fixturePosition = forward ? 0.0 : -0.065;
+    // The captured remaster state after a halt has the opposite direction bit.
+    jointState.AnimS = forward ? 2 : 0;
+    framedLight.input = { name = "T2FixtureCompletion" };
+    framedLight.OnTimer();
+    assert(outputs.top() == (forward ? "TurnOn" : "TurnOff"));
+}
+assert(outputs.len() == 4);
+framedLight.OnEndScript();
+outputs.clear();
+
+local onceButton = T2OnceButton();
+onceButton.self = 329;
+onceButton.OnBeginScript();
+onceButton.input = { Abort = true };
+onceButton.OnFrobWorldEnd();
+onceButton.input = { Submod = 4, collObj = 50 };
+onceButton.OnPhysCollision();
+assert(outputs.len() == 0 && !locked);
+onceButton.input.collObj = 51;
+onceButton.OnPhysCollision();
+onceButton.input = { Abort = false };
+onceButton.OnFrobWorldEnd();
+assert(outputs.len() == 1 && outputs[0] == "TurnOn" && locked);
+onceButton.OnEndScript();
+outputs.clear();
+locked = false;
 
 local wallSwitch = T2RILightSwitchJoint();
 wallSwitch.self = 440;
@@ -538,12 +694,12 @@ assert(jointState.Joint1AnimS == 0, "A native lever that did not move must leave
 jointState.AnimS = 1;
 jointState.Joint2AnimS = 1;
 wallSwitch.OnT2RIMirrorJoint();
-assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 1);
+assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 1);
 jointState.AnimS = 3;
 jointState.Joint2AnimS = 3;
 wallSwitch.OnT2RIMirrorJoint();
-assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
-assert(outputs.len() == 2, "Only the native lever sends the light's ControlDevice message.");
+assert(jointState.Joint1AnimS == 3 && jointState.Joint2AnimS == 3);
+assert(outputs.len() == 0, "Only the native lever sends the light's ControlDevice message.");
 wallSwitch.input = { Submod = 4, collObj = 50 };
 wallSwitch.OnPhysCollision();
 wallSwitch.input = { Submod = 3, collObj = 51 };

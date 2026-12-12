@@ -71,3 +71,9 @@ ObjProp 164 "Scripts"
     "Script 1" "T2RILightSwitchJoint"
     "Don't Inherit" TRUE
 }
+
+// Keep the original voice script and honor the relay's Once and NoOff flags.
+ObjProp 400 "Scripts"
+{
+    "Script 1" "T2TrapRelay"
+}

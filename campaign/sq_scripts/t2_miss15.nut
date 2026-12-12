@@ -29,6 +29,39 @@ class RandPatrolPt extends SqRootScript
     }
 }
 
+// Supply the quest-selected resource to the native reader before any frob.
+class T2QuestBookVariant extends SqRootScript
+{
+    function OnBeginScript()
+    {
+        if (!Property.Possessed(self, "Book") || !Property.Possessed(self, "TrapQVar"))
+            return;
+
+        local quest = Property.Get(self, "TrapQVar");
+        if (typeof quest != "string" || quest.len() == 0)
+            return;
+        if (!IsDataSet("BookBase"))
+            SetData("BookBase", Property.Get(self, "Book"));
+        Quest.SubscribeMsg(self, quest);
+        UpdateBook();
+    }
+
+    function OnEndScript()
+    {
+        if (IsDataSet("BookBase"))
+            Quest.UnsubscribeMsg(self, Property.Get(self, "TrapQVar"));
+    }
+
+    function OnQuestChange() { UpdateBook(); }
+
+    function UpdateBook()
+    {
+        local variant = Quest.Get(Property.Get(self, "TrapQVar"));
+        local prefix = variant >= 0 && variant < 10 ? "0" : "";
+        Property.SetSimple(self, "Book", GetData("BookBase") + prefix + variant);
+    }
+}
+
 class BlueLightSensor extends SqRootScript
 {
     function OnSim()

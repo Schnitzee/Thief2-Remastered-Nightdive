@@ -53,16 +53,24 @@ try {
         [pscustomobject]@{ path = $relative; source = $source; scope = 'campaign' }
     }
     $shippingPatch = Resolve-ScopedPath $payloadRoot 'miss2.mis.dml'
+    $gamesysPatch = Resolve-ScopedPath $payloadRoot 'gamesys.dml'
+    # Keep these imported meshes on paths the HD archive does not override.
+    $aliases = @()
     if (Test-Path -LiteralPath $shippingPatch -PathType Leaf) {
-        # Keep these imported meshes on paths the HD archive does not override.
-        foreach ($model in @(@{ Id = 257; Name = 'paint6' }, @{ Id = 1798; Name = 'swchup' })) {
-            $modelAlias = 't2' + $model.Name
-            $assignment = '^\+ObjProp ' + $model.Id + ' "ModelName" = "' + $modelAlias + '"$'
-            if (Select-String -LiteralPath $shippingPatch -Pattern $assignment -Quiet) {
-                $source = Resolve-ScopedPath $Campaign "obj/$($model.Name).bin"
-                $plan += [pscustomobject]@{ path = "obj/$modelAlias.bin"; source = $source; scope = 'campaign' }
-            }
+        if (Select-String -LiteralPath $shippingPatch -Pattern '^\+ObjProp 257 "ModelName" = "t2paint6"$' -Quiet) {
+            $aliases += 'paint6'
         }
+        if (Select-String -LiteralPath $shippingPatch -Pattern '^\+ObjProp 1798 "ModelName" = "t2swchup"$' -Quiet) {
+            $aliases += 'swchup'
+        }
+    }
+    if ((Test-Path -LiteralPath $gamesysPatch -PathType Leaf) -and
+        (Select-String -LiteralPath $gamesysPatch -Pattern '^ObjProp "Sliding On/Off" "ModelName" = "t2swchup"$' -Quiet)) {
+        $aliases += 'swchup'
+    }
+    foreach ($model in ($aliases | Select-Object -Unique)) {
+        $source = Resolve-ScopedPath $Campaign "obj/$model.bin"
+        $plan += [pscustomobject]@{ path = "obj/t2$model.bin"; source = $source; scope = 'campaign' }
     }
     if ($relativePayload -ieq 'campaign') {
         # The remaster also has a language-neutral Thief I goals table at mission 13.

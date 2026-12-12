@@ -6,6 +6,12 @@ FINGERPRINT
     NAME -2847 "SignalWhistle"
     NAME -6113 "whbaydoor2"
     NAME -2575 "CamoButton-Book"
+    NAME -1704 "RelayTrap"
+    NAME -2120 "Inverter"
+    NAME -3090 "TorchLever"
+    NAME -5389 "Capacitor"
+    NAME -449 "Sliding On/Off"
+    NAME -1823 "QuestVarTrap"
 }
 
 #script "squirrel"
@@ -46,4 +52,34 @@ ObjProp "NumberButton" "Scripts"
 {
     "Script 0" "T2BookLever"
     "Don't Inherit" TRUE
+}
+
+// Both original donors use the Thief II flag-aware relay.
+ObjProp "RelayTrap" "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+}
+
+ObjProp "Inverter" "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+}
+
++ObjProp "TorchLever" "Scripts"
+{
+    "Script 0" "T2RotateLever"
+    "Don't Inherit" TRUE
+}
+
+ObjProp "Capacitor" "Scripts"
+{
+    "Script 0" "T2TrapCapacitor"
+}
+
+// The replacement HD handle travels along the opposite local axis.
+ObjProp "Sliding On/Off" "ModelName" = "t2swchup"
+
+ObjProp "QuestVarTrap" "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
 }

@@ -4,7 +4,21 @@
 
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
-The shared fixture controller covers the 65 original dual-joint switches and seven camouflaged books (V1). It takes authored travel and `Invert` into account independently, and waits for the joint to settle before signaling. Use `node tools/audit-switches.mjs <Thief II path> --json` to inspect original donors, states and targets. Batch both strokes of a Shipping book, a Running Interference electric switch and a Precious Cargo hatch with a save during movement. Existing verified native and scoped switch paths remain in use. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)
+The shared fixture controller covers the 65 original dual-joint switches and seven camouflaged books. It reads the original joint endpoints between strokes because the remaster rewrites its direction flags at the halt. The player's copied Expert Framed save passed repeated lamp and secret-book use (V3) after the correction. Use `node tools/audit-switches.mjs <Thief II path> --json` to inspect donors, states and targets. Batch a Shipping book, a Running Interference electric switch and a Precious Cargo hatch with a save during movement. Existing verified native and scoped switch paths remain in use. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)
+
+The paired-button visual correction is deployed under receipt `20261212-042218-346add89`. It is shared by the native bedroom adapter and the other dual-joint fixtures. `node tools/audit-switches.mjs <Thief II path> --verify-paired` checks the original model, paired coordinates, and primary joint of all 65 instances. Confirm the visible top and bottom positions with the lamp on and off (V1 until visually checked).
+
+Both original `TrapRelay` donors now use the flag-aware receiver (V1). The fixture audit lists structural reachability through each circuit. Include several relay-backed controls in the next grouped run, such as Framed's book and camera, the bank vault, and Soulforge's manufacturing selector. The verified Running Interference torch override stays in place. [Circuit evidence](EXPERIMENTS.md#shared-switch-controls)
+
+The shared sconce donor adds all four previously unported rotate-only controls. Bank and Soulforge capacitors retain their authored timing. Kidnap's flagged requirement gate retains the original latches. These attachments and circuit checks are V1. [Circuit evidence](EXPERIMENTS.md#shared-switch-controls)
+
+The Sliding On/Off donor restores the original handle axis for 37 levers, and Blackmail's ambush button honors its authored one-shot flag (V1). The native lift and call-point routes were checked against the original databases. Group runtime coverage for the original switch, gate, and lift circuits before promoting their status. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)
+
+The shared quest receiver now handles every operator authored for `QuestVarTrap` (81 inherited assignments). Include the map-page latches, Casing and Masks library bits, and the Courier counter correction in grouped runtime verification (V1). The switch inventory includes 23 native pressure plates and their circuits. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)
+
+The deployed shared switch batches passed a five-path replay on a copy of the player's Expert Framed save (V2). Lamp, inverted secret-book circuit, ordinary lever, sconce and both elevator stops cycled. Only the two earlier physically exercised paths retain V3. Clean switch deployment receipts are `20261212-043923-ba4733af`, `20261212-044325-dadbf05e` and `20261212-044700-4765c58a`. The test window was closed and the diagnostic patch was rolled back.
+
+Kidnap's route note selects the original text for Cavador's chosen route (V1). Verify reading in an active mission and after reload. The general readable layout and cutoffs remain open. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
 
 Shipping now counts each of seven authored spice bags once from the player pickup, with the original threshold on Expert (V1). Test a fresh Expert run and the guard's carried bag. Existing inflated checkpoints remain open. See the [spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting).
 

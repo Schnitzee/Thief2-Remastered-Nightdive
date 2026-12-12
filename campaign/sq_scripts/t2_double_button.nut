@@ -1,3 +1,23 @@
+// The two axes in vswitch1 point in opposite directions. Equal joint
+// coordinates give one pressed button and one released button.
+function T2PairedSwitchFollower(obj, forward)
+{
+    local old = Property.Get(obj, "StTweqJoints", "Joint1AnimS");
+    local flags = (old & ~2) | (forward ? 1 : 3);
+    if (flags != old)
+        Property.Set(obj, "StTweqJoints", "Joint1AnimS", flags);
+    return flags;
+}
+
+function T2AlignPairedSwitchPose(obj)
+{
+    if (!Property.Possessed(obj, "JointPos") || (Property.Get(obj, "StTweqJoints", "AnimS") & 1) != 0)
+        return;
+    local primary = Property.Get(obj, "JointPos", "Joint 2");
+    if (Property.Get(obj, "JointPos", "Joint 1") != primary)
+        Property.Set(obj, "JointPos", "Joint 1", primary);
+}
+
 // Thief II controllers keep physical travel separate from the outgoing signal.
 class T2FixtureLever extends SqRootScript
 {
@@ -9,7 +29,7 @@ class T2FixtureLever extends SqRootScript
             ClearData("PendingOutput");
             ClearData("RequestedBookPosition");
             if ((Property.Get(self, MotionState(), "AnimS") & 1) != 0)
-                SetData("Travel", TargetIsForward());
+                SetData("Travel", TargetIsForward() ? 1 : 0);
         }
         if (IsDataSet("Travel"))
         {
@@ -42,7 +62,11 @@ class T2FixtureLever extends SqRootScript
         local source = message().from;
         local state = Property.Possessed(source, "StTweqJoints") ? "StTweqJoints" : "StTweqRot";
         if (Property.Possessed(source, state))
-            Move((Property.Get(source, state, "AnimS") & 2) == 0, false);
+        {
+            local flags = Property.Get(source, state, "AnimS");
+            local endpoint = (flags & 1) == 0 ? ReadJointEndpoint(source) : null;
+            Move(endpoint == null ? (flags & 2) == 0 : endpoint, false);
+        }
     }
 
     function MotionType() { return eTweqType.kTweqTypeJoints; }
@@ -51,8 +75,36 @@ class T2FixtureLever extends SqRootScript
     function TargetIsForward()
     {
         if (IsDataSet("Travel"))
-            return GetData("Travel");
-        return (Property.Get(self, MotionState(), "AnimS") & 2) == 0;
+            return GetData("Travel") != 0;
+
+        local flags = Property.Get(self, MotionState(), "AnimS");
+        if ((flags & 1) == 0)
+        {
+            local endpoint = ReadJointEndpoint(self);
+            if (endpoint != null)
+                return endpoint;
+            if (IsDataSet("SettledForward"))
+                return GetData("SettledForward") != 0;
+        }
+        return (flags & 2) == 0;
+    }
+
+    function ReadJointEndpoint(obj)
+    {
+        if (!Property.Possessed(obj, "JointPos") || !Property.Possessed(obj, "CfgTweqJoints"))
+            return null;
+        local joint = Property.Get(obj, "CfgTweqJoints", "Primary Joint");
+        if (typeof joint != "integer" || joint < 1 || joint > 6)
+            return null;
+        local position = Property.Get(obj, "JointPos", "Joint " + joint);
+        local limits = Property.Get(obj, "CfgTweqJoints", "    rate-low-high" + (joint == 1 ? "" : joint.tostring()));
+        if (limits.y == limits.z)
+            return null;
+
+        // On halt the remaster clears the direction flag. The authored
+        // position survives the halt and also survives a save/restore.
+        local midpoint = (limits.y + limits.z) * 0.5;
+        return limits.z > limits.y ? position > midpoint : position < midpoint;
     }
 
     function Toggle(sideEffects = true)
@@ -72,15 +124,14 @@ class T2FixtureLever extends SqRootScript
         if (!Property.Possessed(self, state) || forward == TargetIsForward())
             return;
 
-        local motionData = BeforeMotionStarts();
         ActReact.React("tweq_control", 1.0, self, 0, MotionType(),
             forward ? eTweqDo.kTweqDoForward : eTweqDo.kTweqDoReverse);
         // A highlighted lever whose tweq could not start must not actuate a target.
         if ((Property.Get(self, state, "AnimS") & 1) == 0)
             return;
 
-        SetData("Travel", forward);
-        AfterMotionStarts(motionData);
+        SetData("Travel", forward ? 1 : 0);
+        AfterMotionStarts(forward);
         ScheduleCompletion();
         Sound.PlayEnvSchema(self, forward ? "Event StateChange DirectionState Forward" :
             "Event StateChange DirectionState Reverse", self, 0);
@@ -89,8 +140,7 @@ class T2FixtureLever extends SqRootScript
             NotifyParameter("SideEffect", "ToggleNoSE");
     }
 
-    function BeforeMotionStarts() { return null; }
-    function AfterMotionStarts(motionData) {}
+    function AfterMotionStarts(forward) {}
 
     function NotifyParameter(label, event)
     {
@@ -129,8 +179,9 @@ class T2FixtureLever extends SqRootScript
             return;
         }
 
-        local forward = GetData("Travel");
+        local forward = GetData("Travel") != 0;
         ClearData("Travel");
+        SetData("SettledForward", forward ? 1 : 0);
         SendOutput(forward);
     }
 
@@ -153,6 +204,7 @@ class DoubleButton extends T2FixtureLever
     function OnBeginScript()
     {
         base.OnBeginScript();
+        T2AlignPairedSwitchPose(self);
         Physics.SubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg);
     }
 
@@ -166,21 +218,43 @@ class DoubleButton extends T2FixtureLever
             Toggle();
     }
 
-    function BeforeMotionStarts()
+    function AfterMotionStarts(forward)
     {
-        // Match the original controller's follower calculation, including
-        // reversing a pair that is already in motion.
-        local primary = Property.Get(self, "StTweqJoints", "Joint2AnimS");
-        if ((Property.Get(self, "StTweqJoints", "AnimS") & 1) != 0)
-            primary = primary ^ 2;
-        return primary | 1;
-    }
-
-    function AfterMotionStarts(follower)
-    {
-        Property.Set(self, "StTweqJoints", "Joint1AnimS", follower);
+        T2PairedSwitchFollower(self, forward);
     }
 }
 
 // These book levers retain the original donor's Invert flag and links.
 class T2BookLever extends T2FixtureLever {}
+
+// The Blackmail button uses the standard momentary action once.
+class T2OnceButton extends SqRootScript
+{
+    function OnBeginScript() { Physics.SubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+    function OnEndScript() { Physics.UnsubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+
+    function OnFrobWorldEnd()
+    {
+        if (!message().Abort)
+            Press();
+    }
+
+    function OnPhysCollision()
+    {
+        local other = message().collObj;
+        if (message().Submod == 4 && other && !Object.InheritsFrom(other, "Creature") &&
+            !Object.InheritsFrom(other, "Avatar"))
+            Press();
+    }
+
+    function Press()
+    {
+        if (Locked.IsLocked(self))
+            return;
+
+        Sound.PlayEnvSchema(self, "Event Activate", self, 0);
+        Link.BroadcastOnAllLinks(self, "TurnOn", "ControlDevice");
+        ActReact.React("tweq_control", 1.0, self, 0, eTweqType.kTweqTypeJoints, eTweqDo.kTweqDoActivate);
+        Property.SetSimple(self, "Locked", true);
+    }
+}
