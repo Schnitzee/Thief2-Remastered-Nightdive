@@ -12,6 +12,7 @@ FINGERPRINT
     NAME -5389 "Capacitor"
     NAME -449 "Sliding On/Off"
     NAME -1823 "QuestVarTrap"
+    NAME -129 "noise"
 }
 
 #script "squirrel"
@@ -82,4 +83,9 @@ ObjProp "Sliding On/Off" "ModelName" = "t2swchup"
 ObjProp "QuestVarTrap" "Scripts"
 {
     "Script 0" "T2SetQuestDigits"
+}
+
+ObjProp "noise" "Scripts"
+{
+    "Script 0" "T2PlayNoisemaker"
 }

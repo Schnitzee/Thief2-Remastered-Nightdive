@@ -125,3 +125,25 @@ class NoticesPlayerBumps extends SqRootScript
         ClearData("BumpTimer");
     }
 }
+
+class ReactsNoisemakers extends SqRootScript
+{
+    function OnSignalAI()
+    {
+        local signal = message().signal;
+        local prefix = "noisemaker";
+        if (typeof signal != "string" || signal.len() <= prefix.len() || signal.slice(0, prefix.len()) != prefix)
+            return;
+
+        local suffix = signal.slice(prefix.len());
+        foreach (digit in suffix)
+            if (digit < '0' || digit > '9')
+                return;
+        local target = suffix.tointeger();
+        if (!target || !Object.Exists(target) || (IsDataSet("NoiseTrack") && GetData("NoiseTrack") == target))
+            return;
+
+        SetData("NoiseTrack", target);
+        AI.MakeGotoObjLoc(self, target, eAIScriptSpeed.kNormalSpeed, eAIActionPriority.kNormalPriorityAction, null);
+    }
+}

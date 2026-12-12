@@ -7,6 +7,15 @@
     "status": "port-implemented",
     "verification": "V1. All 18 original emitters in Precious Cargo and Masks use the existing gamesys assignment. The port updates only the ambient off bit from render_weather at startup and mode changes."
   },
+  "PlayNoisemaker": {
+    "status": "port-implemented",
+    "replacement": "T2PlayNoisemaker",
+    "verification": "V1. The original noise projectile donor carries the originating projectile ID in the stock schema's AI signal. Native positional playback retains the sound propagation rules. Verify actual collision and detection in play."
+  },
+  "ReactsNoisemakers": {
+    "status": "port-implemented",
+    "verification": "V1. The original assignments across 15 missions request normal-priority movement to the heard projectile's location and ignore duplicate signals from the last arrow. Gameplay verification is pending."
+  },
   "LastMissionLoot": {
     "status": "port-implemented",
     "verification": "V1. Original purses 254, 1568 and 858 receive the carried total on Difficulty in Ambush!, Trail of Blood and Kidnap. Empty carryover removes the original purse. Real campaign transitions remain open."

@@ -315,6 +315,68 @@ assert(fontHeals == 2 && sent.pop()[1] == "TurnOff");
 Damage = originalDamage;
 Link = originalLink;
 
+local noiseArrow = T2PlayNoisemaker();
+noiseArrow.self = 850;
+local guard = ReactsNoisemakers();
+local originalObject = clone Object;
+local originalSound = clone Sound;
+local originalAI = clone AI;
+local originalReaction = ActReact.React;
+local attracted = [];
+local soundCalls = 0;
+local haltCalls = 0;
+local emitterStopped = false;
+local soundSignal = "noisemaker";
+Object.Named = function(name) { return name == "noisemaker" ? -1054 : 0; };
+Object.Exists <- function(obj) { return obj == 850 || obj == 851; };
+Property = { Set = function(obj, name, field, value) {
+    assert(obj == -1054 && name == "AI_SndType" && field == "Signal");
+    soundSignal = value;
+} };
+Sound.PlaySchemaAtObject <- function(source, schema, position) {
+    assert(source == 850 && schema == -1054 && position == 850 && soundSignal == "noisemaker850");
+    ++soundCalls;
+};
+Sound.HaltSchema <- function(obj) { assert(obj == 850); ++haltCalls; };
+eAIScriptSpeed <- { kNormalSpeed = 1 };
+eAIActionPriority <- { kNormalPriorityAction = 1 };
+AI.MakeGotoObjLoc <- function(obj, target, speed, priority, data) {
+    assert(obj == guard.self && speed == 1 && priority == 1 && data == null);
+    attracted.append(target);
+};
+eTweqType.kTweqTypeEmitter <- 5;
+eTweqDo.kTweqDoHalt <- 2;
+ActReact.React = function(reaction, strength, obj, source, type, action) {
+    assert(reaction == "tweq_control" && obj == 850 && type == 5 && action == 2);
+    emitterStopped = true;
+};
+noiseArrow.OnBeginScript();
+noiseArrow.OnPhysCollision();
+noiseArrow.OnPhysCollision();
+noiseArrow.OnPhysMadeNonPhysical();
+assert(soundCalls == 1 && emitterStopped);
+foreach (signal in ["noisemaker", "noisemakerABC", "noisemaker850garbage", "noisemaker999", soundSignal, soundSignal,
+    "noisemaker851", "noisemaker850"])
+{
+    guard.input = { signal = signal };
+    guard.OnSignalAI();
+}
+assert(attracted.len() == 3 && attracted[0] == 850 && attracted[1] == 851 && attracted[2] == 850);
+noiseArrow.input = { containee = 851 };
+noiseArrow.OnContainer();
+assert(haltCalls == 0);
+noiseArrow.input.containee = 850;
+noiseArrow.OnContainer();
+noiseArrow.OnPhysCollision();
+assert(soundCalls == 2 && haltCalls == 1);
+noiseArrow.OnEndScript();
+assert(haltCalls == 2 && !noiseArrow.IsDataSet("Playing"));
+Object = originalObject;
+Sound = originalSound;
+AI = originalAI;
+Property = originalProperty;
+ActReact.React = originalReaction;
+
 foreach (crouched in [false, true])
 {
     orbCrouched = crouched;

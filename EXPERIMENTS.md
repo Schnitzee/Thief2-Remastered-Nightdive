@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Noisemaker signals and AI investigation
+
+- The imported `noisemaker` schema retains its original AI sound type and bare default signal. The remaster's native arrow plays the schema without appending the projectile ID. The original Thief II sender adds the ID before native playback. Its receiver records the latest source and requests a normal-speed, normal-priority move to that location. The receiver is absent from the remaster's native modules. [Original noisemaker scripts](https://thiefmissions.com/telliamed/scripts.html#PlayNoisemaker)
+- The projectile donor `noise` now supplies the sender on its original slot. The `ReactsNoisemakers` class binds to 692 original assignments across all 15 missions. The stock schema supplies sound propagation and audibility. The port leaves the projectile's physical and stimulus properties in place. Headless checks cover duplicate collisions, stopping the emitter on dephysicalization, sound cleanup, repeated signals, another arrow, and missing sources (V1). Group actual fire, audibility through walls and open doors, patrol resumption, and save/load pending.
+
 ## Healing fonts and weather audio
 
 - Blackmail fonts 317, 324 and 1101 and Soulforge font 165 already call `HealingWaterFont`. None of their requested native libraries provides it. The original module uses `RestoreStim` for four points of healing and recharges after 180 seconds. The shared port sends the original self and reverse particle signals while keeping the original native lever or light scripts. Headless checks cover aborted use, repeat use, recharge and output transitions (V1). Check an actual frob, effects and a cooldown reload in both missions. [Original healing font behavior](https://thiefmissions.com/telliamed/scripts2.html#HealingWaterFont)

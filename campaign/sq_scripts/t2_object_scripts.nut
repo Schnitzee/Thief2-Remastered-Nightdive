@@ -119,6 +119,49 @@ class RainSound extends SqRootScript
     }
 }
 
+// The native Thief I arrow plays this schema but leaves its generic AI signal.
+class T2PlayNoisemaker extends SqRootScript
+{
+    function OnBeginScript() { Physics.SubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+
+    function OnEndScript()
+    {
+        StopNoise();
+        Physics.UnsubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg);
+    }
+
+    function OnPhysCollision()
+    {
+        if (IsDataSet("Playing"))
+            return;
+
+        local schema = Object.Named("noisemaker");
+        if (!schema)
+            return;
+
+        Property.Set(schema, "AI_SndType", "Signal", "noisemaker" + self);
+        Sound.PlaySchemaAtObject(self, schema, self);
+        SetData("Playing", true);
+    }
+
+    function OnPhysMadeNonPhysical()
+    {
+        ActReact.React("tweq_control", 1.0, self, 0, eTweqType.kTweqTypeEmitter, eTweqDo.kTweqDoHalt);
+    }
+
+    function OnContainer()
+    {
+        if (message().containee == self)
+            StopNoise();
+    }
+
+    function StopNoise()
+    {
+        Sound.HaltSchema(self);
+        ClearData("Playing");
+    }
+}
+
 class HealingWaterFont extends SqRootScript
 {
     function OnFrobWorldEnd()
