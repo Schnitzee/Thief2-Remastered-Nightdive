@@ -4,6 +4,8 @@
 
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
+Blackmail and Soulforge's four healing fonts and Precious Cargo and Masks' 18 rain emitters now have their original script handlers (V1). Group gameplay checks for healing, the three-minute cooldown, save and load, and weather option changes. [Font and rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)
+
 Running Interference and Framed now use a campaign-local name for the original silence sample in their adaptive scores (V1). The standard deployment applies it and `Deploy.ps1 -GamePath <path> -MusicOnly` applies it independently. Compare natural theme triggers and transitions in those missions, then trace any ambient music reports through the schema and sample layers. [Adaptive music evidence](EXPERIMENTS.md#adaptive-mission-music)
 
 The scouting orb now preserves the remaster's native crouch model selection with the original `garcrh` in campaign-local `fm.cfg` (V1). Test standing and crouched throws, both returns, and saved remote view before updating the verification grade. [Scouting orb evidence](EXPERIMENTS.md#shipping-player-and-prop-reports)

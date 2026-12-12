@@ -1,4 +1,12 @@
 {
+  "HealingWaterFont": {
+    "status": "port-implemented",
+    "verification": "V1. All four original fonts in Blackmail and Soulforge use their existing script slots. Headless checks cover four-point healing, particle and self signals, rejected repeat use during the original 180-second cooldown, and recharging."
+  },
+  "RainSound": {
+    "status": "port-implemented",
+    "verification": "V1. All 18 original emitters in Precious Cargo and Masks use the existing gamesys assignment. The port updates only the ambient off bit from render_weather at startup and mode changes."
+  },
   "LastMissionLoot": {
     "status": "port-implemented",
     "verification": "V1. Original purses 254, 1568 and 858 receive the carried total on Difficulty in Ambush!, Trail of Blood and Kidnap. Empty carryover removes the original purse. Real campaign transitions remain open."

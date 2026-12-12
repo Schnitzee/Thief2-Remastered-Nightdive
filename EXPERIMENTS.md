@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Healing fonts and weather audio
+
+- Blackmail fonts 317, 324 and 1101 and Soulforge font 165 already call `HealingWaterFont`. None of their requested native libraries provides it. The original module uses `RestoreStim` for four points of healing and recharges after 180 seconds. The shared port sends the original self and reverse particle signals while keeping the original native lever or light scripts. Headless checks cover aborted use, repeat use, recharge and output transitions (V1). Check an actual frob, effects and a cooldown reload in both missions. [Original healing font behavior](https://thiefmissions.com/telliamed/scripts2.html#HealingWaterFont)
+- The missing `RainSound` assignment is inherited by ten Precious Cargo emitters and eight Masks emitters. The installed original handler treats `render_weather` as enabled only when its integer value is positive. The port preserves all ambient flags except the original off bit and responds to start and game-mode messages. Tests cover missing, zero and positive settings (V1). Confirm that the remaster's weather preference reaches this setting and toggles rain sound in both missions. [Original rain sound behavior](https://thiefmissions.com/telliamed/scripts.html#RainSound)
+
 ## Shared switch controls
 
 - The circuit report follows each fixture's `ControlDevice` links through downstream receivers. The expanded inventory includes the 23 original pressure plates and finds 795 fixtures with 630 distinct immediate receivers. The six `NaggingLever` assignments in the bank overlap the native lever assignments. The native pressure-plate class and its authored circuits are present. Link reachability describes the authored circuit. Runtime gates and difficulty still determine when it fires.

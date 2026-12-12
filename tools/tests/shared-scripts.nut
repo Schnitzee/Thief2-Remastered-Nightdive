@@ -257,6 +257,64 @@ dofile("campaign/sq_scripts/t2_gen.nut");
 dofile("campaign/sq_scripts/t2_rotate_lever.nut");
 dofile("campaign/sq_scripts/t2_scouting_orb.nut");
 
+local weatherFlag = null;
+local ambientFlags = 0x23;
+local rain = RainSound();
+local originalConfig = clone Engine;
+local originalProperty = Property;
+int_ref <- function() { return { value = 0, tointeger = function() { return value; } }; };
+Engine.ConfigGetInt <- function(name, ref) {
+    assert(name == "render_weather");
+    ref.value = weatherFlag;
+    return weatherFlag != null;
+};
+Property = {
+    Possessed = function(obj, name) { return obj == rain.self && name == "AmbientHacked"; },
+    Get = function(obj, name, field) { return ambientFlags; },
+    Set = function(obj, name, field, flags) { ambientFlags = flags; }
+};
+rain.input = { starting = true };
+rain.OnSim();
+assert(ambientFlags == 0x27);
+weatherFlag = 1;
+rain.OnDarkGameModeChange();
+assert(ambientFlags == 0x23);
+weatherFlag = 0;
+rain.OnDarkGameModeChange();
+assert(ambientFlags == 0x27);
+Property = originalProperty;
+Engine = originalConfig;
+
+local font = HealingWaterFont();
+local originalDamage = clone Damage;
+local originalLink = clone Link;
+local fontHeals = 0;
+local fontFlow = [];
+Damage.Damage <- function(victim, culprit, amount, stim) {
+    assert(victim == 55 && culprit == font.self && amount == -4);
+    ++fontHeals;
+};
+Link.BroadcastOnAllLinks = function(obj, event, relation) {
+    assert(obj == font.self && relation == "~ParticleAttachement");
+    fontFlow.append(event);
+};
+font.input = { Frobber = 55, Abort = true };
+font.OnFrobWorldEnd();
+assert(fontHeals == 0);
+font.input.Abort = false;
+font.OnFrobWorldEnd();
+font.OnFrobWorldEnd();
+assert(fontHeals == 1 && font.timers[font.GetData("RechargeTimer")][1] == 180.0);
+assert(sent.pop()[1] == "TurnOff" && fontFlow[0] == "TurnOff");
+font.input = { name = "Recharged" };
+font.OnTimer();
+assert(sent.pop()[1] == "TurnOn" && fontFlow[1] == "TurnOn");
+font.input = { Frobber = 55, Abort = false };
+font.OnFrobWorldEnd();
+assert(fontHeals == 2 && sent.pop()[1] == "TurnOff");
+Damage = originalDamage;
+Link = originalLink;
+
 foreach (crouched in [false, true])
 {
     orbCrouched = crouched;

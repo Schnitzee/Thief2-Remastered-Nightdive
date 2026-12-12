@@ -102,6 +102,53 @@ class Instrument extends SqRootScript
     }
 }
 
+class RainSound extends SqRootScript
+{
+    function OnSim() { if (message().starting) UpdateRain(); }
+    function OnDarkGameModeChange() { UpdateRain(); }
+
+    function UpdateRain()
+    {
+        if (!Property.Possessed(self, "AmbientHacked"))
+            return;
+
+        local weather = int_ref();
+        local enabled = Engine.ConfigGetInt("render_weather", weather) && weather.tointeger() > 0;
+        local flags = Property.Get(self, "AmbientHacked", "Flags");
+        Property.Set(self, "AmbientHacked", "Flags", enabled ? flags & ~4 : flags | 4);
+    }
+}
+
+class HealingWaterFont extends SqRootScript
+{
+    function OnFrobWorldEnd()
+    {
+        local frob = message();
+        if (frob.Abort || !frob.Frobber || IsDataSet("RechargeTimer"))
+            return;
+
+        SetData("RechargeTimer", SetOneShotTimer("Recharged", 180.0));
+        Damage.Damage(frob.Frobber, self, -4, Object.Named("RestoreStim"));
+        SetFlow(false);
+    }
+
+    function OnTimer()
+    {
+        if (message().name == "Recharged" && IsDataSet("RechargeTimer"))
+        {
+            ClearData("RechargeTimer");
+            SetFlow(true);
+        }
+    }
+
+    function SetFlow(enabled)
+    {
+        local event = enabled ? "TurnOn" : "TurnOff";
+        SendMessage(self, event);
+        Link.BroadcastOnAllLinks(self, event, "~ParticleAttachement");
+    }
+}
+
 function T2MatchesLinkedRoom(host, room)
 {
     if (!room)
