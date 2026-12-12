@@ -23,7 +23,7 @@ eDoorStatus <- { kDoorClosed = 0, kDoorOpen = 1, kDoorClosing = 2, kDoorOpening 
 eTweqType <- { kTweqTypeJoints = 2 };
 eTweqDirection <- { kTweqDirForward = 0, kTweqDirReverse = 1 };
 eTweqOperation <- { kTweqOpHaltTweq = 2, kTweqOpFrameEvent = 5 };
-eTweqDo <- { kTweqDoForward = 6, kTweqDoReverse = 7 };
+eTweqDo <- { kTweqDoActivate = 0, kTweqDoForward = 6, kTweqDoReverse = 7 };
 ePhysScriptMsgType <- { kCollisionMsg = 1 };
 eAIScriptAlertLevel <- { kNoAlert = 0, kModerateAlert = 2, kHighAlert = 3 };
 eAIMode <- { kAIM_Dead = 5 };
@@ -222,7 +222,7 @@ Property <- {
             lockedCultivatorGoal = value;
         else
         {
-            assert(obj == 897);
+            assert(obj == 897 || obj == 329);
             locked = value;
         }
     }
@@ -634,6 +634,23 @@ foreach (forward in [true, false, true, false])
 assert(outputs.len() == 4);
 framedLight.OnEndScript();
 outputs.clear();
+
+local onceButton = T2OnceButton();
+onceButton.self = 329;
+onceButton.OnBeginScript();
+onceButton.input = { Abort = true };
+onceButton.OnFrobWorldEnd();
+onceButton.input = { Submod = 4, collObj = 50 };
+onceButton.OnPhysCollision();
+assert(outputs.len() == 0 && !locked);
+onceButton.input.collObj = 51;
+onceButton.OnPhysCollision();
+onceButton.input = { Abort = false };
+onceButton.OnFrobWorldEnd();
+assert(outputs.len() == 1 && outputs[0] == "TurnOn" && locked);
+onceButton.OnEndScript();
+outputs.clear();
+locked = false;
 
 local wallSwitch = T2RILightSwitchJoint();
 wallSwitch.self = 440;

@@ -1,0 +1,15 @@
+DML1
+
+FINGERPRINT
+{
+    QVAR T2origmis == 1
+    NAME 556 "TheSheriffisDead"
+    NAME 71 "bottleneck1conv"
+}
+
+// The original button triggers both linked ambush actors once.
++ObjProp 329 "Scripts"
+{
+    "Script 0" "T2OnceButton"
+    "Don't Inherit" TRUE
+}

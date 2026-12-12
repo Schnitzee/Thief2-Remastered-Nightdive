@@ -12,6 +12,8 @@ Both original `TrapRelay` donors now use the flag-aware receiver (V1). The fixtu
 
 The shared sconce donor adds all four previously unported rotate-only controls. Bank and Soulforge capacitors retain their authored timing. Kidnap's flagged requirement gate retains the original latches. These attachments and circuit checks are V1. [Circuit evidence](EXPERIMENTS.md#shared-switch-controls)
 
+The Sliding On/Off donor restores the original handle axis for 37 levers, and Blackmail's ambush button honors its authored one-shot flag (V1). The native lift and call-point routes were checked against the original databases. Group runtime coverage for the original switch, gate, and lift circuits before promoting their status. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)
+
 Kidnap's route note selects the original text for Cavador's chosen route (V1). Verify reading in an active mission and after reload. The general readable layout and cutoffs remain open. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
 
 Shipping now counts each of seven authored spice bags once from the player pickup, with the original threshold on Expert (V1). Test a fresh Expert run and the guard's carried bag. Existing inflated checkpoints remain open. See the [spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting).

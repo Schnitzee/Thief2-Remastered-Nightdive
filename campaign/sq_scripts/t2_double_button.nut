@@ -226,3 +226,35 @@ class DoubleButton extends T2FixtureLever
 
 // These book levers retain the original donor's Invert flag and links.
 class T2BookLever extends T2FixtureLever {}
+
+// The Blackmail button uses the standard momentary action once.
+class T2OnceButton extends SqRootScript
+{
+    function OnBeginScript() { Physics.SubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+    function OnEndScript() { Physics.UnsubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+
+    function OnFrobWorldEnd()
+    {
+        if (!message().Abort)
+            Press();
+    }
+
+    function OnPhysCollision()
+    {
+        local other = message().collObj;
+        if (message().Submod == 4 && other && !Object.InheritsFrom(other, "Creature") &&
+            !Object.InheritsFrom(other, "Avatar"))
+            Press();
+    }
+
+    function Press()
+    {
+        if (Locked.IsLocked(self))
+            return;
+
+        Sound.PlayEnvSchema(self, "Event Activate", self, 0);
+        Link.BroadcastOnAllLinks(self, "TurnOn", "ControlDevice");
+        ActReact.React("tweq_control", 1.0, self, 0, eTweqType.kTweqTypeJoints, eTweqDo.kTweqDoActivate);
+        Property.SetSimple(self, "Locked", true);
+    }
+}

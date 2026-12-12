@@ -10,6 +10,7 @@ FINGERPRINT
     NAME -2120 "Inverter"
     NAME -3090 "TorchLever"
     NAME -5389 "Capacitor"
+    NAME -449 "Sliding On/Off"
 }
 
 #script "squirrel"
@@ -73,3 +74,6 @@ ObjProp "Capacitor" "Scripts"
 {
     "Script 0" "T2TrapCapacitor"
 }
+
+// The replacement HD handle travels along the opposite local axis.
+ObjProp "Sliding On/Off" "ModelName" = "t2swchup"
