@@ -8,9 +8,9 @@
     "verification": "V1. All 18 original emitters in Precious Cargo and Masks use the existing gamesys assignment. The port updates only the ambient off bit from render_weather at startup and mode changes."
   },
   "PlayNoisemaker": {
-    "status": "port-implemented",
+    "status": "port-verified",
     "replacement": "T2PlayNoisemaker",
-    "verification": "V1. The original noise projectile donor carries the originating projectile ID in the stock schema's AI signal. Native positional playback retains the sound propagation rules. Verify actual collision and detection in play."
+    "verification": "V2 for the sender. A staged projectile collided in a fresh Normal Soulforge run and the native sound schema held its matching ID. A natural bow shot and guard audibility are pending."
   },
   "ReactsNoisemakers": {
     "status": "port-implemented",
@@ -112,8 +112,8 @@
     "verification": "SF-01 V2. The original receiver emitted HIPStage1 at BellowsOutput after a directed input message. Staged physical insertion did not produce a contact callback."
   },
   "AntennaManager": {
-    "status": "port-implemented",
-    "verification": "SF-02 V1 for physical endpoint counting. All eight authored antenna handles start at +35 degrees and count at their -35 degree stop. The former AnimS-based path passed a directed Normal test with staged flags. Check real lever strokes, save/load, and extraction.",
+    "status": "port-verified",
+    "verification": "SF-02 V2 on Normal. Directed toggles moved the fifth handle from +35 to -35 and back, and the goal completed and reversed. Manual use, Hard/Expert, and save/load remain open.",
     "services": ["ControlDevice", "JointPos", "CfgTweqJoints", "Quest", "AntVORelay"]
   },
   "AICatchPlayer": {

@@ -6,9 +6,9 @@ Continue on `codex/development` with progression-critical fixes and atomic pushe
 
 Blackmail and Soulforge's four healing fonts and Precious Cargo and Masks' 18 rain emitters now have their original script handlers (V1). Group gameplay checks for healing, the three-minute cooldown, save and load, and weather option changes. [Font and rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)
 
-Noisemaker arrows now identify themselves through the original AI sound schema, and the original receivers ask the native AI to investigate that location (V1). Check physical fire and collision, selective audibility, return to patrol, and overlapping arrows. [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
+Noisemaker arrows identify themselves through the original AI sound schema. A staged Soulforge drop confirmed the actual collision signal (V2 sender). Check a normal bow shot, selective audibility, return to patrol, and overlapping arrows (V1 receiver). [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
 
-Soulforge's eight antenna handles use the shared reversible lever. The manager counts the original enabled joint stop and passes the 5/6/7 thresholds and reversal in headless tests (V1). Check the last lever and its return stroke in the same run, then carry that state through quickload and extraction. [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
+Soulforge's eight antenna handles use the shared reversible lever. In a directed Normal run, the fifth physical swing completed the goal and reversing it cleared the goal (V2). Hard and Expert have headless threshold checks. Verify physical player input, quickload and extraction. [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
 
 The Bank lobby conversation now hands guard 326 back to patrol and restores the four authored watch links. Its two-part lobby voice prompt uses the original six-second delay and the loot cue listens for native containment (V1). Batch the lobby route, loot pickup, and alarm response in one run. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 

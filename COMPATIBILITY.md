@@ -14,9 +14,9 @@ Running Interference and Framed use their original adaptive song definitions and
 
 The shared library now handles the original healing and recharge cycle at four Blackmail and Soulforge fonts and the weather-dependent audio at 18 Precious Cargo and Masks rain emitters (V1). [Font and rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)
 
-Noisemaker arrows supply their original source ID to the sound system and AI receiver across all 15 missions (V1). Actual player use and NPC audibility still need checks. [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
+Noisemaker arrows supply their original source ID to the sound system. A staged Soulforge collision verified the sender (V2). The original AI receivers across all 15 missions are covered headlessly (V1). Actual bow use and NPC audibility still need checks. [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
 
-Soulforge's antenna manager counts settled original handle positions across all eight switches (V1). The 5/6/7 difficulty thresholds and reversal passed headless checks. [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
+Soulforge's antenna manager counts settled handle positions across all eight switches. Actual joint travel completed and reversed the Normal goal in a directed run (V2). The 6/7 thresholds passed headless checks for Hard and Expert (V1). [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
 
 The Bank's lobby patrol handoff, delayed second lobby voice cue, and loot voice handler are restored on their original objects (V1). [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 
