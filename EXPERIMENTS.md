@@ -1,5 +1,11 @@
 # Experiments and findings
 
+## Blood decals and original geometry
+
+- The player reported oversized rectangular blood marks with opaque backgrounds. The active combined HD archive supplies nearly opaque DDS images and multipass specular materials at `obj/txt16/BLOOD1` and `BLOOD2`. Their original 16-bit lookup paths contain palette-keyed GIFs with 7,052 and 3,610 index-zero pixels respectively. The remaster can mount both HD packs, so changing only one archive leaves an override path.
+- The original gamesys assigns three trail meshes and six stain meshes through nine donors. The original mission databases have no concrete model overrides for those names. The shared DML uses unique campaign-local art paths on all nine donors. Deployment copies eight original GIFs without alteration and changes only the five-character texture prefix in each original mesh. The geometry and material properties match the original. The aliases are absent from both mounted HD packs and the remaster's main resource archives.
+- Campaign-only receipt `20261212-172346-661c98aa` installed the aliases and shared DML. A repeat deployment was a no-op. A disposable fixture verified archive comparison and rollback (V1). The reported Trail of Blood view and freshly spawned actor stains still need in-game comparison.
+
 ## Combat bot steam pulses
 
 - The original `CombatBot` donor supplies `RoboSteam` to 62 actors across eight missions. Fifty-six already have a `RoboSteam` particle attachment. The installed original handler uses 2000 divided by alert level plus one for the flicker period, sets the current tweq time to that period minus one, and pulses the attached emitter on the frame event. The pulse defaults to 250 ms, can be overridden on the particle, and is capped at half the period. The port only changes the linked steam emitter. Tests cover idle and high alert, unrelated frame events, particle filtering, and the timer cap (V1). [Combat bot steam reference](https://thiefmissions.com/telliamed/scripts.html#RoboSteam)

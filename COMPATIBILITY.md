@@ -1,5 +1,7 @@
 # Campaign scripting compatibility
 
+Blood trails and ordinary, bug, crayman, and zombie stains use their original geometry and textures through campaign-local paths (V1). Visual confirmation with HD graphics enabled is pending. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)
+
 The optional custom HD texture pack passed a two-mission load and exit cycle on Vulkan (V3) with the 843 rebuilt terrain textures and stable sky resources. Original mission and script resources were preserved. See the [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) for scope and remaining verification.
 
 The separate expanded HD archive adds 745 models and their supporting files (V1). The table fit in Running Interference was checked visually in a fresh mission (V2). Other model placements, collision, animation and mission reloads still need a grouped runtime check. See [the expanded pack notes](EXPERIMENTS.md#expanded-pack).

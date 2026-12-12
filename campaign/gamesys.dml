@@ -82,6 +82,17 @@ ObjProp "Capacitor" "Scripts"
 // The replacement HD handle travels along the opposite local axis.
 ObjProp "Sliding On/Off" "ModelName" = "t2swchup"
 
+// Preserve the original decal geometry and palette-keyed texture paths.
+ObjProp "bloodtrail1" "ModelName" = "t2splat2"
+ObjProp "bloodtrail2" "ModelName" = "t2splat3"
+ObjProp "bloodtrail3" "ModelName" = "t2splat1"
+ObjProp "blood1" "ModelName" = "t2odsp1"
+ObjProp "blood2" "ModelName" = "t2odsp2"
+ObjProp "blood3" "ModelName" = "t2odsp3"
+ObjProp "BugBloodStain" "ModelName" = "t2odsp1b"
+ObjProp "CrayBloodStain" "ModelName" = "t2odsp1c"
+ObjProp "ZombieBloodStain" "ModelName" = "t2odsp1z"
+
 ObjProp "QuestVarTrap" "Scripts"
 {
     "Script 0" "T2SetQuestDigits"

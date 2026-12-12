@@ -248,6 +248,8 @@ Baseline: four opening clips natural/audio verified V3, many manufacturing and a
 
 ## 5. Graphics, resource integrity and original art direction
 
+- [ ] **GFX blood decals.** The reported oversized, opaque blood marks use the original model geometry and palette-keyed textures through nine gamesys donors and campaign-local paths (V1). Compare the reported trail, freshly spawned stains and a pre-fix Trail of Blood save with HD graphics enabled. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)
+
 The currently published pack is not the original 4,203-entry HD pack. Repository documentation records a compatible 843-custom-terrain baseline, an expanded 745-model pack, and 648 object plus 81 mesh replacements. The combined PNG archive is identified in `EXPERIMENTS.md` as SHA-256 `8d6ae01c6bcd154e59d23f4af4157cc1f606835f318d6b9da76c78ace8e3b0f6`. Verify the actual LFS object and installed hash before relying on that identifier. No full archive inspection or in-game execution was performed by the reviewer.
 
 - [ ] **GFX-01 (P0)** Run original/classic, compatible baseline HD, and current expanded HD as separately identifiable test configurations. Compare renderer crashes with both supported rendering backends where available. Repeat mission load→menu→different mission, restart, quickload, death/retry, campaign switch and quit cycles; track device-loss/crash logs and memory trends.

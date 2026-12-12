@@ -2,6 +2,8 @@
 
 ## Current state
 
+The blood trail and six general stain donors use the original geometry and palette-keyed textures through campaign-local aliases (V1). Deployment `20261212-172346-661c98aa` applies the fix. Check the reported Trail of Blood location and actor stains with HD graphics enabled. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)
+
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
 Blackmail and Soulforge's four healing fonts and Precious Cargo and Masks' 18 rain emitters now have their original script handlers (V1). Group gameplay checks for healing, the three-minute cooldown, save and load, and weather option changes. [Font and rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)
