@@ -112,6 +112,7 @@ These are the first engineering batches to execute, then close the detailed miss
   - **V1 asset baseline.** Both song definitions, all WAV paths and the original environment sound and schema sample chunks are present. Running Interference and Framed are the only authored `SONGPARAMS` tracks. Trace local cues and a guard on the Shipping catwalk in both engines. [Audio evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
   - **V1 adaptive score repair.** Isolated the original Thief II silence sample in both authored scores. Headless checks preserve all 18 Music markers and every other score field. Compare repeated start/end markers, Framed's musical sections, and quickload before grading playback. Other missions still need their ambient cues traced. [Adaptive music evidence](EXPERIMENTS.md#adaptive-mission-music)
 - [ ] **AUD-05 (P1)** Compare the last line and page breaks in affected original readables. All 533 archived book files match the original at import (V1). Exercise ordinary scrolls, books, original multi-page ledgers and objective-bearing documents. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
+  - **V1 page index repair.** Precious Cargo's `M14B14` letter was the sole English title with a missing page index. Deployment fixes its first-page index and preserves all text. In-game display and the broader clipping reports remain open.
 
 ## 4. Mission-by-mission acceptance checklist (original campaign order)
 

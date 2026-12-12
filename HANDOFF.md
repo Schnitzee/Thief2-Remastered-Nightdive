@@ -22,7 +22,7 @@ The shared quest receiver now handles every operator authored for `QuestVarTrap`
 
 The deployed shared switch batches passed a five-path replay on a copy of the player's Expert Framed save (V2). Lamp, inverted secret-book circuit, ordinary lever, sconce and both elevator stops cycled. Only the two earlier physically exercised paths retain V3. Clean switch deployment receipts are `20261212-043923-ba4733af`, `20261212-044325-dadbf05e` and `20261212-044700-4765c58a`. The test window was closed and the diagnostic patch was rolled back.
 
-Kidnap's route note selects the original text for Cavador's chosen route (V1). Verify reading in an active mission and after reload. The general readable layout and cutoffs remain open. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
+Kidnap's route note selects the original text for Cavador's chosen route, and Precious Cargo's `M14B14` scroll now starts at the first page the native reader expects (V1). Verify both in an active mission and after reload. General readable layout and cutoffs remain open. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
 
 Shipping now counts each of seven authored spice bags once from the player pickup, with the original threshold on Expert (V1). Test a fresh Expert run and the guard's carried bag. Existing inflated checkpoints remain open. See the [spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting).
 

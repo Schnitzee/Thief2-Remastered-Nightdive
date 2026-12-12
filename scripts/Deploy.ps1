@@ -49,6 +49,7 @@ Write-Output "Deployment destination: $Campaign"
 $lock = Enter-DeploymentLock
 $metadataStage = $null
 $songStages = @()
+$readableStage = $null
 try {
     $id = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
     $backup = Resolve-ScopedPath $BackupRoot $id
@@ -128,6 +129,20 @@ try {
             }
         }
     }
+    if (!$MusicOnly -and ($relativePayload -ieq 'campaign' -or
+        (Test-Path -LiteralPath (Resolve-ScopedPath $payloadRoot 'miss14.mis.dml') -PathType Leaf))) {
+        # The sole English page of the Precious Cargo letter starts at page_1.
+        $letter = 'books/english/M14B14.STR'
+        $source = Resolve-ScopedPath $Campaign $letter
+        if ((Get-FileState $source) -eq 'E6CF823315DDDFE6D6E3E6ACCAEFF36014248D45205BED0A412287BA81C580A6') {
+            $data = [IO.File]::ReadAllBytes($source)
+            $data[5] = [byte][char]'0'
+            $null = [IO.Directory]::CreateDirectory($backup)
+            $readableStage = Resolve-ScopedPath $backup 'M14B14.STR.stage'
+            [IO.File]::WriteAllBytes($readableStage, $data)
+            $plan += [pscustomobject]@{ path = $letter; source = $readableStage; scope = 'campaign' }
+        }
+    }
     if ($packPath) {
         $metadataPath = 'campaigninfo.json'
         $metadataSource = Resolve-ScopedPath $Campaign $metadataPath
@@ -189,6 +204,7 @@ try {
 } finally {
     try {
         if ($metadataStage) { [IO.File]::Delete($metadataStage) }
+        if ($readableStage) { [IO.File]::Delete($readableStage) }
         foreach ($stage in $songStages) { [IO.File]::Delete($stage) }
     } finally {
         $lock.Dispose()
