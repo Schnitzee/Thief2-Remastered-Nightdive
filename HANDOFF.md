@@ -2,7 +2,9 @@
 
 ## Current state
 
-Trail of Blood's village map now updates optional goal 1 when Garrett acquires the original object, or when a loaded save already has it. Campaign-only receipt `20261212-174323-3632b385` deployed the V1 fix. Check ordinary pickup, journal feedback, and automap page 3. [Village map evidence](EXPERIMENTS.md#trail-of-blood-village-map)
+Eight original streamed environmental music schemas now use buffered playback with their original markers and timing. Directed playback established the village cue was starting about 16 seconds late in the remaster and played in full when buffered (V2). Clean campaign receipt `20261212-175836-931c57a2`. Check the other seven schema variants and the two adaptive scores during normal gameplay. [Ambient cue evidence](EXPERIMENTS.md#environmental-music-and-streamed-cues)
+
+Trail of Blood's village map now updates optional goal 1. After a staged placement beside the map on Normal, actual pickup changed the journal's optional objective to a green checkmark (V2). Reconciliation of a previously held map was tested headlessly. Campaign-only receipt `20261212-174323-3632b385` deployed the fix. Check automap page 3, save/load and the remaining difficulties. [Village map evidence](EXPERIMENTS.md#trail-of-blood-village-map)
 
 Eavesdropping's original key selection and Garrett's Normal and Hard exit cue now match the original script (V1). Clean receipt `20261212-173018-facacb8c`. Verify the cue alongside the conversation, physical wax tools, key return and extraction. [Eavesdropping evidence](EXPERIMENTS.md#eavesdropping-victory-handler)
 

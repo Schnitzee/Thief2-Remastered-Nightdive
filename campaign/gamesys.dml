@@ -27,6 +27,7 @@ CreateArch "MetaProperty" "T2CompatLegacyPlayer"
     {
         "Script 0" "PlayerCheatScript"
         "Script 1" "T2PotionEffects"
+        "Script 2" "T2BufferedAmbience"
     }
 }
 
