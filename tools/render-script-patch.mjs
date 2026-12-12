@@ -35,14 +35,19 @@ export function renderScriptPatch(campaign, spec) {
 
   const edits = [];
   const seen = new Set();
-  for (const { id, slot, original, replacement, suppressInherited, trapFlags, trapQuest,
+  for (const { id, slot, original, replacement, additionalSlots = [], suppressInherited, trapFlags, trapQuest,
     controlDevice, controlDeviceFrom, playerFactoryTarget, comment } of spec.slots) {
     assert.ok(records.has(id) || parents.has(id) || names.has(id), "Unknown object " + id);
-    assert.ok(Number.isInteger(slot) && slot >= 0 && slot < 4, "Script slot outside 0–3");
     assert.ok(!seen.has(id), "More than one patch block for object " + id);
     seen.add(id);
     const record = records.get(id);
-    assert.equal(record?.slots[slot] || null, original, "Original script slot mismatch for object " + id);
+    const assignments = [{ slot, original, replacement }, ...additionalSlots];
+    assert.equal(new Set(assignments.map((entry) => entry.slot)).size, assignments.length,
+      "Duplicate script slot for object " + id);
+    for (const entry of assignments) {
+      assert.ok(Number.isInteger(entry.slot) && entry.slot >= 0 && entry.slot < 4, "Script slot outside 0–3");
+      assert.equal(record?.slots[entry.slot] || null, entry.original, "Original script slot mismatch for object " + id);
+    }
     if (suppressInherited) {
       const inherited = trace(id).filter((entry) => entry.donor !== id).map(({ name }) => name).sort();
       assert.deepEqual(inherited, [...suppressInherited].sort(), "Inherited script mismatch for object " + id);
@@ -70,7 +75,7 @@ export function renderScriptPatch(campaign, spec) {
     }
     if (comment) edits.push(...comment.split("\n").map((line) => "// " + line));
     edits.push((record ? "" : "+") + 'ObjProp ' + id + ' "Scripts"', "{");
-    edits.push('    "Script ' + slot + '" ' + quote(replacement));
+    for (const entry of assignments) edits.push('    "Script ' + entry.slot + '" ' + quote(entry.replacement));
     if (suppressInherited) edits.push('    "Don\'t Inherit" TRUE');
     edits.push("}", "");
   }

@@ -8,6 +8,8 @@ FINGERPRINT
     NAME -2575 "CamoButton-Book"
     NAME -1704 "RelayTrap"
     NAME -2120 "Inverter"
+    NAME -3090 "TorchLever"
+    NAME -5389 "Capacitor"
 }
 
 #script "squirrel"
@@ -59,4 +61,15 @@ ObjProp "RelayTrap" "Scripts"
 ObjProp "Inverter" "Scripts"
 {
     "Script 0" "T2TrapRelay"
+}
+
++ObjProp "TorchLever" "Scripts"
+{
+    "Script 0" "T2RotateLever"
+    "Don't Inherit" TRUE
+}
+
+ObjProp "Capacitor" "Scripts"
+{
+    "Script 0" "T2TrapCapacitor"
 }

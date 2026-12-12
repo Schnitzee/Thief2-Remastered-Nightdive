@@ -104,6 +104,75 @@ class T2LinkedPatrolTrap extends T2QuestDeviceTrap
     }
 }
 
+class T2TrapCapacitor extends T2QuestDeviceTrap
+{
+    function Activate(turnOn)
+    {
+        if (IsDataSet("Charged"))
+        {
+            SetData("LastSignal", turnOn ? "TurnOn" : "TurnOff");
+            return;
+        }
+
+        if (turnOn)
+        {
+            local timingLink = Link.GetOne("ScriptParams", self, self);
+            local interval = timingLink ? LinkTools.LinkGetData(timingLink, "").tofloat() :
+                (Property.Possessed(self, "ScriptTiming") ? Property.Get(self, "ScriptTiming") : 30);
+            SetData("Charged", 1);
+            SetOneShotTimer("Decharge", interval);
+        }
+        Link.BroadcastOnAllLinks(self, turnOn ? "TurnOn" : "TurnOff", "ControlDevice");
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "Decharge")
+        {
+            base.OnTimer();
+            return;
+        }
+        ClearData("Charged");
+        if (IsDataSet("LastSignal"))
+        {
+            local signal = GetData("LastSignal");
+            ClearData("LastSignal");
+            Link.BroadcastOnAllLinks(self, signal, "ControlDevice");
+        }
+    }
+}
+
+class T2TrapRequireAll extends T2QuestDeviceTrap
+{
+    function Activate(turnOn)
+    {
+        local source = message().from;
+        local active = source ? Link.GetOne("ScriptParams", self, source) : 0;
+        if (turnOn)
+        {
+            if (source && !active)
+                Link.Create("ScriptParams", self, source);
+            if (IsReady())
+                Link.BroadcastOnAllLinks(self, "TurnOn", "ControlDevice");
+        }
+        else
+        {
+            if (IsReady())
+                Link.BroadcastOnAllLinks(self, "TurnOff", "ControlDevice");
+            if (active)
+                Link.Destroy(active);
+        }
+    }
+
+    function IsReady()
+    {
+        foreach (link in Link.GetAll("~ControlDevice", self))
+            if (!Link.GetOne("ScriptParams", self, LinkDest(link)))
+                return false;
+        return true;
+    }
+}
+
 class TrapFindSecret extends T2QuestDeviceTrap
 {
     function Activate(turnOn)

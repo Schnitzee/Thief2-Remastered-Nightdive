@@ -10,6 +10,8 @@ The paired-button visual correction is deployed under receipt `20261212-042218-3
 
 Both original `TrapRelay` donors now use the flag-aware receiver (V1). The fixture audit lists structural reachability through each circuit. Include several relay-backed controls in the next grouped run, such as Framed's book and camera, the bank vault, and Soulforge's manufacturing selector. The verified Running Interference torch override stays in place. [Circuit evidence](EXPERIMENTS.md#shared-switch-controls)
 
+The shared sconce donor adds all four previously unported rotate-only controls. Bank and Soulforge capacitors retain their authored timing. Kidnap's flagged requirement gate retains the original latches. These attachments and circuit checks are V1. [Circuit evidence](EXPERIMENTS.md#shared-switch-controls)
+
 Kidnap's route note selects the original text for Cavador's chosen route (V1). Verify reading in an active mission and after reload. The general readable layout and cutoffs remain open. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
 
 Shipping now counts each of seven authored spice bags once from the player pickup, with the original threshold on Expert (V1). Test a fresh Expert run and the guard's carried bag. Existing inflated checkpoints remain open. See the [spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting).

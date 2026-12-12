@@ -38,6 +38,9 @@ outputs <- [];
 blueprintTargets <- [];
 antennaLinks <- [];
 terrainChanges <- [];
+requirementInputs <- [738, 508];
+requirementActive <- {};
+capacitorIntervals <- { [587] = 120, [273] = 80 };
 contacts <- [];
 visited <- [];
 alertFloor <- 0;
@@ -110,9 +113,18 @@ Link <- {
         if (relation == "Route")
             return [133];
         if (relation == "~ControlDevice")
-            return antennaLinks;
+            return obj == 731 ? requirementInputs : antennaLinks;
         return relation == "ScriptParams" && obj == destination ? ["1:0", "1:11", "1:x"] : [];
-    }
+    },
+    GetOne = function(relation, source, dest = null) {
+        if (relation == "ScriptParams" && source == 731)
+            return dest in requirementActive ? dest : 0;
+        if (relation == "ScriptParams" && source == 273 && dest == 273)
+            return "15";
+        return 0;
+    },
+    Create = function(relation, source, dest) { requirementActive[dest] <- true; return dest; },
+    Destroy = function(link) { requirementActive.rawdelete(link); }
 };
 LinkDest <- function(link) { return link; };
 LinkTools <- { LinkGetData = function(link, field) { return link; } };
@@ -136,6 +148,8 @@ Property <- {
             return obj in lootProperties;
         if (prop == "TrapFlags")
             return obj in trapFlags;
+        if (prop == "ScriptTiming")
+            return obj in capacitorIntervals;
         if (obj == 508 && (prop == "Book" || prop == "TrapQVar"))
             return true;
         if (obj == 684 && (prop == "JointPos" || prop == "CfgTweqJoints"))
@@ -149,6 +163,8 @@ Property <- {
     Get = function(obj, prop, field = null) {
         if (prop == "TrapFlags")
             return trapFlags[obj];
+        if (prop == "ScriptTiming")
+            return capacitorIntervals[obj];
         if (prop == "StTweqJoints")
             return jointState[field];
         if (obj == 684 && prop == "JointPos" && field == "Joint 2")
@@ -238,6 +254,44 @@ foreach (route in [1, 2, 3])
 patrolNote.OnEndScript();
 patrolNote.OnBeginScript();
 assert(routeNote == "m15b03", "Resuming must reuse the authored book prefix.");
+
+foreach (obj, delay in { [587] = 120, [273] = 15, [463] = 30 })
+{
+    local capacitor = T2TrapCapacitor();
+    capacitor.self = obj;
+    capacitor.OnTurnOff();
+    capacitor.OnTurnOn();
+    capacitor.OnTurnOn();
+    capacitor.OnTurnOff();
+    assert(outputs.len() == 2 && outputs[0] == "TurnOff" && outputs[1] == "TurnOn");
+    assert(capacitor.timers[1][1] == delay);
+    capacitor.input = { name = "Decharge" };
+    capacitor.OnTimer();
+    assert(outputs.len() == 3 && outputs[2] == "TurnOff");
+    capacitor.OnTimer();
+    assert(outputs.len() == 3);
+    outputs.clear();
+}
+
+local patrolGate = T2TrapRequireAll();
+patrolGate.self = 731;
+trapFlags[731] <- 8;
+patrolGate.input = { from = 738 };
+patrolGate.OnTurnOn();
+patrolGate.OnTurnOff();
+assert(outputs.len() == 0 && 738 in requirementActive);
+patrolGate.input.from = 999;
+patrolGate.OnTurnOn();
+assert(outputs.len() == 0, "An unrelated source cannot satisfy either required input.");
+patrolGate.input.from = 508;
+patrolGate.OnTurnOn();
+patrolGate.OnTurnOn();
+patrolGate.OnTurnOff();
+assert(outputs.len() == 2 && outputs[0] == "TurnOn" && outputs[1] == "TurnOn" && 508 in requirementActive);
+trapFlags[731] = 0;
+patrolGate.OnTurnOff();
+assert(outputs.len() == 3 && outputs[2] == "TurnOff" && !(508 in requirementActive));
+outputs.clear();
 
 local bookSwitch = T2BookLever();
 bookSwitch.self = 1144;

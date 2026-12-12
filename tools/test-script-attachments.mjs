@@ -87,6 +87,19 @@ assert.deepEqual(readScriptHierarchy(running, shippingGamesys).records.get(400).
 assert.equal(new Map(readProperties(running.get("P$TrapFlags"))).get(400).readUInt32LE(), 9);
 const runningPatch = readFileSync(new URL("../campaign/miss1.mis.dml", import.meta.url), "utf8");
 assert.match(runningPatch, /ObjProp 400 "Scripts"\s*\{\s*"Script 1" "T2TrapRelay"\s*\}/);
+assert.equal(readNames(shippingGamesys).get(-3090), "TorchLever");
+assert.deepEqual(shippingHierarchy.trace(-3090).map(({ name }) => name), ["StdLever"]);
+assert.match(campaignGamesysPatch, /\+ObjProp "TorchLever" "Scripts"\s*\{\s*"Script 0" "T2RotateLever"\s*"Don't Inherit" TRUE\s*\}/);
+assert.equal(readNames(shippingGamesys).get(-5389), "Capacitor");
+assert.deepEqual(shippingHierarchy.records.get(-5389).slots, ["TrapCapacitor", "", "", ""]);
+assert.match(campaignGamesysPatch, /ObjProp "Capacitor" "Scripts"\s*\{\s*"Script 0" "T2TrapCapacitor"\s*\}/);
+const forge = readDatabase(join(campaign, "miss16.mis"));
+assert.equal(new Map(readProperties(forge.get("P$ScriptTim"))).get(587).readUInt32LE(), 120);
+const bankDb = readDatabase(join(campaign, "miss7.mis"));
+const bankTiming = new Map(readProperties(bankDb.get("P$ScriptTim")));
+assert.equal(bankTiming.get(298).readUInt32LE(), 30);
+const selfTiming = readLinks(bankDb, "ScriptParams").find(({ source, destination }) => source === 273 && destination === 273);
+assert.equal(selfTiming.data.toString("latin1").split("\0", 1)[0], "15");
 
 const bank = JSON.parse(readFileSync(new URL("./attachments/miss7-vault-inverters.json", import.meta.url), "utf8"));
 const bankPatch = readFileSync(new URL("../campaign/miss7.mis.dml", import.meta.url), "utf8");

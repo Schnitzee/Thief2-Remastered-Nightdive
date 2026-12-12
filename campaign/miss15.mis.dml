@@ -58,3 +58,10 @@ ObjProp 508 "Scripts"
 {
     "Script 2" "T2QuestBookVariant"
 }
+
+// Keep both authored inputs latched after the NoOff patrol gate is satisfied.
++ObjProp 731 "Scripts"
+{
+    "Script 0" "T2TrapRequireAll"
+    "Don't Inherit" TRUE
+}
