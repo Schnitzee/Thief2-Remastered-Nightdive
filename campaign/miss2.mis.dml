@@ -122,10 +122,3 @@ FINGERPRINT
     "Script 0" "T2MatchQuestDigits"
     "Don't Inherit" TRUE
 }
-
-// Bay 0457 renders its closed panels outside the clipped doorway.
-// The original moving door retains its scripts and physics.
-+ObjProp 1776 "Scripts"
-{
-    "Script 0" "T2WarehouseDoorDisplay"
-}

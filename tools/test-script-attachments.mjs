@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { readDatabase, readLinks, readProperties, readScriptHierarchy } from "./dark-db.mjs";
+import { readDatabase, readLinks, readNames, readProperties, readScriptHierarchy } from "./dark-db.mjs";
 import { renderScriptPatch } from "./render-script-patch.mjs";
 
 const campaign = process.argv[2];
@@ -50,6 +50,19 @@ assert.throws(() => renderScriptPatch(campaign, alteredCode), /Quest directive m
 const warehouse = JSON.parse(readFileSync(new URL("./attachments/miss2-warehouse-keypads.json", import.meta.url), "utf8"));
 const warehousePatch = readFileSync(new URL("../campaign/miss2.mis.dml", import.meta.url), "utf8");
 assert.equal(renderScriptPatch(campaign, warehouse), warehousePatch.replaceAll("\r\n", "\n"));
+const shipping = readDatabase(join(campaign, warehouse.database));
+const shippingGamesys = readDatabase(join(campaign, "dark.gam"));
+const shippingHierarchy = readScriptHierarchy(shipping, shippingGamesys);
+const rotatingDoors = new Set([...readProperties(shipping.get("P$RotDoor"))].map(([id]) => id));
+const modelDonor = -6113;
+assert.equal(readNames(shippingGamesys).get(modelDonor), "whbaydoor2");
+const originalBayDoors = [...rotatingDoors].filter((id) => shippingHierarchy.parents.get(id)?.includes(modelDonor));
+assert.deepEqual(originalBayDoors.sort((a, b) => a - b), [303, 305, 1019, 1020, 1026, 1027, 1031, 1776, 1799]);
+assert.deepEqual(shippingHierarchy.trace(modelDonor).map(({ name }) => name), ["StdDoor", "LockSounds"]);
+for (const id of originalBayDoors)
+  assert.deepEqual(shippingHierarchy.trace(id).map(({ name }) => name), ["StdDoor", "LockSounds"]);
+const campaignGamesysPatch = readFileSync(new URL("../campaign/gamesys.dml", import.meta.url), "utf8");
+assert.match(campaignGamesysPatch, /\+ObjProp "whbaydoor2" "Scripts"\s*\{\s*"Script 0" "T2WarehouseDoorDisplay"\s*\}/);
 
 const bank = JSON.parse(readFileSync(new URL("./attachments/miss7-vault-inverters.json", import.meta.url), "utf8"));
 const bankPatch = readFileSync(new URL("../campaign/miss7.mis.dml", import.meta.url), "utf8");

@@ -246,14 +246,6 @@
         1896,
         1898
       ]
-    },
-    {
-      "id": 1776,
-      "slot": 0,
-      "original": null,
-      "replacement": "T2WarehouseDoorDisplay",
-      "controlDeviceFrom": [302],
-      "comment": "Bay 0457 renders its closed panels outside the clipped doorway.\nThe original moving door retains its scripts and physics."
     }
   ]
 }
