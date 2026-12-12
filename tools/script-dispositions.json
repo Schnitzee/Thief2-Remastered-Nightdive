@@ -92,7 +92,7 @@
   },
   "LinkingMachine": {
     "status": "port-verified",
-    "verification": "SF-01 V2. Directed inputs from the original gauge and node yielded a RegRound at LinkingMachineOutput."
+    "verification": "SF-03 V2 on Normal. Four physical drops into 1920 banked two gauges and two nodes. Three directed switch signals made two regulating rounds at 1922. Manual use and reload pending."
   },
   "SealingMachine": {
     "status": "port-verified",
@@ -100,20 +100,20 @@
   },
   "FusingMachine": {
     "status": "port-verified",
-    "verification": "SF-01 V2. The directed HIPStage3 input made the original beacon at the linked output and completed assembly. Test physical input, recovery and optional recipes."
+    "verification": "SF-03 V2 on Normal for physical acid and wire contacts and a directed control signal producing FluxSpheroid. Prior V2 covers a directed HIPStage3 and beacon output. Physical HIPStage3, flashbomb, manual use and reload pending."
   },
   "AmalgMachine": {
-    "status": "port-implemented",
-    "verification": "SF-01 V1 draft of the optional component and mine recipes. Runtime pending."
+    "status": "port-verified",
+    "verification": "SF-04 V2 on Normal for physical chassis and lime contacts and a directed control signal producing MineBulb. Flare mixture, flash mine, manual use and reload pending."
   },
   "MachineSlot": {
-    "status": "port-implemented",
-    "verification": "SF-01 V1. Eight original Soulforge contacts lead to six machine receivers. Two staged movements near the bellows slot produced no input event. Confirm the original tray approach, insertion, and contact loss.",
+    "status": "port-verified",
+    "verification": "SF-03 V2 on Normal for actual ingredient contacts at 907, 1920, 1955 and 1986. All eight slots are assigned. Rolling and sealing tray entry, contact loss and natural handling remain open.",
     "services": ["Physics.SubscribeMsg", "PhysContactCreate", "PhysContactDestroy", "ScriptParams"]
   },
   "BellowingMachine": {
     "status": "port-verified",
-    "verification": "SF-01 V2. The original receiver emitted HIPStage1 at BellowsOutput after a directed input message. Staged physical insertion did not produce a contact callback."
+    "verification": "SF-03 V2 on Normal. The original 1389 conveyor moved staged HIPStage0 into slot 907 and the bellows produced HIPStage1 without a directed slot or control message. Camera grenade recipe, manual placement and reload pending."
   },
   "AntennaManager": {
     "status": "port-verified",

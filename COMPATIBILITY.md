@@ -20,6 +20,8 @@ Noisemaker arrows supply their original source ID to the sound system. A staged 
 
 Soulforge's antenna manager counts settled handle positions across all eight switches. Actual joint travel completed and reversed the Normal goal in a directed run (V2). The 6/7 thresholds passed headless checks for Hard and Expert (V1). [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
 
+Soulforge's original intake slots bank loose ingredients as transferable stock inside each machine. Physical tray contacts and directed control signals produced two regulating rounds, a flux spheroid and a mine bulb on Normal (V2). Manual inputs, later beacon contacts and save/load remain open. [Manufacturing evidence](EXPERIMENTS.md#soulforge-ingredient-stock-and-physical-contacts)
+
 The Bank's lobby patrol handoff and delayed voice relay passed directed checks (V2). The loot voice remains V1. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 
 The Bank's six vault knobs drive both original requirement circuits from their physical positions (V2 on Normal). [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)

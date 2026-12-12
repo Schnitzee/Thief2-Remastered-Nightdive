@@ -2,6 +2,8 @@
 
 ## Current state
 
+Soulforge banks loose ingredients by type at the original physical inputs. Normal staged drops and directed controls produced two regulating rounds, a flux spheroid and a mine bulb (V2). The bellows conveyor again made the first beacon stage. Group the remaining physical slots, optional outputs, manual controls, installation, extraction and save/load. [Manufacturing evidence](EXPERIMENTS.md#soulforge-ingredient-stock-and-physical-contacts)
+
 The blood trail and six general stain donors use the original geometry and palette-keyed textures through campaign-local aliases (V1). Deployment `20261212-172346-661c98aa` applies the fix. Check the reported Trail of Blood location and actor stains with HD graphics enabled. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)
 
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
