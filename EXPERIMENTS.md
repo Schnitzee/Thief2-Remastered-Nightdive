@@ -319,6 +319,8 @@ V1 deployment checks used the real archive with a workspace fixture. A default i
 
 ## Casing the Joint to Masks
 
+- All sixteen original `AICatchPlayer` assignments remain on the Casing guards. The shared camera tests already use the remaster's native `Alertness` message for high alert. The Casing handler now accepts that path as well as `HighAlert` and reads the new mode from `AIModeChange`, as the original does. Headless checks distinguish moderate from high alert and a zero-HP death from a positive-HP knockout (V1). The original reversed objective remains controlled by goal 11. Check detection and knockout during actual travel. [Original confrontation handler](https://thiefmissions.com/telliamed/scripts2.html#AICatchPlayer)
+
 - The assignment inventory found the original `SlayFind` donor in ten missions. The headless port checks the object's Hidden flag on `Slain` and reuses the same `DarkGame.FoundObject` service already exercised by the Framed sconce. Runtime checks for a destructible secret and its carryover remain open. [Original SlayFind behavior](https://thiefmissions.com/telliamed/scripts.html#SlayFind)
 
 - In directed Normal runs, the original cuckoo passed the native key check for clock 777. Scripted clock frobs advanced 09:20 to midnight and the original relay opened staircase door 127, completing the reconnaissance goal. After sixty simulation seconds the hands advanced to 00:01 and the door closed again. Reading the library book silenced the authored whisper emitters. Sending the library bounds trigger's message to the jukebox locked it and consumed its receiver link. The ghost audio and natural trigger entry still need checks. [Original clock and jukebox documentation](https://thiefmissions.com/telliamed/scripts2.html)

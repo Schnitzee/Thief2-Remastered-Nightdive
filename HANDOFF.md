@@ -12,6 +12,8 @@ Soulforge's eight antenna handles use the shared reversible lever. The manager c
 
 The Bank lobby conversation now hands guard 326 back to patrol and restores the four authored watch links. Its two-part lobby voice prompt uses the original six-second delay and the loot cue listens for native containment (V1). Batch the lobby route, loot pickup, and alarm response in one run. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 
+Casing's original sixteen confrontation guards now respond to native high alert and positive-HP dead mode (V1). Test real detection and a knockout with the original reversed goal before progressing to Masks. [Confrontation evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
+
 Running Interference and Framed now use a campaign-local name for the original silence sample in their adaptive scores (V1). The standard deployment applies it and `Deploy.ps1 -GamePath <path> -MusicOnly` applies it independently. Compare natural theme triggers and transitions in those missions, then trace any ambient music reports through the schema and sample layers. [Adaptive music evidence](EXPERIMENTS.md#adaptive-mission-music)
 
 The scouting orb now preserves the remaster's native crouch model selection with the original `garcrh` in campaign-local `fm.cfg` (V1). Test standing and crouched throws, both returns, and saved remote view before updating the verification grade. [Scouting orb evidence](EXPERIMENTS.md#shipping-player-and-prop-reports)

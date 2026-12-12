@@ -118,7 +118,7 @@
   },
   "AICatchPlayer": {
     "status": "port-implemented",
-    "verification": "CJ-02 V1 draft from the original HighAlert and positive-HP dead-mode handlers. The Hard diagnostic ended before the assertion. Natural detection and knockout remain to be tested."
+    "verification": "CJ-04 V1. All sixteen original Casing guards now handle native Alertness as well as HighAlert and read the new AI mode directly from the message. Tests distinguish moderate and high alert and dead mode with zero and positive HP."
   },
   "TrackHid": {
     "status": "port-verified",

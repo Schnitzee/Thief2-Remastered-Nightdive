@@ -223,6 +223,7 @@ Baseline: directed Normal clock/staircase, letter/secret carryover and exit; con
 - [ ] **CJ-02** All library book/whisper states and natural ghost jukebox bounds entry; original positioning, audio and one-shot link removal; compare repeated visits and saves.
 - [ ] **CJ-03** Karras letter read/unread paths, original voice line, inventory and discovery state; natural secret discovery and carryover into Masks, no duplicate secret total.
 - [ ] **CJ-04** Hard/Expert secret goals, Expert map objective, original confrontation failure (`AICatchPlayer`) on actual detection/knockout; native exit and transition in all difficulties.
+  - **V1 confrontation handler.** The original sixteen guards accept native high-alert notifications and the original positive-HP dead-mode condition. Moderate alert and zero-HP death do not trigger that script. Check physical detection and knockout. [Casing evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
 
 ### 14 — Masks (`miss13.mis`)
 Baseline: directed Normal objectives/carryover; first briefing goal text fixed V2; initialization, collection reveal, inactive guards V1 on latest main.
