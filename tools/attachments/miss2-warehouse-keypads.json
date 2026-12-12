@@ -21,11 +21,19 @@
       "id": 282,
       "slot": 0,
       "original": null,
-      "replacement": "T2SetQuestDigits",
+      "replacement": "T2ShippingSpiceCounter",
       "trapQuest": "+1:spice_count",
       "suppressInherited": ["TrapSetQVar"],
-      "comment": "Count each original spice pickup towards the Expert objective."
+      "controlDeviceFrom": [1950, 280, 284, 285, 286, 287, 288],
+      "comment": "Count each of the seven original spice bags once, on player pickup."
     },
+    { "id": 280, "slot": 2, "original": null, "replacement": "T2ShippingSpicePickup", "controlDevice": [282] },
+    { "id": 283, "slot": 2, "original": null, "replacement": "T2ShippingSpicePickup", "controlDevice": [1950] },
+    { "id": 284, "slot": 2, "original": null, "replacement": "T2ShippingSpicePickup", "controlDevice": [282] },
+    { "id": 285, "slot": 2, "original": null, "replacement": "T2ShippingSpicePickup", "controlDevice": [282] },
+    { "id": 286, "slot": 2, "original": null, "replacement": "T2ShippingSpicePickup", "controlDevice": [282] },
+    { "id": 287, "slot": 1, "original": null, "replacement": "T2ShippingSpicePickup", "controlDevice": [1036, 282] },
+    { "id": 288, "slot": 2, "original": null, "replacement": "T2ShippingSpicePickup", "controlDevice": [282] },
     {
       "id": 290,
       "slot": 0,

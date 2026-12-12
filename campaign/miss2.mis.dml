@@ -7,11 +7,46 @@ FINGERPRINT
     NAME -2264 "CameraGrenade"
 }
 
-// Count each original spice pickup towards the Expert objective.
+// Count each of the seven original spice bags once, on player pickup.
 +ObjProp 282 "Scripts"
 {
-    "Script 0" "T2SetQuestDigits"
+    "Script 0" "T2ShippingSpiceCounter"
     "Don't Inherit" TRUE
+}
+
+ObjProp 280 "Scripts"
+{
+    "Script 2" "T2ShippingSpicePickup"
+}
+
+ObjProp 283 "Scripts"
+{
+    "Script 2" "T2ShippingSpicePickup"
+}
+
+ObjProp 284 "Scripts"
+{
+    "Script 2" "T2ShippingSpicePickup"
+}
+
+ObjProp 285 "Scripts"
+{
+    "Script 2" "T2ShippingSpicePickup"
+}
+
+ObjProp 286 "Scripts"
+{
+    "Script 2" "T2ShippingSpicePickup"
+}
+
+ObjProp 287 "Scripts"
+{
+    "Script 1" "T2ShippingSpicePickup"
+}
+
+ObjProp 288 "Scripts"
+{
+    "Script 2" "T2ShippingSpicePickup"
 }
 
 +ObjProp 290 "Scripts"
@@ -122,3 +157,9 @@ FINGERPRINT
     "Script 0" "T2MatchQuestDigits"
     "Don't Inherit" TRUE
 }
+
+// The secret lift painting exposes the rear surface of the original model.
++ObjProp 257 "ModelName" = "t2paint6"
+
+// Match the camera lever's ON/OFF labels to its original handle geometry.
++ObjProp 1798 "ModelName" = "t2swchup"

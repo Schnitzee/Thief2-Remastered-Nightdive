@@ -4,6 +4,10 @@
 
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
+Shipping now counts each of seven authored spice bags once from the player pickup, with the original threshold on Expert (V1). Test a fresh Expert run and the guard's carried bag. Existing inflated checkpoints remain open. See the [spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting).
+
+Shipping directed checks verified invisibility and slowfall expiry, the standing Garrett model while the orb is active, and camera power signal behavior. Scoped geometry aliases cover the secret lift painting and the Sliding On/Off lever. Check physical input, the orb's crouching stance, and the affected readable and sound reports. See the [player and prop evidence](EXPERIMENTS.md#shipping-player-and-prop-reports).
+
 Track campaign parity cases in [THIEF2-PARITY-BACKLOG.md](THIEF2-PARITY-BACKLOG.md). Trail of Blood's six original ruby placements preserve `StdKey` and now consume only the held stone used to unlock an empty eye. The first Normal socket and its save/reload passed a staged check (V2). Clean deployment `20261211-090912-cf04489a` contains the two production files. Verify the second insertion and transit, then test Hard and Expert and old checkpoints. See the [ruby evidence](EXPERIMENTS.md#trail-of-blood-phantoms-and-skull-portal).
 
 Ten street patrol traps in Trace the Courier and three escort and excavation patrol traps in Kidnap reuse the tested linked receiver (V1 for these attachments). Group checks with the complete Courier handoff and Cavador's three routes. See the [patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols).

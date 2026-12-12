@@ -67,6 +67,7 @@ These are the first engineering batches to execute, then close the detailed miss
 - [ ] **SH-03 (P1)** Noisemaker and suspicious object responses; projectile stimuli, AI investigation/return, alarm interactions; compare timings and range. Test rope/vine attachments, climbing and retrieval where authored.
 - [ ] **SH-04 (P1)** Timed potions and powerups (speed, invisibility, breath and healing where present), activation, duration, stacking, expiry, audiovisual cues and save/load. Check player death, drowning and damage states.
 - [ ] **SH-05 (P1)** Scouting orb: already verified throw/settle/view/Attack return in directed testing; finish activation flash, moving vs settled speed gate, damage-triggered camera return, pickup/rethrow, inaccessible orb, multiple orbs and saved camera state. Mechanical eye zoom is player-verified; compare controls and limits with original.
+  - **V2.** Runtime trace showed the original standing model `garstd` on activation and return to the prior `playbox` on exit. Original crouching geometry `garcrh`, a visual comparison and return from saved remote mode remain open.
 - [ ] **SH-06 (P1)** `PhysARContact`: Shipping cauldron and both Soulforge cauldrons deliver/remove correct stimuli on real contact and separation. Check repeated contacts and save/load.
 - [ ] **SH-07 (P1)** `NoticesPlayerBumps`: 32 authored AI across seven missions; natural repeated collisions, original one-second moderate alert floor, preservation of externally changed alert floors, restoration and persistence.
 - [ ] **SH-08 (P1)** Stats and rewards: loot credit, pickpockets, knockouts, kills, innocents, secrets, discovered map areas and mission results. Compare attribution of indirect kills, finishing unconscious AI and failed/aborted missions with original.
@@ -102,6 +103,8 @@ These are the first engineering batches to execute, then close the detailed miss
 - [ ] **AUD-02 (P1)** `BroadcastSchemaListNoRep`, `LoudspeakerRelay`: complete no-repeat cycle, original ramble timer, attack and opening suppression, moving between speakers, simultaneous alarms and mid-clip save/load. Preserve already verified four-part Soulforge opening audio.
 - [ ] **AUD-03 (P1)** `TheRecording`, `Victrola`, `SoundGuy`, `ListenClosely`, `ConvJukebox`, voice-delay and letter handlers: natural world/inventory use, full untruncated playback, correct location/variant, callbacks, objective linkage, interruptions and save/load.
 - [ ] **AUD-04 (P2, additional audit)** Compare ambient room audio, footsteps on terrain, impact/frob sounds, alarm and machinery loops, music, speech propagation/occlusion and underwater audio. Track silent or incorrect schemas back to original sound data and native API semantics.
+  - **V1 asset baseline.** Both song definitions, all WAV paths and the original environment sound and schema sample chunks are present. Running Interference and Framed are the only authored `SONGPARAMS` tracks. Trace local cues and a guard on the Shipping catwalk in both engines. [Audio evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
+- [ ] **AUD-05 (P1)** Compare the last line and page breaks in affected original readables. All 533 archived book files match the original at import (V1). Exercise ordinary scrolls, books, original multi-page ledgers and objective-bearing documents. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
 
 ## 4. Mission-by-mission acceptance checklist (original campaign order)
 
@@ -121,6 +124,7 @@ Baseline: Expert label swap player-verified; gearbox, keypad and leading-zero ci
 - [ ] **SR-01** Physical warehouse keypads, all authored codes including leading zero, incorrect entries, resets, doors, odometer wheel movement, sound and tutorial prompts. Verify other keypad instances, not only tested bay.
 - [ ] **SR-02** Metal gear pickup/use, gearbox model and gate, wrong item and repeated use; label swap and destination on Hard/Expert; label goal inactive on Normal as authored.
 - [ ] **SR-03** Fifth spice requirement, real pickup counts, all cargo/loot/mission goals, cauldron contact and scouting orb behavior; manual extraction across difficulties.
+  - **V1.** A reported checkpoint contained nine counter increments across seven authored bags. The counter now credits distinct player pickups and forwards the original fifth-bag threshold. Check a fresh Expert route and the guard's carried bag. [Spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting)
 
 ### 03 — Framed (`miss4.mis`)
 Baseline: Normal directed evidence/keypad/key tests, cave sconce manually verified, first secret credit directed-verified. Latest casualty and alarm ports V1.

@@ -5,6 +5,7 @@ FINGERPRINT
     NAME -2099 "Garrett"
     NAME -2847 "SignalWhistle"
     NAME -6113 "whbaydoor2"
+    NAME -2575 "CamoButton-Book"
 }
 
 #script "squirrel"
@@ -16,6 +17,7 @@ CreateArch "MetaProperty" "T2CompatLegacyPlayer"
     +ObjProp "Scripts"
     {
         "Script 0" "PlayerCheatScript"
+        "Script 1" "T2PotionEffects"
     }
 }
 
@@ -38,4 +40,10 @@ ObjProp "NumberButton" "Scripts"
 +ObjProp "whbaydoor2" "Scripts"
 {
     "Script 0" "T2WarehouseDoorDisplay"
+}
+
++ObjProp "CamoButton-Book" "Scripts"
+{
+    "Script 0" "T2BookLever"
+    "Don't Inherit" TRUE
 }

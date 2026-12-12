@@ -52,6 +52,18 @@ try {
         $source = Resolve-ScopedPath $payloadRoot $relative
         [pscustomobject]@{ path = $relative; source = $source; scope = 'campaign' }
     }
+    $shippingPatch = Resolve-ScopedPath $payloadRoot 'miss2.mis.dml'
+    if (Test-Path -LiteralPath $shippingPatch -PathType Leaf) {
+        # Keep these imported meshes on paths the HD archive does not override.
+        foreach ($model in @(@{ Id = 257; Name = 'paint6' }, @{ Id = 1798; Name = 'swchup' })) {
+            $modelAlias = 't2' + $model.Name
+            $assignment = '^\+ObjProp ' + $model.Id + ' "ModelName" = "' + $modelAlias + '"$'
+            if (Select-String -LiteralPath $shippingPatch -Pattern $assignment -Quiet) {
+                $source = Resolve-ScopedPath $Campaign "obj/$($model.Name).bin"
+                $plan += [pscustomobject]@{ path = "obj/$modelAlias.bin"; source = $source; scope = 'campaign' }
+            }
+        }
+    }
     if ($relativePayload -ieq 'campaign') {
         # The remaster also has a language-neutral Thief I goals table at mission 13.
         $masksGoals = Resolve-ScopedPath $Campaign 'intrface/miss13/english/goals.str'

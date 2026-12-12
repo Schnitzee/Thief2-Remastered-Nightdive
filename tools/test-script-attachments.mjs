@@ -49,10 +49,18 @@ assert.throws(() => renderScriptPatch(campaign, alteredCode), /Quest directive m
 
 const warehouse = JSON.parse(readFileSync(new URL("./attachments/miss2-warehouse-keypads.json", import.meta.url), "utf8"));
 const warehousePatch = readFileSync(new URL("../campaign/miss2.mis.dml", import.meta.url), "utf8");
-assert.equal(renderScriptPatch(campaign, warehouse), warehousePatch.replaceAll("\r\n", "\n"));
+const modelPatch = ["", "// The secret lift painting exposes the rear surface of the original model.",
+  '+ObjProp 257 "ModelName" = "t2paint6"', "", "// Match the camera lever's ON/OFF labels to its original handle geometry.",
+  '+ObjProp 1798 "ModelName" = "t2swchup"', ""].join("\n");
+assert.equal(renderScriptPatch(campaign, warehouse) + modelPatch, warehousePatch.replaceAll("\r\n", "\n"));
 const shipping = readDatabase(join(campaign, warehouse.database));
 const shippingGamesys = readDatabase(join(campaign, "dark.gam"));
 const shippingHierarchy = readScriptHierarchy(shipping, shippingGamesys);
+assert.ok(shippingHierarchy.parents.get(257).includes(-215));
+assert.ok(shippingHierarchy.parents.get(1798).includes(-449));
+const shippingDevices = readLinks(shipping, "ControlDevice");
+assert.ok(shippingDevices.some(({ source, destination }) => source === 144 && destination === 257));
+assert.ok(shippingDevices.some(({ source, destination }) => source === 1798 && destination === 1792));
 const rotatingDoors = new Set([...readProperties(shipping.get("P$RotDoor"))].map(([id]) => id));
 const modelDonor = -6113;
 assert.equal(readNames(shippingGamesys).get(modelDonor), "whbaydoor2");
@@ -63,6 +71,12 @@ for (const id of originalBayDoors)
   assert.deepEqual(shippingHierarchy.trace(id).map(({ name }) => name), ["StdDoor", "LockSounds"]);
 const campaignGamesysPatch = readFileSync(new URL("../campaign/gamesys.dml", import.meta.url), "utf8");
 assert.match(campaignGamesysPatch, /\+ObjProp "whbaydoor2" "Scripts"\s*\{\s*"Script 0" "T2WarehouseDoorDisplay"\s*\}/);
+const bookDonor = -2575;
+assert.equal(readNames(shippingGamesys).get(bookDonor), "CamoButton-Book");
+assert.ok(!shippingHierarchy.records.has(bookDonor));
+assert.deepEqual(shippingHierarchy.trace(bookDonor).map(({ name }) => name), ["StdLever"]);
+assert.equal(new Map(readProperties(shippingGamesys.get("P$TrapFlags"))).get(bookDonor).readUInt32LE(), 2);
+assert.match(campaignGamesysPatch, /\+ObjProp "CamoButton-Book" "Scripts"\s*\{\s*"Script 0" "T2BookLever"\s*"Don't Inherit" TRUE\s*\}/);
 
 const bank = JSON.parse(readFileSync(new URL("./attachments/miss7-vault-inverters.json", import.meta.url), "utf8"));
 const bankPatch = readFileSync(new URL("../campaign/miss7.mis.dml", import.meta.url), "utf8");
