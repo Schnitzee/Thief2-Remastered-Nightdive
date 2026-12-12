@@ -21,12 +21,12 @@
     "verification": "V1. Restored the original CombatBot particle pulse formula, trigger frame, cap relative to its interval, and particle filtering. The 62 original script assignments include 56 authored steam attachments."
   },
   "HackOnConvDone": {
-    "status": "port-implemented",
-    "verification": "V1. The Bank conversation on 1500 sends its authored message to guard 326. The handler enables patrol and establishes the four original AI watch links."
+    "status": "port-verified",
+    "verification": "V2. In a fresh Bank run, sending ConversationDone to guard 326 enabled patrol and created all four original AI watch links. Natural conversation and guard travel are pending."
   },
   "HackTrigSchemaDone": {
-    "status": "port-implemented",
-    "verification": "V1. The original six-second ScriptTiming on Bank relay 1599 fires the gar0706 relay after gar0705 starts through VOSounds."
+    "status": "port-verified",
+    "verification": "V2. A directed Bank test measured 6.006 simulation seconds between the two original lobby voice relay inputs. Playback audibility remains open."
   },
   "LootVO": {
     "status": "port-implemented",
@@ -276,8 +276,8 @@
     "verification": "Eavesdropping Normal variant 1 placed the real key. The wrong room left the return goal incomplete, the authored room completed it, and pickup cleared it. The other locations, manual play and old saves remain pending."
   },
   "NaggingLever": {
-    "status": "port-implemented",
-    "verification": "V1 for settled knob positions shared by all six bank vault knobs. The earlier Normal directed test staged flags to exercise the original requirement traps. Actual joint motion and repeated use remain open."
+    "status": "port-verified",
+    "verification": "V2. Directed Normal toggles physically moved the original knobs, rejected a mixed pattern, opened and unlocked at all-off, and activated both sets of requirement inputs in their respective valid configuration. Manual frobs and saves remain open."
   },
   "SmoothRelay": {
     "status": "port-verified",

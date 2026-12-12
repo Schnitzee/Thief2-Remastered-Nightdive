@@ -166,10 +166,10 @@ Baseline: directed Normal camera/startup/vault/recording checks; Hall of Records
 
 - [ ] **BK-01** Random difficulty-specific camera, worker-bot and patrol omission; real lobby camera destruction/reset, turret/security and guard arrival/recovery. Test original selection counts and dependencies.
 - [ ] **BK-02** Physical six-knob combinations (both valid patterns, mixed invalid), stable relay timing/cancellation, locking bar, actual vault/door/key use and save/load in both positions.
-  - **V1 knob repair.** Shared reversible motion covers all six. Their poll keeps the original near/far cadence and counts the authored position at rest. The original direct, inverted and frob-count circuits remain in use. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
+  - **V2 Normal knob repair.** A directed replay moved the original handles, rejected a mixed pattern, opened the vault and unlocked the bar at all-off, then recorded all six direct inputs at all-on. Manual frobs and save/load remain open. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
 - [ ] **BK-03** Genuine wax cylinder pickup and inventory recording, playback callback and simultaneous-use prevention; Hall of Records book/recording in both orders and objective retirement; original deposit box and loot/exit chain.
 - [ ] **BK-04** Original 60-frob and eight-hour fallback (`FrobTracker`/`IveBeenFrobbed`), timing and reset without changing production timers; `TrapTexture` assignments and natural mission completion on all difficulties.
-- [ ] **BK-05** Lobby conversation and patrol handoff, the six-second follow-up lobby line, and Garrett's loot comment. **V1** restores the three authored handlers and four guard watch links. Verify physical trigger entry, the complete conversation, subsequent guard travel, and loot pickup. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
+- [ ] **BK-05** Lobby conversation and patrol handoff, the six-second follow-up lobby line, and Garrett's loot comment. **V2** verifies patrol enable, four watch links and the six-second relay delay. **V1** for the loot cue. Verify physical trigger entry, the complete audible conversation, subsequent guard travel, and loot pickup. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 
 ### 07 — Blackmail (`miss9.mis`)
 Baseline: directed Normal room and evidence sequence V2.

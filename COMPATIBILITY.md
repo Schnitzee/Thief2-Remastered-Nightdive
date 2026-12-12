@@ -18,9 +18,9 @@ Noisemaker arrows supply their original source ID to the sound system. A staged 
 
 Soulforge's antenna manager counts settled handle positions across all eight switches. Actual joint travel completed and reversed the Normal goal in a directed run (V2). The 6/7 thresholds passed headless checks for Hard and Expert (V1). [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
 
-The Bank's lobby patrol handoff, delayed second lobby voice cue, and loot voice handler are restored on their original objects (V1). [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
+The Bank's lobby patrol handoff and delayed voice relay passed directed checks (V2). The loot voice remains V1. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 
-The Bank's six vault knobs drive the original two requirement circuits from their physical positions (V1). [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
+The Bank's six vault knobs drive both original requirement circuits from their physical positions (V2 on Normal). [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
 
 Casing the Joint's sixteen confrontation guards now handle the native alert notification and distinguish a knockout from a kill in their original failure logic (V1). [Confrontation evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
 

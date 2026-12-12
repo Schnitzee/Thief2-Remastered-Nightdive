@@ -10,9 +10,9 @@ Noisemaker arrows identify themselves through the original AI sound schema. A st
 
 Soulforge's eight antenna handles use the shared reversible lever. In a directed Normal run, the fifth physical swing completed the goal and reversing it cleared the goal (V2). Hard and Expert have headless threshold checks. Verify physical player input, quickload and extraction. [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
 
-The Bank lobby conversation now hands guard 326 back to patrol and restores the four authored watch links. Its two-part lobby voice prompt uses the original six-second delay and the loot cue listens for native containment (V1). Batch the lobby route, loot pickup, and alarm response in one run. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
+The Bank lobby conversation hands guard 326 back to patrol. The directed replay added its four watch links and measured six seconds between the voice relay inputs (V2). The loot cue remains V1. Verify the audible lines, natural guard patrol and loot pickup. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 
-The Bank vault's six knobs now use the shared reversible motion and report their original settled positions to both combinations (V1). Check both physical patterns, a mixed pattern, the locking bar and save/load. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
+The Bank vault's six knobs report their original settled positions. A Normal replay rejected a mixed pattern, opened and unlocked the vault from all-off, then reached all six direct inputs at all-on (V2). Manual frobs and save/load remain open. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
 
 Casing's original sixteen confrontation guards now respond to native high alert and positive-HP dead mode (V1). Test real detection and a knockout with the original reversed goal before progressing to Masks. [Confrontation evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
 
