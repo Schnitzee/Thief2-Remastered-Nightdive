@@ -4,6 +4,22 @@
 
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
+Blackmail and Soulforge's four healing fonts and Precious Cargo and Masks' 18 rain emitters now have their original script handlers (V1). Group gameplay checks for healing, the three-minute cooldown, save and load, and weather option changes. [Font and rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)
+
+Noisemaker arrows identify themselves through the original AI sound schema. A staged Soulforge drop confirmed the actual collision signal (V2 sender). Check a normal bow shot, selective audibility, return to patrol, and overlapping arrows (V1 receiver). [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
+
+Soulforge's eight antenna handles use the shared reversible lever. In a directed Normal run, the fifth physical swing completed the goal and reversing it cleared the goal (V2). Hard and Expert have headless threshold checks. Verify physical player input, quickload and extraction. [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
+
+The Bank lobby conversation hands guard 326 back to patrol. The directed replay added its four watch links and measured six seconds between the voice relay inputs (V2). The loot cue remains V1. Verify the audible lines, natural guard patrol and loot pickup. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
+
+The Bank vault's six knobs report their original settled positions. A Normal replay rejected a mixed pattern, opened and unlocked the vault from all-off, then reached all six direct inputs at all-on (V2). Manual frobs and save/load remain open. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
+
+Casing's original sixteen confrontation guards now respond to native high alert and positive-HP dead mode (V1). Test real detection and a knockout with the original reversed goal before progressing to Masks. [Confrontation evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
+
+Casing's library clue bits now use the original campaign quest scope. The migration runs when leaving a Casing save that used mission scope (V1). Verify a partial set of clues carries over and the remaining books still advance the original reward and ghost audio. [Library carryover evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
+
+Combat bots restore their original alert-dependent steam pulses through the inherited `RoboSteam` slot (V1). Include their idle, alert and return states when checking a real security circuit. [Steam evidence](EXPERIMENTS.md#combat-bot-steam-pulses)
+
 Running Interference and Framed now use a campaign-local name for the original silence sample in their adaptive scores (V1). The standard deployment applies it and `Deploy.ps1 -GamePath <path> -MusicOnly` applies it independently. Compare natural theme triggers and transitions in those missions, then trace any ambient music reports through the schema and sample layers. [Adaptive music evidence](EXPERIMENTS.md#adaptive-mission-music)
 
 The scouting orb now preserves the remaster's native crouch model selection with the original `garcrh` in campaign-local `fm.cfg` (V1). Test standing and crouched throws, both returns, and saved remote view before updating the verification grade. [Scouting orb evidence](EXPERIMENTS.md#shipping-player-and-prop-reports)

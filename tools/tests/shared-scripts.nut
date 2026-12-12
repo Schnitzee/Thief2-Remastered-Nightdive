@@ -10,6 +10,7 @@ class SqRootScript
     constructor() { data = {}; timers = {}; }
 
     function message() { return input; }
+    function GetTime() { return input.time; }
     function IsDataSet(name) { return name in data; }
     function SetData(name, value) { data[name] <- value; }
     function GetData(name) { return data[name]; }
@@ -46,6 +47,7 @@ followerPosition <- -0.065;
 outputs <- [];
 blueprintTargets <- [];
 antennaLinks <- [];
+antennaPositions <- {};
 terrainChanges <- [];
 requirementInputs <- [738, 508];
 requirementActive <- {};
@@ -163,6 +165,8 @@ Property <- {
             return true;
         if (obj == 684 && (prop == "JointPos" || prop == "CfgTweqJoints"))
             return true;
+        if (obj in antennaPositions && (prop == "JointPos" || prop == "CfgTweqJoints"))
+            return true;
         return prop == "SuspObj" || prop == "StTweqJoints" || (obj == 364 && prop == "DarkStat");
     },
     Add = function(obj, prop) {
@@ -189,6 +193,10 @@ Property <- {
             assert(field == "    rate-low-high2");
             return { x = 0.02, y = -0.065, z = 0.0 };
         }
+        if (obj in antennaPositions && prop == "JointPos" && field == "Joint 1")
+            return antennaPositions[obj];
+        if (obj in antennaPositions && prop == "CfgTweqJoints" && field == "    rate-low-high")
+            return { x = 12.0, y = -35.0, z = 35.0 };
         if (prop == "TerrRepOn")
             return "fam\\test\\on";
         if (prop == "TerrRepOff")
@@ -256,6 +264,248 @@ dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
 dofile("campaign/sq_scripts/t2_gen.nut");
 dofile("campaign/sq_scripts/t2_rotate_lever.nut");
 dofile("campaign/sq_scripts/t2_scouting_orb.nut");
+dofile("campaign/sq_scripts/t2_miss7.nut");
+
+local weatherFlag = null;
+local ambientFlags = 0x23;
+local rain = RainSound();
+local originalConfig = clone Engine;
+local originalProperty = Property;
+int_ref <- function() { return { value = 0, tointeger = function() { return value; } }; };
+Engine.ConfigGetInt <- function(name, ref) {
+    assert(name == "render_weather");
+    ref.value = weatherFlag;
+    return weatherFlag != null;
+};
+Property = {
+    Possessed = function(obj, name) { return obj == rain.self && name == "AmbientHacked"; },
+    Get = function(obj, name, field) { return ambientFlags; },
+    Set = function(obj, name, field, flags) { ambientFlags = flags; }
+};
+rain.input = { starting = true };
+rain.OnSim();
+assert(ambientFlags == 0x27);
+weatherFlag = 1;
+rain.OnDarkGameModeChange();
+assert(ambientFlags == 0x23);
+weatherFlag = 0;
+rain.OnDarkGameModeChange();
+assert(ambientFlags == 0x27);
+Property = originalProperty;
+Engine = originalConfig;
+
+local font = HealingWaterFont();
+local originalDamage = clone Damage;
+local originalLink = clone Link;
+local fontHeals = 0;
+local fontFlow = [];
+Damage.Damage <- function(victim, culprit, amount, stim) {
+    assert(victim == 55 && culprit == font.self && amount == -4);
+    ++fontHeals;
+};
+Link.BroadcastOnAllLinks = function(obj, event, relation) {
+    assert(obj == font.self && relation == "~ParticleAttachement");
+    fontFlow.append(event);
+};
+font.input = { Frobber = 55, Abort = true };
+font.OnFrobWorldEnd();
+assert(fontHeals == 0);
+font.input.Abort = false;
+font.OnFrobWorldEnd();
+font.OnFrobWorldEnd();
+assert(fontHeals == 1 && font.timers[font.GetData("RechargeTimer")][1] == 180.0);
+assert(sent.pop()[1] == "TurnOff" && fontFlow[0] == "TurnOff");
+font.input = { name = "Recharged" };
+font.OnTimer();
+assert(sent.pop()[1] == "TurnOn" && fontFlow[1] == "TurnOn");
+font.input = { Frobber = 55, Abort = false };
+font.OnFrobWorldEnd();
+assert(fontHeals == 2 && sent.pop()[1] == "TurnOff");
+Damage = originalDamage;
+Link = originalLink;
+
+local noiseArrow = T2PlayNoisemaker();
+noiseArrow.self = 850;
+local guard = ReactsNoisemakers();
+local originalObject = clone Object;
+local originalSound = clone Sound;
+local originalAI = clone AI;
+local originalReaction = ActReact.React;
+local attracted = [];
+local soundCalls = 0;
+local haltCalls = 0;
+local emitterStopped = false;
+local soundSignal = "noisemaker";
+Object.Named = function(name) { return name == "noisemaker" ? -1054 : 0; };
+Object.Exists <- function(obj) { return obj == 850 || obj == 851; };
+Property = { Set = function(obj, name, field, value) {
+    assert(obj == -1054 && name == "AI_SndType" && field == "Signal");
+    soundSignal = value;
+} };
+Sound.PlaySchemaAtObject <- function(source, schema, position) {
+    assert(source == 850 && schema == -1054 && position == 850 && soundSignal == "noisemaker850");
+    ++soundCalls;
+};
+Sound.HaltSchema <- function(obj) { assert(obj == 850); ++haltCalls; };
+eAIScriptSpeed <- { kNormalSpeed = 1 };
+eAIActionPriority <- { kNormalPriorityAction = 1 };
+AI.MakeGotoObjLoc <- function(obj, target, speed, priority, data) {
+    assert(obj == guard.self && speed == 1 && priority == 1 && data == null);
+    attracted.append(target);
+};
+eTweqType.kTweqTypeEmitter <- 5;
+eTweqDo.kTweqDoHalt <- 2;
+ActReact.React = function(reaction, strength, obj, source, type, action) {
+    assert(reaction == "tweq_control" && obj == 850 && type == 5 && action == 2);
+    emitterStopped = true;
+};
+noiseArrow.OnBeginScript();
+noiseArrow.OnPhysCollision();
+noiseArrow.OnPhysCollision();
+noiseArrow.OnPhysMadeNonPhysical();
+assert(soundCalls == 1 && emitterStopped);
+foreach (signal in ["noisemaker", "noisemakerABC", "noisemaker850garbage", "noisemaker999", soundSignal, soundSignal,
+    "noisemaker851", "noisemaker850"])
+{
+    guard.input = { signal = signal };
+    guard.OnSignalAI();
+}
+assert(attracted.len() == 3 && attracted[0] == 850 && attracted[1] == 851 && attracted[2] == 850);
+noiseArrow.input = { containee = 851 };
+noiseArrow.OnContainer();
+assert(haltCalls == 0);
+noiseArrow.input.containee = 850;
+noiseArrow.OnContainer();
+noiseArrow.OnPhysCollision();
+assert(soundCalls == 2 && haltCalls == 1);
+noiseArrow.OnEndScript();
+assert(haltCalls == 2 && !noiseArrow.IsDataSet("Playing"));
+Object = originalObject;
+Sound = originalSound;
+AI = originalAI;
+Property = originalProperty;
+ActReact.React = originalReaction;
+
+local bankLinks = clone Link;
+local bankSounds = clone Sound;
+local patrol = HackOnConvDone();
+patrol.self = 326;
+local watchpoints = {};
+Link.GetAll = function(relation, obj) {
+    assert(relation == "ScriptParams" && obj == 326);
+    return [320, 321, 322, 323];
+};
+Link.AnyExist <- function(relation, obj, target) { return target in watchpoints; };
+Link.Create = function(relation, obj, target) {
+    assert(relation == "AIWatchObj" && obj == 326 && !(target in watchpoints));
+    watchpoints[target] <- true;
+};
+patrol.OnConversationDone();
+patrol.OnConversationDone();
+assert(patrolStates[326] && watchpoints.len() == 4);
+Link = bankLinks;
+
+local bankCue = HackTrigSchemaDone();
+bankCue.self = 1599;
+capacitorIntervals[1599] <- 6;
+bankCue.OnTurnOn();
+assert(bankCue.timers[1][0] == "TrigNow" && bankCue.timers[1][1] == 6.0);
+bankCue.input = { name = "Unrelated" };
+local previousOutputs = outputs.len();
+bankCue.OnTimer();
+assert(outputs.len() == previousOutputs);
+bankCue.input.name = "TrigNow";
+bankCue.OnTimer();
+assert(outputs.pop() == "TurnOn" && outputs.len() == previousOutputs);
+
+local bankLoot = LootVO();
+bankLoot.self = 195;
+local lootVoiceCount = 0;
+lootProperties[449] <- { Gold = 1 };
+Sound.PlayVoiceOver <- function(obj, schema) {
+    assert(obj == 195 && schema == "gar0703");
+    ++lootVoiceCount;
+};
+bankLoot.input = { time = 0, containee = 449 };
+bankLoot.OnContainer();
+bankLoot.input = { time = 200, containee = 450 };
+bankLoot.OnContainer();
+assert(lootVoiceCount == 0);
+bankLoot.input.containee = 449;
+bankLoot.OnContainer();
+assert(lootVoiceCount == 1);
+Sound = bankSounds;
+
+local knob = NaggingLever();
+knob.self = 77;
+local knobProperty = Property;
+local knobObject = Object;
+local knobPosition = 0.0;
+local knobFlags = 0;
+Property = {
+    Possessed = function(obj, field) { return obj == 77; },
+    Get = function(obj, prop, field) {
+        if (prop == "StTweqJoints") return knobFlags;
+        if (prop == "JointPos") return knobPosition;
+        if (field == "Primary Joint") return 1;
+        return { x = 0.09, y = 0.0, z = 0.45 };
+    }
+};
+Object = { Named = function(name) { return 0; } };
+knob.input = { name = "LeverState" };
+knob.OnTimer();
+assert(outputs.pop() == "TurnOff");
+knobPosition = 0.45;
+knob.OnTimer();
+assert(outputs.pop() == "TurnOn" && knob.timers[knob.GetData("Poll")][1] == 10.0);
+knobFlags = 1;
+knob.OnTimer();
+assert(outputs.pop() == "TurnOff");
+Property = knobProperty;
+Object = knobObject;
+
+local bot = RoboSteam();
+local steamProperty = Property;
+local steamObject = Object;
+local steamLinks = Link;
+local steamPeriod = 2000;
+local steamPhase = 0;
+local steamActive = false;
+local steamOverride = null;
+Property = {
+    Possessed = function(obj, name) {
+        return name == "CfgTweqBlink" || (obj == 415 && name == "ScriptTiming" && steamOverride != null);
+    },
+    Get = function(obj, name, field = null) { return name == "ScriptTiming" ? steamOverride : steamPeriod; },
+    Set = function(obj, name, field, value) {
+        if (field == "Rate") steamPeriod = value;
+        else if (field == "Cur Time") steamPhase = value;
+    }
+};
+Object = { InheritsFrom = function(obj, name) { return obj == 415 && name == "RoboSteam"; } };
+Link = { GetAll = function(relation, obj) { assert(relation == "~ParticleAttachement"); return [414, 415]; } };
+PGroup <- { SetActive = function(obj, enabled) { assert(obj == 415); steamActive = enabled; } };
+eTweqType.kTweqTypeFlicker <- 6;
+bot.input = { level = eAIScriptAlertLevel.kHighAlert };
+bot.OnAlertness();
+assert(steamPeriod == 500 && steamPhase == 499);
+bot.input = { Type = 6, Op = eTweqOperation.kTweqOpHaltTweq };
+bot.OnTweqComplete();
+assert(!steamActive && bot.timers.len() == 0);
+bot.input.Op = eTweqOperation.kTweqOpFrameEvent;
+bot.OnTweqComplete();
+steamOverride = 350;
+bot.OnTweqComplete();
+assert(steamActive && bot.timers.len() == 1 && bot.timers[bot.GetData("SteamTimer")][1] == 0.25);
+bot.input = { name = "SteamOff" };
+bot.OnTimer();
+assert(!steamActive);
+bot.input = { level = eAIScriptAlertLevel.kNoAlert };
+bot.OnAlertness();
+assert(steamPeriod == 2000 && steamPhase == 1999);
+Property = steamProperty;
+Object = steamObject;
+Link = steamLinks;
 
 foreach (crouched in [false, true])
 {
@@ -593,14 +843,26 @@ for (local difficulty = 0; difficulty <= 2; ++difficulty)
     plans.OnTurnOn();
     assert(outputs.len() == 1, "Re-reading the plans must not replay the original one-shot outputs.");
 
+    // Both settled endpoints can report AnimS zero in the remaster.
     jointState.AnimS = 0;
-    antennaLinks.resize(4 + difficulty, 765);
+    antennaLinks.clear();
+    antennaPositions.clear();
+    for (local index = 0; index < 8; ++index)
+    {
+        local id = 765 + index;
+        antennaLinks.append(id);
+        antennaPositions[id] <- index < 4 + difficulty ? -35.0 : 35.0;
+    }
     antenna.OnTurnOn();
     assert(Quest.Get("goal_state_" + current) == 0);
-    antennaLinks.append(766);
+    local finalLever = 769 + difficulty;
+    antennaPositions[finalLever] = -34.0;
+    antenna.OnTurnOn();
+    assert(Quest.Get("goal_state_" + current) == 0);
+    antennaPositions[finalLever] = -35.0;
     antenna.OnTurnOn();
     assert(Quest.Get("goal_state_" + current) == 1);
-    antennaLinks.pop();
+    antennaPositions[finalLever] = 35.0;
     antenna.OnTurnOff();
     assert(Quest.Get("goal_state_" + current) == 0);
     for (local goal = 3; goal <= 5; ++goal)
@@ -820,6 +1082,55 @@ guard.OnTimer();
 assert(alertFloor == 3, "Restoring the bump floor must preserve a later high-alert floor.");
 
 dofile("campaign/sq_scripts/t2_miss12.nut");
+local casingGuard = AICatchPlayer();
+local casingProperty = clone Property;
+Property.Possessed = function(obj, prop) { return obj == casingGuard.self && prop == "HitPoints"; };
+Quest.Set("goal_state_11", 0);
+casingGuard.input = { level = eAIScriptAlertLevel.kModerateAlert };
+casingGuard.OnAlertness();
+assert(Quest.Get("goal_state_11") == 0);
+casingGuard.input.level = eAIScriptAlertLevel.kHighAlert;
+casingGuard.OnAlertness();
+assert(Quest.Get("goal_state_11") == 3);
+Quest.Set("goal_state_11", 0);
+casingGuard.input = { mode = eAIMode.kAIM_Dead };
+hitPoints = 0;
+casingGuard.OnAIModeChange();
+assert(Quest.Get("goal_state_11") == 0);
+hitPoints = 1;
+casingGuard.OnAIModeChange();
+assert(Quest.Get("goal_state_11") == 3);
+hitPoints = 4;
+Property = casingProperty;
+questValues.rawdelete("goal_state_11");
+
+local libraryScopes = {};
+local libraryQuest = clone Quest;
+eQuestDataType <- { kQuestDataCampaign = 1 };
+Quest.Set = function(name, value, scope = 0) {
+    local key = name.tolower();
+    if (!(key in libraryScopes)) libraryScopes[key] <- scope;
+    questValues[key] <- value;
+};
+Quest.Delete <- function(name) {
+    libraryScopes.rawdelete(name.tolower());
+    questValues.rawdelete(name.tolower());
+};
+Quest.Delete("LibBooks");
+local librarySetup = SetupCampaignQVars();
+librarySetup.OnDifficulty();
+Quest.Set("LibBooks", 17);
+assert(Quest.Get("LibBooks") == 17 && libraryScopes.libbooks == 1);
+Quest.Delete("LibBooks");
+Quest.Set("LibBooks", 11);
+local oldLibrarySetup = SetupCampaignQVars();
+oldLibrarySetup.input = { starting = true };
+oldLibrarySetup.OnSim();
+assert(libraryScopes.libbooks == 0);
+oldLibrarySetup.input.starting = false;
+oldLibrarySetup.OnSim();
+assert(Quest.Get("LibBooks") == 11 && libraryScopes.libbooks == 1);
+Quest = libraryQuest;
 local masks = M13Goals();
 questValues.rawdelete("goal_state_3");
 questValues.rawdelete("goal_visible_4");

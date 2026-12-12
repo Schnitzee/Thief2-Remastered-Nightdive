@@ -8,6 +8,46 @@ class GuardSummoner extends SqRootScript
     }
 }
 
+// The lobby conversation explicitly sends ConversationDone to the guards.
+class HackOnConvDone extends SqRootScript
+{
+    function OnConversationDone()
+    {
+        Property.SetSimple(self, "AI_Patrol", true);
+        foreach (link in Link.GetAll("ScriptParams", self))
+        {
+            local target = LinkDest(link);
+            if (!Link.AnyExist("AIWatchObj", self, target))
+                Link.Create("AIWatchObj", self, target);
+        }
+    }
+}
+
+// The original second lobby voice cue follows the authored six-second timer.
+class HackTrigSchemaDone extends SqRootScript
+{
+    function OnTurnOn()
+    {
+        if (Property.Possessed(self, "ScriptTiming"))
+            SetOneShotTimer("TrigNow", Property.Get(self, "ScriptTiming").tofloat());
+    }
+
+    function OnTimer()
+    {
+        if (message().name == "TrigNow")
+            Link.BroadcastOnAllLinks(self, "TurnOn", "ControlDevice");
+    }
+}
+
+class LootVO extends SqRootScript
+{
+    function OnContainer()
+    {
+        if (GetTime() > 0 && Property.Possessed(message().containee, "Loot"))
+            Sound.PlayVoiceOver(self, "gar0703");
+    }
+}
+
 class SummonableGuard extends SqRootScript
 {
     function OnComeARunnin()
@@ -230,7 +270,9 @@ class NaggingLever extends SqRootScript
             return;
 
         local state = Property.Get(self, "StTweqJoints", "AnimS");
-        Link.BroadcastOnAllLinks(self, (state & 2) != 0 ? "TurnOn" : "TurnOff", "ControlDevice");
+        local endpoint = (state & 1) == 0 ? T2ReadFixtureJointEndpoint(self) : null;
+        local on = endpoint != null ? endpoint : (state & 2) != 0;
+        Link.BroadcastOnAllLinks(self, on ? "TurnOn" : "TurnOff", "ControlDevice");
         local player = Object.Named("Player");
         local near = player && (Object.Position(player) - Object.Position(self)).Length() <= 50.0;
         SetData("Poll", SetOneShotTimer("LeverState", near ? 0.01 : 10.0));

@@ -12,6 +12,22 @@ Invisibility and slowfall reached their original effect states and expired on th
 
 Running Interference and Framed use their original adaptive song definitions and trigger markers. Deployment isolates their original silence sample from the base game's shorter sample (V1). Music playback timing still needs a natural comparison. [Music evidence](EXPERIMENTS.md#adaptive-mission-music)
 
+The shared library now handles the original healing and recharge cycle at four Blackmail and Soulforge fonts and the weather-dependent audio at 18 Precious Cargo and Masks rain emitters (V1). [Font and rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)
+
+Noisemaker arrows supply their original source ID to the sound system. A staged Soulforge collision verified the sender (V2). The original AI receivers across all 15 missions are covered headlessly (V1). Actual bow use and NPC audibility still need checks. [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
+
+Soulforge's antenna manager counts settled handle positions across all eight switches. Actual joint travel completed and reversed the Normal goal in a directed run (V2). The 6/7 thresholds passed headless checks for Hard and Expert (V1). [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
+
+The Bank's lobby patrol handoff and delayed voice relay passed directed checks (V2). The loot voice remains V1. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
+
+The Bank's six vault knobs drive both original requirement circuits from their physical positions (V2 on Normal). [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
+
+Casing the Joint's sixteen confrontation guards now handle the native alert notification and distinguish a knockout from a kill in their original failure logic (V1). [Confrontation evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
+
+Casing's library clue bits now persist to Masks in their original campaign quest scope (V1). [Library carryover evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
+
+Combat bots recover the original steam flicker rates and particle output at each alert level (V1). [Steam evidence](EXPERIMENTS.md#combat-bot-steam-pulses)
+
 The combined pack uses PNG for 648 object replacements upscaled 4×. The 94 cutout masks stay binary and use alpha keying with mipmaps disabled (V1). Running Interference's original wall ivy retained solid leaves and transparent gaps at the near and far test positions (V2). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).
 
 All 81 opaque mesh replacements preserve the supplied pixels and original proportions at 4× (V1). Running Interference loaded with the PNG pack and rendered Basso with the supplied texture during a marked legacy fallback comparison (V2). The remaining meshes await visual checks. See [the mesh pack notes](EXPERIMENTS.md#upscaled-mesh-textures).

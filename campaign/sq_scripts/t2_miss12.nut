@@ -24,13 +24,47 @@ class TrackHid extends SqRootScript
 
 class AICatchPlayer extends SqRootScript
 {
-    function OnHighAlert() { Quest.Set("goal_state_11", 3); }
+    function OnHighAlert()
+    {
+        if (Quest.Get("goal_state_11") != 3)
+            Quest.Set("goal_state_11", 3);
+    }
+
+    function OnAlertness()
+    {
+        if (message().level == eAIScriptAlertLevel.kHighAlert)
+            OnHighAlert();
+    }
 
     function OnAIModeChange()
     {
-        if (Property.Get(self, "AI_Mode") == eAIMode.kAIM_Dead &&
+        if (message().mode == eAIMode.kAIM_Dead && Property.Possessed(self, "HitPoints") &&
             Property.Get(self, "HitPoints") > 0)
             OnHighAlert();
+    }
+}
+
+// The original difficulty hook creates LibBooks in the campaign database.
+class SetupCampaignQVars extends SqRootScript
+{
+    function OnDifficulty()
+    {
+        Quest.Set("LibBooks", Quest.Get("LibBooks"), eQuestDataType.kQuestDataCampaign);
+        SetData("CampaignLibrary", true);
+    }
+
+    function OnSim()
+    {
+        if (message().starting || IsDataSet("CampaignLibrary"))
+            return;
+
+        // Older Casing checkpoints can already hold the value as a mission quest.
+        // Quest.Set only chooses a database when creating the variable.
+        local books = Quest.Get("LibBooks");
+        if (Quest.Exists("LibBooks"))
+            Quest.Delete("LibBooks");
+        Quest.Set("LibBooks", books, eQuestDataType.kQuestDataCampaign);
+        SetData("CampaignLibrary", true);
     }
 }
 

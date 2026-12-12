@@ -102,6 +102,96 @@ class Instrument extends SqRootScript
     }
 }
 
+class RainSound extends SqRootScript
+{
+    function OnSim() { if (message().starting) UpdateRain(); }
+    function OnDarkGameModeChange() { UpdateRain(); }
+
+    function UpdateRain()
+    {
+        if (!Property.Possessed(self, "AmbientHacked"))
+            return;
+
+        local weather = int_ref();
+        local enabled = Engine.ConfigGetInt("render_weather", weather) && weather.tointeger() > 0;
+        local flags = Property.Get(self, "AmbientHacked", "Flags");
+        Property.Set(self, "AmbientHacked", "Flags", enabled ? flags & ~4 : flags | 4);
+    }
+}
+
+// The native Thief I arrow plays this schema but leaves its generic AI signal.
+class T2PlayNoisemaker extends SqRootScript
+{
+    function OnBeginScript() { Physics.SubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg); }
+
+    function OnEndScript()
+    {
+        StopNoise();
+        Physics.UnsubscribeMsg(self, ePhysScriptMsgType.kCollisionMsg);
+    }
+
+    function OnPhysCollision()
+    {
+        if (IsDataSet("Playing"))
+            return;
+
+        local schema = Object.Named("noisemaker");
+        if (!schema)
+            return;
+
+        Property.Set(schema, "AI_SndType", "Signal", "noisemaker" + self);
+        Sound.PlaySchemaAtObject(self, schema, self);
+        SetData("Playing", true);
+    }
+
+    function OnPhysMadeNonPhysical()
+    {
+        ActReact.React("tweq_control", 1.0, self, 0, eTweqType.kTweqTypeEmitter, eTweqDo.kTweqDoHalt);
+    }
+
+    function OnContainer()
+    {
+        if (message().containee == self)
+            StopNoise();
+    }
+
+    function StopNoise()
+    {
+        Sound.HaltSchema(self);
+        ClearData("Playing");
+    }
+}
+
+class HealingWaterFont extends SqRootScript
+{
+    function OnFrobWorldEnd()
+    {
+        local frob = message();
+        if (frob.Abort || !frob.Frobber || IsDataSet("RechargeTimer"))
+            return;
+
+        SetData("RechargeTimer", SetOneShotTimer("Recharged", 180.0));
+        Damage.Damage(frob.Frobber, self, -4, Object.Named("RestoreStim"));
+        SetFlow(false);
+    }
+
+    function OnTimer()
+    {
+        if (message().name == "Recharged" && IsDataSet("RechargeTimer"))
+        {
+            ClearData("RechargeTimer");
+            SetFlow(true);
+        }
+    }
+
+    function SetFlow(enabled)
+    {
+        local event = enabled ? "TurnOn" : "TurnOff";
+        SendMessage(self, event);
+        Link.BroadcastOnAllLinks(self, event, "~ParticleAttachement");
+    }
+}
+
 function T2MatchesLinkedRoom(host, room)
 {
     if (!room)

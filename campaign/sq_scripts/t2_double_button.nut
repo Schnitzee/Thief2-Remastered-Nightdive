@@ -18,6 +18,24 @@ function T2AlignPairedSwitchPose(obj)
         Property.Set(obj, "JointPos", "Joint 1", primary);
 }
 
+function T2ReadFixtureJointEndpoint(obj)
+{
+    if (!Property.Possessed(obj, "JointPos") || !Property.Possessed(obj, "CfgTweqJoints"))
+        return null;
+    local joint = Property.Get(obj, "CfgTweqJoints", "Primary Joint");
+    if (typeof joint != "integer" || joint < 1 || joint > 6)
+        return null;
+    local position = Property.Get(obj, "JointPos", "Joint " + joint);
+    local limits = Property.Get(obj, "CfgTweqJoints", "    rate-low-high" + (joint == 1 ? "" : joint.tostring()));
+    if (limits.y == limits.z)
+        return null;
+
+    // On halt the remaster can clear the direction flag. Authored joint
+    // positions survive the halt and a save/restore.
+    local midpoint = (limits.y + limits.z) * 0.5;
+    return limits.z > limits.y ? position > midpoint : position < midpoint;
+}
+
 // Thief II controllers keep physical travel separate from the outgoing signal.
 class T2FixtureLever extends SqRootScript
 {
@@ -64,7 +82,7 @@ class T2FixtureLever extends SqRootScript
         if (Property.Possessed(source, state))
         {
             local flags = Property.Get(source, state, "AnimS");
-            local endpoint = (flags & 1) == 0 ? ReadJointEndpoint(source) : null;
+            local endpoint = (flags & 1) == 0 ? T2ReadFixtureJointEndpoint(source) : null;
             Move(endpoint == null ? (flags & 2) == 0 : endpoint, false);
         }
     }
@@ -80,31 +98,13 @@ class T2FixtureLever extends SqRootScript
         local flags = Property.Get(self, MotionState(), "AnimS");
         if ((flags & 1) == 0)
         {
-            local endpoint = ReadJointEndpoint(self);
+            local endpoint = T2ReadFixtureJointEndpoint(self);
             if (endpoint != null)
                 return endpoint;
             if (IsDataSet("SettledForward"))
                 return GetData("SettledForward") != 0;
         }
         return (flags & 2) == 0;
-    }
-
-    function ReadJointEndpoint(obj)
-    {
-        if (!Property.Possessed(obj, "JointPos") || !Property.Possessed(obj, "CfgTweqJoints"))
-            return null;
-        local joint = Property.Get(obj, "CfgTweqJoints", "Primary Joint");
-        if (typeof joint != "integer" || joint < 1 || joint > 6)
-            return null;
-        local position = Property.Get(obj, "JointPos", "Joint " + joint);
-        local limits = Property.Get(obj, "CfgTweqJoints", "    rate-low-high" + (joint == 1 ? "" : joint.tostring()));
-        if (limits.y == limits.z)
-            return null;
-
-        // On halt the remaster clears the direction flag. The authored
-        // position survives the halt and also survives a save/restore.
-        local midpoint = (limits.y + limits.z) * 0.5;
-        return limits.z > limits.y ? position > midpoint : position < midpoint;
     }
 
     function Toggle(sideEffects = true)
