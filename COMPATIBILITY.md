@@ -4,6 +4,8 @@ The optional custom HD texture pack passed a two-mission load and exit cycle on 
 
 The separate expanded HD archive adds 745 models and their supporting files (V1). The table fit in Running Interference was checked visually in a fresh mission (V2). Other model placements, collision, animation and mission reloads still need a grouped runtime check. See [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
 
+Shipping bay 0457 displays the supplied upscaled riveted panels when closed with Remastered Graphics enabled (V2). The title-screen option controls whether the engine mounts the Thief II `mod_hd` pack. [Door and toggle evidence](EXPERIMENTS.md#shipping-bay-0457-and-the-graphics-option)
+
 The combined pack uses PNG for 648 object replacements upscaled 4×. The 94 cutout masks stay binary and use alpha keying with mipmaps disabled (V1). Running Interference's original wall ivy retained solid leaves and transparent gaps at the near and far test positions (V2). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).
 
 All 81 opaque mesh replacements preserve the supplied pixels and original proportions at 4× (V1). Running Interference loaded with the PNG pack and rendered Basso with the supplied texture during a marked legacy fallback comparison (V2). The remaining meshes await visual checks. See [the mesh pack notes](EXPERIMENTS.md#upscaled-mesh-textures).
