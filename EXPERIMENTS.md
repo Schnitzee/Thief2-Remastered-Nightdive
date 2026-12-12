@@ -112,6 +112,9 @@
 
 ## Eavesdropping victory handler
 
+- The original `miss6.osm` selects variants 1–9 through the random service and accepts only the same range from `eaves`. The tenth authored spot is present in the database, but the original handler rejects 10 as a fresh selection. The port now matches the range and retains any variant already stored in a save.
+- The original `ListenClosely` quest-change handler checks goals 0–3 and either loot goal 4 or 5 before playing `gar0618` once. The earlier port omitted this exit cue. The new subscriber uses that same condition, leaves objective updates to the original circuits, and keeps the native `VictoryCheck` exit. Headless tests confirm the returned-key prerequisite, the original omission of Expert loot from this voice cue and duplicate suppression (V1). The campaign has the original WAV. Clean receipt `20261212-173018-facacb8c` installed the script. Audible playback and the complete natural sequence are pending. [Original ListenClosely behavior](https://thiefmissions.com/telliamed/scripts2.html#ListenClosely)
+
 - The player start is object 890 and its original `PlayerFactory` link targets Garrett. `ListenClosely` is its only authored script and inherits `VictoryCheck` in Thief II. The Squirrel listening port handles dialogue and quest events but derives from `SqRootScript`. The DML requests the remaster's native `convict` module and attaches `VictoryCheck` in the original start's empty slot 1. The generated patch checks the start object, free slot, and `PlayerFactory` target (V1). Test loot, the wax and key objectives, and mission completion at the authored exit. [Original ListenClosely inheritance](https://thiefmissions.com/telliamed/scripts2.html#ListenClosely)
 
 ## Bank Hall of Records objective

@@ -2,6 +2,8 @@
 
 ## Current state
 
+Eavesdropping's original key selection and Garrett's Normal and Hard exit cue now match the original script (V1). Clean receipt `20261212-173018-facacb8c`. Verify the cue alongside the conversation, physical wax tools, key return and extraction. [Eavesdropping evidence](EXPERIMENTS.md#eavesdropping-victory-handler)
+
 Kidnap's Cavador now uses the original AI-mode notification for escort-watch cleanup (V1). Verify a natural knockout, guard behavior, carrying through the Lost City entrance and extraction in the grouped Kidnap test. [Kidnap evidence](EXPERIMENTS.md#kidnap-patrol-and-excavation-sensors)
 
 Soulforge banks loose ingredients by type at the original physical inputs. Normal staged drops and directed controls produced two regulating rounds, a flux spheroid and a mine bulb (V2). The bellows conveyor again made the first beacon stage. Group the remaining physical slots, optional outputs, manual controls, installation, extraction and save/load. [Manufacturing evidence](EXPERIMENTS.md#soulforge-ingredient-stock-and-physical-contacts)

@@ -32,6 +32,8 @@ Casing's library clue bits now persist to Masks in their original campaign quest
 
 Kidnap's Cavador clears the original incoming escort watches when the native AI enters Dead mode, as it does on a knockout (V1). The original failure remains tied to `Slain`. [Kidnap evidence](EXPERIMENTS.md#kidnap-patrol-and-excavation-sensors)
 
+Eavesdropping restores the original nine key selections and Garrett's once-only exit cue on the original Normal and Hard loot conditions (V1). The native victory and exit still need a full playthrough. [Eavesdropping evidence](EXPERIMENTS.md#eavesdropping-victory-handler)
+
 Combat bots recover the original steam flicker rates and particle output at each alert level (V1). [Steam evidence](EXPERIMENTS.md#combat-bot-steam-pulses)
 
 The combined pack uses PNG for 648 object replacements upscaled 4×. The 94 cutout masks stay binary and use alpha keying with mipmaps disabled (V1). Running Interference's original wall ivy retained solid leaves and transparent gaps at the near and far test positions (V2). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).

@@ -18,6 +18,35 @@ function T2EavesTrace(text)
 
 class ListenClosely extends SqRootScript
 {
+    function OnBeginScript()
+    {
+        for (local goal = 0; goal <= 5; ++goal)
+            Quest.SubscribeMsg(self, "goal_state_" + goal);
+    }
+
+    function OnEndScript()
+    {
+        for (local goal = 0; goal <= 5; ++goal)
+            Quest.UnsubscribeMsg(self, "goal_state_" + goal);
+    }
+
+    function OnQuestChange()
+    {
+        if (IsDataSet("PlayedWon"))
+            return;
+
+        for (local goal = 0; goal <= 3; ++goal)
+            if (Quest.Get("goal_state_" + goal) != 1)
+                return;
+
+        // The original cue checks the Normal and Hard loot goals.
+        if (Quest.Get("goal_state_4") == 1 || Quest.Get("goal_state_5") == 1)
+        {
+            SetData("PlayedWon", true);
+            Sound.PlaySchemaAmbient(self, "gar0618");
+        }
+    }
+
     function OnSim()
     {
         if (!message().starting || self != Object.Named("StartingPoint"))
@@ -46,7 +75,7 @@ class ListenClosely extends SqRootScript
         local variant = Data.RandInt(1, 9);
         local debugVariant = int_ref();
         if (Engine.ConfigGetInt("eaves", debugVariant) &&
-            debugVariant.tointeger() >= 1 && debugVariant.tointeger() <= 10)
+            debugVariant.tointeger() >= 1 && debugVariant.tointeger() <= 9)
             variant = debugVariant.tointeger();
 
         if (!SendMessage(LinkDest(voice), "T2EavesVariant", variant) ||

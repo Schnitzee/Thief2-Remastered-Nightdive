@@ -159,8 +159,10 @@ Baseline: directed Normal route completed, not full natural coverage.
 Baseline: bell/conversation player-verified, wax/key return directed; native victory restoration V1 on latest main.
 
 - [ ] **ED-01** Bell and full Karras/Truart conversation, alternate listening room, authored position/range and completion conditions, all random key location variants and audio cues.
+  - **V1.** Confirmed nine selectable variants in the original module. The remaster debug override now honors that range, and saves that already selected the tenth placement keep their key location.
 - [ ] **ED-02** Manual wax cube, genuine vs decoy key, putty knife, cutout, naming/containment/removal, delayed wax deletion; return genuine key to original room, reject wrong room/held key and verify reversal.
 - [ ] **ED-03** Native victory with all required loot/wax/key/exit conditions in all difficulties; save/load mid-conversation and during wax/key sequence.
+  - **V1.** Restored Garrett's once-only exit voice cue after completed goals 0–3 and original Normal or Hard loot. The Expert loot goal and native exit logic retain their original separate handling. [Eavesdropping evidence](EXPERIMENTS.md#eavesdropping-victory-handler)
 
 ### 06 — First City Bank and Trust (`miss7.mis`)
 Baseline: directed Normal camera/startup/vault/recording checks; Hall of Records receiver latest V1.

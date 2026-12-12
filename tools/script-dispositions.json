@@ -301,7 +301,7 @@
   },
   "ListenClosely": {
     "status": "port-implemented",
-    "verification": "The player heard the bell and dialogue at the original door. The opening callbacks and location variant were traced. The full sequence, objective transition and alternate room still need tests.",
+    "verification": "The player heard the bell and dialogue at the original door. V1 for the restored nine key variants and original once-only gar0618 cue on objectives 0–3 and loot 4 or 5. Full dialogue, the cue in the engine, and the alternate room still need tests.",
     "services": ["PlayerRoomEnter", "PlayerRoomExit", "ScriptParams", "SoundDescription", "Sound.PlaySchemaAmbient", "SchemaDone", "Quest"]
   },
   "LobbyCamera": {

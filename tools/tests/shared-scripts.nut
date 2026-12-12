@@ -1328,4 +1328,23 @@ fuser.OnTurnOn();
 assert(!Object.Exists(2502) && Quest.Get("goal_state_1") == 1 &&
     forgeOutputs.len() == 3 && forgeOutputs[2][0] == "HomingIntact" && forgeOutputs[2][1] == 908);
 
-print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction, AI, ruby and manufacturing checks.\n");
+dofile("campaign/sq_scripts/t2_miss6.nut");
+local playedCues = [];
+Sound.rawset("PlaySchemaAmbient", function(object, schema) { playedCues.append(schema); });
+local listener = ListenClosely();
+foreach (goal in [0, 1, 2, 3, 6])
+    Quest.Set("goal_state_" + goal, 1);
+Quest.Set("goal_state_4", 0);
+Quest.Set("goal_state_5", 0);
+listener.OnQuestChange();
+assert(playedCues.len() == 0, "The original exit cue skips the Expert loot goal.");
+Quest.Set("goal_state_5", 1);
+Quest.Set("goal_state_3", 0);
+listener.OnQuestChange();
+assert(playedCues.len() == 0, "The key must be returned before the exit cue.");
+Quest.Set("goal_state_3", 1);
+listener.OnQuestChange();
+listener.OnQuestChange();
+assert(playedCues.len() == 1 && playedCues[0] == "gar0618");
+
+print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction, AI, ruby, manufacturing and Eavesdropping checks.\n");
