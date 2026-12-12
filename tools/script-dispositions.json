@@ -124,6 +124,10 @@
     "status": "port-implemented",
     "verification": "CJ-04 V1. All sixteen original Casing guards now handle native Alertness as well as HighAlert and read the new AI mode directly from the message. Tests distinguish moderate and high alert and dead mode with zero and positive HP."
   },
+  "SetupCampaignQVars": {
+    "status": "port-implemented",
+    "verification": "CJ-02 and MK-03 V1. The original Casing difficulty hook allocates LibBooks in the campaign quest database. Exiting an older Casing save promotes the existing book mask and keeps all read bits. Cultivator goals retain their verified letter carryover path."
+  },
   "TrackHid": {
     "status": "port-verified",
     "verification": "CJ-02 V2 across a real Normal Casing-to-Masks transition. Diagnostic secret registration cleared Hid0 in Casing, and Masks restored the clear flag and reduced its initial secret total from 11 to 10. Natural secret registration remains open."

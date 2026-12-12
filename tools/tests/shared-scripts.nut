@@ -1075,6 +1075,34 @@ assert(Quest.Get("goal_state_11") == 3);
 hitPoints = 4;
 Property = casingProperty;
 questValues.rawdelete("goal_state_11");
+
+local libraryScopes = {};
+local libraryQuest = clone Quest;
+eQuestDataType <- { kQuestDataCampaign = 1 };
+Quest.Set = function(name, value, scope = 0) {
+    local key = name.tolower();
+    if (!(key in libraryScopes)) libraryScopes[key] <- scope;
+    questValues[key] <- value;
+};
+Quest.Delete <- function(name) {
+    libraryScopes.rawdelete(name.tolower());
+    questValues.rawdelete(name.tolower());
+};
+Quest.Delete("LibBooks");
+local librarySetup = SetupCampaignQVars();
+librarySetup.OnDifficulty();
+Quest.Set("LibBooks", 17);
+assert(Quest.Get("LibBooks") == 17 && libraryScopes.libbooks == 1);
+Quest.Delete("LibBooks");
+Quest.Set("LibBooks", 11);
+local oldLibrarySetup = SetupCampaignQVars();
+oldLibrarySetup.input = { starting = true };
+oldLibrarySetup.OnSim();
+assert(libraryScopes.libbooks == 0);
+oldLibrarySetup.input.starting = false;
+oldLibrarySetup.OnSim();
+assert(Quest.Get("LibBooks") == 11 && libraryScopes.libbooks == 1);
+Quest = libraryQuest;
 local masks = M13Goals();
 questValues.rawdelete("goal_state_3");
 questValues.rawdelete("goal_visible_4");

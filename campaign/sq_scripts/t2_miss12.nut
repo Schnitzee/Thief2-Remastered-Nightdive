@@ -44,6 +44,30 @@ class AICatchPlayer extends SqRootScript
     }
 }
 
+// The original difficulty hook creates LibBooks in the campaign database.
+class SetupCampaignQVars extends SqRootScript
+{
+    function OnDifficulty()
+    {
+        Quest.Set("LibBooks", Quest.Get("LibBooks"), eQuestDataType.kQuestDataCampaign);
+        SetData("CampaignLibrary", true);
+    }
+
+    function OnSim()
+    {
+        if (message().starting || IsDataSet("CampaignLibrary"))
+            return;
+
+        // Older Casing checkpoints can already hold the value as a mission quest.
+        // Quest.Set only chooses a database when creating the variable.
+        local books = Quest.Get("LibBooks");
+        if (Quest.Exists("LibBooks"))
+            Quest.Delete("LibBooks");
+        Quest.Set("LibBooks", books, eQuestDataType.kQuestDataCampaign);
+        SetData("CampaignLibrary", true);
+    }
+}
+
 class LibraryBook extends SqRootScript
 {
     function OnBeginScript()

@@ -14,6 +14,8 @@ The Bank lobby conversation now hands guard 326 back to patrol and restores the 
 
 Casing's original sixteen confrontation guards now respond to native high alert and positive-HP dead mode (V1). Test real detection and a knockout with the original reversed goal before progressing to Masks. [Confrontation evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
 
+Casing's library clue bits now use the original campaign quest scope. The migration runs when leaving a Casing save that used mission scope (V1). Verify a partial set of clues carries over and the remaining books still advance the original reward and ghost audio. [Library carryover evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
+
 Combat bots restore their original alert-dependent steam pulses through the inherited `RoboSteam` slot (V1). Include their idle, alert and return states when checking a real security circuit. [Steam evidence](EXPERIMENTS.md#combat-bot-steam-pulses)
 
 Running Interference and Framed now use a campaign-local name for the original silence sample in their adaptive scores (V1). The standard deployment applies it and `Deploy.ps1 -GamePath <path> -MusicOnly` applies it independently. Compare natural theme triggers and transitions in those missions, then trace any ambient music reports through the schema and sample layers. [Adaptive music evidence](EXPERIMENTS.md#adaptive-mission-music)
