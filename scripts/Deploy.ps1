@@ -33,6 +33,10 @@ if ($MusicOnly) {
     $files = @()
 } elseif (!$files.Count) { throw "Payload is empty: $payloadRoot" }
 
+if ($files | Where-Object Name -IEQ 'MISSFLAG.STR' | Select-Object -First 1) {
+    throw 'The payload contains MISSFLAG.STR. Keep the imported mission list intact and select the test mission in the game menu.'
+}
+
 $packPath = $null
 if (!$MusicOnly -and (!$PSBoundParameters.ContainsKey('Payload') -or $PSBoundParameters.ContainsKey('HdPack'))) {
     $packPath = Resolve-ScopedPath $Workspace ([IO.Path]::GetRelativePath($Workspace, [IO.Path]::GetFullPath($HdPack)))

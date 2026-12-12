@@ -193,6 +193,8 @@ The Kidnap patrol, sensor, and Cavador deployment receipt is `20261206-152249-2c
 
 ## Reproduce the playtest
 
+The workspace profile isolates saves and settings. It still reads the installed campaign. Select the test mission from the normal campaign menu. Keep diagnostic changes to the mission list out of the installed campaign. Deployment rejects payloads containing `MISSFLAG.STR`.
+
 Run the syntax and headless behavior checks with a standalone Squirrel 3.2 compiler. The behavior checks exercise the actual campaign classes with mocked engine services. Use them before a grouped remaster playtest.
 
 ```powershell
