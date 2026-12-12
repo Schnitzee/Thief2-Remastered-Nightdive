@@ -194,6 +194,24 @@ dofile("campaign/sq_scripts/t2_running_interference.nut");
 dofile("campaign/sq_scripts/t2_miss4.nut");
 dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
 dofile("campaign/sq_scripts/t2_gen.nut");
+dofile("campaign/sq_scripts/t2_rotate_lever.nut");
+
+local bookSwitch = T2BookLever();
+bookSwitch.self = 1144;
+trapFlags[1144] <- 2;
+jointState.AnimS = 2;
+bookSwitch.OnTurnOff();
+assert(outputs.len() == 0 && (jointState.AnimS & 2) == 0);
+bookSwitch.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq };
+bookSwitch.OnTweqComplete();
+bookSwitch.OnTweqComplete();
+assert(outputs.len() == 1 && outputs[0] == "TurnOn");
+bookSwitch.OnTurnOn();
+assert((jointState.AnimS & 2) != 0);
+bookSwitch.OnTweqComplete();
+assert(outputs.len() == 2 && outputs[1] == "TurnOff");
+outputs.clear();
+jointState.AnimS = 0;
 
 patrolTargets <- { [861] = [860], [1894] = [1070] };
 trapFlags[1894] <- 8;

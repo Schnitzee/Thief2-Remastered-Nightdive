@@ -8,6 +8,8 @@ Shipping bay 0457's closed riveted panels are visible with the supplied upscale 
 
 Shipping's Expert spice counter credits seven distinct pickups and crosses the original threshold on the fifth (V1). Natural pickups and migration of inflated saves remain open. [Spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting)
 
+Invisibility and slowfall reached their original effect states and expired on the remaster (V2). The scouting orb now switches Garrett to the original standing model while viewing remotely and restores the normal model afterward (V2 script trace). [Player evidence](EXPERIMENTS.md#shipping-player-and-prop-reports)
+
 The combined pack uses PNG for 648 object replacements upscaled 4×. The 94 cutout masks stay binary and use alpha keying with mipmaps disabled (V1). Running Interference's original wall ivy retained solid leaves and transparent gaps at the near and far test positions (V2). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).
 
 All 81 opaque mesh replacements preserve the supplied pixels and original proportions at 4× (V1). Running Interference loaded with the PNG pack and rendered Basso with the supplied texture during a marked legacy fallback comparison (V2). The remaining meshes await visual checks. See [the mesh pack notes](EXPERIMENTS.md#upscaled-mesh-textures).

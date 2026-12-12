@@ -6,6 +6,8 @@ class CamGrenade extends SqRootScript
     {
         Physics.SubscribeMsg(self, 8); // PhysFellAsleep
         ScheduleSettleCheck();
+        if (IsDataSet("OriginalPlayerModel"))
+            SetOneShotTimer("CheckOrbView", 0.1);
     }
 
     function OnEndScript()
@@ -13,6 +15,7 @@ class CamGrenade extends SqRootScript
         Physics.UnsubscribeMsg(self, 8);
         if (Camera.GetCameraParent() == self)
             Camera.CameraReturn(self);
+        RestorePlayerModel();
     }
 
     function OnFrobInvEnd()
@@ -31,6 +34,14 @@ class CamGrenade extends SqRootScript
 
     function OnTimer()
     {
+        if (message().name == "CheckOrbView")
+        {
+            if (Camera.GetCameraParent() == self)
+                SetOneShotTimer("CheckOrbView", 0.1);
+            else
+                RestorePlayerModel();
+            return;
+        }
         if (message().name != "CheckOrbVelocity")
             return;
         ClearData("SettleCheck");
@@ -63,6 +74,7 @@ class CamGrenade extends SqRootScript
 
     function StartViewing(player, throwLink)
     {
+        local previousModel = Property.Get(player, "ModelName");
         Camera.DynamicAttach(self);
         if (Camera.GetCameraParent() != self)
             return;
@@ -70,9 +82,23 @@ class CamGrenade extends SqRootScript
         // Consume the launch link so subsequent contacts cannot reopen the
         // view. Throwing a retrieved orb creates a fresh link.
         Link.Destroy(throwLink);
+        SetData("OriginalPlayerModel", previousModel);
+        Property.SetSimple(player, "ModelName", "garstd");
+        SetOneShotTimer("CheckOrbView", 0.1);
         DrkPowerups.TriggerWorldFlash(player);
         if (Engine.ConfigIsDefined("t2compat_trace"))
             print("[T2Compat gen] Scouting orb " + self + " took the camera from " + player);
+    }
+
+    function RestorePlayerModel()
+    {
+        if (!IsDataSet("OriginalPlayerModel"))
+            return;
+
+        local player = Object.Named("Player");
+        if (player && Property.Get(player, "ModelName") == "garstd")
+            Property.SetSimple(player, "ModelName", GetData("OriginalPlayerModel"));
+        ClearData("OriginalPlayerModel");
     }
 }
 

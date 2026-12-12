@@ -157,3 +157,9 @@ ObjProp 288 "Scripts"
     "Script 0" "T2MatchQuestDigits"
     "Don't Inherit" TRUE
 }
+
+// The secret lift painting exposes the rear surface of the original model.
++ObjProp 257 "ModelName" = "t2paint6"
+
+// Match the camera lever's ON/OFF labels to its original handle geometry.
++ObjProp 1798 "ModelName" = "t2swchup"
