@@ -16,6 +16,10 @@
     "status": "port-implemented",
     "verification": "V1. The original assignments across 15 missions request normal-priority movement to the heard projectile's location and ignore duplicate signals from the last arrow. Gameplay verification is pending."
   },
+  "RoboSteam": {
+    "status": "port-implemented",
+    "verification": "V1. Restored the original CombatBot particle pulse formula, trigger frame, cap relative to its interval, and particle filtering. The 62 original script assignments include 56 authored steam attachments."
+  },
   "HackOnConvDone": {
     "status": "port-implemented",
     "verification": "V1. The Bank conversation on 1500 sends its authored message to guard 326. The handler enables patrol and establishes the four original AI watch links."

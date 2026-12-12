@@ -436,6 +436,49 @@ bankLoot.OnContainer();
 assert(lootVoiceCount == 1);
 Sound = bankSounds;
 
+local bot = RoboSteam();
+local steamProperty = Property;
+local steamObject = Object;
+local steamLinks = Link;
+local steamPeriod = 2000;
+local steamPhase = 0;
+local steamActive = false;
+local steamOverride = null;
+Property = {
+    Possessed = function(obj, name) {
+        return name == "CfgTweqBlink" || (obj == 415 && name == "ScriptTiming" && steamOverride != null);
+    },
+    Get = function(obj, name, field = null) { return name == "ScriptTiming" ? steamOverride : steamPeriod; },
+    Set = function(obj, name, field, value) {
+        if (field == "Rate") steamPeriod = value;
+        else if (field == "Cur Time") steamPhase = value;
+    }
+};
+Object = { InheritsFrom = function(obj, name) { return obj == 415 && name == "RoboSteam"; } };
+Link = { GetAll = function(relation, obj) { assert(relation == "~ParticleAttachement"); return [414, 415]; } };
+PGroup <- { SetActive = function(obj, enabled) { assert(obj == 415); steamActive = enabled; } };
+eTweqType.kTweqTypeFlicker <- 6;
+bot.input = { level = eAIScriptAlertLevel.kHighAlert };
+bot.OnAlertness();
+assert(steamPeriod == 500 && steamPhase == 499);
+bot.input = { Type = 6, Op = eTweqOperation.kTweqOpHaltTweq };
+bot.OnTweqComplete();
+assert(!steamActive && bot.timers.len() == 0);
+bot.input.Op = eTweqOperation.kTweqOpFrameEvent;
+bot.OnTweqComplete();
+steamOverride = 350;
+bot.OnTweqComplete();
+assert(steamActive && bot.timers.len() == 1 && bot.timers[bot.GetData("SteamTimer")][1] == 0.25);
+bot.input = { name = "SteamOff" };
+bot.OnTimer();
+assert(!steamActive);
+bot.input = { level = eAIScriptAlertLevel.kNoAlert };
+bot.OnAlertness();
+assert(steamPeriod == 2000 && steamPhase == 1999);
+Property = steamProperty;
+Object = steamObject;
+Link = steamLinks;
+
 foreach (crouched in [false, true])
 {
     orbCrouched = crouched;

@@ -1,5 +1,9 @@
 # Experiments and findings
 
+## Combat bot steam pulses
+
+- The original `CombatBot` donor supplies `RoboSteam` to 62 actors across eight missions. Fifty-six already have a `RoboSteam` particle attachment. The installed original handler uses 2000 divided by alert level plus one for the flicker period, sets the current tweq time to that period minus one, and pulses the attached emitter on the frame event. The pulse defaults to 250 ms, can be overridden on the particle, and is capped at half the period. The port only changes the linked steam emitter. Tests cover idle and high alert, unrelated frame events, particle filtering, and the timer cap (V1). [Combat bot steam reference](https://thiefmissions.com/telliamed/scripts.html#RoboSteam)
+
 ## Bank lobby dialogue and patrol handoff
 
 - The original `PickOnConv` actions are intact. The final script message `ConversationDone` reaches guard 326, whose missing class should enable normal patrol and copy its four directed `ScriptParams` destinations into `AIWatchObj` links. The port preserves native navigation and existing links and checks for duplicates. Headless checks repeat the completion message and confirm all four targets (V1).

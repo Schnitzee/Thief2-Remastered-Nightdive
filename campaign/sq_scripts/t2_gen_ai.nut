@@ -147,3 +147,59 @@ class ReactsNoisemakers extends SqRootScript
         AI.MakeGotoObjLoc(self, target, eAIScriptSpeed.kNormalSpeed, eAIActionPriority.kNormalPriorityAction, null);
     }
 }
+
+class RoboSteam extends SqRootScript
+{
+    function OnAlertness()
+    {
+        if (message().level < 0 || !Property.Possessed(self, "CfgTweqBlink"))
+            return;
+
+        local period = 2000 / (message().level + 1);
+        Property.Set(self, "CfgTweqBlink", "Rate", period);
+        Property.Set(self, "StTweqBlink", "Cur Time", period - 1);
+    }
+
+    function OnTweqComplete()
+    {
+        local tweq = message();
+        if (tweq.Type != eTweqType.kTweqTypeFlicker || tweq.Op != eTweqOperation.kTweqOpFrameEvent)
+            return;
+
+        local steam = FindSteam();
+        if (!steam)
+            return;
+
+        local period = Property.Get(self, "CfgTweqBlink", "Rate");
+        local duration = Property.Possessed(steam, "ScriptTiming") ? Property.Get(steam, "ScriptTiming") : 250;
+        if (duration * 2 > period)
+            duration = period / 2;
+
+        PGroup.SetActive(steam, true);
+        if (IsDataSet("SteamTimer"))
+            KillTimer(GetData("SteamTimer"));
+        SetData("SteamTimer", SetOneShotTimer("SteamOff", duration / 1000.0));
+    }
+
+    function OnTimer()
+    {
+        if (message().name != "SteamOff")
+            return;
+
+        ClearData("SteamTimer");
+        local steam = FindSteam();
+        if (steam)
+            PGroup.SetActive(steam, false);
+    }
+
+    function FindSteam()
+    {
+        foreach (link in Link.GetAll("~ParticleAttachement", self))
+        {
+            local particle = LinkDest(link);
+            if (Object.InheritsFrom(particle, "RoboSteam"))
+                return particle;
+        }
+        return 0;
+    }
+}
