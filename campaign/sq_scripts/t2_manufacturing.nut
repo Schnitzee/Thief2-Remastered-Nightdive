@@ -85,14 +85,26 @@ class TransmogrifyMachine extends SqRootScript
 {
     autoProcess = false;
     rejectOutput = 1;
+    stockedIngredients = [];
 
     function OnEnter()
     {
         local item = message().data;
         local slot = message().data2;
-        if (item <= 0 || (slot != 1 && slot != 2))
+        if (item <= 0 || !Object.Exists(item) || (slot != 1 && slot != 2))
             return;
 
+        local ingredient = Ingredient(item, stockedIngredients);
+        if (ingredient != null)
+        {
+            if (Input(ingredient) == item)
+                ClearData(ingredient);
+            SetData(ingredient + "Stock", Stock(ingredient) + 1);
+            Object.Destroy(item);
+            if (autoProcess)
+                Process();
+            return;
+        }
         local input = InputKey(item, slot);
         if (input == null)
             Eject(item, rejectOutput);
@@ -107,7 +119,10 @@ class TransmogrifyMachine extends SqRootScript
     function OnExit()
     {
         local item = message().data;
-        local input = InputKey(item, message().data2);
+        // Older saves can still have a loose ingredient recorded under its type.
+        local input = Ingredient(item, stockedIngredients);
+        if (input == null)
+            input = InputKey(item, message().data2);
         if (input != null && Input(input) == item)
             ClearData(input);
     }
@@ -116,7 +131,33 @@ class TransmogrifyMachine extends SqRootScript
 
     function InputKey(item, slot) { return "Slot" + slot; }
 
-    function Input(key) { return IsDataSet(key) ? GetData(key) : 0; }
+    function Input(key)
+    {
+        local item = IsDataSet(key) ? GetData(key) : 0;
+        return item && Object.Exists(item) ? item : 0;
+    }
+
+    function Stock(kind)
+    {
+        local stock = kind + "Stock";
+        return IsDataSet(stock) ? GetData(stock) : 0;
+    }
+
+    function HasStock(kind) { return Stock(kind) > 0 || IsKind(Input(kind), kind); }
+
+    function MakeFromStock(product, ingredients, secret = null)
+    {
+        if (!Make(product, [], secret))
+            return;
+        foreach (kind in ingredients)
+        {
+            local count = Stock(kind);
+            if (count > 0)
+                SetData(kind + "Stock", count - 1);
+            else
+                Consume([kind]);
+        }
+    }
 
     function Ingredient(item, kinds)
     {
@@ -203,32 +244,32 @@ class TransmogrifyMachine extends SqRootScript
 class BellowingMachine extends TransmogrifyMachine
 {
     autoProcess = true;
+    stockedIngredients = ["FluxSpheroid", "BantamNode"];
 
     function InputKey(item, slot)
     {
-        return Ingredient(item, ["HIPStage0", "FluxSpheroid", "BantamNode"]);
+        return IsKind(item, "HIPStage0") ? "HIPStage0" : null;
     }
 
     function Process()
     {
         if (Input("HIPStage0"))
             Make("HIPStage1", ["HIPStage0"]);
-        else if (Input("FluxSpheroid") && Input("BantamNode"))
-            Make("CameraGrenade", ["FluxSpheroid", "BantamNode"]);
+        else if (HasStock("FluxSpheroid") && HasStock("BantamNode"))
+            MakeFromStock("CameraGrenade", ["FluxSpheroid", "BantamNode"]);
     }
 }
 
 class LinkingMachine extends TransmogrifyMachine
 {
-    function InputKey(item, slot)
-    {
-        return Ingredient(item, ["InvGauge", "BantamNode"]);
-    }
+    stockedIngredients = ["InvGauge", "BantamNode"];
+
+    function InputKey(item, slot) { return null; }
 
     function Process()
     {
-        if (Input("InvGauge") && Input("BantamNode"))
-            Make("RegRound", ["InvGauge", "BantamNode"]);
+        if (HasStock("InvGauge") && HasStock("BantamNode"))
+            MakeFromStock("RegRound", ["InvGauge", "BantamNode"]);
     }
 }
 
@@ -304,10 +345,11 @@ class SealingMachine extends TransmogrifyMachine
 class FusingMachine extends TransmogrifyMachine
 {
     rejectOutput = 2;
+    stockedIngredients = ["AcidMixture", "WireSpool", "PlateO'Metal", "FluxSpheroid"];
 
     function InputKey(item, slot)
     {
-        return Ingredient(item, ["HIPStage3", "AcidMixture", "WireSpool", "PlateO'Metal", "FluxSpheroid"]);
+        return IsKind(item, "HIPStage3") ? "HIPStage3" : null;
     }
 
     function Process()
@@ -317,28 +359,27 @@ class FusingMachine extends TransmogrifyMachine
             if (Make("HomingIntact", ["HIPStage3"]))
                 Quest.Set("goal_state_1", 1);
         }
-        else if (Input("AcidMixture") && Input("WireSpool"))
-            Make("FluxSpheroid", ["AcidMixture", "WireSpool"]);
-        else if (Input("PlateO'Metal") && Input("FluxSpheroid"))
-            Make("Flashbomb", ["PlateO'Metal", "FluxSpheroid"], "ManufactureSecret2");
+        else if (HasStock("AcidMixture") && HasStock("WireSpool"))
+            MakeFromStock("FluxSpheroid", ["AcidMixture", "WireSpool"]);
+        else if (HasStock("PlateO'Metal") && HasStock("FluxSpheroid"))
+            MakeFromStock("Flashbomb", ["PlateO'Metal", "FluxSpheroid"], "ManufactureSecret2");
     }
 }
 
 class AmalgMachine extends TransmogrifyMachine
 {
-    function InputKey(item, slot)
-    {
-        return Ingredient(item, ["IronChassis", "QuickLimeMixture", "AcidMixture", "FlareMixture"]);
-    }
+    stockedIngredients = ["IronChassis", "QuickLimeMixture", "AcidMixture", "FlareMixture"];
+
+    function InputKey(item, slot) { return null; }
 
     function Process()
     {
-        if (Input("IronChassis") && Input("QuickLimeMixture"))
-            Make("MineBulb", ["IronChassis", "QuickLimeMixture"]);
-        else if (Input("QuickLimeMixture") && Input("AcidMixture"))
-            Make("FlareMixture", ["QuickLimeMixture", "AcidMixture"]);
-        else if (Input("IronChassis") && Input("FlareMixture"))
-            Make("FlashMine", ["IronChassis", "FlareMixture"], "ManufactureSecret1");
+        if (HasStock("IronChassis") && HasStock("QuickLimeMixture"))
+            MakeFromStock("MineBulb", ["IronChassis", "QuickLimeMixture"]);
+        else if (HasStock("QuickLimeMixture") && HasStock("AcidMixture"))
+            MakeFromStock("FlareMixture", ["QuickLimeMixture", "AcidMixture"]);
+        else if (HasStock("IronChassis") && HasStock("FlareMixture"))
+            MakeFromStock("FlashMine", ["IronChassis", "FlareMixture"], "ManufactureSecret1");
     }
 }
 

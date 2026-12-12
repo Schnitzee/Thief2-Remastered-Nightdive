@@ -128,8 +128,12 @@ class MrCavador extends SqRootScript
         Quest.Set("goal_state_1", 3);
     }
 
-    function OnKnockout()
+    function OnAIModeChange()
     {
+        local modeChange = message();
+        if (modeChange.mode != eAIMode.kAIM_Dead || modeChange.previous_mode == eAIMode.kAIM_Dead)
+            return;
+
         local watches = [];
         foreach (link in Link.GetAll("~AIWatchObj", self))
             watches.append(link);

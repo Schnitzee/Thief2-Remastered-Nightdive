@@ -62,6 +62,61 @@ function Resolve-GameInstallation {
     }
 }
 
+function New-BloodDecalAssets {
+    param([string]$Campaign, [string]$Stage)
+
+    $models = [ordered]@{
+        blsplat1 = 'blood1'; blsplat2 = 'blood3'; blsplat3 = 'blood2'
+        blodsp1 = 'blood1'; blodsp2 = 'blood1'; blodsp3 = 'blood2'
+        blodsp1b = 'blood1bg'; blodsp1c = 'blood1cy'; blodsp1z = 'blood1zb'
+    }
+    [void][IO.Directory]::CreateDirectory($Stage)
+    foreach ($entry in $models.GetEnumerator()) {
+        $model = $entry.Key
+        $texture = $entry.Value
+        $source = Resolve-ScopedPath $Campaign "obj/$model.bin"
+        $bytes = [IO.File]::ReadAllBytes($source)
+        $text = [Text.Encoding]::ASCII
+        if ($bytes.Length -lt 0x52 -or $text.GetString($bytes, 0, 4) -cne 'LGMD') {
+            throw "Unrecognized blood decal model: $source"
+        }
+        $slots = $bytes[0x42]
+        $start = [BitConverter]::ToUInt32($bytes, 0x4A)
+        $end = [BitConverter]::ToUInt32($bytes, 0x4E)
+        if (!$start -or $start + $slots * 26 -gt $end -or $end -gt $bytes.Length) {
+            throw "Invalid blood decal material table: $source"
+        }
+        $replaced = $false
+        for ($slot = 0; $slot -lt $slots; $slot++) {
+            $offset = $start + $slot * 26
+            if ($bytes[$offset + 16] -eq 0 -and
+                $text.GetString($bytes, $offset, 16).Split([char]0)[0] -ieq "$texture.gif") {
+                # The alias has the same width, so offsets and geometry stay intact.
+                $text.GetBytes('t2spl').CopyTo($bytes, $offset)
+                $replaced = $true
+            }
+        }
+        if (!$replaced) { throw "Original material $texture.gif is absent from $source" }
+
+        $alias = 't2' + $model.Substring(2) + '.bin'
+        $staged = Resolve-ScopedPath $Stage $alias
+        [IO.File]::WriteAllBytes($staged, $bytes)
+        [pscustomobject]@{ path = "obj/$alias"; source = $staged; scope = 'campaign' }
+    }
+    foreach ($texture in ($models.Values | Select-Object -Unique)) {
+        $alias = 't2spl' + $texture.Substring(5) + '.gif'
+        $found = $false
+        foreach ($folder in 'txt', 'txt16') {
+            $source = Resolve-ScopedPath $Campaign "obj/$folder/$texture.gif"
+            if (Test-Path -LiteralPath $source -PathType Leaf) {
+                $found = $true
+                [pscustomobject]@{ path = "obj/$folder/$alias"; source = $source; scope = 'campaign' }
+            }
+        }
+        if (!$found) { throw "Original blood decal texture missing: $texture.gif" }
+    }
+}
+
 function Get-FileState {
     param([string]$Path)
 

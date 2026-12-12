@@ -33,6 +33,10 @@ if ($MusicOnly) {
     $files = @()
 } elseif (!$files.Count) { throw "Payload is empty: $payloadRoot" }
 
+if ($files | Where-Object Name -IEQ 'MISSFLAG.STR' | Select-Object -First 1) {
+    throw 'The payload contains MISSFLAG.STR. Keep the imported mission list intact and select the test mission in the game menu.'
+}
+
 $packPath = $null
 if (!$MusicOnly -and (!$PSBoundParameters.ContainsKey('Payload') -or $PSBoundParameters.ContainsKey('HdPack'))) {
     $packPath = Resolve-ScopedPath $Workspace ([IO.Path]::GetRelativePath($Workspace, [IO.Path]::GetFullPath($HdPack)))
@@ -50,6 +54,7 @@ $lock = Enter-DeploymentLock
 $metadataStage = $null
 $songStages = @()
 $readableStage = $null
+$bloodDecalStage = $null
 try {
     $id = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
     $backup = Resolve-ScopedPath $BackupRoot $id
@@ -77,6 +82,11 @@ try {
     foreach ($model in ($aliases | Select-Object -Unique)) {
         $source = Resolve-ScopedPath $Campaign "obj/$model.bin"
         $plan += [pscustomobject]@{ path = "obj/t2$model.bin"; source = $source; scope = 'campaign' }
+    }
+    if (!$MusicOnly -and (Test-Path -LiteralPath $gamesysPatch -PathType Leaf) -and
+        (Select-String -LiteralPath $gamesysPatch -Pattern '^ObjProp "bloodtrail1" "ModelName" = "t2splat2"$' -Quiet)) {
+        $bloodDecalStage = Resolve-ScopedPath $backup 'blood-decals.stage'
+        $plan += @(New-BloodDecalAssets -Campaign $Campaign -Stage $bloodDecalStage)
     }
     if ($MusicOnly -or $relativePayload -ieq 'campaign') {
         $silence = Resolve-ScopedPath $Campaign 'snd/sfx/empty.wav'
@@ -206,6 +216,10 @@ try {
         if ($metadataStage) { [IO.File]::Delete($metadataStage) }
         if ($readableStage) { [IO.File]::Delete($readableStage) }
         foreach ($stage in $songStages) { [IO.File]::Delete($stage) }
+        if ($bloodDecalStage -and [IO.Directory]::Exists($bloodDecalStage)) {
+            foreach ($file in [IO.Directory]::EnumerateFiles($bloodDecalStage)) { [IO.File]::Delete($file) }
+            [IO.Directory]::Delete($bloodDecalStage)
+        }
     } finally {
         $lock.Dispose()
     }

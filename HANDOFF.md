@@ -2,6 +2,16 @@
 
 ## Current state
 
+Eavesdropping's original key selection and Garrett's Normal and Hard exit cue now match the original script (V1). Clean receipt `20261212-173018-facacb8c`. Verify the cue alongside the conversation, physical wax tools, key return and extraction. [Eavesdropping evidence](EXPERIMENTS.md#eavesdropping-victory-handler)
+
+Kidnap's Cavador now uses the original AI-mode notification for escort-watch cleanup (V1). Verify a natural knockout, guard behavior, carrying through the Lost City entrance and extraction in the grouped Kidnap test. [Kidnap evidence](EXPERIMENTS.md#kidnap-patrol-and-excavation-sensors)
+
+Soulforge banks loose ingredients by type at the original physical inputs. Normal staged drops and directed controls produced two regulating rounds, a flux spheroid and a mine bulb (V2). The bellows conveyor again made the first beacon stage. Group the remaining physical slots, optional outputs, manual controls, installation, extraction and save/load. [Manufacturing evidence](EXPERIMENTS.md#soulforge-ingredient-stock-and-physical-contacts)
+
+Clean campaign-only receipt `20261212-172748-882ed49a` applies these two scripts. The installed mission list matches the original archive.
+
+The blood trail and six general stain donors use the original geometry and palette-keyed textures through campaign-local aliases (V1). Deployment `20261212-172346-661c98aa` applies the fix. Check the reported Trail of Blood location and actor stains with HD graphics enabled. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)
+
 Continue on `codex/development` with progression-critical fixes and atomic pushes. V1 covers static checks, V2 directed engine checks, V3 natural player or AI interactions, and V4 a complete playthrough. Keep diagnostic payloads, logs, and results under `.local/`. Batch runtime checks by shared dependencies.
 
 Blackmail and Soulforge's four healing fonts and Precious Cargo and Masks' 18 rain emitters now have their original script handlers (V1). Group gameplay checks for healing, the three-minute cooldown, save and load, and weather option changes. [Font and rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)
@@ -192,6 +202,8 @@ The Framed secret credit and Precious Cargo hatch animation deployment receipt i
 The Kidnap patrol, sensor, and Cavador deployment receipt is `20261206-152249-2cb17d92`. The diagnostic DML and shortened sensor timer were removed before the clean script deployment. The Normal observations and remaining natural-play checks are in [EXPERIMENTS.md](EXPERIMENTS.md#kidnap-patrol-and-excavation-sensors).
 
 ## Reproduce the playtest
+
+The workspace profile isolates saves and settings. It still reads the installed campaign. Select the test mission from the normal campaign menu. Keep diagnostic changes to the mission list out of the installed campaign. Deployment rejects payloads containing `MISSFLAG.STR`.
 
 Run the syntax and headless behavior checks with a standalone Squirrel 3.2 compiler. The behavior checks exercise the actual campaign classes with mocked engine services. Use them before a grouped remaster playtest.
 

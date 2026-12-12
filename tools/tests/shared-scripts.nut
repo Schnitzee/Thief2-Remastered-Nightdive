@@ -1042,6 +1042,35 @@ cavador.input = { FromObjId = 134, ToObjId = 135 };
 cavador.OnObjRoomTransit();
 assert(outputs.len() == 2 && outputs[1] == "TurnOff", "Leaving the linked zone must clear the output.");
 
+local cavadorScript = MrCavador();
+cavadorScript.self = 792;
+local guardWatches = [564, 943];
+local originalLinkGetAll = Link.GetAll;
+local originalLinkDestroy = Link.Destroy;
+Link.GetAll = function(relation, obj) {
+    assert(relation == "~AIWatchObj" && obj == 792);
+    return guardWatches;
+};
+Link.Destroy = function(link) {
+    local index = guardWatches.find(link);
+    assert(index != null);
+    guardWatches.remove(index);
+};
+Quest.Set("goal_state_1", 0);
+cavadorScript.input = { mode = 2, previous_mode = 1 };
+cavadorScript.OnAIModeChange();
+cavadorScript.input = { mode = eAIMode.kAIM_Dead, previous_mode = eAIMode.kAIM_Dead };
+cavadorScript.OnAIModeChange();
+assert(guardWatches.len() == 2);
+cavadorScript.input.previous_mode = 2;
+cavadorScript.OnAIModeChange();
+assert(guardWatches.len() == 0 && Quest.Get("goal_state_1") == 0);
+cavadorScript.OnSlain();
+assert(Quest.Get("goal_state_1") == 3);
+Quest.Set("goal_state_1", 0);
+Link.GetAll = originalLinkGetAll;
+Link.Destroy = originalLinkDestroy;
+
 local worker = WorkerRobot();
 worker.OnDoISearch_();
 assert(worker.reply == 1);
@@ -1235,4 +1264,87 @@ ruby.input = checks.pop();
 ruby.OnT2CheckRubyInsertion();
 assert(!socketLocks[364] && carriedRubies.len() == 0);
 
-print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction, AI and ruby checks.\n");
+// Soulforge's linking hopper consumes ingredients on contact and stores counts.
+// Its beacon input is a physical object in the fusing slot until the switch is used.
+local forgeObjects = {
+    [1973] = "InvGauge", [1974] = "InvGauge", [1978] = "BantamNode",
+    [1979] = "BantamNode", [2501] = "HIPStage3", [2502] = "HIPStage3"
+};
+local forgeOutputs = [];
+local nextProduct = 2600;
+local failProduct = false;
+Object.Exists = function(id) { return id in forgeObjects; };
+Object.InheritsFrom = function(id, archetype) { return forgeObjects[id] == archetype; };
+Object.Destroy = function(id) { forgeObjects.rawdelete(id); };
+Object.Named = function(name) { return name; };
+Object.Create <- function(archetype) {
+    if (failProduct)
+        return 0;
+    forgeObjects[++nextProduct] <- archetype;
+    return nextProduct;
+};
+Object.Teleport <- function(item, position, facing, output) {
+    forgeOutputs.append([forgeObjects[item], output]);
+};
+Link.GetAll = function(relation, obj) {
+    assert(relation == "ScriptParams");
+    return obj == 1921 ? [1922] : [908, 912];
+};
+LinkTools.LinkGetData = function(link, field) { return link == 912 ? "2" : "1"; };
+LinkDest = function(link) { return link; };
+Physics.HasPhysics <- function(item) { return false; };
+vector <- function(...) { return vargv; };
+
+local linker = LinkingMachine();
+linker.self = 1921;
+foreach (ingredient in [1973, 1973, 1974, 1978, 1979])
+{
+    linker.input = { data = ingredient, data2 = 1 };
+    linker.OnEnter();
+    linker.OnExit();
+}
+assert(forgeObjects.len() == 2 && linker.Stock("InvGauge") == 2 && linker.Stock("BantamNode") == 2);
+failProduct = true;
+linker.OnTurnOn();
+assert(linker.Stock("InvGauge") == 2 && forgeOutputs.len() == 0);
+failProduct = false;
+linker.OnTurnOn();
+linker.OnTurnOn();
+linker.OnTurnOn();
+assert(forgeOutputs.len() == 2 && forgeOutputs[1][0] == "RegRound" && forgeOutputs[1][1] == 1922);
+
+local fuser = FusingMachine();
+fuser.self = 67;
+Quest.Set("goal_state_1", 0);
+fuser.input = { data = 2501, data2 = 1 };
+fuser.OnEnter();
+fuser.OnExit();
+fuser.OnTurnOn();
+assert(Object.Exists(2501) && Quest.Get("goal_state_1") == 0);
+fuser.input = { data = 2502, data2 = 1 };
+fuser.OnEnter();
+fuser.OnTurnOn();
+fuser.OnTurnOn();
+assert(!Object.Exists(2502) && Quest.Get("goal_state_1") == 1 &&
+    forgeOutputs.len() == 3 && forgeOutputs[2][0] == "HomingIntact" && forgeOutputs[2][1] == 908);
+
+dofile("campaign/sq_scripts/t2_miss6.nut");
+local playedCues = [];
+Sound.rawset("PlaySchemaAmbient", function(object, schema) { playedCues.append(schema); });
+local listener = ListenClosely();
+foreach (goal in [0, 1, 2, 3, 6])
+    Quest.Set("goal_state_" + goal, 1);
+Quest.Set("goal_state_4", 0);
+Quest.Set("goal_state_5", 0);
+listener.OnQuestChange();
+assert(playedCues.len() == 0, "The original exit cue skips the Expert loot goal.");
+Quest.Set("goal_state_5", 1);
+Quest.Set("goal_state_3", 0);
+listener.OnQuestChange();
+assert(playedCues.len() == 0, "The key must be returned before the exit cue.");
+Quest.Set("goal_state_3", 1);
+listener.OnQuestChange();
+listener.OnQuestChange();
+assert(playedCues.len() == 1 && playedCues[0] == "gar0618");
+
+print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction, AI, ruby, manufacturing and Eavesdropping checks.\n");

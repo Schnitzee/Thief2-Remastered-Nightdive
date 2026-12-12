@@ -1,5 +1,7 @@
 # Campaign scripting compatibility
 
+Blood trails and ordinary, bug, crayman, and zombie stains use their original geometry and textures through campaign-local paths (V1). Visual confirmation with HD graphics enabled is pending. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)
+
 The optional custom HD texture pack passed a two-mission load and exit cycle on Vulkan (V3) with the 843 rebuilt terrain textures and stable sky resources. Original mission and script resources were preserved. See the [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) for scope and remaining verification.
 
 The separate expanded HD archive adds 745 models and their supporting files (V1). The table fit in Running Interference was checked visually in a fresh mission (V2). Other model placements, collision, animation and mission reloads still need a grouped runtime check. See [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
@@ -18,6 +20,8 @@ Noisemaker arrows supply their original source ID to the sound system. A staged 
 
 Soulforge's antenna manager counts settled handle positions across all eight switches. Actual joint travel completed and reversed the Normal goal in a directed run (V2). The 6/7 thresholds passed headless checks for Hard and Expert (V1). [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
 
+Soulforge's original intake slots bank loose ingredients as transferable stock inside each machine. Physical tray contacts and directed control signals produced two regulating rounds, a flux spheroid and a mine bulb on Normal (V2). Manual inputs, later beacon contacts and save/load remain open. [Manufacturing evidence](EXPERIMENTS.md#soulforge-ingredient-stock-and-physical-contacts)
+
 The Bank's lobby patrol handoff and delayed voice relay passed directed checks (V2). The loot voice remains V1. [Bank lobby evidence](EXPERIMENTS.md#bank-lobby-dialogue-and-patrol-handoff)
 
 The Bank's six vault knobs drive both original requirement circuits from their physical positions (V2 on Normal). [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
@@ -25,6 +29,10 @@ The Bank's six vault knobs drive both original requirement circuits from their p
 Casing the Joint's sixteen confrontation guards now handle the native alert notification and distinguish a knockout from a kill in their original failure logic (V1). [Confrontation evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
 
 Casing's library clue bits now persist to Masks in their original campaign quest scope (V1). [Library carryover evidence](EXPERIMENTS.md#casing-the-joint-to-masks)
+
+Kidnap's Cavador clears the original incoming escort watches when the native AI enters Dead mode, as it does on a knockout (V1). The original failure remains tied to `Slain`. [Kidnap evidence](EXPERIMENTS.md#kidnap-patrol-and-excavation-sensors)
+
+Eavesdropping restores the original nine key selections and Garrett's once-only exit cue on the original Normal and Hard loot conditions (V1). The native victory and exit still need a full playthrough. [Eavesdropping evidence](EXPERIMENTS.md#eavesdropping-victory-handler)
 
 Combat bots recover the original steam flicker rates and particle output at each alert level (V1). [Steam evidence](EXPERIMENTS.md#combat-bot-steam-pulses)
 
