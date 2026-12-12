@@ -196,6 +196,7 @@ Baseline: phantoms, socket insertion and two-ruby portal player-verified; rubies
   - Follow CORE-02 for consumption evidence. The original native teleporter reached the Maw in prior V2 testing after both sockets unlocked. The latest Normal consumption candidate must repeat the second insertion and transit before this case is closed.
 - [ ] **TB-03** Dewdrop original three-attacker threshold, nearby condition, summoning once, audible line, flash and natural enemy blindness, fade/removal, repeat and save/load; below threshold and distant negative cases.
 - [ ] **TB-04** Courier carryover, carried loot purse and all three bonus loot adjustments (goals 3–5); original goals and mission ending on each difficulty. Check cave/portal liquid and fog presentation without altering gameplay.
+- [ ] **TB-05** Pick up the village map and see the optional goal update. V1 containment fix covers original map 430 and an existing inventory on reload. Confirm journal feedback and automap page 3 in natural play.
 
 ### 10 — Life of the Party (`miss11.mis`)
 Baseline: first Angelwatch recording player-heard, native callback verified; six files and authored links present.

@@ -57,6 +57,14 @@
       "slot": 0,
       "original": null,
       "replacement": "T2RubyEyeConsumption"
+    },
+    {
+      "id": 430,
+      "slot": 2,
+      "original": null,
+      "replacement": "T2TrailVillageMap",
+      "controlDevice": [1563],
+      "comment": "Credit the original village map on acquisition, keeping its native map behavior."
     }
   ]
 }

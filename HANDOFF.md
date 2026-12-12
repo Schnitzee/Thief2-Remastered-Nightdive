@@ -2,6 +2,8 @@
 
 ## Current state
 
+Trail of Blood's village map now updates optional goal 1 when Garrett acquires the original object, or when a loaded save already has it. Campaign-only receipt `20261212-174323-3632b385` deployed the V1 fix. Check ordinary pickup, journal feedback, and automap page 3. [Village map evidence](EXPERIMENTS.md#trail-of-blood-village-map)
+
 Eavesdropping's original key selection and Garrett's Normal and Hard exit cue now match the original script (V1). Clean receipt `20261212-173018-facacb8c`. Verify the cue alongside the conversation, physical wax tools, key return and extraction. [Eavesdropping evidence](EXPERIMENTS.md#eavesdropping-victory-handler)
 
 Kidnap's Cavador now uses the original AI-mode notification for escort-watch cleanup (V1). Verify a natural knockout, guard behavior, carrying through the Lost City entrance and extraction in the grouped Kidnap test. [Kidnap evidence](EXPERIMENTS.md#kidnap-patrol-and-excavation-sensors)

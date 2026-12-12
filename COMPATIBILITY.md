@@ -99,6 +99,7 @@ The player accepted the scouting orb for now and verified that Garrett's mechani
 
 | Interaction | Evidence |
 | --- | --- |
+| Village map | V1. Picking up authored map 430 advances optional goal 1. The existing automap page and native map use are retained. Natural pickup and journal display remain to be checked. |
 | Pagan phantoms | Player verified the appearances in a Normal workspace playtest. The trace shows the original conversations fading actors in to 50% opacity and hiding the doll actors again at the end. The mission defines six phantom conversations. |
 | Ruby insertion | Both original sockets accepted a ruby. The existing `TransformLock` changed each socket's model and made the socket unavailable for further key use. |
 | Skull portal | Player verified transit to the Maw after inserting both rubies. A follow-up blocked an actual bounds entry with zero rubies, verified the lock stayed closed with one ruby, and reached the Maw through the original teleporter after both sockets unlocked. |

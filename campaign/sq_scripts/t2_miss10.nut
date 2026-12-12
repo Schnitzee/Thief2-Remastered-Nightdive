@@ -1,3 +1,34 @@
+// The village map is the original target of the optional inventory objective.
+class T2TrailVillageMap extends SqRootScript
+{
+    function OnContained()
+    {
+        local event = message();
+        if (event.event == eContainsEvent.kContainAdd && event.container == Object.Named("Player"))
+            CreditMap();
+    }
+
+    function OnSim()
+    {
+        if (!message().starting)
+            return;
+        local player = Object.Named("Player");
+        if (player && Link.AnyExist("Contains", player, self))
+            CreditMap();
+    }
+
+    function CreditMap()
+    {
+        if (Quest.Get("goal_type_1") == 1 && Quest.Get("goal_target_1") == self &&
+            Quest.Get("goal_visible_1") == 1 && Quest.Get("goal_state_1") == 0)
+        {
+            Quest.Set("goal_state_1", 1);
+            if (Engine.ConfigIsDefined("t2compat_trace"))
+                print("[T2Compat miss10] village map picked up");
+        }
+    }
+}
+
 // Leave key matching and the lock transition to the inherited native StdKey.
 class T2RubyEyeConsumption extends SqRootScript
 {

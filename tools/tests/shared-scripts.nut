@@ -1213,6 +1213,31 @@ Locked.IsLocked = function(id) { return socketLocks[id]; };
 Link.AnyExist <- function(relation, owner, id) {
     return relation == "Contains" && owner == 55 && carriedRubies.rawin(id);
 };
+eContainsEvent <- { kContainAdd = 0, kContainRemove = 1 };
+local villageMap = T2TrailVillageMap();
+villageMap.self = 430;
+Quest.Set("goal_type_1", 1);
+Quest.Set("goal_target_1", 430);
+Quest.Set("goal_visible_1", 1);
+Quest.Set("goal_state_1", 0);
+villageMap.input = { event = eContainsEvent.kContainAdd, container = 70 };
+villageMap.OnContained();
+assert(Quest.Get("goal_state_1") == 0);
+villageMap.input.container = 55;
+villageMap.OnContained();
+assert(Quest.Get("goal_state_1") == 1);
+villageMap.input.event = eContainsEvent.kContainRemove;
+villageMap.OnContained();
+assert(Quest.Get("goal_state_1") == 1);
+Quest.Set("goal_state_1", 0);
+villageMap.input = { starting = true };
+villageMap.OnSim();
+assert(Quest.Get("goal_state_1") == 0);
+carriedRubies[430] <- true;
+villageMap.OnSim();
+assert(Quest.Get("goal_state_1") == 1);
+carriedRubies.rawdelete(430);
+
 Object.InheritsFrom = function(id, archetype) {
     return (id == 364 && archetype == "LEyeNoRuby") || (id == 365 && archetype == "REyeNoRuby");
 };
