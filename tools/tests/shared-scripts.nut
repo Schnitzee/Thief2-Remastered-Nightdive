@@ -46,6 +46,7 @@ followerPosition <- -0.065;
 outputs <- [];
 blueprintTargets <- [];
 antennaLinks <- [];
+antennaPositions <- {};
 terrainChanges <- [];
 requirementInputs <- [738, 508];
 requirementActive <- {};
@@ -163,6 +164,8 @@ Property <- {
             return true;
         if (obj == 684 && (prop == "JointPos" || prop == "CfgTweqJoints"))
             return true;
+        if (obj in antennaPositions && (prop == "JointPos" || prop == "CfgTweqJoints"))
+            return true;
         return prop == "SuspObj" || prop == "StTweqJoints" || (obj == 364 && prop == "DarkStat");
     },
     Add = function(obj, prop) {
@@ -189,6 +192,10 @@ Property <- {
             assert(field == "    rate-low-high2");
             return { x = 0.02, y = -0.065, z = 0.0 };
         }
+        if (obj in antennaPositions && prop == "JointPos" && field == "Joint 1")
+            return antennaPositions[obj];
+        if (obj in antennaPositions && prop == "CfgTweqJoints" && field == "    rate-low-high")
+            return { x = 12.0, y = -35.0, z = 35.0 };
         if (prop == "TerrRepOn")
             return "fam\\test\\on";
         if (prop == "TerrRepOff")
@@ -713,14 +720,26 @@ for (local difficulty = 0; difficulty <= 2; ++difficulty)
     plans.OnTurnOn();
     assert(outputs.len() == 1, "Re-reading the plans must not replay the original one-shot outputs.");
 
+    // Both settled endpoints can report AnimS zero in the remaster.
     jointState.AnimS = 0;
-    antennaLinks.resize(4 + difficulty, 765);
+    antennaLinks.clear();
+    antennaPositions.clear();
+    for (local index = 0; index < 8; ++index)
+    {
+        local id = 765 + index;
+        antennaLinks.append(id);
+        antennaPositions[id] <- index < 4 + difficulty ? -35.0 : 35.0;
+    }
     antenna.OnTurnOn();
     assert(Quest.Get("goal_state_" + current) == 0);
-    antennaLinks.append(766);
+    local finalLever = 769 + difficulty;
+    antennaPositions[finalLever] = -34.0;
+    antenna.OnTurnOn();
+    assert(Quest.Get("goal_state_" + current) == 0);
+    antennaPositions[finalLever] = -35.0;
     antenna.OnTurnOn();
     assert(Quest.Get("goal_state_" + current) == 1);
-    antennaLinks.pop();
+    antennaPositions[finalLever] = 35.0;
     antenna.OnTurnOff();
     assert(Quest.Get("goal_state_" + current) == 0);
     for (local goal = 3; goal <= 5; ++goal)

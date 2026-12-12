@@ -72,8 +72,7 @@ class AntennaManager extends SqRootScript
         foreach (link in Link.GetAll("~ControlDevice", self))
         {
             local lever = LinkDest(link);
-            if (Property.Possessed(lever, "StTweqJoints") &&
-                Property.Get(lever, "StTweqJoints", "AnimS") == 0)
+            if (AntennaEnabled(lever))
                 ++active;
         }
 
@@ -97,6 +96,19 @@ class AntennaManager extends SqRootScript
             PostMessage(voice, "TurnOn");
         if (Engine.ConfigIsDefined("t2compat_trace"))
             print("[T2Compat miss16] antenna active=" + active + " required=" + required + " state=" + state);
+    }
+
+    function AntennaEnabled(lever)
+    {
+        if (!Property.Possessed(lever, "JointPos") || !Property.Possessed(lever, "CfgTweqJoints"))
+            return false;
+
+        // Soulforge's switches all use joint 1 and start at the high (off)
+        // endpoint. The remaster can clear AnimS at either physical stop.
+        local limits = Property.Get(lever, "CfgTweqJoints", "    rate-low-high");
+        local position = Property.Get(lever, "JointPos", "Joint 1");
+        local distance = position - limits.y;
+        return distance >= -0.01 && distance <= 0.01;
     }
 }
 

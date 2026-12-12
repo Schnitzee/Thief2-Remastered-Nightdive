@@ -16,6 +16,8 @@ The shared library now handles the original healing and recharge cycle at four B
 
 Noisemaker arrows supply their original source ID to the sound system and AI receiver across all 15 missions (V1). Actual player use and NPC audibility still need checks. [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
 
+Soulforge's antenna manager counts settled original handle positions across all eight switches (V1). The 5/6/7 difficulty thresholds and reversal passed headless checks. [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
+
 The combined pack uses PNG for 648 object replacements upscaled 4×. The 94 cutout masks stay binary and use alpha keying with mipmaps disabled (V1). Running Interference's original wall ivy retained solid leaves and transparent gaps at the near and far test positions (V2). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).
 
 All 81 opaque mesh replacements preserve the supplied pixels and original proportions at 4× (V1). Running Interference loaded with the PNG pack and rendered Basso with the supplied texture during a marked legacy fallback comparison (V2). The remaining meshes await visual checks. See [the mesh pack notes](EXPERIMENTS.md#upscaled-mesh-textures).

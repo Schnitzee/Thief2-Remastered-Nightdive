@@ -13,6 +13,7 @@ FINGERPRINT
     NAME -449 "Sliding On/Off"
     NAME -1823 "QuestVarTrap"
     NAME -129 "noise"
+    NAME -3122 "MechAntennaSwitch"
 }
 
 #script "squirrel"
@@ -88,4 +89,11 @@ ObjProp "QuestVarTrap" "Scripts"
 ObjProp "noise" "Scripts"
 {
     "Script 0" "T2PlayNoisemaker"
+}
+
+// All eight Soulforge antenna handles signal after their primary joint settles.
++ObjProp "MechAntennaSwitch" "Scripts"
+{
+    "Script 0" "T2FixtureLever"
+    "Don't Inherit" TRUE
 }

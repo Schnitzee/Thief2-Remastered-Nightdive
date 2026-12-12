@@ -100,9 +100,9 @@
     "verification": "SF-01 V2. The original receiver emitted HIPStage1 at BellowsOutput after a directed input message. Staged physical insertion did not produce a contact callback."
   },
   "AntennaManager": {
-    "status": "port-verified",
-    "verification": "SF-02 V2 on Normal. Directed joint states and control messages verified 4 to 5 to 4 active switches and the resulting objective reversal. Manual input, Hard and Expert thresholds, and save/load remain open.",
-    "services": ["ControlDevice", "StTweqJoints.AnimS", "Quest", "AntVORelay"]
+    "status": "port-implemented",
+    "verification": "SF-02 V1 for physical endpoint counting. All eight authored antenna handles start at +35 degrees and count at their -35 degree stop. The former AnimS-based path passed a directed Normal test with staged flags. Check real lever strokes, save/load, and extraction.",
+    "services": ["ControlDevice", "JointPos", "CfgTweqJoints", "Quest", "AntVORelay"]
   },
   "AICatchPlayer": {
     "status": "port-implemented",

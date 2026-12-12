@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Soulforge antenna switch stops
+
+- All eight `MechAntennaSwitch` instances feed antenna manager 905, and each starts with joint 1 at +35 degrees and `AnimS` 2. The original manager counted the `AnimS` value zero. The remaster's joint tweq can report zero at either stop, as seen in the Framed switch replay. The earlier Soulforge directed test wrote the flags itself and therefore could not detect that problem.
+- The shared reversible controller now actuates the eight handles and sends the existing control signal after travel. The manager uses their authored low endpoint at -35 degrees for credit. Headless cases share the same animation flags at both ends and check intermediate travel, reaching and then dropping below 5/6/7 for Normal/Hard/Expert (V1). Confirm lever geometry, repeated motion, save/load, and end-to-end victory in Soulforge. [Original antenna manager behavior](https://thiefmissions.com/telliamed/scripts2.html#AntennaManager)
+
 ## Noisemaker signals and AI investigation
 
 - The imported `noisemaker` schema retains its original AI sound type and bare default signal. The remaster's native arrow plays the schema without appending the projectile ID. The original Thief II sender adds the ID before native playback. Its receiver records the latest source and requests a normal-speed, normal-priority move to that location. The receiver is absent from the remaster's native modules. [Original noisemaker scripts](https://thiefmissions.com/telliamed/scripts.html#PlayNoisemaker)
