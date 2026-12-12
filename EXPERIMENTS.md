@@ -1,5 +1,11 @@
 # Experiments and findings
 
+## Bank lobby dialogue and patrol handoff
+
+- The original `PickOnConv` actions are intact. The final script message `ConversationDone` reaches guard 326, whose missing class should enable normal patrol and copy its four directed `ScriptParams` destinations into `AIWatchObj` links. The port preserves native navigation and existing links and checks for duplicates. Headless checks repeat the completion message and confirm all four targets (V1).
+- Lobby relay 1599 has `VOSounds` for `gar0705`, a six-second `ScriptTiming`, and an output to the `gar0706` voice relay. The installed original `HackTrigSchemaDone` is an authored input timer. The restored handler preserves that exact timing and leaves playback to `VOSounds`. The original `LootVO` from the starting point restores `gar0703` for a loot containment event after simulation time zero. Checks cover the original timer and receivers, an unrelated timer, loot and non-loot items, and startup suppression (V1). Verify hearing both cues in sequence and the guard's subsequent patrol. [Original loot voice behavior](https://thiefmissions.com/telliamed/scripts2.html#LootVO)
+- `ResetLockbox`, `DoubleDoor`, and `DoubleDoors` appear in the original Bank or Soulforge object slots. An exact class-name scan found none in the installed original OSMs. The existing switches, lock links and native door paths should be exercised before treating these unused slot names as missing functionality.
+
 ## Soulforge antenna switch stops
 
 - All eight `MechAntennaSwitch` instances feed antenna manager 905, and each starts with joint 1 at +35 degrees and `AnimS` 2. The original manager counted the `AnimS` value zero. The remaster's joint tweq can report zero at either stop, as seen in the Framed switch replay. The earlier Soulforge directed test wrote the flags itself and therefore could not detect that problem.

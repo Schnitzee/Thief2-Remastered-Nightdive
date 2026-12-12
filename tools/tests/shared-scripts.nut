@@ -10,6 +10,7 @@ class SqRootScript
     constructor() { data = {}; timers = {}; }
 
     function message() { return input; }
+    function GetTime() { return input.time; }
     function IsDataSet(name) { return name in data; }
     function SetData(name, value) { data[name] <- value; }
     function GetData(name) { return data[name]; }
@@ -263,6 +264,7 @@ dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
 dofile("campaign/sq_scripts/t2_gen.nut");
 dofile("campaign/sq_scripts/t2_rotate_lever.nut");
 dofile("campaign/sq_scripts/t2_scouting_orb.nut");
+dofile("campaign/sq_scripts/t2_miss7.nut");
 
 local weatherFlag = null;
 local ambientFlags = 0x23;
@@ -383,6 +385,56 @@ Sound = originalSound;
 AI = originalAI;
 Property = originalProperty;
 ActReact.React = originalReaction;
+
+local bankLinks = clone Link;
+local bankSounds = clone Sound;
+local patrol = HackOnConvDone();
+patrol.self = 326;
+local watchpoints = {};
+Link.GetAll = function(relation, obj) {
+    assert(relation == "ScriptParams" && obj == 326);
+    return [320, 321, 322, 323];
+};
+Link.AnyExist <- function(relation, obj, target) { return target in watchpoints; };
+Link.Create = function(relation, obj, target) {
+    assert(relation == "AIWatchObj" && obj == 326 && !(target in watchpoints));
+    watchpoints[target] <- true;
+};
+patrol.OnConversationDone();
+patrol.OnConversationDone();
+assert(patrolStates[326] && watchpoints.len() == 4);
+Link = bankLinks;
+
+local bankCue = HackTrigSchemaDone();
+bankCue.self = 1599;
+capacitorIntervals[1599] <- 6;
+bankCue.OnTurnOn();
+assert(bankCue.timers[1][0] == "TrigNow" && bankCue.timers[1][1] == 6.0);
+bankCue.input = { name = "Unrelated" };
+local previousOutputs = outputs.len();
+bankCue.OnTimer();
+assert(outputs.len() == previousOutputs);
+bankCue.input.name = "TrigNow";
+bankCue.OnTimer();
+assert(outputs.pop() == "TurnOn" && outputs.len() == previousOutputs);
+
+local bankLoot = LootVO();
+bankLoot.self = 195;
+local lootVoiceCount = 0;
+lootProperties[449] <- { Gold = 1 };
+Sound.PlayVoiceOver <- function(obj, schema) {
+    assert(obj == 195 && schema == "gar0703");
+    ++lootVoiceCount;
+};
+bankLoot.input = { time = 0, containee = 449 };
+bankLoot.OnContainer();
+bankLoot.input = { time = 200, containee = 450 };
+bankLoot.OnContainer();
+assert(lootVoiceCount == 0);
+bankLoot.input.containee = 449;
+bankLoot.OnContainer();
+assert(lootVoiceCount == 1);
+Sound = bankSounds;
 
 foreach (crouched in [false, true])
 {
