@@ -3,7 +3,8 @@
 param(
     [ValidateNotNullOrEmpty()][string]$GamePath,
     [string]$Payload = (Join-Path (Split-Path -Parent $PSScriptRoot) 'campaign'),
-    [ValidateNotNullOrEmpty()][string]$HdPack = (Join-Path (Split-Path -Parent $PSScriptRoot) 'thief2_hd.kpf')
+    [ValidateNotNullOrEmpty()][string]$HdPack = (Join-Path (Split-Path -Parent $PSScriptRoot) 'thief2_hd.kpf'),
+    [switch]$MusicOnly
 )
 
 . (Join-Path $PSScriptRoot 'Deployment.Common.ps1')
@@ -27,10 +28,13 @@ if (!(Test-Path -LiteralPath $payloadRoot -PathType Container)) {
 
 $files = @(Get-ChildItem -LiteralPath $payloadRoot -Recurse -File -Force |
     Sort-Object { $_.Extension -eq '.dml' }, FullName)
-if (!$files.Count) { throw "Payload is empty: $payloadRoot" }
+if ($MusicOnly) {
+    if ($PSBoundParameters.ContainsKey('HdPack')) { throw 'MusicOnly does not install an HD pack.' }
+    $files = @()
+} elseif (!$files.Count) { throw "Payload is empty: $payloadRoot" }
 
 $packPath = $null
-if (!$PSBoundParameters.ContainsKey('Payload') -or $PSBoundParameters.ContainsKey('HdPack')) {
+if (!$MusicOnly -and (!$PSBoundParameters.ContainsKey('Payload') -or $PSBoundParameters.ContainsKey('HdPack'))) {
     $packPath = Resolve-ScopedPath $Workspace ([IO.Path]::GetRelativePath($Workspace, [IO.Path]::GetFullPath($HdPack)))
     if (!(Test-Path -LiteralPath $packPath)) {
         if ($PSBoundParameters.ContainsKey('HdPack')) { throw "HD pack file missing: $packPath" }
@@ -44,19 +48,20 @@ if ($packPath) {
 Write-Output "Deployment destination: $Campaign"
 $lock = Enter-DeploymentLock
 $metadataStage = $null
+$songStages = @()
 try {
     $id = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
     $backup = Resolve-ScopedPath $BackupRoot $id
-    $plan = foreach ($file in $files) {
+    $plan = @(foreach ($file in $files) {
         $relative = [IO.Path]::GetRelativePath($payloadRoot, $file.FullName)
         $source = Resolve-ScopedPath $payloadRoot $relative
         [pscustomobject]@{ path = $relative; source = $source; scope = 'campaign' }
-    }
+    })
     $shippingPatch = Resolve-ScopedPath $payloadRoot 'miss2.mis.dml'
     $gamesysPatch = Resolve-ScopedPath $payloadRoot 'gamesys.dml'
     # Keep these imported meshes on paths the HD archive does not override.
     $aliases = @()
-    if (Test-Path -LiteralPath $shippingPatch -PathType Leaf) {
+    if (!$MusicOnly -and (Test-Path -LiteralPath $shippingPatch -PathType Leaf)) {
         if (Select-String -LiteralPath $shippingPatch -Pattern '^\+ObjProp 257 "ModelName" = "t2paint6"$' -Quiet) {
             $aliases += 'paint6'
         }
@@ -64,7 +69,7 @@ try {
             $aliases += 'swchup'
         }
     }
-    if ((Test-Path -LiteralPath $gamesysPatch -PathType Leaf) -and
+    if (!$MusicOnly -and (Test-Path -LiteralPath $gamesysPatch -PathType Leaf) -and
         (Select-String -LiteralPath $gamesysPatch -Pattern '^ObjProp "Sliding On/Off" "ModelName" = "t2swchup"$' -Quiet)) {
         $aliases += 'swchup'
     }
@@ -72,7 +77,49 @@ try {
         $source = Resolve-ScopedPath $Campaign "obj/$model.bin"
         $plan += [pscustomobject]@{ path = "obj/t2$model.bin"; source = $source; scope = 'campaign' }
     }
-    if ($relativePayload -ieq 'campaign') {
+    if ($MusicOnly -or $relativePayload -ieq 'campaign') {
+        $silence = Resolve-ScopedPath $Campaign 'snd/sfx/empty.wav'
+        $songs = @(
+            @{ Path = 'song/m01song.snc'; Hash = 'CC7C2314EEA8739189E5E5A1A7057BDA4F7535498F9FEADFDE33EC8825970740'; Offsets = @(88, 968) },
+            @{ Path = 'song/m04song.snc'; Hash = 'C73E977F1CB90F467895F526B83A3285DBA7B2D3B2F79DC58032399FD2B98A8D'; Offsets = @(88, 440) }
+        )
+        if ((Get-FileState $silence) -ne '51D63EDDB00598B0F181A02266500F0C6CF828B22833D7FD7F427865868AA784') {
+            if ($MusicOnly) { throw 'The original Thief II song silence sample was not found.' }
+            Write-Warning 'Skipped song repair because the original Thief II silence sample was unavailable.'
+        } else {
+            $oldSample = [Text.Encoding]::ASCII.GetBytes('empty.wav')
+            $newSample = [Text.Encoding]::ASCII.GetBytes('t2sil.wav')
+            $plan += [pscustomobject]@{ path = 'snd/sfx/t2sil.wav'; source = $silence; scope = 'campaign' }
+            foreach ($song in $songs) {
+                $source = Resolve-ScopedPath $Campaign $song.Path
+                if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
+                    if ($MusicOnly) { throw "Original song missing: $($song.Path)" }
+                    continue
+                }
+                $data = [IO.File]::ReadAllBytes($source)
+                $original = [byte[]]$data.Clone()
+                foreach ($offset in $song.Offsets) {
+                    if ($offset + $oldSample.Length -ge $data.Length) { break }
+                    if ([Text.Encoding]::ASCII.GetString($original, $offset, $newSample.Length) -ceq 't2sil.wav') {
+                        $oldSample.CopyTo($original, $offset)
+                    }
+                }
+                if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($original)) -ne $song.Hash) {
+                    if ($MusicOnly) { throw "Unrecognized song format: $($song.Path)" }
+                    Write-Warning "Skipped an unrecognized song: $($song.Path)"
+                    continue
+                }
+                foreach ($offset in $song.Offsets) { $newSample.CopyTo($data, $offset) }
+                if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($data)) -eq (Get-FileState $source)) { continue }
+                $null = [IO.Directory]::CreateDirectory($backup)
+                $stage = Resolve-ScopedPath $backup ((Split-Path -Leaf $song.Path) + '.stage')
+                $songStages += $stage
+                [IO.File]::WriteAllBytes($stage, $data)
+                $plan += [pscustomobject]@{ path = $song.Path; source = $stage; scope = 'campaign' }
+            }
+        }
+    }
+    if (!$MusicOnly -and $relativePayload -ieq 'campaign') {
         # The remaster also has a language-neutral Thief I goals table at mission 13.
         $masksGoals = Resolve-ScopedPath $Campaign 'intrface/miss13/english/goals.str'
         if (Test-Path -LiteralPath $masksGoals -PathType Leaf) {
@@ -142,6 +189,7 @@ try {
 } finally {
     try {
         if ($metadataStage) { [IO.File]::Delete($metadataStage) }
+        foreach ($stage in $songStages) { [IO.File]::Delete($stage) }
     } finally {
         $lock.Dispose()
     }
