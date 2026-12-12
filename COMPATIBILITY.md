@@ -10,6 +10,8 @@ Shipping's Expert spice counter credits seven distinct pickups and crosses the o
 
 Invisibility and slowfall reached their original effect states and expired on the remaster (V2). The scouting orb now switches Garrett to the original standing model while viewing remotely and restores the normal model afterward (V2 script trace). [Player evidence](EXPERIMENTS.md#shipping-player-and-prop-reports)
 
+Running Interference and Framed use their original adaptive song definitions and trigger markers. Deployment isolates their original silence sample from the base game's shorter sample (V1). Music playback timing still needs a natural comparison. [Music evidence](EXPERIMENTS.md#adaptive-mission-music)
+
 The combined pack uses PNG for 648 object replacements upscaled 4×. The 94 cutout masks stay binary and use alpha keying with mipmaps disabled (V1). Running Interference's original wall ivy retained solid leaves and transparent gaps at the near and far test positions (V2). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).
 
 All 81 opaque mesh replacements preserve the supplied pixels and original proportions at 4× (V1). Running Interference loaded with the PNG pack and rendered Basso with the supplied texture during a marked legacy fallback comparison (V2). The remaining meshes await visual checks. See [the mesh pack notes](EXPERIMENTS.md#upscaled-mesh-textures).
@@ -105,6 +107,8 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 Precious Cargo's boarding, scripture and captain's log receivers and Kidnap's scripture, Cavador room and Lost City exit receivers passed the original-database attachment checks (V1). Group manual testing with the Precious Cargo to Kidnap transition. See [the progression relays](EXPERIMENTS.md#precious-cargo-and-kidnap-progression-relays).
 
 Kidnap's patrol note selects one of three original text resources with `cav_patrol` and retains the native reader and voice links (V1). Confirm the displayed note and voice clue in each patrol variant. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
+
+Precious Cargo's `M14B14` letter uses the native reader with its original text indexed from the first page (V1). Actual display and other reported readable cutoffs remain open. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
 
 Trace the Courier and Kidnap now route 13 additional patrol traps to their original linked AI (V1). Natural routes and timing remain open. See the [patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols).
 

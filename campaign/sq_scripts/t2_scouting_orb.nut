@@ -83,7 +83,9 @@ class CamGrenade extends SqRootScript
         // view. Throwing a retrieved orb creates a fresh link.
         Link.Destroy(throwLink);
         SetData("OriginalPlayerModel", previousModel);
-        Property.SetSimple(player, "ModelName", "garstd");
+        // DynamicAttach selects the configured crouch body from the player mode.
+        if (Property.Get(player, "ModelName") != "garcrh")
+            Property.SetSimple(player, "ModelName", "garstd");
         SetOneShotTimer("CheckOrbView", 0.1);
         DrkPowerups.TriggerWorldFlash(player);
         if (Engine.ConfigIsDefined("t2compat_trace"))
@@ -96,8 +98,12 @@ class CamGrenade extends SqRootScript
             return;
 
         local player = Object.Named("Player");
-        if (player && Property.Get(player, "ModelName") == "garstd")
-            Property.SetSimple(player, "ModelName", GetData("OriginalPlayerModel"));
+        if (player)
+        {
+            local model = Property.Get(player, "ModelName");
+            if (model == "garstd" || model == "garcrh")
+                Property.SetSimple(player, "ModelName", GetData("OriginalPlayerModel"));
+        }
         ClearData("OriginalPlayerModel");
     }
 }
