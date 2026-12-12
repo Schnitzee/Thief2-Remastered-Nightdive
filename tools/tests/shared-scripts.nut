@@ -51,6 +51,7 @@ secretFlags <- 4;
 discoveries <- [];
 lootProperties <- {};
 destroyedObjects <- [];
+patrolStates <- {};
 PostMessage <- function(obj, name) { posted.append([obj, name]); };
 SendMessage <- function(obj, name) { sent.append([obj, name]); };
 Physics <- {
@@ -100,6 +101,8 @@ Link <- {
         }
     },
     GetAll = function(relation, obj, destination = null) {
+        if (relation == "ControlDevice" && obj in patrolTargets)
+            return patrolTargets[obj];
         if (relation == "Route")
             return [133];
         if (relation == "~ControlDevice")
@@ -165,6 +168,11 @@ Property <- {
             throw "Unexpected property " + prop;
     },
     SetSimple = function(obj, prop, value) {
+        if (prop == "AI_Patrol")
+        {
+            patrolStates[obj] <- value;
+            return;
+        }
         assert(prop == "Locked");
         if (obj == 161)
             lockedCultivatorGoal = value;
@@ -186,6 +194,20 @@ dofile("campaign/sq_scripts/t2_running_interference.nut");
 dofile("campaign/sq_scripts/t2_miss4.nut");
 dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
 dofile("campaign/sq_scripts/t2_gen.nut");
+
+patrolTargets <- { [861] = [860], [1894] = [1070] };
+trapFlags[1894] <- 8;
+local streetPatrol = T2LinkedPatrolTrap();
+streetPatrol.self = 861;
+streetPatrol.OnTurnOn();
+assert(patrolStates[860] && !(861 in patrolStates));
+streetPatrol.OnTurnOff();
+assert(!patrolStates[860]);
+local excavationPatrol = T2LinkedPatrolTrap();
+excavationPatrol.self = 1894;
+excavationPatrol.OnTurnOn();
+excavationPatrol.OnTurnOff();
+assert(patrolStates[1070] && !patrolStates[860]);
 
 local carryPurse = LastMissionLoot();
 carryPurse.self = 1568;

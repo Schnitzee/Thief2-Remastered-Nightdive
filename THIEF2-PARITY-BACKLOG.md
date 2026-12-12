@@ -161,6 +161,7 @@ Baseline: directed Normal room and evidence sequence V2.
 Baseline: staged detection failure and Expert pickpocket threshold verified; successful original handoff remains unverified.
 
 - [ ] **TC-01** Follow Mosley naturally from start to original stakeout/route traps; lookback, distance, detection before and after release, correct failure timing and quest state.
+  - **V1.** Ten remaining street traps now set patrol on their original linked actors. The market patrol's on/off behavior passed headless checks. See the [patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols).
 - [ ] **TC-02** Letter drop/protection, Pagan pickup, wrong/premature pickup and reading, original ambush, pause-marker watch, retreat, cemetery and portal fade/transition; test save/load before drop, after pickup and during pursuit.
 - [ ] **TC-03** Six real Expert pickpockets, five vs six and impossible target failure; Hard innocent casualty restriction; natural inventory/loot handoff to Trail of Blood with no duplicate supplies.
 
@@ -191,6 +192,7 @@ Baseline: two hatch animations directed-verified; boarding and reading relays V1
 Baseline: route 2/sensor/casualty response directed-tested, other routes and progression relays remain open.
 
 - [ ] **KD-01** All three Cavador patrol branches, original gates and linked guards, natural arrival/departure and cancellation on return; original four-minute sensor timer (diagnostic used eight seconds), locked doors and interruption/reload.
+  - **V1.** Traps 726, 1894 and 1895 use the shared linked patrol receiver with their original targets and flags. The excavation no-off case passed headless checks. See the [patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols).
 - [ ] **KD-02** Original Cavador knockout, guard watch removal, death fails survival goal; real carrying, room entry/exit, objective response, drop/re-pickup and original Lost City extraction. Check premature exit and missing/dead Cavador.
 - [ ] **KD-03** Cargo carryover/loadout and purse, scripture, map marker's 12 linked locations, other goals and difficulty variants; save/load during patrol and while carrying target.
 

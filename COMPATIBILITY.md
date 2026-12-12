@@ -96,6 +96,8 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 
 Precious Cargo's boarding, scripture and captain's log receivers and Kidnap's scripture, Cavador room and Lost City exit receivers passed the original-database attachment checks (V1). Group manual testing with the Precious Cargo to Kidnap transition. See [the progression relays](EXPERIMENTS.md#precious-cargo-and-kidnap-progression-relays).
 
+Trace the Courier and Kidnap now route 13 additional patrol traps to their original linked AI (V1). Natural routes and timing remain open. See the [patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols).
+
 Framed's casualty tracker is implemented (V1). The original limits are five on Normal, two on Hard, and zero on Expert. The native victory script still handles mission failure. Check real knockout, kill attribution, finishing a knocked-out guard, and save/load in the remaster.
 
 Framed's Hard and Expert alarm restriction and the Hard innocent casualty restrictions in Trace the Courier and Masks use their original alarm and statistic links through the shared failure receiver (V1). Natural alarms, kill attribution, and save/load remain open.

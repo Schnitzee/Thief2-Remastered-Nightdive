@@ -159,6 +159,16 @@
       "suppressInherited": ["TrapSetQVar"],
       "trapFlags": 9,
       "trapQuest": "=3:GOAL_STATE_2"
-    }
+    },
+    { "id": 779, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 1, "controlDevice": [774], "comment": "Restore the remaining linked street patrols on their original triggers." },
+    { "id": 812, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 1, "controlDevice": [769] },
+    { "id": 821, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 1, "controlDevice": [749] },
+    { "id": 829, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 1, "controlDevice": [826] },
+    { "id": 861, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "controlDevice": [860] },
+    { "id": 871, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 1, "controlDevice": [860] },
+    { "id": 901, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 1, "controlDevice": [826] },
+    { "id": 988, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 1, "controlDevice": [749] },
+    { "id": 989, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 1, "controlDevice": [860] },
+    { "id": 991, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 1, "controlDevice": [860] }
   ]
 }

@@ -1,5 +1,10 @@
 # Experiments and findings
 
+## Linked street and excavation patrols
+
+- The original Trace the Courier database uses the same Thief II `TrapPatrol` class for 14 linked switches. Four already used `T2LinkedPatrolTrap`. Ten still resolved to the unscoped class, including the route triggers for the market, tenements and side streets. Kidnap has another three linked traps for actor 791 and excavation actors 1070 and 1931. The Thief Gold variant acts on its own object. The Thief II variant sets patrol on the `ControlDevice` targets. [Original TrapPatrol behavior](https://thiefmissions.com/telliamed/scripts.html#TrapPatrol)
+- The generated DML attaches the existing linked implementation only to those 13 concrete traps. The original links, difficulty filters and one-shot or no-off flags stay in place. The attachment checker compared both installed databases, and headless messages checked the reversible market patrol and no-off excavation patrol (V1). Natural AI movement, the letter handoff, and Cavador's full route remain pending.
+
 ## Shipping bay 0457 and the graphics option
 
 - The original keypad drives lever 302, which opens rotating door 1776. Its `dor18x24` mesh references `GDOOR01.GIF`. The active campaign pack supplies `obj/txt16/gdoor01.png` at 512 × 512 and its RGB pixels match the supplied upscale. The model and UVs match the installed original. In Vulkan, the closed face was black with both the original and upscaled textures. It rendered when moving. Extra light, an added material pass, unlit rendering, and visual thickness changes did not restore the closed face. The same model rendered outside the clipped volume at a quarter-foot offset.

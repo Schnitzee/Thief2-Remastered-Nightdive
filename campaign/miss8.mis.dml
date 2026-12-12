@@ -79,3 +79,64 @@ ObjProp 735 "Scripts"
     "Script 0" "T2SetQuestDigits"
     "Don't Inherit" TRUE
 }
+
+// Restore the remaining linked street patrols on their original triggers.
++ObjProp 779 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 812 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 821 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 829 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 861 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 871 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 901 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 988 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 989 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 991 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
