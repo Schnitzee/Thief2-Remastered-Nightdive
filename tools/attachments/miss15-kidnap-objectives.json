@@ -8,6 +8,9 @@
     { "id": 1844, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_state_0", "controlDeviceFrom": [792], "comment": "Keep Cavador's original extraction receiver reversible." },
     { "id": 723, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_state_2", "controlDeviceFrom": [1773, 1624, 1335], "comment": "All three original copies of the scripture feed the same objective." },
     { "id": 216, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:goal_visible_3", "trapFlags": 8, "controlDeviceFrom": [1588], "comment": "Entering the original Lost City area reveals the exit objective and map." },
-    { "id": 50, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:map_max_page", "trapFlags": 8, "controlDeviceFrom": [1588] }
+    { "id": 50, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:map_max_page", "trapFlags": 8, "controlDeviceFrom": [1588] },
+    { "id": 726, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "controlDevice": [791], "comment": "Enable the escort and excavation patrols through their original links." },
+    { "id": 1894, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 8, "controlDevice": [1070] },
+    { "id": 1895, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 8, "controlDevice": [1931] }
   ]
 }

@@ -4,7 +4,7 @@ The optional custom HD texture pack passed a two-mission load and exit cycle on 
 
 The separate expanded HD archive adds 745 models and their supporting files (V1). The table fit in Running Interference was checked visually in a fresh mission (V2). Other model placements, collision, animation and mission reloads still need a grouped runtime check. See [the expanded pack notes](EXPERIMENTS.md#expanded-pack).
 
-Shipping bay 0457 displays its closed riveted panels with both the supplied upscale and the original texture (V2, Vulkan). The title-screen Remastered Graphics option controls whether the engine mounts the Thief II `mod_hd` pack. [Door and toggle evidence](EXPERIMENTS.md#shipping-bay-0457-and-the-graphics-option)
+Shipping bay 0457's closed riveted panels are visible with the supplied upscale after loading new and pre-fix checkpoints (V2, Vulkan). The nine warehouse doors inherit the renderer from the original archetype. The title-screen Remastered Graphics option controls whether the engine mounts the Thief II `mod_hd` pack. [Door and toggle evidence](EXPERIMENTS.md#shipping-bay-0457-and-the-graphics-option)
 
 The combined pack uses PNG for 648 object replacements upscaled 4×. The 94 cutout masks stay binary and use alpha keying with mipmaps disabled (V1). Running Interference's original wall ivy retained solid leaves and transparent gaps at the near and far test positions (V2). See [the object pack notes](EXPERIMENTS.md#upscaled-object-textures).
 
@@ -95,6 +95,8 @@ The static audit reads each mission's requested modules and assigned classes. Ca
 | Sabotage at Soulforge | `miss16.mis` | Karras's four opening clips played once in a fresh Normal run and matched the game audio capture (V3). Directed Normal tests (V2) verified the beacon recipes and installation, the five-antenna threshold and reversal, HIPStage0 refill and cap, both voice delays, sermon donor assignment, and the five flame controls. The original conveyor fed a physical ingredient into the bellows and the recipe produced HIPStage1. Other machine slots, natural refills and installation, other difficulties, and extraction remain open. |
 
 Precious Cargo's boarding, scripture and captain's log receivers and Kidnap's scripture, Cavador room and Lost City exit receivers passed the original-database attachment checks (V1). Group manual testing with the Precious Cargo to Kidnap transition. See [the progression relays](EXPERIMENTS.md#precious-cargo-and-kidnap-progression-relays).
+
+Trace the Courier and Kidnap now route 13 additional patrol traps to their original linked AI (V1). Natural routes and timing remain open. See the [patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols).
 
 Framed's casualty tracker is implemented (V1). The original limits are five on Normal, two on Hard, and zero on Expert. The native victory script still handles mission failure. Check real knockout, kill attribution, finishing a knocked-out guard, and save/load in the remaster.
 

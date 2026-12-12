@@ -4,6 +4,7 @@ FINGERPRINT
 {
     NAME -2099 "Garrett"
     NAME -2847 "SignalWhistle"
+    NAME -6113 "whbaydoor2"
 }
 
 #script "squirrel"
@@ -30,4 +31,11 @@ ObjProp "Garrett" "Scripts"
 ObjProp "NumberButton" "Scripts"
 {
     "Script 1" "StdButton"
+}
+
+// This donor supplies Shipping's nine original rotating warehouse doors.
+// Existing saves can inherit the renderer without a saved mission patch.
++ObjProp "whbaydoor2" "Scripts"
+{
+    "Script 0" "T2WarehouseDoorDisplay"
 }

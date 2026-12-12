@@ -33,3 +33,22 @@ FINGERPRINT
     "Script 0" "T2SetQuestDigits"
     "Don't Inherit" TRUE
 }
+
+// Enable the escort and excavation patrols through their original links.
++ObjProp 726 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1894 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
+
++ObjProp 1895 "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
+    "Don't Inherit" TRUE
+}
