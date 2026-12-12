@@ -32,6 +32,7 @@ doorSuspicion <- false;
 locked <- false;
 lockedCultivatorGoal <- false;
 jointState <- { AnimS = 0, Joint1AnimS = 0, Joint2AnimS = 0 };
+fixturePosition <- -0.06;
 outputs <- [];
 blueprintTargets <- [];
 antennaLinks <- [];
@@ -136,6 +137,8 @@ Property <- {
             return obj in trapFlags;
         if (obj == 508 && (prop == "Book" || prop == "TrapQVar"))
             return true;
+        if (obj == 684 && (prop == "JointPos" || prop == "CfgTweqJoints"))
+            return true;
         return prop == "SuspObj" || prop == "StTweqJoints" || (obj == 364 && prop == "DarkStat");
     },
     Add = function(obj, prop) {
@@ -147,6 +150,15 @@ Property <- {
             return trapFlags[obj];
         if (prop == "StTweqJoints")
             return jointState[field];
+        if (obj == 684 && prop == "JointPos" && field == "Joint 2")
+            return fixturePosition;
+        if (obj == 684 && prop == "CfgTweqJoints")
+        {
+            if (field == "Primary Joint")
+                return 2;
+            assert(field == "    rate-low-high2");
+            return { x = 0.02, y = -0.065, z = 0.0 };
+        }
         if (prop == "TerrRepOn")
             return "fam\\test\\on";
         if (prop == "TerrRepOff")
@@ -541,6 +553,25 @@ jointState.AnimS = 0;
 button.OnTweqComplete();
 assert(outputs.len() == 2 && outputs[1] == "TurnOn");
 
+outputs.clear();
+jointState.AnimS = 0;
+local framedLight = DoubleButton();
+framedLight.self = 684;
+foreach (forward in [true, false, true, false])
+{
+    framedLight.input = { Abort = false };
+    framedLight.OnFrobWorldEnd();
+    assert(jointState.AnimS == (forward ? 1 : 3));
+    fixturePosition = forward ? 0.0 : -0.065;
+    // The captured remaster state after a halt has the opposite direction bit.
+    jointState.AnimS = forward ? 2 : 0;
+    framedLight.input = { name = "T2FixtureCompletion" };
+    framedLight.OnTimer();
+    assert(outputs.top() == (forward ? "TurnOn" : "TurnOff"));
+}
+assert(outputs.len() == 4);
+outputs.clear();
+
 local wallSwitch = T2RILightSwitchJoint();
 wallSwitch.self = 440;
 wallSwitch.OnBeginScript();
@@ -568,7 +599,7 @@ jointState.AnimS = 3;
 jointState.Joint2AnimS = 3;
 wallSwitch.OnT2RIMirrorJoint();
 assert(jointState.Joint1AnimS == 1 && jointState.Joint2AnimS == 3);
-assert(outputs.len() == 2, "Only the native lever sends the light's ControlDevice message.");
+assert(outputs.len() == 0, "Only the native lever sends the light's ControlDevice message.");
 wallSwitch.input = { Submod = 4, collObj = 50 };
 wallSwitch.OnPhysCollision();
 wallSwitch.input = { Submod = 3, collObj = 51 };
