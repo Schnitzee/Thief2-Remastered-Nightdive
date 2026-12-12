@@ -123,6 +123,15 @@
       ],
       "controlDevice": [],
       "comment": "Complete the original learn-the-plans objective when the blueprint relay fires."
+    },
+    {
+      "id": 587,
+      "slot": 0,
+      "original": "TrapRelay",
+      "replacement": "T2TrapRelay",
+      "suppressInherited": ["TrapRelay"],
+      "controlDevice": [1305, 275, 1310, 278, 678],
+      "comment": "Keep one relay alongside the original capacitor on the manufacturing selector."
     }
   ]
 }

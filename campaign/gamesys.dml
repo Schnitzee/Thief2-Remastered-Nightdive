@@ -6,6 +6,8 @@ FINGERPRINT
     NAME -2847 "SignalWhistle"
     NAME -6113 "whbaydoor2"
     NAME -2575 "CamoButton-Book"
+    NAME -1704 "RelayTrap"
+    NAME -2120 "Inverter"
 }
 
 #script "squirrel"
@@ -46,4 +48,15 @@ ObjProp "NumberButton" "Scripts"
 {
     "Script 0" "T2BookLever"
     "Don't Inherit" TRUE
+}
+
+// Both original donors use the Thief II flag-aware relay.
+ObjProp "RelayTrap" "Scripts"
+{
+    "Script 0" "T2TrapRelay"
+}
+
+ObjProp "Inverter" "Scripts"
+{
+    "Script 0" "T2TrapRelay"
 }

@@ -8,6 +8,8 @@ The shared fixture controller covers the 65 original dual-joint switches and sev
 
 The paired-button visual correction is deployed under receipt `20261212-042218-346add89`. It is shared by the native bedroom adapter and the other dual-joint fixtures. `node tools/audit-switches.mjs <Thief II path> --verify-paired` checks the original model, paired coordinates, and primary joint of all 65 instances. Confirm the visible top and bottom positions with the lamp on and off (V1 until visually checked).
 
+Both original `TrapRelay` donors now use the flag-aware receiver (V1). The fixture audit lists structural reachability through each circuit. Include several relay-backed controls in the next grouped run, such as Framed's book and camera, the bank vault, and Soulforge's manufacturing selector. The verified Running Interference torch override stays in place. [Circuit evidence](EXPERIMENTS.md#shared-switch-controls)
+
 Kidnap's route note selects the original text for Cavador's chosen route (V1). Verify reading in an active mission and after reload. The general readable layout and cutoffs remain open. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
 
 Shipping now counts each of seven authored spice bags once from the player pickup, with the original threshold on Expert (V1). Test a fresh Expert run and the guard's carried bag. Existing inflated checkpoints remain open. See the [spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting).

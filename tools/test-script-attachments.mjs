@@ -77,6 +77,16 @@ assert.ok(!shippingHierarchy.records.has(bookDonor));
 assert.deepEqual(shippingHierarchy.trace(bookDonor).map(({ name }) => name), ["StdLever"]);
 assert.equal(new Map(readProperties(shippingGamesys.get("P$TrapFlags"))).get(bookDonor).readUInt32LE(), 2);
 assert.match(campaignGamesysPatch, /\+ObjProp "CamoButton-Book" "Scripts"\s*\{\s*"Script 0" "T2BookLever"\s*"Don't Inherit" TRUE\s*\}/);
+for (const [id, name] of [[-1704, "RelayTrap"], [-2120, "Inverter"]]) {
+  assert.equal(readNames(shippingGamesys).get(id), name);
+  assert.deepEqual(shippingHierarchy.records.get(id).slots, ["TrapRelay", "", "", ""]);
+  assert.match(campaignGamesysPatch, new RegExp(`ObjProp "${name}" "Scripts"\\s*\\{\\s*"Script 0" "T2TrapRelay"\\s*\\}`));
+}
+const running = readDatabase(join(campaign, "miss1.mis"));
+assert.deepEqual(readScriptHierarchy(running, shippingGamesys).records.get(400).slots, ["VOSounds", "TrapRelay", "", ""]);
+assert.equal(new Map(readProperties(running.get("P$TrapFlags"))).get(400).readUInt32LE(), 9);
+const runningPatch = readFileSync(new URL("../campaign/miss1.mis.dml", import.meta.url), "utf8");
+assert.match(runningPatch, /ObjProp 400 "Scripts"\s*\{\s*"Script 1" "T2TrapRelay"\s*\}/);
 
 const bank = JSON.parse(readFileSync(new URL("./attachments/miss7-vault-inverters.json", import.meta.url), "utf8"));
 const bankPatch = readFileSync(new URL("../campaign/miss7.mis.dml", import.meta.url), "utf8");
