@@ -12,6 +12,7 @@ const gamesys = readDatabase(join(root, "dark.gam"));
 const gamesysNames = readNames(gamesys);
 const switchClasses = new Set([
   "doublebutton", "jumperswitch", "stdlever", "levernochain", "nagginglever", "stdbutton", "numberbutton",
+  "trigpplate", "trigpplateimmed",
 ]);
 const propertyNames = ["TrapFlags", "StTweqJoi", "CfgTweqJo", "StTweqRot", "CfgTweqRo", "JointPos", "FrobInfo", "ModelName"];
 const fixtures = [];

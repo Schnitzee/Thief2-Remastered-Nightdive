@@ -110,6 +110,9 @@ assert.deepEqual(readLinks(blackmail, "ControlDevice").filter(({ source }) => so
   .map(({ destination }) => destination), [365, 368]);
 const blackmailPatch = readFileSync(new URL("../campaign/miss9.mis.dml", import.meta.url), "utf8");
 assert.match(blackmailPatch, /\+ObjProp 329 "Scripts"\s*\{\s*"Script 0" "T2OnceButton"\s*"Don't Inherit" TRUE\s*\}/);
+assert.equal(readNames(shippingGamesys).get(-1823), "QuestVarTrap");
+assert.deepEqual(shippingHierarchy.records.get(-1823).slots, ["TrapSetQVar", "", "", ""]);
+assert.match(campaignGamesysPatch, /ObjProp "QuestVarTrap" "Scripts"\s*\{\s*"Script 0" "T2SetQuestDigits"\s*\}/);
 
 const bank = JSON.parse(readFileSync(new URL("./attachments/miss7-vault-inverters.json", import.meta.url), "utf8"));
 const bankPatch = readFileSync(new URL("../campaign/miss7.mis.dml", import.meta.url), "utf8");

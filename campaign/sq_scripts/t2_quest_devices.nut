@@ -197,7 +197,7 @@ class TrapTexture extends T2QuestDeviceTrap
     }
 }
 
-// Attach to authored keypad operations and scoped quest assignments.
+// All operators authored on the original QuestVarTrap instances.
 class T2SetQuestDigits extends T2QuestDeviceTrap
 {
     function Activate(turnOn)
@@ -214,6 +214,13 @@ class T2SetQuestDigits extends T2QuestDeviceTrap
             Quest.Set(setting.name, turnOn ? setting.value : 0);
         else if (setting.operator == '+')
             Quest.Set(setting.name, Quest.Get(setting.name) + (turnOn ? setting.value : -setting.value));
+        else if (setting.operator == '-')
+            Quest.Set(setting.name, Quest.Get(setting.name) + (turnOn ? -setting.value : setting.value));
+        else if (setting.operator == '!')
+        {
+            local current = Quest.Get(setting.name);
+            Quest.Set(setting.name, turnOn ? current | setting.value : current & ~setting.value);
+        }
     }
 }
 

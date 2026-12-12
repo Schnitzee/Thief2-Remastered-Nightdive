@@ -11,6 +11,7 @@ FINGERPRINT
     NAME -3090 "TorchLever"
     NAME -5389 "Capacitor"
     NAME -449 "Sliding On/Off"
+    NAME -1823 "QuestVarTrap"
 }
 
 #script "squirrel"
@@ -77,3 +78,8 @@ ObjProp "Capacitor" "Scripts"
 
 // The replacement HD handle travels along the opposite local axis.
 ObjProp "Sliding On/Off" "ModelName" = "t2swchup"
+
+ObjProp "QuestVarTrap" "Scripts"
+{
+    "Script 0" "T2SetQuestDigits"
+}

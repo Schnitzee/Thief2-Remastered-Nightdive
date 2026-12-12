@@ -293,6 +293,26 @@ patrolGate.OnTurnOff();
 assert(outputs.len() == 3 && outputs[2] == "TurnOff" && !(508 in requirementActive));
 outputs.clear();
 
+local bookLatch = T2SetQuestDigits();
+bookLatch.self = 834;
+trapFlags[834] <- 8;
+questExpressions[834] <- "!8:LibBooks";
+Quest.Set("LibBooks", 4);
+bookLatch.OnTurnOn();
+bookLatch.OnTurnOff();
+assert(Quest.Get("LibBooks") == 12, "Leaving an authored NoOff reader preserves its bit.");
+trapFlags[834] = 0;
+bookLatch.OnTurnOff();
+assert(Quest.Get("LibBooks") == 4, "Off clears only this receiver's bits.");
+local pickpocketFix = T2SetQuestDigits();
+pickpocketFix.self = 1438;
+questExpressions[1438] <- "-1:DrSPocketCnt";
+Quest.Set("DrSPocketCnt", 3);
+pickpocketFix.OnTurnOn();
+assert(Quest.Get("DrSPocketCnt") == 2);
+pickpocketFix.OnTurnOff();
+assert(Quest.Get("DrSPocketCnt") == 3);
+
 local bookSwitch = T2BookLever();
 bookSwitch.self = 1144;
 trapFlags[1144] <- 2;
