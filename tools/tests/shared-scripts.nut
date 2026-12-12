@@ -24,6 +24,15 @@ eTweqType <- { kTweqTypeJoints = 2 };
 eTweqDirection <- { kTweqDirForward = 0, kTweqDirReverse = 1 };
 eTweqOperation <- { kTweqOpHaltTweq = 2, kTweqOpFrameEvent = 5 };
 eTweqDo <- { kTweqDoActivate = 0, kTweqDoForward = 6, kTweqDoReverse = 7 };
+orbCameraParent <- 55;
+orbPlayerModel <- "playbox";
+orbCrouched <- false;
+orbFlashCount <- 0;
+Camera <- {
+    DynamicAttach = function(obj) { orbCameraParent = obj; if (orbCrouched) orbPlayerModel = "garcrh"; },
+    GetCameraParent = function() { return orbCameraParent; }
+};
+DrkPowerups <- { TriggerWorldFlash = function(player) { assert(player == 55); ++orbFlashCount; } };
 ePhysScriptMsgType <- { kCollisionMsg = 1 };
 eAIScriptAlertLevel <- { kNoAlert = 0, kModerateAlert = 2, kHighAlert = 3 };
 eAIMode <- { kAIM_Dead = 5 };
@@ -124,7 +133,7 @@ Link <- {
         return 0;
     },
     Create = function(relation, source, dest) { requirementActive[dest] <- true; return dest; },
-    Destroy = function(link) { requirementActive.rawdelete(link); }
+    Destroy = function(link) { if (link != 9400) requirementActive.rawdelete(link); }
 };
 LinkDest <- function(link) { return link; };
 LinkTools <- { LinkGetData = function(link, field) { return link; } };
@@ -161,6 +170,8 @@ Property <- {
         lootProperties[obj] <- { Gold = 0, Gems = 0, Art = 0, Special = 0 };
     },
     Get = function(obj, prop, field = null) {
+        if (obj == 55 && prop == "ModelName")
+            return orbPlayerModel;
         if (prop == "TrapFlags")
             return trapFlags[obj];
         if (prop == "ScriptTiming")
@@ -207,6 +218,11 @@ Property <- {
             throw "Unexpected property " + prop;
     },
     SetSimple = function(obj, prop, value) {
+        if (obj == 55 && prop == "ModelName")
+        {
+            orbPlayerModel = value;
+            return;
+        }
         if (obj == 508 && prop == "Book")
         {
             routeNote = value;
@@ -239,6 +255,20 @@ dofile("campaign/sq_scripts/t2_miss4.nut");
 dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
 dofile("campaign/sq_scripts/t2_gen.nut");
 dofile("campaign/sq_scripts/t2_rotate_lever.nut");
+dofile("campaign/sq_scripts/t2_scouting_orb.nut");
+
+foreach (crouched in [false, true])
+{
+    orbCrouched = crouched;
+    local orb = CamGrenade();
+    orb.StartViewing(55, 9400);
+    assert(orbPlayerModel == (crouched ? "garcrh" : "garstd"));
+    orbCameraParent = 55;
+    orb.input = { name = "CheckOrbView" };
+    orb.OnTimer();
+    assert(orbPlayerModel == "playbox");
+}
+assert(orbFlashCount == 2);
 
 local patrolNote = T2QuestBookVariant();
 patrolNote.self = 508;
