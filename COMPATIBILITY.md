@@ -59,6 +59,7 @@ Shipping's five-spice objective and Casing's Hard and Expert secret objectives a
 | `SubDoorJoints` | Two Precious Cargo hatches on Normal opened with reversed joints and closed with forward joints through their original native door handlers. | Manual hatch use, the other hatch variants, and submarine boarding. |
 | `SecurityDoor` and `InstantiateSuspicious` | V1 ports restore per-object suspicious flags using the original assignments and native door state messages. | Both starting orientations, normal door use, guard response, and save/load. |
 | `DoubleButton` and camouflaged book levers | Shared controller handles authored joint endpoints and separate output polarity. In an Expert Framed quicksave, switch 684 repeatedly turned lamp 685 on and off and book 1863 worked the secret door through its original relay (V2 replay, V3 inputs). The other 64 dual-joint switches and six book models share the controller (V1). | Remaining fixtures, projectile input, and save/reload during movement. |
+| Framed switch circuit batch | The current deployment cycled the paired light switch, secret-book inverter, ordinary lever, torch sconce and original lift stops through directed commands on Expert (V2). | Physical slider and paired-button appearance, other lifts and pressure plates, and full campaign coverage. |
 
 The security traces use forced high alerts to isolate the engine message dispatch. Soulforge's opening camera activated without the probe. Complete playthroughs of Framed, the bank, and Soulforge are pending.
 

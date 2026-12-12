@@ -16,6 +16,8 @@ The Sliding On/Off donor restores the original handle axis for 37 levers, and Bl
 
 The shared quest receiver now handles every operator authored for `QuestVarTrap` (81 inherited assignments). Include the map-page latches, Casing and Masks library bits, and the Courier counter correction in grouped runtime verification (V1). The switch inventory includes 23 native pressure plates and their circuits. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)
 
+The deployed shared switch batches passed a five-path replay on a copy of the player's Expert Framed save (V2). Lamp, inverted secret-book circuit, ordinary lever, sconce and both elevator stops cycled. Only the two earlier physically exercised paths retain V3. Clean switch deployment receipts are `20261212-043923-ba4733af`, `20261212-044325-dadbf05e` and `20261212-044700-4765c58a`. The test window was closed and the diagnostic patch was rolled back.
+
 Kidnap's route note selects the original text for Cavador's chosen route (V1). Verify reading in an active mission and after reload. The general readable layout and cutoffs remain open. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
 
 Shipping now counts each of seven authored spice bags once from the player pickup, with the original threshold on Expert (V1). Test a fresh Expert run and the guard's carried bag. Existing inflated checkpoints remain open. See the [spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting).
