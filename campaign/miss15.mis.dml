@@ -52,3 +52,9 @@ FINGERPRINT
     "Script 0" "T2LinkedPatrolTrap"
     "Don't Inherit" TRUE
 }
+
+// Select the route note text before StdScroll opens the native reader.
+ObjProp 508 "Scripts"
+{
+    "Script 2" "T2QuestBookVariant"
+}

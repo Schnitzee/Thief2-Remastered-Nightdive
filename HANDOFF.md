@@ -6,6 +6,8 @@ Continue on `codex/development` with progression-critical fixes and atomic pushe
 
 The shared fixture controller covers the 65 original dual-joint switches and seven camouflaged books (V1). It takes authored travel and `Invert` into account independently, and waits for the joint to settle before signaling. Use `node tools/audit-switches.mjs <Thief II path> --json` to inspect original donors, states and targets. Batch both strokes of a Shipping book, a Running Interference electric switch and a Precious Cargo hatch with a save during movement. Existing verified native and scoped switch paths remain in use. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)
 
+Kidnap's route note selects the original text for Cavador's chosen route (V1). Verify reading in an active mission and after reload. The general readable layout and cutoffs remain open. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
+
 Shipping now counts each of seven authored spice bags once from the player pickup, with the original threshold on Expert (V1). Test a fresh Expert run and the guard's carried bag. Existing inflated checkpoints remain open. See the [spice evidence](EXPERIMENTS.md#shipping-spice-pickup-accounting).
 
 Shipping directed checks verified invisibility and slowfall expiry, the standing Garrett model while the orb is active, and camera power signal behavior. Scoped geometry aliases cover the secret lift painting and the Sliding On/Off lever. Check physical input, the orb's crouching stance, and the affected readable and sound reports. See the [player and prop evidence](EXPERIMENTS.md#shipping-player-and-prop-reports).

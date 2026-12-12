@@ -11,6 +11,7 @@
     { "id": 50, "slot": 0, "original": null, "replacement": "T2SetQuestDigits", "suppressInherited": ["TrapSetQVar"], "trapQuest": "=1:map_max_page", "trapFlags": 8, "controlDeviceFrom": [1588] },
     { "id": 726, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "controlDevice": [791], "comment": "Enable the escort and excavation patrols through their original links." },
     { "id": 1894, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 8, "controlDevice": [1070] },
-    { "id": 1895, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 8, "controlDevice": [1931] }
+    { "id": 1895, "slot": 0, "original": null, "replacement": "T2LinkedPatrolTrap", "suppressInherited": ["TrapPatrol"], "trapFlags": 8, "controlDevice": [1931] },
+    { "id": 508, "slot": 2, "original": null, "replacement": "T2QuestBookVariant", "trapQuest": "cav_patrol", "controlDevice": [430, 731], "comment": "Select the route note text before StdScroll opens the native reader." }
   ]
 }

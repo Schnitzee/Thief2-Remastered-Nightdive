@@ -130,6 +130,12 @@ for (const [mission, name] of [[14, "cargo"], [15, "kidnap"]]) {
   const otherReader = structuredClone(spec);
   otherReader.slots[0].controlDeviceFrom = [1];
   assert.throws(() => renderScriptPatch(campaign, otherReader), /ControlDevice sources mismatch/);
+  if (mission === 15) {
+    const kidnap = readDatabase(join(campaign, spec.database));
+    const { records } = readScriptHierarchy(kidnap, shippingGamesys);
+    assert.deepEqual(records.get(508).slots, ["StdScroll", "TrigInvFrob", "", ""]);
+    assert.equal(new Map(readProperties(kidnap.get("P$Book"))).get(508).toString("latin1", 4, 8), "m15b");
+  }
 }
 
 console.log("Verified twelve campaign attachment manifests, Trail of Blood difficulty fixtures, and nine rejection cases.");

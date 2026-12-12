@@ -61,6 +61,7 @@ Physics <- {
 questValues <- {};
 questExpressions <- {};
 trapFlags <- {};
+routeNote <- "m15b";
 Quest <- {
     Get = function(name) { return questValues.rawin(name.tolower()) ? questValues[name.tolower()] : 0; },
     Exists = function(name) { return questValues.rawin(name.tolower()); },
@@ -133,6 +134,8 @@ Property <- {
             return obj in lootProperties;
         if (prop == "TrapFlags")
             return obj in trapFlags;
+        if (obj == 508 && (prop == "Book" || prop == "TrapQVar"))
+            return true;
         return prop == "SuspObj" || prop == "StTweqJoints" || (obj == 364 && prop == "DarkStat");
     },
     Add = function(obj, prop) {
@@ -154,6 +157,8 @@ Property <- {
             return hitPoints;
         if (prop == "TrapQVar")
             return questExpressions[obj];
+        if (obj == 508 && prop == "Book")
+            return routeNote;
         if (prop == "DarkStat")
             return secretFlags;
         throw "Unexpected property " + prop;
@@ -169,6 +174,11 @@ Property <- {
             throw "Unexpected property " + prop;
     },
     SetSimple = function(obj, prop, value) {
+        if (obj == 508 && prop == "Book")
+        {
+            routeNote = value;
+            return;
+        }
         if (prop == "AI_Patrol")
         {
             patrolStates[obj] <- value;
@@ -196,6 +206,21 @@ dofile("campaign/sq_scripts/t2_miss4.nut");
 dofile("campaign/sq_scripts/t2_inventory_carryover.nut");
 dofile("campaign/sq_scripts/t2_gen.nut");
 dofile("campaign/sq_scripts/t2_rotate_lever.nut");
+
+local patrolNote = T2QuestBookVariant();
+patrolNote.self = 508;
+questExpressions[508] <- "cav_patrol";
+patrolNote.OnBeginScript();
+assert(routeNote == "m15b00");
+foreach (route in [1, 2, 3])
+{
+    Quest.Set("cav_patrol", route);
+    patrolNote.OnQuestChange();
+    assert(routeNote == "m15b0" + route);
+}
+patrolNote.OnEndScript();
+patrolNote.OnBeginScript();
+assert(routeNote == "m15b03", "Resuming must reuse the authored book prefix.");
 
 local bookSwitch = T2BookLever();
 bookSwitch.self = 1144;

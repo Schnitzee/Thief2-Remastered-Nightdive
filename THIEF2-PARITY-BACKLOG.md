@@ -200,6 +200,8 @@ Baseline: route 2/sensor/casualty response directed-tested, other routes and pro
   - **V1.** Traps 726, 1894 and 1895 use the shared linked patrol receiver with their original targets and flags. The excavation no-off case passed headless checks. See the [patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols).
 - [ ] **KD-02** Original Cavador knockout, guard watch removal, death fails survival goal; real carrying, room entry/exit, objective response, drop/re-pickup and original Lost City extraction. Check premature exit and missing/dead Cavador.
 - [ ] **KD-03** Cargo carryover/loadout and purse, scripture, map marker's 12 linked locations, other goals and difficulty variants; save/load during patrol and while carrying target.
+- [ ] **KD-04** Read Cavador's route note after natural selection of route 1, 2 and 3. Verify each original text and voice clue before and after save/reload.
+  - **V1.** The shared quest-selected reader adapter restores `m15b01` through `m15b03`; native `StdScroll`, `TrigInvFrob` and original links are retained. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
 
 ### 13 — Casing the Joint (`miss12.mis`)
 Baseline: directed Normal clock/staircase, letter/secret carryover and exit; confrontation port V1 draft.
