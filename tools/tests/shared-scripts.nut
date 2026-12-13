@@ -949,6 +949,15 @@ local framedLight = DoubleButton();
 framedLight.self = 684;
 framedLight.OnBeginScript();
 assert(followerPosition == fixturePosition && outputs.len() == 0, "An old pose can be aligned without toggling the lamp.");
+framedLight.input = { Abort = false };
+framedLight.OnFrobWorldEnd();
+fixturePosition = -0.045;
+jointState.AnimS = 0;
+framedLight.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq };
+framedLight.OnTweqComplete();
+framedLight.OnTweqComplete();
+assert(outputs.len() == 0, "An interrupted joint stroke must not send an output.");
+fixturePosition = -0.065;
 foreach (forward in [true, false, true, false])
 {
     framedLight.input = { Abort = false };
@@ -965,6 +974,53 @@ foreach (forward in [true, false, true, false])
 assert(outputs.len() == 4);
 framedLight.OnEndScript();
 outputs.clear();
+
+{
+    local priorProperty = Property;
+    local priorReact = ActReact;
+    local priorLink = Link;
+    local angleFlags = 0;
+    local starts = false;
+    local proxyMessages = [];
+    local rotate = T2RotateLever();
+    rotate.self = 1579;
+    eTweqType.kTweqTypeRotate <- 3;
+    Property = {
+        Possessed = function(obj, property) { return obj == 1595 ? property == "StTweqJoints" : property == "StTweqRot"; },
+        Get = function(obj, property, field) { return angleFlags; }
+    };
+    ActReact = {
+        React = function(name, intensity, obj, stim, kind, action) {
+            assert(obj == 1579 && kind == eTweqType.kTweqTypeRotate);
+            if (starts) angleFlags = action == eTweqDo.kTweqDoForward ? 1 : 3;
+        }
+    };
+    Link = {
+        GetAll = function(relation, obj) { assert(relation == "~FrobProxy"); return [1595]; },
+        BroadcastOnAllLinks = function(obj, event, relation) { proxyMessages.append(event); }
+    };
+    sent.clear();
+    rotate.OnTurnOn();
+    assert(sent.len() == 0 && !rotate.IsDataSet("PendingRotateOutput"));
+    starts = true;
+    rotate.OnTurnOn();
+    assert(sent.len() == 1 && sent[0][1] == "GoForward");
+    rotate.input = { Type = eTweqType.kTweqTypeRotate, Op = eTweqOperation.kTweqOpFrameEvent };
+    rotate.OnTweqComplete();
+    assert(proxyMessages.len() == 0);
+    rotate.input.Op = eTweqOperation.kTweqOpHaltTweq;
+    rotate.OnTweqComplete();
+    rotate.OnTweqComplete();
+    assert(proxyMessages.len() == 1 && proxyMessages[0] == "TurnOn");
+    rotate.OnTurnOff();
+    assert(sent.len() == 2 && sent[1][1] == "GoBackward");
+    rotate.OnTweqComplete();
+    assert(proxyMessages.len() == 2 && proxyMessages[1] == "TurnOff");
+    Property = priorProperty;
+    ActReact = priorReact;
+    Link = priorLink;
+    sent.clear();
+}
 
 local onceButton = T2OnceButton();
 onceButton.self = 329;

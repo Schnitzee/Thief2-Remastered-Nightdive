@@ -18,7 +18,7 @@ function T2AlignPairedSwitchPose(obj)
         Property.Set(obj, "JointPos", "Joint 1", primary);
 }
 
-function T2ReadFixtureJointEndpoint(obj)
+function T2ReadFixtureJointPose(obj)
 {
     if (!Property.Possessed(obj, "JointPos") || !Property.Possessed(obj, "CfgTweqJoints"))
         return null;
@@ -27,13 +27,20 @@ function T2ReadFixtureJointEndpoint(obj)
         return null;
     local position = Property.Get(obj, "JointPos", "Joint " + joint);
     local limits = Property.Get(obj, "CfgTweqJoints", "    rate-low-high" + (joint == 1 ? "" : joint.tostring()));
-    if (limits.y == limits.z)
+    if (!limits || limits.y == limits.z)
         return null;
+    return { position = position, low = limits.y, high = limits.z };
+}
 
+function T2ReadFixtureJointEndpoint(obj)
+{
+    local pose = T2ReadFixtureJointPose(obj);
+    if (!pose)
+        return null;
     // On halt the remaster can clear the direction flag. Authored joint
     // positions survive the halt and a save/restore.
-    local midpoint = (limits.y + limits.z) * 0.5;
-    return limits.z > limits.y ? position > midpoint : position < midpoint;
+    local midpoint = (pose.low + pose.high) * 0.5;
+    return pose.high > pose.low ? pose.position > midpoint : pose.position < midpoint;
 }
 
 // Thief II controllers keep physical travel separate from the outgoing signal.
@@ -181,6 +188,13 @@ class T2FixtureLever extends SqRootScript
 
         local forward = GetData("Travel") != 0;
         ClearData("Travel");
+        local pose = T2ReadFixtureJointPose(self);
+        if (pose)
+        {
+            local delta = pose.position - (forward ? pose.high : pose.low);
+            if (delta < -0.001 || delta > 0.001)
+                return;
+        }
         SetData("SettledForward", forward ? 1 : 0);
         SendOutput(forward);
     }
