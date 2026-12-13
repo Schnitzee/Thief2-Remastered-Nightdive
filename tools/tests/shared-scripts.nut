@@ -15,7 +15,7 @@ class SqRootScript
     function SetData(name, value) { data[name] <- value; }
     function GetData(name) { return data[name]; }
     function ClearData(name) { data.rawdelete(name); }
-    function SetOneShotTimer(name, seconds) { timers[++timerSequence] <- [name, seconds]; return timerSequence; }
+    function SetOneShotTimer(name, seconds, payload = null) { timers[++timerSequence] <- [name, seconds, payload]; return timerSequence; }
     function KillTimer(id) { timers.rawdelete(id); }
     function Reply(value) { reply = value; }
 }
@@ -1632,5 +1632,26 @@ courierNote.input = { name = "ReadCue" };
 courierNote.OnTimer();
 courierNote.OnTimer();
 assert(noteCues.len() == 2 && noteCues[1][0] == 735 && noteCues[1][1] == "gar0804");
+
+local stakeoutLinks = { [827] = null, [823] = "", [825] = "30000", [896] = "",
+    [897] = "30000", [898] = "", [997] = "", [299] = "30000" };
+Link.GetAll = function(relation, obj) {
+    assert(relation == "ScriptParams" && obj == 321);
+    return [827, 823, 825, 896, 897, 898, 997, 299];
+};
+LinkTools.LinkGetData = function(link, field) { return stakeoutLinks[link]; };
+PostMessage = function(obj, event, data = null) { posted.append([obj, event, data]); };
+local mosley = Moseley();
+mosley.self = 321;
+posted.clear();
+mosley.OnStakeout();
+assert(posted.len() == 5 && posted[0][0] == 827 && posted[1][0] == 823 &&
+    posted[2][0] == 896 && posted[3][0] == 898 && posted[4][0] == 997);
+assert(mosley.timers.len() == 3);
+foreach (index, target in [825, 897, 299])
+{
+    local timer = mosley.timers[index + 1];
+    assert(timer[0] == "Stakeout" && timer[1] == 30.0 && timer[2] == target);
+}
 
 print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction, AI, ruby, manufacturing and Eavesdropping checks.\n");

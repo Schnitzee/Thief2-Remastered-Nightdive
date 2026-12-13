@@ -246,7 +246,8 @@ class Moseley extends SqRootScript
         foreach (link in Link.GetAll("ScriptParams", self))
         {
             local target = LinkDest(link);
-            local delay = LinkTools.LinkGetData(link, "").tointeger();
+            local setting = LinkTools.LinkGetData(link, "");
+            local delay = typeof setting == "string" && setting.len() ? setting.tointeger() : 0;
             if (delay > 0)
                 SetOneShotTimer("Stakeout", delay / 1000.0, target);
             else
