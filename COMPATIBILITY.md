@@ -14,6 +14,8 @@ Invisibility and slowfall reached their original effect states and expired on th
 
 Running Interference and Framed use their original adaptive song definitions and trigger markers. Deployment isolates their original silence sample from the base game's shorter sample (V1). Music playback timing still needs a natural comparison. [Music evidence](EXPERIMENTS.md#adaptive-mission-music)
 
+Framed's Watch notice retains its last paragraph and Masks' letter from Duma has two defined pages, matching the original installed readables (V1). Check native layout and page turns in-game. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
+
 Eight environmental music schemas use buffered playback (26 authored markers). The original Trail of Blood village cue lost its first roughly 16 seconds in streamed playback. Directed tests heard the full clip when buffered (V2). The other seven cues retain their authored timing and still need audible runtime checks. [Ambient cue evidence](EXPERIMENTS.md#environmental-music-and-streamed-cues)
 
 The shared library now handles the original healing and recharge cycle at four Blackmail and Soulforge fonts and the weather-dependent audio at 18 Precious Cargo and Masks rain emitters (V1). [Font and rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)

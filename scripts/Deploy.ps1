@@ -53,7 +53,7 @@ Write-Output "Deployment destination: $Campaign"
 $lock = Enter-DeploymentLock
 $metadataStage = $null
 $songStages = @()
-$readableStage = $null
+$readableStages = @()
 $bloodDecalStage = $null
 try {
     $id = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
@@ -139,18 +139,47 @@ try {
             }
         }
     }
-    if (!$MusicOnly -and ($relativePayload -ieq 'campaign' -or
-        (Test-Path -LiteralPath (Resolve-ScopedPath $payloadRoot 'miss14.mis.dml') -PathType Leaf))) {
-        # The sole English page of the Precious Cargo letter starts at page_1.
-        $letter = 'books/english/M14B14.STR'
-        $source = Resolve-ScopedPath $Campaign $letter
-        if ((Get-FileState $source) -eq 'E6CF823315DDDFE6D6E3E6ACCAEFF36014248D45205BED0A412287BA81C580A6') {
+    if (!$MusicOnly) {
+        $readables = @(
+            # Framed and Masks use these quote boundaries in the installed original's RESPATCH.
+            @{
+                Name = 'M04B02.STR'; Mission = 4
+                Hash = '132D4A7985B1C0E21C6B9ACB839DF79919C2DBA2F04EA354D7878D4E765B785F'
+                Edits = @(@{ Offset = 411; Remove = 1; Insert = '' })
+            },
+            @{
+                Name = 'M13B12.STR'; Mission = 13
+                Hash = '799BBE0E296E6BAD6A4C792F7678E65AC34347363B98AE2793A079AE9C46FD2A'
+                Edits = @(
+                    @{ Offset = 697; Remove = 0; Insert = '"' }
+                    @{ Offset = 685; Remove = 1; Insert = '"' }
+                )
+            },
+            # The sole English page of the Precious Cargo letter starts at page_1.
+            @{
+                Name = 'M14B14.STR'; Mission = 14
+                Hash = 'E6CF823315DDDFE6D6E3E6ACCAEFF36014248D45205BED0A412287BA81C580A6'
+                Edits = @(@{ Offset = 5; Remove = 1; Insert = '0' })
+            }
+        )
+        foreach ($readable in $readables) {
+            $missionPatch = Resolve-ScopedPath $payloadRoot "miss$($readable.Mission).mis.dml"
+            if ($relativePayload -ine 'campaign' -and !(Test-Path -LiteralPath $missionPatch -PathType Leaf)) { continue }
+            $path = "books/english/$($readable.Name)"
+            $source = Resolve-ScopedPath $Campaign $path
+            if (!(Test-Path -LiteralPath $source -PathType Leaf)) { continue }
             $data = [IO.File]::ReadAllBytes($source)
-            $data[5] = [byte][char]'0'
+            if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($data)) -ne $readable.Hash) { continue }
+            # Latin-1 round trips every byte, so the quote edits preserve the original encoding.
+            $text = [Text.Encoding]::Latin1.GetString($data)
+            foreach ($edit in $readable.Edits) {
+                $text = $text.Remove($edit.Offset, $edit.Remove).Insert($edit.Offset, $edit.Insert)
+            }
             $null = [IO.Directory]::CreateDirectory($backup)
-            $readableStage = Resolve-ScopedPath $backup 'M14B14.STR.stage'
-            [IO.File]::WriteAllBytes($readableStage, $data)
-            $plan += [pscustomobject]@{ path = $letter; source = $readableStage; scope = 'campaign' }
+            $stage = Resolve-ScopedPath $backup "$($readable.Name).stage"
+            $readableStages += $stage
+            [IO.File]::WriteAllBytes($stage, [Text.Encoding]::Latin1.GetBytes($text))
+            $plan += [pscustomobject]@{ path = $path; source = $stage; scope = 'campaign' }
         }
     }
     if ($packPath) {
@@ -214,7 +243,7 @@ try {
 } finally {
     try {
         if ($metadataStage) { [IO.File]::Delete($metadataStage) }
-        if ($readableStage) { [IO.File]::Delete($readableStage) }
+        foreach ($stage in $readableStages) { [IO.File]::Delete($stage) }
         foreach ($stage in $songStages) { [IO.File]::Delete($stage) }
         if ($bloodDecalStage -and [IO.Directory]::Exists($bloodDecalStage)) {
             foreach ($file in [IO.Directory]::EnumerateFiles($bloodDecalStage)) { [IO.File]::Delete($file) }
