@@ -16,6 +16,11 @@
     "status": "port-verified",
     "verification": "V2. Native DeployRope and the campaign's surface and vine adapters produced the original vine geometry on wood and a grate that rejected a rope arrow. Twenty-six positioned original instances use the shared donor. Natural use, climbing, recovery and save/load are pending."
   },
+  "TrapRelease": {
+    "status": "port-implemented",
+    "replacement": "T2TrapRelease",
+    "verification": "V1. The five CreateTrap placements in Trail of Blood, Casing and Masks use their authored NoOff flag and contents. Original containment and input links and prior-state guards are checked headlessly."
+  },
   "ReactsNoisemakers": {
     "status": "port-implemented",
     "verification": "V1. The original assignments across 15 missions request normal-priority movement to the heard projectile's location and ignore duplicate signals from the last arrow. Gameplay verification is pending."

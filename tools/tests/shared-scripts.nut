@@ -592,6 +592,48 @@ patrolGate.OnTurnOff();
 assert(outputs.len() == 3 && outputs[2] == "TurnOff" && !(508 in requirementActive));
 outputs.clear();
 
+{
+    local originalLink = Link;
+    local originalObject = Object;
+    local originalProperty = Property;
+    local contained = true;
+    local owned = false;
+    local visible = false;
+    local moves = 0;
+    local release = T2TrapRelease();
+    release.self = 935;
+    vector <- function() { return {x = 0, y = 0, z = 0}; };
+    Link = {
+        GetAll = function(relation, obj) { return relation == "Contains" && contained ? [374] : []; },
+        AnyExist = function(relation, from, to) { return relation == "Contains" ? contained : owned; },
+        Create = function(relation, from, to) { assert(relation == "Owns" && from == 935 && to == 374); owned = true; }
+    };
+    Object = {
+        Teleport = function(obj, point, facing, reference) { assert(obj == 374 && reference == 935); ++moves; }
+    };
+    Property = {
+        Possessed = function(obj, property) { return property == "TrapFlags"; },
+        Get = function(obj, property) { return 8; },
+        SetSimple = function(obj, property, value) { assert(obj == 374 && property == "HasRefs"); visible = value; }
+    };
+    Container <- {
+        Remove = function(obj, from) { assert(obj == 374 && from == 935); contained = false; }
+    };
+    locked = true;
+    release.OnTurnOn();
+    assert(contained && !owned && moves == 0);
+    locked = false;
+    release.OnTurnOn();
+    release.OnTurnOff();
+    release.OnTurnOn();
+    assert(!contained && owned && visible && moves == 1, "NoOff must keep the real letter released.");
+    getroottable().rawdelete("Container");
+    getroottable().rawdelete("vector");
+    Property = originalProperty;
+    Object = originalObject;
+    Link = originalLink;
+}
+
 local bookLatch = T2SetQuestDigits();
 bookLatch.self = 834;
 trapFlags[834] <- 8;

@@ -173,6 +173,40 @@ class T2TrapRequireAll extends T2QuestDeviceTrap
     }
 }
 
+// Thief II's release trap honors the original StdTrap flags, including NoOff.
+class T2TrapRelease extends T2QuestDeviceTrap
+{
+    function Activate(turnOn)
+    {
+        if (turnOn)
+        {
+            foreach (link in Link.GetAll("Contains", self))
+            {
+                local item = LinkDest(link);
+                Container.Remove(item, self);
+                if (Link.AnyExist("Contains", self, item))
+                    continue;
+                if (!Link.AnyExist("Owns", self, item))
+                    Link.Create("Owns", self, item);
+                Object.Teleport(item, vector(), vector(), self);
+                Property.SetSimple(item, "HasRefs", true);
+            }
+        }
+        else
+        {
+            foreach (link in Link.GetAll("Owns", self))
+            {
+                local item = LinkDest(link);
+                if (Property.Possessed(item, "HasRefs") && !Property.Get(item, "HasRefs"))
+                    continue;
+                Object.Teleport(self, vector(), vector(), item);
+                if (Container.Add(item, self, 0, 0) >= 0)
+                    Link.Destroy(link);
+            }
+        }
+    }
+}
+
 class TrapFindSecret extends T2QuestDeviceTrap
 {
     function Activate(turnOn)

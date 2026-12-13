@@ -2,6 +2,8 @@
 
 ## Current state
 
+The five original NoOff release traps in Trail of Blood, Casing and Masks use their original input flags and existing contents (V1). Check the original portal release and both mansions' letter/note circuits in the grouped runtime pass. [Release evidence](EXPERIMENTS.md#shared-switch-controls)
+
 Headless switch checks now reject interrupted primary joint strokes and duplicate rotate callbacks (V1). The runtime queue begins with the Framed switch and fireplace, then the same rotate donor in Blackmail and Life of the Party. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)
 
 Vine arrows reuse native rope deployment and recover the Thief II vine model, clump, and attachment mask rules. Directed wood and grate impacts and vine-clump cleanup passed. A Frogbeast egg hatched and its Frog AI dealt ten damage to an opposing guard through the original engine path. Clean vine deployment `20261213-025013-2e0eed44`. Inventory inputs, climbing, retrieval and saved deployed vines remain open. [Tool evidence](EXPERIMENTS.md#vine-arrows-and-frogbeast-eggs)

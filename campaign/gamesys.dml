@@ -21,6 +21,7 @@ FINGERPRINT
     NAME -3114 "VineArrow"
     NAME -2603 "RopeArrow"
     NAME -2573 "RopeArrowRope"
+    NAME -2648 "CreateTrap"
 }
 
 #script "squirrel"
@@ -123,6 +124,11 @@ ObjProp "RopeArrowRope" "Scripts"
 ObjProp "Capacitor" "Scripts"
 {
     "Script 0" "T2TrapCapacitor"
+}
+
+ObjProp "CreateTrap" "Scripts"
+{
+    "Script 0" "T2TrapRelease"
 }
 
 // The replacement HD handle travels along the opposite local axis.
