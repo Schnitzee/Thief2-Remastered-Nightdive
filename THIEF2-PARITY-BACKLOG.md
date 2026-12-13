@@ -120,6 +120,7 @@ These are the first engineering batches to execute, then close the detailed miss
   - **V1 audio follow-up.** Prioritize the `m08tension`, `m04throb`, and `m11tunnel` sample lookups and timing. The Shipping catwalk material and its original footstep data match. Determine which schema the walking guard actually dispatches and where its volume is lost.
   - **V1 weather audio.** Ten Precious Cargo and eight Masks rain emitters now honor the original weather condition. Check changes from the game menu in both missions. [Rain evidence](EXPERIMENTS.md#healing-fonts-and-weather-audio)
 - [ ] **AUD-05 (P1)** Compare the last line and page breaks in affected original readables. All 533 archived book files match the original at import (V1). Exercise ordinary scrolls, books, original multi-page ledgers and objective-bearing documents. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
+  - **V1 source repairs.** Framed's Watch notice and Masks' letter from Duma now match the readables used by the original installed game. Verify the final paragraph, the second page and the general reader layout in-game. [Readable evidence](EXPERIMENTS.md#readable-and-audio-asset-baseline)
   - **V1 page index repair.** Precious Cargo's `M14B14` letter was the sole English title with a missing page index. Deployment fixes its first-page index and preserves all text. In-game display and the broader clipping reports remain open.
 
 ## 4. Mission-by-mission acceptance checklist (original campaign order)
