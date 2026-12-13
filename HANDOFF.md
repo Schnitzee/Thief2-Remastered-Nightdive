@@ -2,6 +2,8 @@
 
 ## Current state
 
+Odometer displays ignore joint frame events and can resume after a load with stale busy state (V1). Test the Shipping, Framed and Kidnap keypads with accepted and rejected codes and a save during wheel movement.
+
 The common patrol trap now handles Running Interference 454 → 223 using the same scoped logic already used in Trace the Courier and Kidnap. The authored Once and NoOff flags passed headless checks (V1). [Patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols)
 
 Headless model comparison found joint mismatches on control panels, footlockers and Framed's big clock. Their campaign aliases and the missing clock script passed attachment, compilation and rollback checks (V1). For future runs, write the output of `audit-campaign.mjs --json` to a file and pass it to `audit-switches.mjs --interactions --compatibility <inventory> --json`. The interaction output is the final argument to `check-interactive-models.py <original> <pack> <interactions>`. [Model evidence and runtime queue](EXPERIMENTS.md#shared-switch-controls)

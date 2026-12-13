@@ -1,5 +1,7 @@
 # Campaign scripting compatibility
 
+Shipping, Framed and Kidnap odometers ignore frame callbacks and recover interrupted wheel motion when the simulation resumes (V1). Natural keypad use, feedback audio and mid-stroke reload remain to be checked for this change.
+
 Blood trails and ordinary, bug, crayman, and zombie stains use their original geometry and textures through campaign-local paths (V1). Visual confirmation with HD graphics enabled is pending. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)
 
 The optional custom HD texture pack passed a two-mission load and exit cycle on Vulkan (V3) with the 843 rebuilt terrain textures and stable sky resources. Original mission and script resources were preserved. See the [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) for scope and remaining verification.

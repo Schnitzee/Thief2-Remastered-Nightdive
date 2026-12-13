@@ -706,6 +706,46 @@ assert(outputs.len() == 2 && outputs[1] == "TurnOff");
 outputs.clear();
 jointState.AnimS = 0;
 
+class TestOdometer extends Odometer
+{
+    advances = null;
+
+    function Advance(playClick)
+    {
+        advances.append(playClick);
+        if (!playClick)
+        {
+            SetData("Moving", true);
+            jointState.AnimS = 1;
+        }
+    }
+}
+
+local vaultDisplay = TestOdometer();
+vaultDisplay.self = 1062;
+vaultDisplay.advances = [];
+vaultDisplay.input = { starting = true };
+vaultDisplay.SetData("Moving", true);
+jointState.AnimS = 1;
+vaultDisplay.OnSim();
+assert(vaultDisplay.advances.len() == 0 && vaultDisplay.IsDataSet("Moving"));
+jointState.AnimS = 0;
+vaultDisplay.OnSim();
+assert(vaultDisplay.advances.len() == 1 && !vaultDisplay.advances[0]);
+vaultDisplay.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpFrameEvent };
+vaultDisplay.OnTweqComplete();
+vaultDisplay.input.Op = eTweqOperation.kTweqOpHaltTweq;
+vaultDisplay.OnTweqComplete();
+assert(vaultDisplay.advances.len() == 1 && vaultDisplay.IsDataSet("Moving"));
+jointState.AnimS = 0;
+vaultDisplay.input.Op = eTweqOperation.kTweqOpFrameEvent;
+vaultDisplay.OnTweqComplete();
+assert(vaultDisplay.advances.len() == 1 && vaultDisplay.IsDataSet("Moving"));
+vaultDisplay.input.Op = eTweqOperation.kTweqOpHaltTweq;
+vaultDisplay.OnTweqComplete();
+vaultDisplay.OnTweqComplete();
+assert(vaultDisplay.advances.len() == 2 && vaultDisplay.advances[1] && !vaultDisplay.IsDataSet("Moving"));
+
 patrolTargets <- { [454] = [223], [861] = [860], [1894] = [1070] };
 trapFlags[454] <- 9;
 local introPatrol = T2LinkedPatrolTrap();

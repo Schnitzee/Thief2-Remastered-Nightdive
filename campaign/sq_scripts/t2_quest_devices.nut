@@ -457,8 +457,11 @@ class Odometer extends SqRootScript
 
     function OnSim()
     {
-        if (message().starting && !IsDataSet("Moving"))
+        if (message().starting && !WheelsMoving())
+        {
+            ClearData("Moving");
             Advance(false);
+        }
     }
 
     function OnQuestChange()
@@ -469,11 +472,18 @@ class Odometer extends SqRootScript
 
     function OnTweqComplete()
     {
-        if (message().Type == eTweqType.kTweqTypeJoints && IsDataSet("Moving"))
+        if (message().Type == eTweqType.kTweqTypeJoints &&
+            message().Op == eTweqOperation.kTweqOpHaltTweq && IsDataSet("Moving") && !WheelsMoving())
         {
             ClearData("Moving");
             Advance(true);
         }
+    }
+
+    function WheelsMoving()
+    {
+        return Property.Possessed(self, "StTweqJoints") &&
+            (Property.Get(self, "StTweqJoints", "AnimS") & 1) != 0;
     }
 
     function Advance(playClick)
