@@ -15,7 +15,7 @@ class SqRootScript
     function SetData(name, value) { data[name] <- value; }
     function GetData(name) { return data[name]; }
     function ClearData(name) { data.rawdelete(name); }
-    function SetOneShotTimer(name, seconds) { timers[++timerSequence] <- [name, seconds]; return timerSequence; }
+    function SetOneShotTimer(name, seconds, payload = null) { timers[++timerSequence] <- [name, seconds, payload]; return timerSequence; }
     function KillTimer(id) { timers.rawdelete(id); }
     function Reply(value) { reply = value; }
 }
@@ -246,7 +246,7 @@ Property <- {
             lockedCultivatorGoal = value;
         else
         {
-            assert(obj == 897 || obj == 329);
+            assert(obj == 897 || obj == 329 || obj == 454);
             locked = value;
         }
     }
@@ -265,6 +265,31 @@ dofile("campaign/sq_scripts/t2_gen.nut");
 dofile("campaign/sq_scripts/t2_rotate_lever.nut");
 dofile("campaign/sq_scripts/t2_scouting_orb.nut");
 dofile("campaign/sq_scripts/t2_miss7.nut");
+dofile("campaign/sq_scripts/t2_clock.nut");
+
+{
+    local priorProperty = Property;
+    local minutes = 0;
+    local joints = {};
+    local clock = BigClockFace();
+    clock.self = 860;
+    Property = {
+        Possessed = function(obj, name) { return true; },
+        Get = function(obj, name) { assert(obj == 860 && name == "ScriptTiming"); return minutes; },
+        SetSimple = function(obj, name, value) { assert(obj == 860 && name == "ScriptTiming"); minutes = value; },
+        Set = function(obj, name, field, value) { assert(obj == 860 && name == "JointPos"); joints[field] <- value; },
+    };
+    clock.input = { starting = true };
+    clock.OnSim();
+    assert(joints["Joint 1"] == 0.0 && joints["Joint 2"] == 0.0 && clock.timers[1][1] == 60.0);
+    minutes = 718;
+    clock.input = { name = "ClockMinute" };
+    clock.OnTimer();
+    assert(joints["Joint 1"] == 359.5 && joints["Joint 2"] == 354.0);
+    clock.OnTimer();
+    assert(joints["Joint 1"] == 0.0 && joints["Joint 2"] == 0.0 && minutes == 0);
+    Property = priorProperty;
+}
 
 {
     local vault = NonAutoDoor();
@@ -592,6 +617,48 @@ patrolGate.OnTurnOff();
 assert(outputs.len() == 3 && outputs[2] == "TurnOff" && !(508 in requirementActive));
 outputs.clear();
 
+{
+    local originalLink = Link;
+    local originalObject = Object;
+    local originalProperty = Property;
+    local contained = true;
+    local owned = false;
+    local visible = false;
+    local moves = 0;
+    local release = T2TrapRelease();
+    release.self = 935;
+    vector <- function() { return {x = 0, y = 0, z = 0}; };
+    Link = {
+        GetAll = function(relation, obj) { return relation == "Contains" && contained ? [374] : []; },
+        AnyExist = function(relation, from, to) { return relation == "Contains" ? contained : owned; },
+        Create = function(relation, from, to) { assert(relation == "Owns" && from == 935 && to == 374); owned = true; }
+    };
+    Object = {
+        Teleport = function(obj, point, facing, reference) { assert(obj == 374 && reference == 935); ++moves; }
+    };
+    Property = {
+        Possessed = function(obj, property) { return property == "TrapFlags"; },
+        Get = function(obj, property) { return 8; },
+        SetSimple = function(obj, property, value) { assert(obj == 374 && property == "HasRefs"); visible = value; }
+    };
+    Container <- {
+        Remove = function(obj, from) { assert(obj == 374 && from == 935); contained = false; }
+    };
+    locked = true;
+    release.OnTurnOn();
+    assert(contained && !owned && moves == 0);
+    locked = false;
+    release.OnTurnOn();
+    release.OnTurnOff();
+    release.OnTurnOn();
+    assert(!contained && owned && visible && moves == 1, "NoOff must keep the real letter released.");
+    getroottable().rawdelete("Container");
+    getroottable().rawdelete("vector");
+    Property = originalProperty;
+    Object = originalObject;
+    Link = originalLink;
+}
+
 local bookLatch = T2SetQuestDigits();
 bookLatch.self = 834;
 trapFlags[834] <- 8;
@@ -639,7 +706,55 @@ assert(outputs.len() == 2 && outputs[1] == "TurnOff");
 outputs.clear();
 jointState.AnimS = 0;
 
-patrolTargets <- { [861] = [860], [1894] = [1070] };
+class TestOdometer extends Odometer
+{
+    advances = null;
+
+    function Advance(playClick)
+    {
+        advances.append(playClick);
+        if (!playClick)
+        {
+            SetData("Moving", true);
+            jointState.AnimS = 1;
+        }
+    }
+}
+
+local vaultDisplay = TestOdometer();
+vaultDisplay.self = 1062;
+vaultDisplay.advances = [];
+vaultDisplay.input = { starting = true };
+vaultDisplay.SetData("Moving", true);
+jointState.AnimS = 1;
+vaultDisplay.OnSim();
+assert(vaultDisplay.advances.len() == 0 && vaultDisplay.IsDataSet("Moving"));
+jointState.AnimS = 0;
+vaultDisplay.OnSim();
+assert(vaultDisplay.advances.len() == 1 && !vaultDisplay.advances[0]);
+vaultDisplay.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpFrameEvent };
+vaultDisplay.OnTweqComplete();
+vaultDisplay.input.Op = eTweqOperation.kTweqOpHaltTweq;
+vaultDisplay.OnTweqComplete();
+assert(vaultDisplay.advances.len() == 1 && vaultDisplay.IsDataSet("Moving"));
+jointState.AnimS = 0;
+vaultDisplay.input.Op = eTweqOperation.kTweqOpFrameEvent;
+vaultDisplay.OnTweqComplete();
+assert(vaultDisplay.advances.len() == 1 && vaultDisplay.IsDataSet("Moving"));
+vaultDisplay.input.Op = eTweqOperation.kTweqOpHaltTweq;
+vaultDisplay.OnTweqComplete();
+vaultDisplay.OnTweqComplete();
+assert(vaultDisplay.advances.len() == 2 && vaultDisplay.advances[1] && !vaultDisplay.IsDataSet("Moving"));
+
+patrolTargets <- { [454] = [223], [861] = [860], [1894] = [1070] };
+trapFlags[454] <- 9;
+local introPatrol = T2LinkedPatrolTrap();
+introPatrol.self = 454;
+introPatrol.OnTurnOff();
+assert(!(223 in patrolStates));
+introPatrol.OnTurnOn();
+assert(patrolStates[223] && locked);
+locked = false;
 trapFlags[1894] <- 8;
 local streetPatrol = T2LinkedPatrolTrap();
 streetPatrol.self = 861;
@@ -949,6 +1064,15 @@ local framedLight = DoubleButton();
 framedLight.self = 684;
 framedLight.OnBeginScript();
 assert(followerPosition == fixturePosition && outputs.len() == 0, "An old pose can be aligned without toggling the lamp.");
+framedLight.input = { Abort = false };
+framedLight.OnFrobWorldEnd();
+fixturePosition = -0.045;
+jointState.AnimS = 0;
+framedLight.input = { Type = eTweqType.kTweqTypeJoints, Op = eTweqOperation.kTweqOpHaltTweq };
+framedLight.OnTweqComplete();
+framedLight.OnTweqComplete();
+assert(outputs.len() == 0, "An interrupted joint stroke must not send an output.");
+fixturePosition = -0.065;
 foreach (forward in [true, false, true, false])
 {
     framedLight.input = { Abort = false };
@@ -965,6 +1089,53 @@ foreach (forward in [true, false, true, false])
 assert(outputs.len() == 4);
 framedLight.OnEndScript();
 outputs.clear();
+
+{
+    local priorProperty = Property;
+    local priorReact = ActReact;
+    local priorLink = Link;
+    local angleFlags = 0;
+    local starts = false;
+    local proxyMessages = [];
+    local rotate = T2RotateLever();
+    rotate.self = 1579;
+    eTweqType.kTweqTypeRotate <- 3;
+    Property = {
+        Possessed = function(obj, property) { return obj == 1595 ? property == "StTweqJoints" : property == "StTweqRot"; },
+        Get = function(obj, property, field) { return angleFlags; }
+    };
+    ActReact = {
+        React = function(name, intensity, obj, stim, kind, action) {
+            assert(obj == 1579 && kind == eTweqType.kTweqTypeRotate);
+            if (starts) angleFlags = action == eTweqDo.kTweqDoForward ? 1 : 3;
+        }
+    };
+    Link = {
+        GetAll = function(relation, obj) { assert(relation == "~FrobProxy"); return [1595]; },
+        BroadcastOnAllLinks = function(obj, event, relation) { proxyMessages.append(event); }
+    };
+    sent.clear();
+    rotate.OnTurnOn();
+    assert(sent.len() == 0 && !rotate.IsDataSet("PendingRotateOutput"));
+    starts = true;
+    rotate.OnTurnOn();
+    assert(sent.len() == 1 && sent[0][1] == "GoForward");
+    rotate.input = { Type = eTweqType.kTweqTypeRotate, Op = eTweqOperation.kTweqOpFrameEvent };
+    rotate.OnTweqComplete();
+    assert(proxyMessages.len() == 0);
+    rotate.input.Op = eTweqOperation.kTweqOpHaltTweq;
+    rotate.OnTweqComplete();
+    rotate.OnTweqComplete();
+    assert(proxyMessages.len() == 1 && proxyMessages[0] == "TurnOn");
+    rotate.OnTurnOff();
+    assert(sent.len() == 2 && sent[1][1] == "GoBackward");
+    rotate.OnTweqComplete();
+    assert(proxyMessages.len() == 2 && proxyMessages[1] == "TurnOff");
+    Property = priorProperty;
+    ActReact = priorReact;
+    Link = priorLink;
+    sent.clear();
+}
 
 local onceButton = T2OnceButton();
 onceButton.self = 329;
@@ -1439,5 +1610,48 @@ Quest.Set("goal_state_3", 1);
 listener.OnQuestChange();
 listener.OnQuestChange();
 assert(playedCues.len() == 1 && playedCues[0] == "gar0618");
+
+dofile("campaign/sq_scripts/t2_miss8.nut");
+local noteCues = [];
+Sound.PlayVoiceOver <- function(source, schema) { noteCues.append([source, schema]); };
+Object.Named = function(name) { return name == "Player" ? 55 : 0; };
+local courierNote = T2CourierNoteRead();
+courierNote.self = 735;
+Quest.Set("goal_state_1", 0);
+courierNote.OnWorldSelect();
+assert(noteCues.len() == 1 && noteCues[0][0] == 735 && noteCues[0][1] == "gar0802");
+assert(Quest.Get("goal_state_1") == 0);
+courierNote.input = { Abort = true, Frobber = 55 };
+courierNote.OnFrobInvEnd();
+assert(courierNote.timers.len() == 0 && Quest.Get("goal_state_1") == 0);
+courierNote.input.Abort = false;
+courierNote.OnFrobInvEnd();
+courierNote.OnFrobInvEnd();
+assert(courierNote.timers.len() == 1 && noteCues.len() == 1 && Quest.Get("goal_state_1") == 1);
+courierNote.input = { name = "ReadCue" };
+courierNote.OnTimer();
+courierNote.OnTimer();
+assert(noteCues.len() == 2 && noteCues[1][0] == 735 && noteCues[1][1] == "gar0804");
+
+local stakeoutLinks = { [827] = null, [823] = "", [825] = "30000", [896] = "",
+    [897] = "30000", [898] = "", [997] = "", [299] = "30000" };
+Link.GetAll = function(relation, obj) {
+    assert(relation == "ScriptParams" && obj == 321);
+    return [827, 823, 825, 896, 897, 898, 997, 299];
+};
+LinkTools.LinkGetData = function(link, field) { return stakeoutLinks[link]; };
+PostMessage = function(obj, event, data = null) { posted.append([obj, event, data]); };
+local mosley = Moseley();
+mosley.self = 321;
+posted.clear();
+mosley.OnStakeout();
+assert(posted.len() == 5 && posted[0][0] == 827 && posted[1][0] == 823 &&
+    posted[2][0] == 896 && posted[3][0] == 898 && posted[4][0] == 997);
+assert(mosley.timers.len() == 3);
+foreach (index, target in [825, 897, 299])
+{
+    local timer = mosley.timers[index + 1];
+    assert(timer[0] == "Stakeout" && timer[1] == 30.0 && timer[2] == target);
+}
 
 print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction, AI, ruby, manufacturing and Eavesdropping checks.\n");

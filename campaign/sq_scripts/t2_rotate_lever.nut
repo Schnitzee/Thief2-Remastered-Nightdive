@@ -27,11 +27,15 @@ class T2RotateLever extends SqRootScript
 
     function Move(turnOn)
     {
-        if (turnOn == TargetIsOn())
+        if (Locked.IsLocked(self) || !Property.Possessed(self, "StTweqRot") || turnOn == TargetIsOn())
             return;
-        SetData("TargetOn", turnOn);
+
         ActReact.React("tweq_control", 1.0, self, 0, eTweqType.kTweqTypeRotate,
             turnOn ? eTweqDo.kTweqDoForward : eTweqDo.kTweqDoReverse);
+        if ((Property.Get(self, "StTweqRot", "AnimS") & 1) == 0)
+            return;
+        SetData("TargetOn", turnOn);
+        SetData("PendingRotateOutput", true);
         Sound.PlayEnvSchema(self, turnOn ? "Event StateChange DirectionState Forward" :
             "Event StateChange DirectionState Reverse", self, 0);
         foreach (link in Link.GetAll("~FrobProxy", self))
@@ -48,8 +52,10 @@ class T2RotateLever extends SqRootScript
 
     function OnTweqComplete()
     {
-        if (message().Type != eTweqType.kTweqTypeRotate || !IsDataSet("TargetOn"))
+        if (message().Type != eTweqType.kTweqTypeRotate ||
+            message().Op != eTweqOperation.kTweqOpHaltTweq || !IsDataSet("PendingRotateOutput"))
             return;
+        ClearData("PendingRotateOutput");
         local turnOn = TargetIsOn();
         Link.BroadcastOnAllLinks(self, turnOn ? "TurnOn" : "TurnOff", "ControlDevice");
         if (Engine.ConfigIsDefined("t2compat_trace"))

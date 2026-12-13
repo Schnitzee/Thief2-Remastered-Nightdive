@@ -16,6 +16,21 @@
     "status": "port-verified",
     "verification": "V2. Native DeployRope and the campaign's surface and vine adapters produced the original vine geometry on wood and a grate that rejected a rope arrow. Twenty-six positioned original instances use the shared donor. Natural use, climbing, recovery and save/load are pending."
   },
+  "TrapRelease": {
+    "status": "port-implemented",
+    "replacement": "T2TrapRelease",
+    "verification": "V1. The five CreateTrap placements in Trail of Blood, Casing and Masks use their authored NoOff flag and contents. Original containment and input links and prior-state guards are checked headlessly."
+  },
+  "TrapPatrol": {
+    "status": "port-implemented",
+    "replacement": "T2LinkedPatrolTrap",
+    "verification": "V1. The shared donor addresses the 18 original linked traps in Running Interference, Trace the Courier and Kidnap. Existing mission attachments retain priority. The unlinked direct CoshTarget assignment has no authored patrol recipient."
+  },
+  "GasLight": {
+    "status": "port-verified",
+    "replacement": "T2GasLight",
+    "verification": "V2. Directed water impacts on Framed and Eavesdropping fixtures shut off the authored light and particles. Manual arrows, relighting, and the remaining variants are pending."
+  },
   "ReactsNoisemakers": {
     "status": "port-implemented",
     "verification": "V1. The original assignments across 15 missions request normal-priority movement to the heard projectile's location and ignore duplicate signals from the last arrow. Gameplay verification is pending."
@@ -215,6 +230,10 @@
     "status": "port-verified",
     "verification": "V2 in Casing the Joint Normal. The original relay opened the staircase and advanced its objective, then closed the staircase a minute later. Physical frob, the locked adjustment, and the five Masks clocks remain open."
   },
+  "BigClockFace": {
+    "status": "port-implemented",
+    "verification": "V1. Framed object 860 keeps original clock hands on joints 1 and 2 and the inherited minute timer. The original model alias restores both hand axes."
+  },
   "CameraAlert2": {
     "status": "port-implemented",
     "verification": "The bank's four lobby cameras inherit the shared alert port and use the separate LobbyCamera destruction sequence"
@@ -328,7 +347,7 @@
   "GoalScroll": {
     "status": "port-implemented",
     "replacement": "T2CourierNoteRead",
-    "verification": "Unverified draft for inventory use, pursuit distance and letter release. The attachment passed static checks."
+    "verification": "World focus and delayed reading voice-over pass V1 on original letter 735. Natural focus, reading, pursuit distance, and successful handoff remain open."
   },
   "DewDropDoll": {
     "status": "port-verified",
@@ -482,7 +501,7 @@
   "Odometer": {
     "status": "port-verified",
     "replacement": "Odometer",
-    "verification": "Framed and Shipping Normal diagnostics animated native joints to show their authored keypad suffixes. Audio, Soulforge's instance, and persistence still need gameplay checks.",
+    "verification": "Previous Framed and Shipping Normal diagnostics animated native joints to their authored keypad suffixes (V2). The current callback and stale-state repair is V1 across the seven original displays. Feedback, Kidnap 745 and saving during wheel travel still need gameplay checks.",
     "services": ["Quest.SubscribeMsg", "JointPos", "CfgTweqJoints", "TweqComplete", "Sound.PlaySchemaAtObject"]
   },
   "NumberButton": {

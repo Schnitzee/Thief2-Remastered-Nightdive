@@ -1,5 +1,11 @@
 # Campaign scripting compatibility
 
+Soulforge completed on Normal in a directed remaster run (V2). Physical contact drove all five beacon outputs. The original socket, reversible five-antenna threshold and outside room then satisfied the remaining objectives. [Manufacturing and extraction evidence](EXPERIMENTS.md#soulforge-guiding-beacon-installation)
+
+Trace the Courier's letter uses its original world-focus and reading cues (V1). Audible playback and the full letter handoff are pending.
+
+Shipping, Framed and Kidnap odometers ignore frame callbacks and recover interrupted wheel motion when the simulation resumes (V1). Natural keypad use, feedback audio and mid-stroke reload remain to be checked for this change.
+
 Blood trails and ordinary, bug, crayman, and zombie stains use their original geometry and textures through campaign-local paths (V1). Visual confirmation with HD graphics enabled is pending. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)
 
 The optional custom HD texture pack passed a two-mission load and exit cycle on Vulkan (V3) with the 843 rebuilt terrain textures and stable sky resources. Original mission and script resources were preserved. See the [custom HD pack experiment](EXPERIMENTS.md#custom-hd-pack-mission-reload) for scope and remaining verification.
@@ -93,6 +99,9 @@ Shipping's five-spice objective and Casing's Hard and Expert secret objectives a
 | `SecurityDoor` and `InstantiateSuspicious` | V1 ports restore per-object suspicious flags using the original assignments and native door state messages. | Both starting orientations, normal door use, guard response, and save/load. |
 | `DoubleButton` and camouflaged book levers | Shared controller handles authored joint endpoints and separate output polarity. In an Expert Framed quicksave, switch 684 repeatedly turned lamp 685 on and off and book 1863 worked the secret door through its original relay (V2 replay, V3 inputs). The other 64 dual-joint switches and six book models share the controller (V1). | Remaining fixtures, projectile input, and save/reload during movement. |
 | Framed switch circuit batch | The current deployment cycled the paired light switch, secret-book inverter, ordinary lever, torch sconce and original lift stops through directed commands on Expert (V2). | Physical slider and paired-button appearance, other lifts and pressure plates, and full campaign coverage. |
+| Joint and rotate completion | Headless checks preserve Framed's actual switch endpoints and statue proxy. Interrupted joint travel produces no output. A valid rotate halt produces one output (V1). | Reload mid-stroke, the linked grate pair and sconce variants. |
+| Animated HD geometry | Original geometry aliases restore joint mapping on 22 control panels, 124 footlockers and Framed's big clock. The clock now drives joints 1 and 2 (V1). | Observe panels, lids and hands in both graphics modes. |
+| `TrapRelease` | The shared NoOff release port covers the five original portal and document traps (V1). | Trigger the portal and letter mechanisms and quickload after release. |
 | Framed fireplace statue | Player confirmed the angel switch works in their copied Expert quicksave (V3). The hidden joint lever retains the original grate and steam links. | Fresh mission and switching back from inside the passage. |
 | Gas lamps and torches | The gas donor reuses native `Extinguishable`. Directed tests put out a Framed gas lamp and torch and the Mechanist gas fixture in Eavesdropping. The latter displayed the textured flame and switched to its original unlit model (V2). | Real water-arrow impacts and near misses, repeated torch failures, guard relights, and classic rendering. |
 

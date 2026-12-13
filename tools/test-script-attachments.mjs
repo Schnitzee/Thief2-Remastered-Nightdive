@@ -70,6 +70,23 @@ assert.deepEqual(shippingHierarchy.trace(modelDonor).map(({ name }) => name), ["
 for (const id of originalBayDoors)
   assert.deepEqual(shippingHierarchy.trace(id).map(({ name }) => name), ["StdDoor", "LockSounds"]);
 const campaignGamesysPatch = readFileSync(new URL("../campaign/gamesys.dml", import.meta.url), "utf8");
+for (const [id, donor, model] of [[-443, "ControlPanel", "control"], [-152, "FootLocker", "footlock"],
+  [-426, "ClockFace", "watchfac"]]) {
+  assert.equal(readNames(shippingGamesys).get(id), donor);
+  assert.equal(new Map(readProperties(shippingGamesys.get("P$ModelName"))).get(id).toString("latin1").split("\0", 1)[0], model);
+  assert.ok(campaignGamesysPatch.includes(`ObjProp "${donor}" "ModelName" = "t2${model}"`));
+}
+assert.equal(readNames(shippingGamesys).get(-2648), "CreateTrap");
+assert.deepEqual(shippingHierarchy.records.get(-2648).slots, ["TrapRelease", "", "", ""]);
+assert.equal(new Map(readProperties(shippingGamesys.get("P$TrapFlags"))).get(-2648).readUInt32LE(), 8);
+assert.match(campaignGamesysPatch, /ObjProp "CreateTrap" "Scripts"\s*\{\s*"Script 0" "T2TrapRelease"\s*\}/);
+for (const [mission, receiver, item] of [[10, 720, 699], [12, 161, 373], [12, 935, 374], [13, 931, 1002], [13, 935, 1014]]) {
+  const db = readDatabase(join(campaign, `miss${mission}.mis`));
+  assert.ok(readScriptHierarchy(db, shippingGamesys).trace(receiver).some(({ donor, name }) =>
+    donor === -2648 && name === "TrapRelease"));
+  assert.ok(readLinks(db, "Contains").some(({ source, destination }) => source === receiver && destination === item));
+  assert.ok(readLinks(db, "ControlDevice").some(({ destination }) => destination === receiver));
+}
 const masks = new Map(readProperties(shippingGamesys.get("P$CanAttach")));
 assert.equal(masks.get(-3114).readInt32LE(), 3);
 assert.equal(masks.get(-2603).readInt32LE(), 1);
@@ -92,6 +109,13 @@ for (const [id, name] of [[-1704, "RelayTrap"], [-2120, "Inverter"]]) {
   assert.match(campaignGamesysPatch, new RegExp(`ObjProp "${name}" "Scripts"\\s*\\{\\s*"Script 0" "T2TrapRelay"\\s*\\}`));
 }
 const running = readDatabase(join(campaign, "miss1.mis"));
+assert.equal(readNames(shippingGamesys).get(-3851), "PatrolTrap");
+assert.deepEqual(shippingHierarchy.records.get(-3851).slots, ["TrapPatrol", "", "", ""]);
+assert.match(campaignGamesysPatch, /ObjProp "PatrolTrap" "Scripts"\s*\{\s*"Script 0" "T2LinkedPatrolTrap"\s*\}/);
+assert.ok(readScriptHierarchy(running, shippingGamesys).trace(454).some(({ donor }) => donor === -3851));
+assert.equal(new Map(readProperties(running.get("P$TrapFlags"))).get(454).readUInt32LE(), 9);
+assert.ok(readLinks(running, "ControlDevice").some(({ source, destination }) => source === 404 && destination === 454));
+assert.ok(readLinks(running, "ControlDevice").some(({ source, destination }) => source === 454 && destination === 223));
 assert.deepEqual(readScriptHierarchy(running, shippingGamesys).records.get(400).slots, ["VOSounds", "TrapRelay", "", ""]);
 assert.equal(new Map(readProperties(running.get("P$TrapFlags"))).get(400).readUInt32LE(), 9);
 const runningPatch = readFileSync(new URL("../campaign/miss1.mis.dml", import.meta.url), "utf8");

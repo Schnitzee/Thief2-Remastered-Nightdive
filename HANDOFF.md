@@ -2,6 +2,20 @@
 
 ## Current state
 
+Campaign-only receipt `20261213-155850-f6b35d08` deployed development through `0e81a20`. Receipt `20261213-160352-202e75a2` deployed the stakeout fix from `8bb748b`. The grouped Normal test confirmed Mosley's authored drop and stakeout dispatch, Trail's second-eye effect release, and Soulforge's complete physical manufacturing sequence and extraction through staged inputs (V2). [Courier evidence](EXPERIMENTS.md#trace-the-courier-cemetery-exit) · [Trail evidence](EXPERIMENTS.md#trail-of-blood-phantoms-and-skull-portal) · [Soulforge evidence](EXPERIMENTS.md#soulforge-guiding-beacon-installation)
+
+Trace the Courier's letter now requests its original focus and reading voice-overs (V1). Check both during a natural handoff run.
+
+Odometer displays ignore joint frame events and can resume after a load with stale busy state (V1). Test the Shipping, Framed and Kidnap keypads with accepted and rejected codes and a save during wheel movement.
+
+The common patrol trap now handles Running Interference 454 → 223 using the same scoped logic already used in Trace the Courier and Kidnap. The authored Once and NoOff flags passed headless checks (V1). [Patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols)
+
+Headless model comparison found joint mismatches on control panels, footlockers and Framed's big clock. Their campaign aliases and the missing clock script passed attachment, compilation and rollback checks (V1). For future runs, write the output of `audit-campaign.mjs --json` to a file and pass it to `audit-switches.mjs --interactions --compatibility <inventory> --json`. The interaction output is the final argument to `check-interactive-models.py <original> <pack> <interactions>`. [Model evidence and runtime queue](EXPERIMENTS.md#shared-switch-controls)
+
+The five original NoOff release traps in Trail of Blood, Casing and Masks use their original input flags and existing contents (V1). Check the original portal release and both mansions' letter/note circuits in the grouped runtime pass. [Release evidence](EXPERIMENTS.md#shared-switch-controls)
+
+Headless switch checks now reject interrupted primary joint strokes and duplicate rotate callbacks (V1). The runtime queue begins with the Framed switch and fireplace, then the same rotate donor in Blackmail and Life of the Party. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)
+
 Vine arrows reuse native rope deployment and recover the Thief II vine model, clump, and attachment mask rules. Directed wood and grate impacts and vine-clump cleanup passed. A Frogbeast egg hatched and its Frog AI dealt ten damage to an opposing guard through the original engine path. Clean vine deployment `20261213-025013-2e0eed44`. Inventory inputs, climbing, retrieval and saved deployed vines remain open. [Tool evidence](EXPERIMENTS.md#vine-arrows-and-frogbeast-eggs)
 
 The First City Bank vault door now opens when frobbed after the original puzzle releases the lock. An actual click opened it on a copy of the reported Expert save (V3). Clean deployment `20261213-024933-6ec256d2` applies to the existing save. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)

@@ -139,6 +139,11 @@ class T2CourierNoteRead extends SqRootScript
             PostMessage(owner, "T2CourierReceivedNote");
     }
 
+    function OnWorldSelect()
+    {
+        Sound.PlayVoiceOver(self, "gar0802");
+    }
+
     function OnFrobInvEnd()
     {
         if (message().Abort || message().Frobber != Object.Named("Player"))
@@ -178,7 +183,7 @@ class T2CourierNoteRead extends SqRootScript
         if (message().name != "ReadCue" || !IsDataSet("ReadCuePending"))
             return;
         ClearData("ReadCuePending");
-        Sound.PlaySchemaAmbient(self, "gar0804");
+        Sound.PlayVoiceOver(self, "gar0804");
     }
 }
 
@@ -241,7 +246,8 @@ class Moseley extends SqRootScript
         foreach (link in Link.GetAll("ScriptParams", self))
         {
             local target = LinkDest(link);
-            local delay = LinkTools.LinkGetData(link, "").tointeger();
+            local setting = LinkTools.LinkGetData(link, "");
+            local delay = typeof setting == "string" && setting.len() ? setting.tointeger() : 0;
             if (delay > 0)
                 SetOneShotTimer("Stakeout", delay / 1000.0, target);
             else

@@ -75,9 +75,17 @@ try {
             $aliases += 'swchup'
         }
     }
-    if (!$MusicOnly -and (Test-Path -LiteralPath $gamesysPatch -PathType Leaf) -and
-        (Select-String -LiteralPath $gamesysPatch -Pattern '^ObjProp "Sliding On/Off" "ModelName" = "t2swchup"$' -Quiet)) {
-        $aliases += 'swchup'
+    if (!$MusicOnly -and (Test-Path -LiteralPath $gamesysPatch -PathType Leaf)) {
+        $authoredModels = @{
+            'Sliding On/Off' = 'swchup'; 'ControlPanel' = 'control'
+            'FootLocker' = 'footlock'; 'ClockFace' = 'watchfac'
+        }
+        foreach ($donor in $authoredModels.Keys) {
+            $model = $authoredModels[$donor]
+            if (Select-String -LiteralPath $gamesysPatch -Pattern ('^ObjProp "' + $donor + '" "ModelName" = "t2' + $model + '"$') -Quiet) {
+                $aliases += $model
+            }
+        }
     }
     foreach ($model in ($aliases | Select-Object -Unique)) {
         $source = Resolve-ScopedPath $Campaign "obj/$model.bin"
