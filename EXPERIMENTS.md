@@ -108,6 +108,8 @@ Trail of Blood and the other missions' environmental music use native sound sche
 
 ## Linked street and excavation patrols
 
+- Running Interference also uses the same donor on trap 454. Original source 404 reaches the trap, and the trap reaches bowman 223. The donor now uses the existing linked patrol port, which already covered all 14 Trace the Courier and all three Kidnap receivers through mission attachments. The headless check asserts the original `NoOff|Once` flags and the real links and verifies that Off cannot stop this patrol (V1). CoshTarget 68 is a separate direct assignment with no input or output links. Runtime queue: trigger relay 404 through the authored sequence and observe bowman 223's patrol, then repeat the verified Basso escort and opening conversation.
+
 - The original Trace the Courier database uses the same Thief II `TrapPatrol` class for 14 linked switches. Four already used `T2LinkedPatrolTrap`. Ten still resolved to the unscoped class, including the route triggers for the market, tenements and side streets. Kidnap has another three linked traps for actor 791 and excavation actors 1070 and 1931. The Thief Gold variant acts on its own object. The Thief II variant sets patrol on the `ControlDevice` targets. [Original TrapPatrol behavior](https://thiefmissions.com/telliamed/scripts.html#TrapPatrol)
 - The generated DML attaches the existing linked implementation only to those 13 concrete traps. The original links, difficulty filters and one-shot or no-off flags stay in place. The attachment checker compared both installed databases, and headless messages checked the reversible market patrol and no-off excavation patrol (V1). Natural AI movement, the letter handoff, and Cavador's full route remain pending.
 

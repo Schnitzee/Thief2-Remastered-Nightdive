@@ -25,6 +25,7 @@ FINGERPRINT
     NAME -443 "ControlPanel"
     NAME -152 "FootLocker"
     NAME -426 "ClockFace"
+    NAME -3851 "PatrolTrap"
 }
 
 #script "squirrel"
@@ -132,6 +133,11 @@ ObjProp "Capacitor" "Scripts"
 ObjProp "CreateTrap" "Scripts"
 {
     "Script 0" "T2TrapRelease"
+}
+
+ObjProp "PatrolTrap" "Scripts"
+{
+    "Script 0" "T2LinkedPatrolTrap"
 }
 
 // The replacement HD handle travels along the opposite local axis.

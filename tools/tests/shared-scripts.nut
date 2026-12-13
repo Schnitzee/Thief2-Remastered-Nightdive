@@ -246,7 +246,7 @@ Property <- {
             lockedCultivatorGoal = value;
         else
         {
-            assert(obj == 897 || obj == 329);
+            assert(obj == 897 || obj == 329 || obj == 454);
             locked = value;
         }
     }
@@ -706,7 +706,15 @@ assert(outputs.len() == 2 && outputs[1] == "TurnOff");
 outputs.clear();
 jointState.AnimS = 0;
 
-patrolTargets <- { [861] = [860], [1894] = [1070] };
+patrolTargets <- { [454] = [223], [861] = [860], [1894] = [1070] };
+trapFlags[454] <- 9;
+local introPatrol = T2LinkedPatrolTrap();
+introPatrol.self = 454;
+introPatrol.OnTurnOff();
+assert(!(223 in patrolStates));
+introPatrol.OnTurnOn();
+assert(patrolStates[223] && locked);
+locked = false;
 trapFlags[1894] <- 8;
 local streetPatrol = T2LinkedPatrolTrap();
 streetPatrol.self = 861;

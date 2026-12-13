@@ -21,6 +21,11 @@
     "replacement": "T2TrapRelease",
     "verification": "V1. The five CreateTrap placements in Trail of Blood, Casing and Masks use their authored NoOff flag and contents. Original containment and input links and prior-state guards are checked headlessly."
   },
+  "TrapPatrol": {
+    "status": "port-implemented",
+    "replacement": "T2LinkedPatrolTrap",
+    "verification": "V1. The shared donor addresses the 18 original linked traps in Running Interference, Trace the Courier and Kidnap. Existing mission attachments retain priority. The unlinked direct CoshTarget assignment has no authored patrol recipient."
+  },
   "GasLight": {
     "status": "port-verified",
     "replacement": "T2GasLight",

@@ -109,6 +109,13 @@ for (const [id, name] of [[-1704, "RelayTrap"], [-2120, "Inverter"]]) {
   assert.match(campaignGamesysPatch, new RegExp(`ObjProp "${name}" "Scripts"\\s*\\{\\s*"Script 0" "T2TrapRelay"\\s*\\}`));
 }
 const running = readDatabase(join(campaign, "miss1.mis"));
+assert.equal(readNames(shippingGamesys).get(-3851), "PatrolTrap");
+assert.deepEqual(shippingHierarchy.records.get(-3851).slots, ["TrapPatrol", "", "", ""]);
+assert.match(campaignGamesysPatch, /ObjProp "PatrolTrap" "Scripts"\s*\{\s*"Script 0" "T2LinkedPatrolTrap"\s*\}/);
+assert.ok(readScriptHierarchy(running, shippingGamesys).trace(454).some(({ donor }) => donor === -3851));
+assert.equal(new Map(readProperties(running.get("P$TrapFlags"))).get(454).readUInt32LE(), 9);
+assert.ok(readLinks(running, "ControlDevice").some(({ source, destination }) => source === 404 && destination === 454));
+assert.ok(readLinks(running, "ControlDevice").some(({ source, destination }) => source === 454 && destination === 223));
 assert.deepEqual(readScriptHierarchy(running, shippingGamesys).records.get(400).slots, ["VOSounds", "TrapRelay", "", ""]);
 assert.equal(new Map(readProperties(running.get("P$TrapFlags"))).get(400).readUInt32LE(), 9);
 const runningPatch = readFileSync(new URL("../campaign/miss1.mis.dml", import.meta.url), "utf8");
