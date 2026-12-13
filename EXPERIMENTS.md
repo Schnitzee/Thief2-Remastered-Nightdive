@@ -276,6 +276,8 @@ V1 deployment checks used the real archive with a workspace fixture. A default i
 
 ## Framed evidence and vault
 
+- The player's Expert quicksave had the fireplace angel 1579 rotated to its upper stop while the linked joint lever 1595 remained at its initial stop. Lever 1595 has an original `FrobProxy` link to the angel and owns the two sliding door outputs (1121 and 1594) and their steam emitter. The shared rotate controller now sends explicit forward/backward movement to linked joint levers. Rotate-only receivers keep the original `SynchUp` message. The player confirmed the angel worked in the copied Expert save after the fix. The trace also recorded repeated statue use and both directions of the cave sconce during that run (V3). [Framed secret passage walkthrough](https://alexfung.info/favorite/game.t2/t204.html)
+
 - Framed's remaining-objectives voice relay is missing from the exact native modules. The V1 port subscribes to objective state and visibility and sends changes through the original `TimeToGo` → `VO_TimeToGo` link. The mission retains final extraction goal 7. [Original TrapNonFinalComplete behavior](https://thiefmissions.com/telliamed/scripts.html#TrapNonFinalComplete)
 
 - The cave sconce's original `ControlDevice` links open door 415 and activate find-secret trap 2044. The Normal diagnostic sent `TurnOn` and `TurnOff` to the sconce. The door opened and closed, the secret count changed from 0 to 1 and stayed there, and the trap lost its Hidden flag and locked itself. The second trap, 2045, has the same authored Hidden and Once flags. See `.local/validation/mission-audit-batch-darkscript.log`. [Original find-secret script](https://thiefmissions.com/telliamed/scripts.html#TrapFindSecret)
