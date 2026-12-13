@@ -12,6 +12,10 @@
     "replacement": "T2PlayNoisemaker",
     "verification": "V2 for the sender. A staged projectile collided in a fresh Normal Soulforge run and the native sound schema held its matching ID. A natural bow shot and guard audibility are pending."
   },
+  "DeployVine": {
+    "status": "port-verified",
+    "verification": "V2. Native DeployRope and the campaign's surface and vine adapters produced the original vine geometry on wood and a grate that rejected a rope arrow. Twenty-six positioned original instances use the shared donor. Natural use, climbing, recovery and save/load are pending."
+  },
   "ReactsNoisemakers": {
     "status": "port-implemented",
     "verification": "V1. The original assignments across 15 missions request normal-priority movement to the heard projectile's location and ignore duplicate signals from the last arrow. Gameplay verification is pending."
@@ -278,6 +282,10 @@
   "NaggingLever": {
     "status": "port-verified",
     "verification": "V2. Directed Normal toggles physically moved the original knobs, rejected a mixed pattern, opened and unlocked at all-off, and activated both sets of requirement inputs in their respective valid configuration. Manual frobs and saves remain open."
+  },
+  "NonAutoDoor": {
+    "status": "port-verified",
+    "verification": "V3. A physical click opened Bank vault door 460 from the reported Expert quicksave after its original rod and lock had released. Locked and aborted inputs are covered headlessly. Obstructed movement and a fresh full sequence remain open."
   },
   "SmoothRelay": {
     "status": "port-verified",

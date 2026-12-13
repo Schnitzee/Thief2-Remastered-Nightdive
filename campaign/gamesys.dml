@@ -18,6 +18,9 @@ FINGERPRINT
     NAME -3364 "gaslights"
     NAME -249 "GasFlame"
     NAME -1450 "Extinguishable"
+    NAME -3114 "VineArrow"
+    NAME -2603 "RopeArrow"
+    NAME -2573 "RopeArrowRope"
 }
 
 #script "squirrel"
@@ -97,6 +100,24 @@ ObjProp "Extinguishable" "Scripts"
     "Script 0" "StdParticleGroup"
     "Script 1" "T2GasFlame"
     "Don't Inherit" TRUE
+}
+
+// The original DeployVine uses the same collision, attachment and retrieval
+// code as DeployRope. Apply the Thief II visuals only to vine-arrow ropes.
+ObjProp "VineArrow" "Scripts"
+{
+    "Script 0" "DeployRope"
+    "Script 1" "T2RopeSurfaceRules"
+}
+
+ObjProp "RopeArrow" "Scripts"
+{
+    "Script 1" "T2RopeSurfaceRules"
+}
+
+ObjProp "RopeArrowRope" "Scripts"
+{
+    "Script 1" "T2VineRope"
 }
 
 ObjProp "Capacitor" "Scripts"

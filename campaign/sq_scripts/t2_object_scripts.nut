@@ -46,6 +46,55 @@ class SubDoorJoints extends SqRootScript
     }
 }
 
+// The Bank lock retracts the rod. The door itself waits for a frob.
+class NonAutoDoor extends SqRootScript
+{
+    function OnFrobWorldEnd()
+    {
+        local frob = message();
+        if (frob.Abort)
+            return;
+
+        if (Locked.IsLocked(self) && Door.GetDoorState(self) == eDoorStatus.kDoorClosed &&
+            !Engine.ConfigIsDefined("LockCheat"))
+        {
+            Sound.PlayEnvSchema(self, "Event Reject, Operation OpenDoor", self, 0);
+            return;
+        }
+
+        SetData("PlayerFrob", frob.Frobber == Object.Named("Player"));
+        Door.ToggleDoor(self);
+    }
+
+    function OnTurnOn() { Door.OpenDoor(self); }
+    function OnOpen() { Door.OpenDoor(self); }
+    function OnTurnOff() { Door.CloseDoor(self); }
+    function OnClose() { Door.CloseDoor(self); }
+
+    function OnDoorOpening() { PlayDoorState("Opening", false); }
+    function OnDoorClosing() { PlayDoorState("Closing", false); }
+    function OnDoorOpen() { PlayDoorState("Open", true); }
+    function OnDoorClose() { PlayDoorState("Closed", true); }
+    function OnDoorHalt() { PlayDoorState("Halted", true); }
+
+    function PlayDoorState(state, settled)
+    {
+        local previous = message().PrevActionType;
+        local states = ["Open", "Closed", "Opening", "Closing", "Halted"];
+        if (previous < 0 || previous >= states.len())
+            return;
+
+        if (settled)
+            Sound.HaltSchema(self);
+        local tags = "Event StateChange, OpenState " + state + ", OldOpenState " + states[previous];
+        if (IsDataSet("PlayerFrob") && GetData("PlayerFrob"))
+            tags += ", CreatureType Player";
+        if (settled)
+            ClearData("PlayerFrob");
+        Sound.PlayEnvSchema(self, tags, self, 0);
+    }
+}
+
 // Compare the settled state with the door's authored starting state.
 class SecurityDoor extends SqRootScript
 {

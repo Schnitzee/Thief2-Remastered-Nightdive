@@ -22,6 +22,8 @@ The shared library now handles the original healing and recharge cycle at four B
 
 Noisemaker arrows supply their original source ID to the sound system. A staged Soulforge collision verified the sender (V2). The original AI receivers across all 15 missions are covered headlessly (V1). Actual bow use and NPC audibility still need checks. [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
 
+Vine arrows deployed on wood and the metal grate that rejected a regular rope arrow. A Frogbeast egg hatched on impact and its creature damaged a guard (both V2). Verify natural inventory use, vine climbing/recovery and save/load. [Tool evidence](EXPERIMENTS.md#vine-arrows-and-frogbeast-eggs)
+
 Soulforge's antenna manager counts settled handle positions across all eight switches. Actual joint travel completed and reversed the Normal goal in a directed run (V2). The 6/7 thresholds passed headless checks for Hard and Expert (V1). [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
 
 Soulforge's original intake slots bank loose ingredients as transferable stock inside each machine. Physical tray contacts and directed control signals produced two regulating rounds, a flux spheroid and a mine bulb on Normal (V2). Manual inputs, later beacon contacts and save/load remain open. [Manufacturing evidence](EXPERIMENTS.md#soulforge-ingredient-stock-and-physical-contacts)
@@ -74,6 +76,7 @@ Shipping's five-spice objective and Casing's Hard and Expert secret objectives a
 | `GuardSummoner` and `SummonableGuard` | Bank Normal accepted four original patrol response requests after the camera probe. | Guard arrivals, route cleanup, cooldown and return to patrol. |
 | `CameraKiller`, `AIKillerWork`, and `AIKillerLong` | The bank's original Normal quest variables selected six cameras, two worker bots, and three long-route patrollers for omission. | Hard and Expert selection, linked components and persistence. |
 | `AIKillerHX`, `DiffBasedKeyDst`, `DoorTranslator`, and `TrapDoorLock` | Implemented from the original bank script behavior. | Difficulty, key and door interactions. |
+| `NonAutoDoor` | The bank's sole assignment opened from an actual click on the reported Expert quicksave with the original lock released (V3). | Full fresh entry, door obstruction, and save/load after opening. |
 | `BroadcastSchemaListNoRep` and `LoudspeakerRelay` | In a fresh Normal run, camera 828 triggered all four opening clips once and the recorded game mix matched each clip, including the previously truncated second and fourth parts. The intro uses one nearby authored loudspeaker per clip. Earlier security tests verified a later `kar1603` attack and suppression during the intro. | Opening coverage while moving, playback after saving and loading, the full no-repeat cycle, and the ramble timer. |
 | `BotStationManager` and `BotStationBot` | Soulforge station 821 dispatched to door 822 and AI accepted the two original bot routes. | Physical arrival, patrol handoff, alert release and failure cases. |
 | `Karras`, `CleanUpAttack`, `NoPingBack`, and `SlayHaltSpeech` | Implemented. | Individual handlers and gameplay effects. |

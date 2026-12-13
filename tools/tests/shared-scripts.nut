@@ -266,6 +266,25 @@ dofile("campaign/sq_scripts/t2_rotate_lever.nut");
 dofile("campaign/sq_scripts/t2_scouting_orb.nut");
 dofile("campaign/sq_scripts/t2_miss7.nut");
 
+{
+    local vault = NonAutoDoor();
+    local toggles = 0;
+    Door.ToggleDoor <- function(obj) { assert(obj == vault.self); ++toggles; };
+    doorState = eDoorStatus.kDoorClosed;
+    locked = true;
+    vault.input = { Abort = false, Frobber = 55 };
+    vault.OnFrobWorldEnd();
+    assert(toggles == 0);
+    locked = false;
+    assert(!("OnNowUnlocked" in vault) && toggles == 0);
+    vault.OnFrobWorldEnd();
+    assert(toggles == 1);
+    vault.input.Abort = true;
+    vault.OnFrobWorldEnd();
+    assert(toggles == 1);
+    Door.rawdelete("ToggleDoor");
+}
+
 local weatherFlag = null;
 local ambientFlags = 0x23;
 local rain = RainSound();

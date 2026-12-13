@@ -2,6 +2,10 @@
 
 ## Current state
 
+Vine arrows reuse native rope deployment and recover the Thief II vine model, clump, and attachment mask rules. Directed wood and grate impacts and vine-clump cleanup passed. A Frogbeast egg hatched and its Frog AI dealt ten damage to an opposing guard through the original engine path. Clean vine deployment `20261213-025013-2e0eed44`. Inventory inputs, climbing, retrieval and saved deployed vines remain open. [Tool evidence](EXPERIMENTS.md#vine-arrows-and-frogbeast-eggs)
+
+The First City Bank vault door now opens when frobbed after the original puzzle releases the lock. An actual click opened it on a copy of the reported Expert save (V3). Clean deployment `20261213-024933-6ec256d2` applies to the existing save. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
+
 The player verified Framed's fireplace statue in their copied Expert quicksave (V3). A separate replay measured both grates opening and closing. Clean receipt `20261212-213809-2722ed34`. [Fireplace evidence](EXPERIMENTS.md#framed-evidence-and-vault)
 
 The shared gas-lamp fix and textured flame are deployed under receipt `20261212-214433-8be5ecf9`. Directed tests put out Framed's gas lamp and torch and Eavesdropping's Mechanist gas lamp at their original fixtures. The Mechanist flame displayed a textured turquoise plume and went out with the light (V2). Check real arrows and near misses, guard relights, other models and classic rendering. Body hover is open at the Eavesdropping lookout roof and other locations. [Lighting and body evidence](EXPERIMENTS.md#gas-lamps-torches-and-body-height)
