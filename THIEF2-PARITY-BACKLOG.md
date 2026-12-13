@@ -171,6 +171,7 @@ Baseline: directed Normal camera/startup/vault/recording checks; Hall of Records
 
 - [ ] **BK-01** Random difficulty-specific camera, worker-bot and patrol omission; real lobby camera destruction/reset, turret/security and guard arrival/recovery. Test original selection counts and dependencies.
 - [ ] **BK-02** Physical six-knob combinations (both valid patterns, mixed invalid), stable relay timing/cancellation, locking bar, actual vault/door/key use and save/load in both positions.
+  - **V3 Expert vault door.** The manual-opening script now works on the reported quicksave once the original rod and lock have released. Full entry from a fresh mission and save/load after opening remain pending. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
   - **V2 Normal knob repair.** A directed replay moved the original handles, rejected a mixed pattern, opened the vault and unlocked the bar at all-off, then recorded all six direct inputs at all-on. Manual frobs and save/load remain open. [Vault evidence](EXPERIMENTS.md#bank-vault-and-blackmail-discovery)
 - [ ] **BK-03** Genuine wax cylinder pickup and inventory recording, playback callback and simultaneous-use prevention; Hall of Records book/recording in both orders and objective retirement; original deposit box and loot/exit chain.
 - [ ] **BK-04** Original 60-frob and eight-hour fallback (`FrobTracker`/`IveBeenFrobbed`), timing and reset without changing production timers; `TrapTexture` assignments and natural mission completion on all difficulties.

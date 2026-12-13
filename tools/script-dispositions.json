@@ -279,6 +279,10 @@
     "status": "port-verified",
     "verification": "V2. Directed Normal toggles physically moved the original knobs, rejected a mixed pattern, opened and unlocked at all-off, and activated both sets of requirement inputs in their respective valid configuration. Manual frobs and saves remain open."
   },
+  "NonAutoDoor": {
+    "status": "port-verified",
+    "verification": "V3. A physical click opened Bank vault door 460 from the reported Expert quicksave after its original rod and lock had released. Locked and aborted inputs are covered headlessly. Obstructed movement and a fresh full sequence remain open."
+  },
   "SmoothRelay": {
     "status": "port-verified",
     "verification": "Bank Normal opened the original vault through both requirement paths in separate diagnostics. Cancellation timing and save/load remain pending."
