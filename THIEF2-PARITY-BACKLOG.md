@@ -189,6 +189,7 @@ Baseline: directed Normal room and evidence sequence V2.
 Baseline: staged detection failure and Expert pickpocket threshold verified; successful original handoff remains unverified.
 
 - [ ] **TC-01** Follow Mosley naturally from start to original stakeout/route traps; lookback, distance, detection before and after release, correct failure timing and quest state.
+  - **V1 letter voice-over.** `GoalScroll` on 735 now plays both original cues. Verify world focus and closing the readable during the complete letter handoff.
   - **V1.** Ten remaining street traps now set patrol on their original linked actors. The market patrol's on/off behavior passed headless checks. See the [patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols).
 - [ ] **TC-02** Letter drop/protection, Pagan pickup, wrong/premature pickup and reading, original ambush, pause-marker watch, retreat, cemetery and portal fade/transition; test save/load before drop, after pickup and during pursuit.
 - [ ] **TC-03** Six real Expert pickpockets, five vs six and impossible target failure; Hard innocent casualty restriction; natural inventory/loot handoff to Trail of Blood with no duplicate supplies.

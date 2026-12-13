@@ -2,6 +2,8 @@
 
 ## Current state
 
+Trace the Courier's letter now requests its original focus and reading voice-overs (V1). Check both during a natural handoff run.
+
 Odometer displays ignore joint frame events and can resume after a load with stale busy state (V1). Test the Shipping, Framed and Kidnap keypads with accepted and rejected codes and a save during wheel movement.
 
 The common patrol trap now handles Running Interference 454 → 223 using the same scoped logic already used in Trace the Courier and Kidnap. The authored Once and NoOff flags passed headless checks (V1). [Patrol evidence](EXPERIMENTS.md#linked-street-and-excavation-patrols)

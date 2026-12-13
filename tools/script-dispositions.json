@@ -347,7 +347,7 @@
   "GoalScroll": {
     "status": "port-implemented",
     "replacement": "T2CourierNoteRead",
-    "verification": "Unverified draft for inventory use, pursuit distance and letter release. The attachment passed static checks."
+    "verification": "World focus and delayed reading voice-over pass V1 on original letter 735. Natural focus, reading, pursuit distance, and successful handoff remain open."
   },
   "DewDropDoll": {
     "status": "port-verified",

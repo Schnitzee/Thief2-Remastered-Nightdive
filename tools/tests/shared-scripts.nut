@@ -1611,4 +1611,26 @@ listener.OnQuestChange();
 listener.OnQuestChange();
 assert(playedCues.len() == 1 && playedCues[0] == "gar0618");
 
+dofile("campaign/sq_scripts/t2_miss8.nut");
+local noteCues = [];
+Sound.PlayVoiceOver <- function(source, schema) { noteCues.append([source, schema]); };
+Object.Named = function(name) { return name == "Player" ? 55 : 0; };
+local courierNote = T2CourierNoteRead();
+courierNote.self = 735;
+Quest.Set("goal_state_1", 0);
+courierNote.OnWorldSelect();
+assert(noteCues.len() == 1 && noteCues[0][0] == 735 && noteCues[0][1] == "gar0802");
+assert(Quest.Get("goal_state_1") == 0);
+courierNote.input = { Abort = true, Frobber = 55 };
+courierNote.OnFrobInvEnd();
+assert(courierNote.timers.len() == 0 && Quest.Get("goal_state_1") == 0);
+courierNote.input.Abort = false;
+courierNote.OnFrobInvEnd();
+courierNote.OnFrobInvEnd();
+assert(courierNote.timers.len() == 1 && noteCues.len() == 1 && Quest.Get("goal_state_1") == 1);
+courierNote.input = { name = "ReadCue" };
+courierNote.OnTimer();
+courierNote.OnTimer();
+assert(noteCues.len() == 2 && noteCues[1][0] == 735 && noteCues[1][1] == "gar0804");
+
 print("Passed headless objectives, switches, secret pickup, doors, terrain, contact, automap, extraction, AI, ruby, manufacturing and Eavesdropping checks.\n");

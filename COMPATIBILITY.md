@@ -1,5 +1,7 @@
 # Campaign scripting compatibility
 
+Trace the Courier's letter uses its original world-focus and reading cues (V1). Audible playback and the full letter handoff are pending.
+
 Shipping, Framed and Kidnap odometers ignore frame callbacks and recover interrupted wheel motion when the simulation resumes (V1). Natural keypad use, feedback audio and mid-stroke reload remain to be checked for this change.
 
 Blood trails and ordinary, bug, crayman, and zombie stains use their original geometry and textures through campaign-local paths (V1). Visual confirmation with HD graphics enabled is pending. [Blood decal evidence](EXPERIMENTS.md#blood-decals-and-original-geometry)

@@ -139,6 +139,11 @@ class T2CourierNoteRead extends SqRootScript
             PostMessage(owner, "T2CourierReceivedNote");
     }
 
+    function OnWorldSelect()
+    {
+        Sound.PlayVoiceOver(self, "gar0802");
+    }
+
     function OnFrobInvEnd()
     {
         if (message().Abort || message().Frobber != Object.Named("Player"))
@@ -178,7 +183,7 @@ class T2CourierNoteRead extends SqRootScript
         if (message().name != "ReadCue" || !IsDataSet("ReadCuePending"))
             return;
         ClearData("ReadCuePending");
-        Sound.PlaySchemaAmbient(self, "gar0804");
+        Sound.PlayVoiceOver(self, "gar0804");
     }
 }
 
