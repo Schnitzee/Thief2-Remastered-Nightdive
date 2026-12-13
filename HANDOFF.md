@@ -2,6 +2,10 @@
 
 ## Current state
 
+The player verified Framed's fireplace statue in their copied Expert quicksave (V3). A separate replay measured both grates opening and closing. Clean receipt `20261212-213809-2722ed34`. [Fireplace evidence](EXPERIMENTS.md#framed-evidence-and-vault)
+
+The shared gas-lamp fix and textured flame are deployed under receipt `20261212-214433-8be5ecf9`. Directed tests put out Framed's gas lamp and torch and Eavesdropping's Mechanist gas lamp at their original fixtures. The Mechanist flame displayed a textured turquoise plume and went out with the light (V2). Check real arrows and near misses, guard relights, other models and classic rendering. Body hover is open at the Eavesdropping lookout roof and other locations. [Lighting and body evidence](EXPERIMENTS.md#gas-lamps-torches-and-body-height)
+
 Eight original streamed environmental music schemas now use buffered playback with their original markers and timing. Directed playback established the village cue was starting about 16 seconds late in the remaster and played in full when buffered (V2). Clean campaign receipt `20261212-175836-931c57a2`. Check the other seven schema variants and the two adaptive scores during normal gameplay. [Ambient cue evidence](EXPERIMENTS.md#environmental-music-and-streamed-cues)
 
 Trail of Blood's village map now updates optional goal 1. After a staged placement beside the map on Normal, actual pickup changed the journal's optional objective to a green checkmark (V2). Reconciliation of a previously held map was tested headlessly. Campaign-only receipt `20261212-174323-3632b385` deployed the fix. Check automap page 3, save/load and the remaining difficulties. [Village map evidence](EXPERIMENTS.md#trail-of-blood-village-map)

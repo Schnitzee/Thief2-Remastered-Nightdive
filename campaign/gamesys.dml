@@ -15,6 +15,9 @@ FINGERPRINT
     NAME -129 "noise"
     NAME -3122 "MechAntennaSwitch"
     NAME -5988 "KnobButton"
+    NAME -3364 "gaslights"
+    NAME -249 "GasFlame"
+    NAME -1450 "Extinguishable"
 }
 
 #script "squirrel"
@@ -72,6 +75,27 @@ ObjProp "Inverter" "Scripts"
 +ObjProp "TorchLever" "Scripts"
 {
     "Script 0" "T2RotateLever"
+    "Don't Inherit" TRUE
+}
+
+// The gaslight donor stops inheritance and the remaster has no native GasLight.
+// Keep native extinguishing and restore the original gas-specific frob state.
+ObjProp "gaslights" "Scripts"
+{
+    "Script 0" "Extinguishable"
+    "Script 1" "T2GasLight"
+}
+
+ObjProp "Extinguishable" "Scripts"
+{
+    "Script 1" "T2ExtinguishSync"
+}
+
+// GasFlame has its own particle data, including in existing saves.
++ObjProp "GasFlame" "Scripts"
+{
+    "Script 0" "StdParticleGroup"
+    "Script 1" "T2GasFlame"
     "Don't Inherit" TRUE
 }
 

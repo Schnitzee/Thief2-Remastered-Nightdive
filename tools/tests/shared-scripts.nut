@@ -1207,6 +1207,29 @@ assert(Quest.Get("goal_visible_4") == 1, "Picking up the Cultivator before readi
 
 dofile("campaign/sq_scripts/t2_miss10.nut");
 dofile("campaign/sq_scripts/t2_ambience.nut");
+dofile("campaign/sq_scripts/t2_lighting.nut");
+
+local lampMode = 4;
+Light <- { GetMode = function(obj) { return lampMode; } };
+local gasLamp = T2GasLight();
+gasLamp.OnBeginScript();
+assert(posted.pop()[1] == "T2UpdateGasFrob");
+gasLamp.OnT2UpdateGasFrob();
+assert(Object.HasMetaProperty(gasLamp.self, "FrobInert"));
+gasLamp.OnWaterStimStimulus();
+assert(posted.pop()[1] == "T2UpdateGasFrob");
+assert(posted.pop()[1] == "T2CheckDoused");
+gasLamp.OnT2CheckDoused();
+assert(sent.pop()[1] == "TurnOff");
+lampMode = 5;
+local sentBeforeDouse = sent.len();
+gasLamp.OnT2CheckDoused();
+assert(sent.len() == sentBeforeDouse);
+gasLamp.OnT2UpdateGasFrob();
+assert(!Object.HasMetaProperty(gasLamp.self, "FrobInert"));
+gasLamp.input = { Abort = false };
+gasLamp.OnFrobWorldEnd();
+assert(posted.pop()[1] == "TurnOn");
 
 local ambientNames = { m10sad = -6417, m04tones = -6420, m02orchestra = -6421 };
 local ambientFlags = { [-6417] = 0x37f20, [-6420] = 0x37f28, [-6421] = 8 };

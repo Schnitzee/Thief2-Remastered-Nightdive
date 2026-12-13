@@ -90,6 +90,12 @@ assert.match(runningPatch, /ObjProp 400 "Scripts"\s*\{\s*"Script 1" "T2TrapRelay
 assert.equal(readNames(shippingGamesys).get(-3090), "TorchLever");
 assert.deepEqual(shippingHierarchy.trace(-3090).map(({ name }) => name), ["StdLever"]);
 assert.match(campaignGamesysPatch, /\+ObjProp "TorchLever" "Scripts"\s*\{\s*"Script 0" "T2RotateLever"\s*"Don't Inherit" TRUE\s*\}/);
+const framedFireplace = readDatabase(join(campaign, "miss4.mis"));
+assert.equal(readLinks(framedFireplace, "FrobProxy")
+  .find(({ source, destination }) => source === 1595 && destination === 1579).data.readUInt32LE(), 16);
+assert.deepEqual(readLinks(framedFireplace, "ControlDevice")
+  .filter(({ source }) => source === 1595).map(({ destination }) => destination).sort((a, b) => a - b),
+  [1121, 1560, 1594]);
 assert.equal(readNames(shippingGamesys).get(-5389), "Capacitor");
 assert.deepEqual(shippingHierarchy.records.get(-5389).slots, ["TrapCapacitor", "", "", ""]);
 assert.match(campaignGamesysPatch, /ObjProp "Capacitor" "Scripts"\s*\{\s*"Script 0" "T2TrapCapacitor"\s*\}/);

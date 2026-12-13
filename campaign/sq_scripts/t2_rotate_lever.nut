@@ -34,7 +34,16 @@ class T2RotateLever extends SqRootScript
             turnOn ? eTweqDo.kTweqDoForward : eTweqDo.kTweqDoReverse);
         Sound.PlayEnvSchema(self, turnOn ? "Event StateChange DirectionState Forward" :
             "Event StateChange DirectionState Reverse", self, 0);
-        Link.BroadcastOnAllLinks(self, "SynchUp", "~FrobProxy");
+        foreach (link in Link.GetAll("~FrobProxy", self))
+        {
+            local proxy = LinkDest(link);
+            // The native joint lever cannot read a rotate-only sender's direction.
+            // Keep its motion and ControlDevice recipients on the original lever.
+            if (Property.Possessed(proxy, "StTweqJoints"))
+                SendMessage(proxy, turnOn ? "GoForward" : "GoBackward");
+            else
+                SendMessage(proxy, "SynchUp");
+        }
     }
 
     function OnTweqComplete()
