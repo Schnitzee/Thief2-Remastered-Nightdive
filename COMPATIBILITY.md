@@ -1,5 +1,7 @@
 # Campaign scripting compatibility
 
+Soulforge completed on Normal in a directed remaster run (V2). Physical contact drove all five beacon outputs. The original socket, reversible five-antenna threshold and outside room then satisfied the remaining objectives. [Manufacturing and extraction evidence](EXPERIMENTS.md#soulforge-guiding-beacon-installation)
+
 Trace the Courier's letter uses its original world-focus and reading cues (V1). Audible playback and the full letter handoff are pending.
 
 Shipping, Framed and Kidnap odometers ignore frame callbacks and recover interrupted wheel motion when the simulation resumes (V1). Natural keypad use, feedback audio and mid-stroke reload remain to be checked for this change.

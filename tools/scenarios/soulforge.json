@@ -182,6 +182,36 @@
     ]
   },
   {
+    "id": "SF-PHYSICAL-EXTRACTION",
+    "mission": "miss16.mis",
+    "difficulty": "Normal",
+    "level": "V2",
+    "fingerprint": {
+      "names": { "1879": "BellowingMachine", "1897": "RollingMachine", "1921": "LinkingMachine", "1889": "SealingMachine", "67": "FusingMachine", "910": "Outside" },
+      "quest": { "T2origmis": 1, "num_antenna_norm": 5, "goal_target_7": 910 }
+    },
+    "preconditions": ["Fresh Soulforge and original unprocessed ingredients"],
+    "objects": { "conveyor": 1389, "socket": 846, "antennaManager": 905, "exteriorRoom": 910 },
+    "stimulus": "Stage ingredients to fall into the actual physics slots, activate the original control circuits, install the manufactured beacon through the native key service, reverse and restore the fifth antenna, and place Garrett inside the original extraction room.",
+    "bypasses": ["Manual travel, inventory handling and switch frobs", "The initial blueprint relay is triggered by the test", "The test places Garrett inside the exit room"],
+    "reset": "Fresh Soulforge on Normal",
+    "timeoutSeconds": 75,
+    "steps": [
+      { "name": "the original belt carries the first ingredient", "contains": "conveyor 1389 carrying 2039" },
+      { "name": "bellows creates stage one", "contains": "manufacture 1879 HIPStage1 object=" },
+      { "name": "rolling creates stage two", "contains": "manufacture 1897 HIPStage2 object=" },
+      { "name": "linking creates the regulating round", "contains": "manufacture 1921 RegRound object=" },
+      { "name": "sealing creates stage three", "contains": "manufacture 1889 HIPStage3 object=" },
+      { "name": "fusing creates the manufactured beacon", "contains": "manufacture 67 HomingIntact object=" },
+      { "name": "the original socket accepts the manufactured beacon", "contains": "Guiding Beacon installed in socket 846" },
+      { "name": "four antennas leave the goal incomplete", "contains": "[Grouped Forge] below=0" },
+      { "name": "the fifth antenna completes its goal", "contains": "[Grouped Forge] enough=1" },
+      { "name": "reversing one reopens the goal", "contains": "[Grouped Forge] reversed=0" },
+      { "name": "restoring the fifth qualifies for exit without yet awarding it", "contains": "[Grouped Forge] goals 1/1/1/1/0" },
+      { "name": "the original outside room awards extraction", "contains": "[Grouped Forge] extraction goal=1" }
+    ]
+  },
+  {
     "id": "SF-AUDIO-INTRO",
     "mission": "miss16.mis",
     "difficulty": "Normal",
