@@ -21,6 +21,11 @@
     "replacement": "T2TrapRelease",
     "verification": "V1. The five CreateTrap placements in Trail of Blood, Casing and Masks use their authored NoOff flag and contents. Original containment and input links and prior-state guards are checked headlessly."
   },
+  "GasLight": {
+    "status": "port-verified",
+    "replacement": "T2GasLight",
+    "verification": "V2. Directed water impacts on Framed and Eavesdropping fixtures shut off the authored light and particles. Manual arrows, relighting, and the remaining variants are pending."
+  },
   "ReactsNoisemakers": {
     "status": "port-implemented",
     "verification": "V1. The original assignments across 15 missions request normal-priority movement to the heard projectile's location and ignore duplicate signals from the last arrow. Gameplay verification is pending."
@@ -219,6 +224,10 @@
   "CrazyClock": {
     "status": "port-verified",
     "verification": "V2 in Casing the Joint Normal. The original relay opened the staircase and advanced its objective, then closed the staircase a minute later. Physical frob, the locked adjustment, and the five Masks clocks remain open."
+  },
+  "BigClockFace": {
+    "status": "port-implemented",
+    "verification": "V1. Framed object 860 keeps original clock hands on joints 1 and 2 and the inherited minute timer. The original model alias restores both hand axes."
   },
   "CameraAlert2": {
     "status": "port-implemented",

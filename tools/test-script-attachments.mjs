@@ -70,6 +70,12 @@ assert.deepEqual(shippingHierarchy.trace(modelDonor).map(({ name }) => name), ["
 for (const id of originalBayDoors)
   assert.deepEqual(shippingHierarchy.trace(id).map(({ name }) => name), ["StdDoor", "LockSounds"]);
 const campaignGamesysPatch = readFileSync(new URL("../campaign/gamesys.dml", import.meta.url), "utf8");
+for (const [id, donor, model] of [[-443, "ControlPanel", "control"], [-152, "FootLocker", "footlock"],
+  [-426, "ClockFace", "watchfac"]]) {
+  assert.equal(readNames(shippingGamesys).get(id), donor);
+  assert.equal(new Map(readProperties(shippingGamesys.get("P$ModelName"))).get(id).toString("latin1").split("\0", 1)[0], model);
+  assert.ok(campaignGamesysPatch.includes(`ObjProp "${donor}" "ModelName" = "t2${model}"`));
+}
 assert.equal(readNames(shippingGamesys).get(-2648), "CreateTrap");
 assert.deepEqual(shippingHierarchy.records.get(-2648).slots, ["TrapRelease", "", "", ""]);
 assert.equal(new Map(readProperties(shippingGamesys.get("P$TrapFlags"))).get(-2648).readUInt32LE(), 8);

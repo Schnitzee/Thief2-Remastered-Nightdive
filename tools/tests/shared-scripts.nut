@@ -265,6 +265,31 @@ dofile("campaign/sq_scripts/t2_gen.nut");
 dofile("campaign/sq_scripts/t2_rotate_lever.nut");
 dofile("campaign/sq_scripts/t2_scouting_orb.nut");
 dofile("campaign/sq_scripts/t2_miss7.nut");
+dofile("campaign/sq_scripts/t2_clock.nut");
+
+{
+    local priorProperty = Property;
+    local minutes = 0;
+    local joints = {};
+    local clock = BigClockFace();
+    clock.self = 860;
+    Property = {
+        Possessed = function(obj, name) { return true; },
+        Get = function(obj, name) { assert(obj == 860 && name == "ScriptTiming"); return minutes; },
+        SetSimple = function(obj, name, value) { assert(obj == 860 && name == "ScriptTiming"); minutes = value; },
+        Set = function(obj, name, field, value) { assert(obj == 860 && name == "JointPos"); joints[field] <- value; },
+    };
+    clock.input = { starting = true };
+    clock.OnSim();
+    assert(joints["Joint 1"] == 0.0 && joints["Joint 2"] == 0.0 && clock.timers[1][1] == 60.0);
+    minutes = 718;
+    clock.input = { name = "ClockMinute" };
+    clock.OnTimer();
+    assert(joints["Joint 1"] == 359.5 && joints["Joint 2"] == 354.0);
+    clock.OnTimer();
+    assert(joints["Joint 1"] == 0.0 && joints["Joint 2"] == 0.0 && minutes == 0);
+    Property = priorProperty;
+}
 
 {
     local vault = NonAutoDoor();

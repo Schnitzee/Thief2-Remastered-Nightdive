@@ -22,6 +22,9 @@ FINGERPRINT
     NAME -2603 "RopeArrow"
     NAME -2573 "RopeArrowRope"
     NAME -2648 "CreateTrap"
+    NAME -443 "ControlPanel"
+    NAME -152 "FootLocker"
+    NAME -426 "ClockFace"
 }
 
 #script "squirrel"
@@ -133,6 +136,11 @@ ObjProp "CreateTrap" "Scripts"
 
 // The replacement HD handle travels along the opposite local axis.
 ObjProp "Sliding On/Off" "ModelName" = "t2swchup"
+
+// These HD replacements reorder or reverse the original animated parts.
+ObjProp "ControlPanel" "ModelName" = "t2control"
+ObjProp "FootLocker" "ModelName" = "t2footlock"
+ObjProp "ClockFace" "ModelName" = "t2watchfac"
 
 // Preserve the original decal geometry and palette-keyed texture paths.
 ObjProp "bloodtrail1" "ModelName" = "t2splat2"

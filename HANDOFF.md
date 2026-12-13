@@ -2,6 +2,8 @@
 
 ## Current state
 
+Headless model comparison found joint mismatches on control panels, footlockers and Framed's big clock. Their campaign aliases and the missing clock script passed attachment, compilation and rollback checks (V1). For future runs, write the output of `audit-campaign.mjs --json` to a file and pass it to `audit-switches.mjs --interactions --compatibility <inventory> --json`. The interaction output is the final argument to `check-interactive-models.py <original> <pack> <interactions>`. [Model evidence and runtime queue](EXPERIMENTS.md#shared-switch-controls)
+
 The five original NoOff release traps in Trail of Blood, Casing and Masks use their original input flags and existing contents (V1). Check the original portal release and both mansions' letter/note circuits in the grouped runtime pass. [Release evidence](EXPERIMENTS.md#shared-switch-controls)
 
 Headless switch checks now reject interrupted primary joint strokes and duplicate rotate callbacks (V1). The runtime queue begins with the Framed switch and fireplace, then the same rotate donor in Blackmail and Life of the Party. [Switch evidence](EXPERIMENTS.md#shared-switch-controls)

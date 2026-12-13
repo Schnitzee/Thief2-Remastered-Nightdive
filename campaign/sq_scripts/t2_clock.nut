@@ -1,6 +1,9 @@
 // The original clocks store the time as minutes since twelve o'clock.
 class Clock extends SqRootScript
 {
+    hourJoint = "Joint 4";
+    minuteJoint = "Joint 5";
+
     function OnSim()
     {
         if (message().starting)
@@ -52,9 +55,15 @@ class Clock extends SqRootScript
     {
         if (!Property.Possessed(self, "JointPos"))
             Property.Add(self, "JointPos");
-        Property.Set(self, "JointPos", "Joint 4", minutes / 2.0);
-        Property.Set(self, "JointPos", "Joint 5", (minutes % 60) * 6.0);
+        Property.Set(self, "JointPos", hourJoint, minutes / 2.0);
+        Property.Set(self, "JointPos", minuteJoint, (minutes % 60) * 6.0);
     }
+}
+
+class BigClockFace extends Clock
+{
+    hourJoint = "Joint 1";
+    minuteJoint = "Joint 2";
 }
 
 class CrazyClock extends Clock
