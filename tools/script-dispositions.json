@@ -501,7 +501,7 @@
   "Odometer": {
     "status": "port-verified",
     "replacement": "Odometer",
-    "verification": "Framed and Shipping Normal diagnostics animated native joints to show their authored keypad suffixes. Audio, Soulforge's instance, and persistence still need gameplay checks.",
+    "verification": "Previous Framed and Shipping Normal diagnostics animated native joints to their authored keypad suffixes (V2). The current callback and stale-state repair is V1 across the seven original displays. Feedback, Kidnap 745 and saving during wheel travel still need gameplay checks.",
     "services": ["Quest.SubscribeMsg", "JointPos", "CfgTweqJoints", "TweqComplete", "Sound.PlaySchemaAtObject"]
   },
   "NumberButton": {
