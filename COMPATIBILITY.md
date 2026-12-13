@@ -22,6 +22,8 @@ The shared library now handles the original healing and recharge cycle at four B
 
 Noisemaker arrows supply their original source ID to the sound system. A staged Soulforge collision verified the sender (V2). The original AI receivers across all 15 missions are covered headlessly (V1). Actual bow use and NPC audibility still need checks. [Noisemaker evidence](EXPERIMENTS.md#noisemaker-signals-and-ai-investigation)
 
+Vine arrows deployed on wood and the metal grate that rejected a regular rope arrow. A Frogbeast egg hatched on impact and its creature damaged a guard (both V2). Verify natural inventory use, vine climbing/recovery and save/load. [Tool evidence](EXPERIMENTS.md#vine-arrows-and-frogbeast-eggs)
+
 Soulforge's antenna manager counts settled handle positions across all eight switches. Actual joint travel completed and reversed the Normal goal in a directed run (V2). The 6/7 thresholds passed headless checks for Hard and Expert (V1). [Antenna evidence](EXPERIMENTS.md#soulforge-antenna-switch-stops)
 
 Soulforge's original intake slots bank loose ingredients as transferable stock inside each machine. Physical tray contacts and directed control signals produced two regulating rounds, a flux spheroid and a mine bulb on Normal (V2). Manual inputs, later beacon contacts and save/load remain open. [Manufacturing evidence](EXPERIMENTS.md#soulforge-ingredient-stock-and-physical-contacts)

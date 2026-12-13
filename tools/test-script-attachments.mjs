@@ -70,6 +70,15 @@ assert.deepEqual(shippingHierarchy.trace(modelDonor).map(({ name }) => name), ["
 for (const id of originalBayDoors)
   assert.deepEqual(shippingHierarchy.trace(id).map(({ name }) => name), ["StdDoor", "LockSounds"]);
 const campaignGamesysPatch = readFileSync(new URL("../campaign/gamesys.dml", import.meta.url), "utf8");
+const masks = new Map(readProperties(shippingGamesys.get("P$CanAttach")));
+assert.equal(masks.get(-3114).readInt32LE(), 3);
+assert.equal(masks.get(-2603).readInt32LE(), 1);
+assert.equal(masks.get(-6102).readInt32LE(), 2);
+assert.deepEqual(shippingHierarchy.records.get(-3114).slots, ["DeployVine", "", "", ""]);
+assert.deepEqual(shippingHierarchy.records.get(-2573).slots, ["RopeFX", "", "", ""]);
+assert.match(campaignGamesysPatch, /ObjProp "VineArrow" "Scripts"\s*\{\s*"Script 0" "DeployRope"\s*"Script 1" "T2RopeSurfaceRules"\s*\}/);
+assert.match(campaignGamesysPatch, /ObjProp "RopeArrow" "Scripts"\s*\{\s*"Script 1" "T2RopeSurfaceRules"\s*\}/);
+assert.match(campaignGamesysPatch, /ObjProp "RopeArrowRope" "Scripts"\s*\{\s*"Script 1" "T2VineRope"\s*\}/);
 assert.match(campaignGamesysPatch, /\+ObjProp "whbaydoor2" "Scripts"\s*\{\s*"Script 0" "T2WarehouseDoorDisplay"\s*\}/);
 const bookDonor = -2575;
 assert.equal(readNames(shippingGamesys).get(bookDonor), "CamoButton-Book");
